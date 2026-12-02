@@ -1,0 +1,190 @@
+# PROTOTYPE — Throwaway schema sample for Wayfinder Ticket #10 (REQ-SRC-01, REQ-SRC-03, REQ-SRC-08)
+# Sharded across deck/cards/a.yaml .. deck/cards/z.yaml (Ä->a, Ö->o, Ü->u, ß->s),
+# sorted deterministically by canonical_key within each shard.
+# Zero raw HTML anywhere in YAML (enforced by unit test + CI); example.de uses **word** bolding.
+
+schema_version: 1
+
+cards:
+  # ---------------------------------------------------------------------------
+  # 1. NOUN (gender, article, plural, genitive, weak masculine N-Dekl.)
+  #    Production file: deck/cards/m.yaml
+  # ---------------------------------------------------------------------------
+  Mensch|noun|m:
+    lemma: Mensch
+    pos: noun
+    ipa: mɛnʃ
+    morphology:
+      gender: m               # m | f | n | pl
+      article: der            # der | die | das | null (e.g. Deutschland, Deutsch)
+      plural: Menschen        # null if uncountable
+      genitive: Menschen      # null for feminine/pluralia tantum unless notable
+      declension: weak_masc   # regular | weak_masc | weak_ns | adjectival | uncountable | pluralia_tantum
+    definition: human, person
+    example:
+      de: "Jeder **Mensch** ist einzigartig."
+      en: "Every human is unique."
+    # Optional blocks omitted when empty: word_sub_hint, disambig_hint, parts, story, mnemonic, tts_override, locked_fields
+
+  # ---------------------------------------------------------------------------
+  # 2. SEPARABLE VERB (structured conjugation map + left-to-right parts)
+  #    Production file: deck/cards/a.yaml
+  # ---------------------------------------------------------------------------
+  anfangen|verb|sep:
+    lemma: anfangen
+    pos: verb
+    ipa: ˈanˌfaŋən
+    morphology:
+      separable: true
+      sep_prefix: an
+      sep_stem: fangen
+      reflexive: false        # false | acc | dat
+      auxiliaries:
+        - haben
+      conjugation:
+        present:
+          ich: fange an
+          du: fängst an
+          er: fängt an
+          wir: fangen an
+          ihr: fangt an
+          sie: fangen an
+        preterite: fing an
+        participle: angefangen
+    parts:
+      - text: an
+        role: promotable      # promotable | excluded | affix | linking
+        ref: an|prep|
+        gloss: on, at
+      - text: fangen
+        role: promotable
+        ref: fangen|verb|insep
+        gloss: to catch
+    definition: to start, to begin
+    disambig_hint: "everyday · not: beginnen"
+    example:
+      de: "Wann **fängt** der Film **an**?"
+      en: "When does the movie start?"
+    story:
+      text: >-
+        Combines an (on, at) and fangen (to catch), literally "to catch onto"
+        something to get it moving.
+      wiktionary_quote: "an- + fangen"
+    mnemonic: "Think of catching onto a task to get it started."
+
+  # ---------------------------------------------------------------------------
+  # 3. COMPOUND WITH PROMOTABLE ROOT + EXCLUDED ROOT (REQ-CARD-09..11)
+  #    Production file: deck/cards/n.yaml
+  # ---------------------------------------------------------------------------
+  notwendig|adj|:
+    lemma: notwendig
+    pos: adj
+    ipa: ˈnoːtˌvɛndɪç
+    morphology:
+      comparative: notwendiger
+      superlative: am notwendigsten
+    parts:
+      - text: Not
+        role: promotable
+        ref: Not|noun|f
+        gloss: need, distress
+      - text: wendig
+        role: excluded        # Excluded Root: not a standalone card; MUST have non-blank gloss + story
+        reason: low_freq      # low_freq | opaque | bound | archaic
+        gloss: turning away, agile
+    definition: necessary, essential
+    example:
+      de: "Ein Pass ist für die Reise **notwendig**."
+      en: "A passport is necessary for the trip."
+    story:
+      text: >-
+        Built from Not (need, distress) and the rare root wendig (turning away),
+        it originally described something required to avert an urgent crisis.
+      wiktionary_quote: "necessary to avert the distress"
+    mnemonic: "Picture being agile (wendig) in a moment of urgent need (Not)."
+
+  # ---------------------------------------------------------------------------
+  # 4. PREFIXED DERIVATION (left-to-right affix order, REQ-CARD-12)
+  #    Production file: deck/cards/v.yaml
+  # ---------------------------------------------------------------------------
+  Verantwortung|noun|f:
+    lemma: Verantwortung
+    pos: noun
+    ipa: fɛɐ̯ˈʔantvɔʁtʊŋ
+    morphology:
+      gender: f
+      article: die
+      plural: Verantwortungen
+      declension: regular
+    parts:
+      - text: ver-
+        role: affix
+        gloss: prefix
+      - text: Antwort
+        role: promotable
+        ref: Antwort|noun|f
+        gloss: answer
+      - text: -ung
+        role: affix
+        gloss: noun suffix
+    definition: responsibility
+    example:
+      de: "Ich übernehme die volle **Verantwortung**."
+      en: "I take full responsibility."
+    story:
+      text: >-
+        Built from ver- + Antwort (answer) + -ung, literally the state of being
+        able to give an answer for your actions.
+      wiktionary_quote: 'ver- + Antwort ("answer") + -ung'
+
+  # ---------------------------------------------------------------------------
+  # 5. CARD USING locked_fields (protects manual Wiktionary overrides during --refresh-grammar)
+  #    Production file: deck/cards/h.yaml
+  # ---------------------------------------------------------------------------
+  Herz|noun|n:
+    lemma: Herz
+    pos: noun
+    ipa: hɛʁts
+    morphology:
+      gender: n
+      article: das
+      plural: Herzen
+      genitive: Herzens
+      declension: weak_ns     # Special -ns declension (not standard weak_masc N-Dekl.)
+    word_sub_hint: "dat. dem Herzen"
+    definition: heart
+    example:
+      de: "Sein **Herz** schlägt sehr schnell."
+      en: "His heart beats very fast."
+    story:
+      text: "Cognate with English heart."
+      wiktionary_quote: "Cognate with English heart"
+    locked_fields:
+      - morphology.genitive
+      - morphology.declension
+      - word_sub_hint
+      # If a future `--refresh-grammar` re-imports Wiktionary morphology, it skips these
+      # exact fields so human overrides are never overwritten.
+
+  # ---------------------------------------------------------------------------
+  # 6. PRONOUN WITH STRUCTURED CASE TABLE (zero raw HTML, REQ-SRC-03)
+  #    Production file: deck/cards/e.yaml
+  # ---------------------------------------------------------------------------
+  er|pron|:
+    lemma: er
+    pos: pron
+    ipa: eːɐ̯
+    morphology:
+      case_table:
+        note: "3rd sg. masc. personal pronoun"
+        nom: er
+        akk: ihn
+        dat: ihm
+        gen: seiner
+    definition: he; it
+    example:
+      de: "**Er** kommt morgen aus Berlin."
+      en: "He is coming from Berlin tomorrow."
+    story:
+      text: "Shares an ancient Germanic root with English he."
+      wiktionary_quote: "Compare English he"

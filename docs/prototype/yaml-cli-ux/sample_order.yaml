@@ -1,0 +1,57 @@
+# PROTOTYPE — Throwaway deck/order.yaml format for Wayfinder Ticket #10 (REQ-SRC-02, REQ-SRC-06, REQ-ROOT-07..11)
+# Position (#0001..#N) is strictly the 1-based index in `order:` so reordering one card
+# creates a 2-line git diff rather than renumbering thousands of lines.
+# Run `anki-german inspect-order --with-compounds` for the denormalized root/compound/lead-time view.
+
+schema_version: 1
+policy:
+  a1_floor: 100              # Positions #0001..#0100 frozen pure A1 core (zero promoted/added roots)
+  min_lead_time: 80          # Strict minimum distance between any promoted/added root and its first dependent
+  max_depth_early: 2         # Max DAG depth inside #0101..#0300
+  max_depth_deck: 3          # Max DAG depth across entire deck
+summary:
+  total_count: 5126
+  core_count: 5000
+  pulled_forward_count: 268
+  added_root_count: 126
+sign_off:
+  maintainer: wblakecaldwell
+  status: pending            # pending | approved
+  approved_at: null
+
+# Topological edge breaks kept here (not in Card Source) so linguistic `parts` stay intact:
+scheduling_overrides:
+  broken_cycles: []
+  depth_capped_edges:
+    - from: Unabhängigkeit|noun|f
+      dropped_prereq: abhängig|adj|
+      reason: max_depth_deck_3
+
+order:
+  # --- A1 Floor (#0001..#0100): frozen core beginner vocabulary ---
+  - {key: "der|article|", origin: core, freq_rank: 1}
+  - {key: "sein|verb|insep", origin: core, freq_rank: 2}
+  - {key: "und|conj|", origin: core, freq_rank: 3}
+  - {key: "ein|article|", origin: core, freq_rank: 4}
+  - {key: "zu|prep|", origin: core, freq_rank: 9}
+  - {key: "an|prep|", origin: core, freq_rank: 20}
+  - {key: "er|pron|", origin: core, freq_rank: 21}
+  # ... (#0008..#0100 omitted in sample) ...
+
+  # --- Post-A1 Floor (#0101+): earliest Promotable Roots & Added Roots ---
+  - {key: "recht|adj|", origin: pulled_forward, freq_rank: 291}
+  - {key: "mögen|verb|insep", origin: pulled_forward, freq_rank: 534}
+  - {key: "wirken|verb|insep", origin: pulled_forward, freq_rank: 655}
+  - {key: "Natur|noun|f", origin: pulled_forward, freq_rank: 694}
+  - {key: "eigen|adj|", origin: pulled_forward, freq_rank: 1153}
+  - {key: "wickeln|verb|insep", origin: added_root, freq_rank: null, lemma_rank: 7840}
+  - {key: "Not|noun|f", origin: pulled_forward, freq_rank: 1648}
+
+  # --- Compounds shifted >= #0181 to honor BOTH A1 Floor (#100) and Lead Time >= 80 ---
+  - {key: "richtig|adj|", origin: core, freq_rank: 156}
+  - {key: "möglich|adj|", origin: core, freq_rank: 165}
+  - {key: "wirklich|adj|", origin: core, freq_rank: 152}
+  - {key: "natürlich|adj|", origin: core, freq_rank: 143}
+  - {key: "eigentlich|adj|", origin: core, freq_rank: 174}
+  - {key: "entwickeln|verb|insep", origin: core, freq_rank: 679}
+  - {key: "notwendig|adj|", origin: core, freq_rank: 754}
