@@ -1162,3 +1162,239 @@ def test_verify_html_helpers_direct_edge_cases() -> None:
     assert not verify._check_example_de_html("<b>Gut")[0]
     assert not verify._check_example_de_html("a < <b>Gut</b>")[0]
     assert not verify._check_example_de_html("<b>Gut</b> > b")[0]
+
+
+def test_verify_example_de_and_story_false_positive_guardrails(tmp_path: Path) -> None:
+    from anki_german.store import Card, CardExample, CardPart, CardStory, OrderEntry
+    from anki_german.wiktionary import WiktionaryIndex, build_index
+
+    entry = OrderEntry(key="x|noun|m", origin="core", freq_rank=200)
+
+    # 1. Quantifier 'ein bisschen Ruhe' and measure noun 'eine Tasse Tee' are grammatical
+    ruhe = Card(
+        canonical_key="Ruhe|noun|f",
+        lemma="Ruhe",
+        pos="noun",
+        ipa="ˈʁuːə",
+        morphology={"gender": "f", "genitive": "Ruhe", "uncountable": True},
+        definition="peace, quiet",
+        example=CardExample(
+            de="Ich brauche jetzt ein bisschen **Ruhe**.",
+            en="I need a little peace now.",
+        ),
+    )
+    assert (
+        verify._verify_example_de(
+            ruhe, entry, 200, "Ich brauche jetzt ein bisschen <b>Ruhe</b>.", None
+        )
+        == []
+    )
+
+    tee = Card(
+        canonical_key="Tee|noun|m",
+        lemma="Tee",
+        pos="noun",
+        ipa="teː",
+        morphology={"gender": "m", "genitive": "Tees", "plural": "Tees"},
+        definition="tea",
+        example=CardExample(
+            de="Ich trinke morgens gerne eine Tasse **Tee**.",
+            en="I like to drink a cup of tea in the morning.",
+        ),
+    )
+    assert (
+        verify._verify_example_de(
+            tee, entry, 200, "Ich trinke morgens gerne eine Tasse <b>Tee</b>.", None
+        )
+        == []
+    )
+
+    # 2. Adjectival noun with genitive == lemma + 's' (im Freien)
+    freie = Card(
+        canonical_key="Freie|noun|n",
+        lemma="Freie",
+        pos="noun",
+        ipa="ˈfʁaɪ̯ə",
+        morphology={"gender": "n", "genitive": "Freies", "uncountable": True},
+        definition="outdoors",
+        example=CardExample(
+            de="Wir verbringen den ganzen Tag im **Freien**.",
+            en="We spend the whole day outdoors.",
+        ),
+    )
+    assert (
+        verify._verify_example_de(
+            freie, entry, 200, "Wir verbringen den ganzen Tag im <b>Freien</b>.", None
+        )
+        == []
+    )
+
+    # 3. Optional-reflexive verb bolding reflexive pronoun + correlative conjunctions
+    beschweren = Card(
+        canonical_key="beschweren|verb|insep",
+        lemma="beschweren",
+        pos="verb",
+        ipa="bəˈʃveːʁən",
+        morphology={"separable": False},
+        definition="to complain",
+        example=CardExample(
+            de="Ich möchte **mich** über den Lärm **beschweren**.",
+            en="I want to complain about the noise.",
+        ),
+    )
+    assert (
+        verify._verify_example_de(
+            beschweren,
+            entry,
+            200,
+            "Ich möchte <b>mich</b> über den Lärm <b>beschweren</b>.",
+            None,
+        )
+        == []
+    )
+
+    sowohl = Card(
+        canonical_key="sowohl|conj|",
+        lemma="sowohl",
+        pos="conj",
+        ipa="zoˈvoːl",
+        definition="both ... and",
+        example=CardExample(
+            de="Ich mag **sowohl** Tee **als auch** Kaffee.",
+            en="I like both tea and coffee.",
+        ),
+    )
+    assert (
+        verify._verify_example_de(
+            sowohl,
+            entry,
+            200,
+            "Ich mag <b>sowohl</b> Tee <b>als auch</b> Kaffee.",
+            None,
+        )
+        == []
+    )
+
+    # 4. Story sentence counter ignores ellipses ("the... the...")
+    desto = Card(
+        canonical_key="desto|conj|",
+        lemma="desto",
+        pos="conj",
+        ipa="ˈdɛsto",
+        definition="the (comparative)",
+        example=CardExample(de="Je mehr, **desto** besser.", en="The more the better."),
+        story=CardStory(
+            text="Old contraction of 'des' and 'die'. Pairs with 'je' for the English \"the... the...\" comparative.",
+            wiktionary_quote="contraction of des",
+        ),
+    )
+    assert (
+        verify._check_story_and_source(
+            desto, desto.story.text, desto.story.wiktionary_quote, None
+        )
+        == []
+    )
+
+    # 5. StorySource verification normalizes curly quotes/macrons & Base word context
+    import gzip
+
+    kaikki_file = tmp_path / "mini.jsonl.gz"
+    with gzip.open(kaikki_file, "wt", encoding="utf-8") as fh:
+        fh.write(
+            "\n".join(
+                [
+                    json.dumps(
+                        {
+                            "word": "entwickeln",
+                            "lang_code": "de",
+                            "pos": "verb",
+                            "etymology_text": "From ent- (“un-”) + wickeln (“to wrap”).",
+                            "senses": [{"glosses": ["to develop"]}],
+                        }
+                    ),
+                    json.dumps(
+                        {
+                            "word": "Regel",
+                            "lang_code": "de",
+                            "pos": "noun",
+                            "etymology_text": "From Middle High German rēgel.",
+                            "senses": [{"glosses": ["rule; the norm"]}],
+                        }
+                    ),
+                    json.dumps(
+                        {
+                            "word": "regeln",
+                            "lang_code": "de",
+                            "pos": "verb",
+                            "etymology_text": "Regel + -en.",
+                            "senses": [{"glosses": ["to regulate"]}],
+                        }
+                    ),
+                ]
+            )
+            + "\n"
+        )
+    db_path = tmp_path / "mini.db"
+    build_index(kaikki_file, db_path)
+    with WiktionaryIndex(db_path) as wiki:
+        entw = Card(
+            canonical_key="entwickeln|verb|insep",
+            lemma="entwickeln",
+            pos="verb",
+            ipa="ɛntˈvɪkl̩n",
+            definition="to develop",
+            example=CardExample(de="Wir **entwickeln** das.", en="We develop it."),
+            story=CardStory(
+                text="Combines ent- (un-) and wickeln (to wrap): literally unwrapping an idea.",
+                wiktionary_quote='ent- ("un-") + wickeln ("to wrap")',
+            ),
+        )
+        assert (
+            verify._check_story_and_source(
+                entw, entw.story.text, entw.story.wiktionary_quote, wiki
+            )
+            == []
+        )
+        regeln = Card(
+            canonical_key="regeln|verb|insep",
+            lemma="regeln",
+            pos="verb",
+            ipa="ˈʁeːɡl̩n",
+            parts=[
+                CardPart(
+                    text="Regel", role="promotable", ref="Regel|noun|f", gloss="rule"
+                ),
+                CardPart(text="-en", role="affix"),
+            ],
+            definition="to regulate",
+            example=CardExample(de="Wir **regeln** das.", en="We handle it."),
+            story=CardStory(
+                text="Built from Regel (rule): to bring something under clear rules.",
+                wiktionary_quote="Base word Regel (rule; the norm)",
+            ),
+        )
+        assert (
+            verify._check_story_and_source(
+                regeln, regeln.story.text, regeln.story.wiktionary_quote, wiki
+            )
+            == []
+        )
+
+    # 6. Hyphenated & accented lemmas (US-Dollar, Café, rot-grün) match full span
+    for key, lemma, pos, ex_html in (
+        ("US-Dollar|noun|m", "US-Dollar", "noun", "Das kostet fünf <b>US-Dollar</b>."),
+        ("Café|noun|n", "Café", "noun", "Wir treffen uns im <b>Café</b>."),
+        ("rot-grün|adj|", "rot-grün", "adj", "Die <b>rot-grüne</b> Ampel leuchtet."),
+    ):
+        c = Card(
+            canonical_key=key,
+            lemma=lemma,
+            pos=pos,
+            ipa="",
+            morphology={"gender": key.split("|")[2]} if pos == "noun" else {},
+            definition="test",
+            example=CardExample(
+                de=ex_html.replace("<b>", "**").replace("</b>", "**"), en="Test."
+            ),
+        )
+        assert verify._verify_example_de(c, entry, 200, ex_html, None) == []

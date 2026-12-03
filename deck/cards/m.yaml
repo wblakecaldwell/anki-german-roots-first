@@ -1,0 +1,3967 @@
+schema_version: 1
+cards:
+  Macht|noun|f:
+    lemma: Macht
+    pos: noun
+    ipa: /maχt/
+    morphology:
+      gender: f
+      genitive: Macht
+      plural: Mächte
+    definition: power, authority
+    disambig_hint: 'political authority · not: Kraft'
+    example:
+      de: Wissen ist **Macht**.
+      en: Knowledge is power.
+    story:
+      text: This word refers to strength or authority and is a cognate with the English word might.
+      wiktionary_quote: Cognate with Dutch macht, English might
+  Magazin|noun|n:
+    lemma: Magazin
+    pos: noun
+    ipa: /maɡaˈtsiːn/
+    morphology:
+      gender: n
+      genitive: Magazines
+      plural: Magazine
+    definition: magazine, warehouse
+    disambig_hint: 'warehouse/storage · not: Zeitschrift'
+    example:
+      de: Ich lese jeden Monat dieses **Magazin**.
+      en: I read this magazine every month.
+    story:
+      text: Originally meaning 'warehouse' in Italian and Arabic, the word evolved to describe a place
+        where things are stored—whether ammunition for weapons or articles in a periodical.
+      wiktionary_quote: From Italian magazzino ("warehouse")
+  Magen|noun|m:
+    lemma: Magen
+    pos: noun
+    ipa: /ˈmaːɡən/
+    morphology:
+      gender: m
+      genitive: Magens
+      plural: Mägen
+    definition: stomach
+    example:
+      de: Nach dem Essen tut mir der **Magen** weh.
+      en: My stomach hurts after eating.
+  Mahlzeit|noun|f:
+    lemma: Mahlzeit
+    pos: noun
+    ipa: /ˈmaːlˌt͡saɪ̯t/
+    morphology:
+      gender: f
+      genitive: Mahlzeit
+      plural: Mahlzeiten
+    parts:
+    - text: Mahl
+      role: excluded
+      reason: opaque
+      gloss: meal
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: meal
+    disambig_hint: the occasion of eating
+    example:
+      de: Das Frühstück ist die wichtigste **Mahlzeit** des Tages.
+      en: Breakfast is the most important meal of the day.
+    story:
+      text: A compound of Mahl (meal) and Zeit (time). It literally means 'meal-time', but refers to the
+        meal itself.
+      wiktionary_quote: from Mahl ("meal") + Zeit ("time")
+  Mai|noun|m:
+    lemma: Mai
+    pos: noun
+    ipa: /maɪ̯/
+    morphology:
+      gender: m
+      genitive: Mais
+      plural: Maie
+    definition: May
+    example:
+      de: Im **Mai** ist es warm.
+      en: It is warm in May.
+    story:
+      text: The word comes from the Latin name for the goddess of growth.
+      wiktionary_quote: Latin (mensis) Maius, the Italic goddess of growth
+  Major|noun|m:
+    lemma: Major
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Majors
+      plural: Majore
+    definition: major (military rank)
+    example:
+      de: Der **Major** befehligt die gesamte Kompanie.
+      en: The major commands the entire company.
+    story:
+      text: Borrowed from Spanish, which took it from Latin for 'greater'.
+      wiktionary_quote: probably borrowed from Spanish mayor
+  Malerei|noun|f:
+    lemma: Malerei
+    pos: noun
+    ipa: /ˌmaːləˈʁaɪ̯/
+    morphology:
+      gender: f
+      genitive: Malerei
+      plural: Malereien
+    parts:
+    - text: Maler
+      role: promotable
+      ref: Maler|noun|m
+      gloss: painter (artist who paints pictures)
+    - text: -ei
+      role: affix
+    definition: painting, the art of painting
+    disambig_hint: the art form/technique
+    example:
+      de: Sie interessiert sich sehr für die moderne **Malerei**.
+      en: She is very interested in modern painting.
+    story:
+      text: This word is formed from Maler (painter) and the suffix -ei, which often denotes a trade or
+        activity.
+      wiktionary_quote: Maler ("painter") + -ei
+  Maler|noun|m:
+    lemma: Maler
+    pos: noun
+    ipa: /ˈmaːlər/
+    morphology:
+      gender: m
+      genitive: Malers
+      plural: Maler
+    definition: painter, artist
+    example:
+      de: Der **Maler** schafft ein wunderschönes Bild.
+      en: The painter is creating a beautiful picture.
+  Mal|noun|n:
+    lemma: Mal
+    pos: noun
+    ipa: /maːl/
+    morphology:
+      gender: n
+      genitive: Males
+      plural: Male
+    definition: time, occasion
+    disambig_hint: single instance or occasion
+    example:
+      de: Das ist das erste **Mal**.
+      en: This is the first time.
+    story:
+      text: The root mal originally meant a meal or a measured amount, which evolved into meaning a single
+        occurrence or time.
+      wiktionary_quote: Cognate with English meal
+    mnemonic: Think of a meal as one specific occasion in your day.
+  Mama|noun|f:
+    lemma: Mama
+    pos: noun
+    ipa: /ˈmama/
+    morphology:
+      gender: f
+      genitive: Mama
+      plural: Mamas
+    definition: mom, mommy
+    example:
+      de: Ich rufe meine **Mama** an.
+      en: I am calling my mom.
+  Management|noun|n:
+    lemma: Management
+    pos: noun
+    ipa: /ˈmɛnɪt͡ʃmənt/
+    morphology:
+      gender: n
+      genitive: Managements
+      plural: Managements
+    definition: management, administration
+    example:
+      de: Das **Management** der Firma plant die neue Strategie.
+      en: The company's management is planning the new strategy.
+  Manager|noun|m:
+    lemma: Manager
+    pos: noun
+    ipa: /ˈmɛnɛd͡ʒɐ/
+    morphology:
+      gender: m
+      genitive: Managers
+      plural: Manager
+    definition: manager, agent
+    example:
+      de: Der **Manager** organisiert den Termin für die Band.
+      en: The manager organizes the appointment for the band.
+  Mandat|noun|n:
+    lemma: Mandat
+    pos: noun
+    ipa: /manˈdaːt/
+    morphology:
+      gender: n
+      genitive: Mandates
+      plural: Mandate
+    definition: official mandate, commission
+    example:
+      de: Die Abgeordnete hat ein klares **Mandat** von ihren Wählern.
+      en: The delegate has a clear mandate from her voters.
+    story:
+      text: Derived from the Latin word for "to command," referring to an official order or authorization.
+      wiktionary_quote: from mando ("to command")
+  Mangel|noun|m:
+    lemma: Mangel
+    pos: noun
+    ipa: /ˈmaŋəl/
+    morphology:
+      gender: m
+      genitive: Mangels
+      plural: Mängel
+    word_sub_hint: an + Dat
+    definition: lack, shortage
+    example:
+      de: Es gibt einen großen **Mangel** an Fachkräften.
+      en: There is a great shortage of skilled workers.
+    story:
+      text: This word is related to the verb mangeln (to lack) and shares a root with the English word
+        manque.
+      wiktionary_quote: Back-formation from mangeln
+  Mannschaft|noun|f:
+    lemma: Mannschaft
+    pos: noun
+    ipa: '[ˈmanʃaft]'
+    morphology:
+      gender: f
+      genitive: Mannschaft
+      plural: Mannschaften
+    parts:
+    - text: Mann
+      role: promotable
+      ref: Mann|noun|m
+      gloss: man, male human being
+    - text: -schaft
+      role: affix
+    definition: team, crew
+    disambig_hint: 'sports team/crew · not: Team'
+    example:
+      de: Die **Mannschaft** spielt sehr gut.
+      en: The team plays very well.
+    story:
+      text: Combines Mann (man) and the suffix -schaft (similar to -ship), referring to a group of people
+        working together. It is related to the English word manship.
+      wiktionary_quote: Mann ("man") + -schaft ("-hood, -ship")
+  Mann|noun|m:
+    lemma: Mann
+    pos: noun
+    ipa: /man/
+    morphology:
+      gender: m
+      genitive: Mannes
+      plural: Männer
+    definition: man, husband
+    disambig_hint: adult male / husband
+    example:
+      de: Der **Mann** arbeitet im Garten.
+      en: The man is working in the garden.
+    story:
+      text: A doublet of the English word man.
+      wiktionary_quote: Doublet of man
+  Mantel|noun|m:
+    lemma: Mantel
+    pos: noun
+    ipa: /ˈmantəl/
+    morphology:
+      gender: m
+      genitive: Mantels
+      plural: Mäntel
+    definition: coat, overcoat
+    example:
+      de: Es ist kalt draußen, zieh bitte deinen **Mantel** an.
+      en: It is cold outside, please put on your coat.
+  Marathon|noun|m:
+    lemma: Marathon
+    pos: noun
+    ipa: /ˈmaʁatɔn/
+    morphology:
+      gender: m
+      genitive: Marathons
+      plural: Marathons
+    definition: marathon
+    example:
+      de: Er hat gestern seinen ersten **Marathon** gelaufen.
+      en: He ran his first marathon yesterday.
+    story:
+      text: The word comes from the Greek place name Marathon, which may have been named after the fennel
+        plant.
+      wiktionary_quote: referring to the prevalence of the plant in the area
+  Marine|noun|f:
+    lemma: Marine
+    pos: noun
+    ipa: /maˈʁiːnə/
+    morphology:
+      gender: f
+      genitive: Marine
+      plural: Marinen
+    definition: navy
+    example:
+      de: Die **Marine** schützt die Küsten des Landes.
+      en: The navy protects the country's coasts.
+    story:
+      text: Borrowed from French, this word refers specifically to the naval branch of a military.
+      wiktionary_quote: Borrowed from French marine
+  Marketing|noun|n:
+    lemma: Marketing
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Marketings
+      uncountable: true
+    definition: marketing
+    example:
+      de: Das **Marketing** für das neue Produkt ist sehr kreativ.
+      en: The marketing for the new product is very creative.
+  Marke|noun|f:
+    lemma: Marke
+    pos: noun
+    ipa: /ˈmaʁkə/
+    morphology:
+      gender: f
+      genitive: Marke
+      plural: Marken
+    definition: brand, trademark; postage stamp
+    example:
+      de: Welche **Marke** Handy kaufst du?
+      en: Which brand of phone are you buying?
+    story:
+      text: Borrowed from the French word for a mark or sign.
+      wiktionary_quote: Borrowed from French marque
+  Marktplatz|noun|m:
+    lemma: Marktplatz
+    pos: noun
+    ipa: /ˈmaʁktˌplat͡s/
+    morphology:
+      gender: m
+      genitive: Marktplatzes
+      plural: Marktplätze
+    word_sub_hint: auf + Dat
+    parts:
+    - text: Markt
+      role: promotable
+      ref: Markt|noun|m
+      gloss: market (gathering for sale and purchase)
+    - text: Platz
+      role: promotable
+      ref: Platz|noun|m
+      gloss: square, plaza, piazza
+    definition: marketplace, market square
+    example:
+      de: Wir treffen uns morgen Mittag auf dem **Marktplatz**.
+      en: We are meeting tomorrow at noon in the market square.
+    story:
+      text: A compound of Markt (market) and Platz (square or place).
+      wiktionary_quote: Markt + Platz
+  Markt|noun|m:
+    lemma: Markt
+    pos: noun
+    ipa: /markt/
+    morphology:
+      gender: m
+      genitive: Marktes
+      plural: Märkte
+    word_sub_hint: auf + Akk
+    definition: market, marketplace
+    example:
+      de: Ich gehe auf den **Markt**.
+      en: I am going to the market.
+  Mark|noun|n:
+    lemma: Mark
+    pos: noun
+    ipa: '[maʁk]'
+    morphology:
+      gender: n
+      genitive: Markes
+      uncountable: true
+    definition: marrow, pith
+    example:
+      de: Die Knochen enthalten **Mark**.
+      en: Bones contain marrow.
+    story:
+      text: The word comes from the root mazga, meaning marrow. It refers to the soft, fatty tissue inside
+        bones or the center of a plant.
+      wiktionary_quote: English marrow
+    mnemonic: Think of marrow as the mark of the bone's interior.
+  Maschine|noun|f:
+    lemma: Maschine
+    pos: noun
+    ipa: /maˈʃiːnə/
+    morphology:
+      gender: f
+      genitive: Maschine
+      plural: Maschinen
+    definition: machine, engine
+    example:
+      de: Die **Maschine** ist sehr laut.
+      en: The machine is very loud.
+    story:
+      text: Borrowed from French, which took it from Latin.
+      wiktionary_quote: Borrowed from French machine
+  Maske|noun|f:
+    lemma: Maske
+    pos: noun
+    ipa: /ˈmaskə/
+    morphology:
+      gender: f
+      genitive: Maske
+      plural: Masken
+    definition: mask
+    example:
+      de: Sie trägt eine **Maske**, um ihr Gesicht zu schützen.
+      en: She is wearing a mask to protect her face.
+    story:
+      text: Borrowed from French masque, which comes from the Latin word for mask.
+      wiktionary_quote: Borrowed from French masque
+  Masse|noun|f:
+    lemma: Masse
+    pos: noun
+    ipa: /ˈmasə/
+    morphology:
+      gender: f
+      genitive: Masse
+      plural: Massen
+    definition: mass, quantity of matter
+    example:
+      de: Die **Masse** des Objekts ist sehr groß.
+      en: The mass of the object is very large.
+    story:
+      text: Derived from Latin massa, referring to a lump or mass of material.
+      wiktionary_quote: from Latin massa
+  Master|noun|m:
+    lemma: Master
+    pos: noun
+    ipa: /ˈmaːstɐ/
+    morphology:
+      gender: m
+      genitive: Masters
+      plural: Master
+    definition: master's degree
+    example:
+      de: Sie hat ihren **Master** in Psychologie gemacht.
+      en: She got her master's degree in psychology.
+    story:
+      text: Borrowed from English, this term is a doublet of the German word Meister.
+      wiktionary_quote: Borrowed from English master
+  Match|noun|n:
+    lemma: Match
+    pos: noun
+    ipa: '[mɛt͡ʃ]'
+    morphology:
+      gender: n
+      genitive: Matches
+      plural: Matches
+    definition: sports game, match
+    example:
+      de: Das Tennis-**Match** war sehr spannend.
+      en: The tennis match was very exciting.
+  Material|noun|n:
+    lemma: Material
+    pos: noun
+    ipa: /mat(e)ˈri̯aːl/
+    morphology:
+      gender: n
+      genitive: Materials
+      plural: Materialien
+    definition: material, matter
+    example:
+      de: Welches **Material** benutzt du für das Projekt?
+      en: Which material are you using for the project?
+    story:
+      text: Derived from Latin, this word refers to the physical substance of something. It is a sibling
+        to the adjective materiell (material/physical).
+      wiktionary_quote: From Latin materialis
+  Mathematik|noun|f:
+    lemma: Mathematik
+    pos: noun
+    ipa: /ˌmatəmaˈtɪk/
+    morphology:
+      gender: f
+      genitive: Mathematik
+      uncountable: true
+    definition: mathematics
+    example:
+      de: Ich finde **Mathematik** in der Schule sehr schwierig.
+      en: I find mathematics very difficult in school.
+  Mauer|noun|f:
+    lemma: Mauer
+    pos: noun
+    ipa: /ˈmaʊ̯ər/
+    morphology:
+      gender: f
+      genitive: Mauer
+      plural: Mauern
+    definition: wall, stone barrier
+    disambig_hint: exterior stone/brick barrier
+    example:
+      de: Die alte **Mauer** aus Stein ist sehr hoch.
+      en: The old stone wall is very high.
+    story:
+      text: This word comes from the Latin 'murus', referring to a wall.
+      wiktionary_quote: from Latin murus
+  Maul|noun|n:
+    lemma: Maul
+    pos: noun
+    ipa: /maʊ̯l/
+    morphology:
+      gender: n
+      genitive: Maules
+      plural: Mäuler
+    definition: animal mouth
+    example:
+      de: Der Hund hat sein **Maul** weit aufgerissen.
+      en: The dog opened its mouth wide.
+    story:
+      text: The root mu- refers to lips or a muzzle, which evolved into the word for an animal's mouth.
+      wiktionary_quote: Proto-Indo-European *mu- ("lips, muzzle")
+    mnemonic: Think of a mule with a big mouth to remember Maul.
+  Maus|noun|f:
+    lemma: Maus
+    pos: noun
+    ipa: /maʊ̯s/
+    morphology:
+      gender: f
+      genitive: Maus
+      plural: Mäuse
+    definition: mouse (animal or computer)
+    example:
+      de: Die **Maus** läuft schnell durch das Zimmer.
+      en: The mouse runs quickly through the room.
+    story:
+      text: While the animal meaning is an ancient root, the computing sense is a semantic loan from English.
+      wiktionary_quote: semantic loan from English mouse
+  Maßnahme|noun|f:
+    lemma: Maßnahme
+    pos: noun
+    ipa: /ˈmaːsnaːmə/
+    morphology:
+      gender: f
+      genitive: Maßnahme
+      plural: Maßnahmen
+    definition: measure, action, step
+    disambig_hint: action taken to achieve a goal
+    example:
+      de: Die Regierung plant eine neue **Maßnahme**.
+      en: The government is planning a new measure.
+    story:
+      text: Derived from the verb maßnehmen, meaning 'to take measure'. It describes a specific action
+        taken to achieve a result.
+      wiktionary_quote: to take measure
+  Maßstab|noun|m:
+    lemma: Maßstab
+    pos: noun
+    ipa: /ˈmaːsˌʃtaːp/
+    morphology:
+      gender: m
+      genitive: Maßstabs
+      plural: Maßstäbe
+    parts:
+    - text: Maß
+      role: promotable
+      ref: Maß|noun|n
+      gloss: measure (standard against which something can be judged)
+    - text: Stab
+      role: promotable
+      ref: Stab|noun|m
+      gloss: rod, staff, baton
+    definition: standard, scale, yardstick
+    disambig_hint: scale, yardstick
+    example:
+      de: Dieser **Maßstab** ist für die Bewertung der Projekte zu streng.
+      en: This standard is too strict for evaluating the projects.
+    story:
+      text: A compound of Maß (measure) and Stab (rod), literally referring to a measuring rod used as
+        a standard.
+      wiktionary_quote: from Maß ("measure") + Stab ("staff")
+  Maß|noun|n:
+    lemma: Maß
+    pos: noun
+    ipa: /maːs/
+    morphology:
+      gender: n
+      genitive: Maßes
+      plural: Maße
+    definition: measure, size
+    disambig_hint: dimension or quantity
+    example:
+      de: Das **Maß** dieses Tisches ist perfekt für das Zimmer.
+      en: The size of this table is perfect for the room.
+  Mechaniker|noun|m:
+    lemma: Mechaniker
+    pos: noun
+    ipa: /meˈçaːnikɐ/
+    morphology:
+      gender: m
+      genitive: Mechanikers
+      plural: Mechaniker
+    parts:
+    - text: Mechanik
+      role: promotable
+      ref: Mechanik|noun|f
+      gloss: mechanics (field of study)
+    - text: -er
+      role: affix
+    definition: mechanic, repairman
+    example:
+      de: Der **Mechaniker** repariert das Auto in der Werkstatt.
+      en: The mechanic is repairing the car in the shop.
+    story:
+      text: The word combines Mechanik, meaning mechanics or mechanical construction, with the suffix
+        -er to describe a person who performs that work.
+      wiktionary_quote: Mechanik + -er
+  Mechanik|noun|f:
+    lemma: Mechanik
+    pos: noun
+    ipa: /meˈçaːnɪk/
+    morphology:
+      gender: f
+      genitive: Mechanik
+      plural: Mechaniken
+    definition: mechanics, mechanism
+    example:
+      de: Die **Mechanik** dieses Uhrwerks ist sehr komplex.
+      en: The mechanism of this clockwork is very complex.
+    story:
+      text: The word comes from the Latin mechanicus, referring to mechanical arts or machines.
+      wiktionary_quote: From Latin mechanicus
+  Medaille|noun|f:
+    lemma: Medaille
+    pos: noun
+    ipa: /meˈdaljə/
+    morphology:
+      gender: f
+      genitive: Medaille
+      plural: Medaillen
+    definition: medal
+    disambig_hint: 'sports/competition · not: Orden'
+    example:
+      de: Der Sportler gewann eine goldene **Medaille**.
+      en: The athlete won a gold medal.
+    story:
+      text: This word comes from the Latin word for metal, which is why it describes a prize made of precious
+        materials.
+      wiktionary_quote: from Latin metallum
+  Media|noun|f:
+    lemma: Media
+    pos: noun
+    ipa: '[ˈmeːdi̯a]'
+    morphology:
+      gender: f
+      genitive: Media
+      plural: Medien
+    definition: media
+    disambig_hint: 'not: Medium'
+    example:
+      de: Die **Media** spielt eine große Rolle in der Politik.
+      en: The media plays a major role in politics.
+  Medikament|noun|n:
+    lemma: Medikament
+    pos: noun
+    ipa: '[medikaˈmɛnt]'
+    morphology:
+      gender: n
+      genitive: Medikamentes
+      plural: Medikamente
+    definition: drug, medicine
+    example:
+      de: Der Arzt hat mir ein neues **Medikament** gegen die Schmerzen verschrieben.
+      en: The doctor prescribed a new medicine for the pain.
+    story:
+      text: Borrowed from Latin medicamentum, meaning medicine.
+      wiktionary_quote: Borrowed from Latin medicamentum
+  Medium|noun|n:
+    lemma: Medium
+    pos: noun
+    ipa: /ˈmeːdi̯ʊm/
+    morphology:
+      gender: n
+      genitive: Mediums
+      plural: Medien
+    definition: media, communication channel
+    disambig_hint: singular / communication channel
+    example:
+      de: Das Internet ist ein sehr wichtiges **Medium**.
+      en: The internet is a very important medium.
+  Mediziner|noun|m:
+    lemma: Mediziner
+    pos: noun
+    ipa: /ˌmediˈt͡siːnɐ/
+    morphology:
+      gender: m
+      genitive: Mediziners
+      plural: Mediziner
+    parts:
+    - text: Medizin
+      role: promotable
+      ref: Medizin|noun|f
+      gloss: medicine (the study of disease and treatment; the profession based thereon)
+    - text: -er
+      role: affix
+    definition: doctor, physician
+    disambig_hint: medical professional (academic context)
+    example:
+      de: Der **Mediziner** untersucht den Patienten gründlich.
+      en: The doctor examines the patient thoroughly.
+    story:
+      text: A combination of Medizin (medicine) and the suffix -er, used to describe a person who practices
+        medicine.
+      wiktionary_quote: From Medizin + -er
+  Medizin|noun|f:
+    lemma: Medizin
+    pos: noun
+    ipa: /(ˌ)me.di.ˈtsiːn/
+    morphology:
+      gender: f
+      genitive: Medizin
+      plural: Medizinen
+    definition: medicine, medical science
+    example:
+      de: Sie studiert **Medizin** an der Universität.
+      en: She is studying medicine at the university.
+    story:
+      text: Derived from Latin medicina, referring to both the science of healing and the substances used
+        for treatment.
+      wiktionary_quote: from Latin medicina
+  Meer|noun|n:
+    lemma: Meer
+    pos: noun
+    ipa: /meːr/
+    morphology:
+      gender: n
+      genitive: Meeres
+      plural: Meere
+    definition: sea, ocean
+    disambig_hint: ocean/open sea
+    example:
+      de: Wir fahren im Sommer an das **Meer**.
+      en: We are going to the sea in summer.
+    story:
+      text: This word is a cognate with the English word mere, which historically meant sea or lake.
+      wiktionary_quote: English mere ("sea, lake")
+  Mehrheit|noun|f:
+    lemma: Mehrheit
+    pos: noun
+    ipa: /ˈmeːɐ̯haɪ̯t/
+    morphology:
+      gender: f
+      genitive: Mehrheit
+      plural: Mehrheiten
+    parts:
+    - text: mehr
+      role: promotable
+      ref: mehr|adv|
+      gloss: more
+    - text: -heit
+      role: affix
+    definition: majority, bulk
+    disambig_hint: 'numerical majority · not: Großteil'
+    example:
+      de: Die **Mehrheit** der Leute stimmte dafür.
+      en: The majority of the people voted for it.
+    story:
+      text: Formed from mehr (more) and the suffix -heit (similar to -hood or -ness), literally meaning
+        'the state of being more'.
+      wiktionary_quote: mehr ("more") + -heit ("-hood")
+  Meinung|noun|f:
+    lemma: Meinung
+    pos: noun
+    ipa: /ˈmaɪ̯nʊŋ/
+    morphology:
+      gender: f
+      genitive: Meinung
+      plural: Meinungen
+    parts:
+    - text: meinen
+      role: promotable
+      ref: meinen|verb|insep
+      gloss: to opine, to think; to believe; to suppose
+    - text: -ung
+      role: affix
+    definition: opinion
+    example:
+      de: Das ist meine **Meinung**.
+      en: That is my opinion.
+    story:
+      text: Formed from the verb meinen (to mean/think) and the suffix -ung, which turns verbs into nouns.
+        It is related to the English word meaning.
+      wiktionary_quote: meinen + -ung
+  Meisterschaft|noun|f:
+    lemma: Meisterschaft
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Meisterschaft
+      plural: Meisterschaften
+    parts:
+    - text: Meister
+      role: promotable
+      ref: Meister|noun|m
+      gloss: master
+    - text: -schaft
+      role: affix
+    definition: mastery; championship
+    example:
+      de: Unsere Mannschaft hat die **Meisterschaft** gewonnen.
+      en: Our team won the championship.
+    story:
+      text: Built from Meister (master) and the suffix -schaft, it describes the state or quality of being
+        a master.
+      wiktionary_quote: From Meister + -schaft
+  Meister|noun|m:
+    lemma: Meister
+    pos: noun
+    ipa: /ˈmaɪ̯stɐ/
+    morphology:
+      gender: m
+      genitive: Meisters
+      plural: Meister
+    definition: master; champion
+    example:
+      de: Er ist der **Meister** im Schach.
+      en: He is the chess champion.
+    story:
+      text: A doublet of the English word Master.
+      wiktionary_quote: Doublet of Maestro, Magister, and Master
+  Meldung|noun|f:
+    lemma: Meldung
+    pos: noun
+    ipa: /ˈmɛldʊŋ/
+    morphology:
+      gender: f
+      genitive: Meldung
+      plural: Meldungen
+    parts:
+    - text: melden
+      role: promotable
+      ref: melden|verb|insep
+      gloss: to report, to inform (about an incident or condition)
+    - text: -ung
+      role: affix
+    definition: report, notification
+    disambig_hint: 'short notification · not: Bericht'
+    example:
+      de: Ich habe eine wichtige **Meldung** auf meinem Handy erhalten.
+      en: I received an important notification on my phone.
+    story:
+      text: This word is formed from the verb melden (to report) and the suffix -ung, which turns verbs
+        into nouns describing an action or result.
+      wiktionary_quote: melden + -ung
+  Melodie|noun|f:
+    lemma: Melodie
+    pos: noun
+    ipa: /meloˈdiː/
+    morphology:
+      gender: f
+      genitive: Melodie
+      plural: Melodien
+    definition: melody, tune
+    example:
+      de: Die **Melodie** dieses Liedes ist sehr eingängig.
+      en: The melody of this song is very catchy.
+  Menge|noun|f:
+    lemma: Menge
+    pos: noun
+    ipa: /ˈmɛŋə/
+    morphology:
+      gender: f
+      genitive: Menge
+      plural: Mengen
+    parts:
+    - text: manch
+      role: excluded
+      reason: opaque
+      gloss: many a; many; some
+    - text: -e
+      role: affix
+    definition: quantity, amount, crowd
+    example:
+      de: Eine große **Menge** Menschen wartet am Bahnhof.
+      en: A large crowd of people is waiting at the station.
+    story:
+      text: Derived from manch (many), this word describes a large number of things or people. It is related
+        to the English word many.
+      wiktionary_quote: compare English many
+  Menschenrechte|noun|pl:
+    lemma: Menschenrechte
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    definition: human rights
+    example:
+      de: Jeder Mensch sollte die **Menschenrechte** kennen.
+      en: Every person should know the human rights.
+  Menschheit|noun|f:
+    lemma: Menschheit
+    pos: noun
+    ipa: /ˈmɛnʃhaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Menschheit
+      uncountable: true
+    parts:
+    - text: Mensch
+      role: promotable
+      ref: Mensch|noun|m
+      gloss: human, human being, person, man
+    - text: -heit
+      role: affix
+    definition: humanity, mankind
+    example:
+      de: Wir müssen alle gemeinsam die **Menschheit** retten.
+      en: We must all save humanity together.
+    story:
+      text: Combines Mensch (human) with the suffix -heit, which creates abstract nouns similar to the
+        English suffix -hood or -ity.
+      wiktionary_quote: Mensch ("human being") + -heit
+  Mensch|noun|m:
+    lemma: Mensch
+    pos: noun
+    ipa: /mɛnʃ/
+    morphology:
+      gender: m
+      genitive: Menschen
+      plural: Menschen
+      weak_masc: true
+    definition: human, person
+    example:
+      de: Jeder **Mensch** ist einzigartig.
+      en: Every human is unique.
+  Menü|noun|n:
+    lemma: Menü
+    pos: noun
+    ipa: /meˈnyː/
+    morphology:
+      gender: n
+      genitive: Menüs
+      plural: Menüs
+    definition: menu
+    disambig_hint: multi-course meal
+    example:
+      de: Welches **Menü** möchten Sie heute bestellen?
+      en: Which menu would you like to order today?
+    story:
+      text: Borrowed from French, this word refers to both a list of food and the set meal itself. In
+        modern German, it is also used for computer menus via English.
+      wiktionary_quote: Borrowed from French menu
+  Merkmal|noun|n:
+    lemma: Merkmal
+    pos: noun
+    ipa: /ˈmɛʁkmaːl/
+    morphology:
+      gender: n
+      genitive: Merkmales
+      plural: Merkmale
+    parts:
+    - text: merken
+      role: promotable
+      ref: merken|verb|insep
+      gloss: to notice, to sense, to be able to tell (the difference in a situation or state)
+    - text: Mal
+      role: promotable
+      ref: Mal|noun|n
+      gloss: time (as in the first time; many times)
+    definition: feature, characteristic
+    example:
+      de: Ein wichtiges **Merkmal** dieses Autos ist der geringe Kraftstoffverbrauch.
+      en: An important feature of this car is the low fuel consumption.
+    story:
+      text: Combines merken (to notice) and Mal (sign/mark). It literally describes a sign that allows
+        you to notice or distinguish something.
+      wiktionary_quote: merken ("to notice") + Mal ("sign")
+  Messer|noun|n:
+    lemma: Messer
+    pos: noun
+    ipa: /ˈmɛsɐ/
+    morphology:
+      gender: n
+      genitive: Messers
+      plural: Messer
+    definition: knife
+    example:
+      de: Ich brauche ein scharfes **Messer** für das Brot.
+      en: I need a sharp knife for the bread.
+    story:
+      text: The word comes from matisahs, which literally meant a knife used for cutting food.
+      wiktionary_quote: knife used for cutting food
+  Messe|noun|f:
+    lemma: Messe
+    pos: noun
+    ipa: /ˈmɛsə/
+    morphology:
+      gender: f
+      genitive: Messe
+      plural: Messen
+    definition: trade fair, church mass
+    example:
+      de: Wir besuchen nächste Woche die **Messe** in Hannover.
+      en: We are visiting the trade fair in Hanover next week.
+    story:
+      text: Derived from the Latin word for 'dismissal' (missa), it originally referred to the church
+        mass and later expanded to mean a large trade fair.
+      wiktionary_quote: from Latin missa
+    mnemonic: Think of a 'mass' gathering of people, whether for prayer or products.
+  Messung|noun|f:
+    lemma: Messung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Messung
+      plural: Messungen
+    parts:
+    - text: messen
+      role: promotable
+      ref: messen|verb|insep
+      gloss: to measure (something) (to ascertain a quantity)
+    - text: -ung
+      role: affix
+    definition: measurement, metering
+    example:
+      de: Die **Messung** der Temperatur war sehr präzise.
+      en: The measurement of the temperature was very precise.
+    story:
+      text: This word is formed from the verb messen (to measure) and the suffix -ung, which turns verbs
+        into nouns describing a process.
+      wiktionary_quote: From messen + -ung
+  Metall|noun|n:
+    lemma: Metall
+    pos: noun
+    ipa: /meˈtal/
+    morphology:
+      gender: n
+      genitive: Metalles
+      plural: Metalle
+    definition: metal
+    example:
+      de: Dieser Ring ist aus echtem **Metall**.
+      en: This ring is made of real metal.
+  Meter|noun|m:
+    lemma: Meter
+    pos: noun
+    ipa: /ˈmeːtɐ/
+    morphology:
+      gender: m
+      genitive: Meters
+      plural: Meter
+    definition: meter
+    example:
+      de: Der Tisch ist einen **Meter** lang.
+      en: The table is one meter long.
+    story:
+      text: This word was borrowed from the French word for meter.
+      wiktionary_quote: Borrowed from French metre.
+  Methode|noun|f:
+    lemma: Methode
+    pos: noun
+    ipa: /meˈtoːdə/
+    morphology:
+      gender: f
+      genitive: Methode
+      plural: Methoden
+    definition: method, approach
+    example:
+      de: Diese **Methode** funktioniert sehr gut.
+      en: This method works very well.
+  Mexikaner|noun|m:
+    lemma: Mexikaner
+    pos: noun
+    ipa: /mɛksiˈkaːnɐ/
+    morphology:
+      gender: m
+      genitive: Mexikaners
+      plural: Mexikaner
+    definition: Mexican person
+    example:
+      de: Mein bester Freund ist ein **Mexikaner**.
+      en: My best friend is a Mexican.
+  Mieter|noun|m:
+    lemma: Mieter
+    pos: noun
+    ipa: /ˈmiːtɐ/
+    morphology:
+      gender: m
+      genitive: Mieters
+      plural: Mieter
+    parts:
+    - text: mieten
+      role: promotable
+      ref: mieten|verb|insep
+      gloss: to hire, to rent
+    - text: -er
+      role: affix
+    definition: tenant, renter
+    example:
+      de: Der **Mieter** bezahlt die Miete pünktlich.
+      en: The tenant pays the rent on time.
+    story:
+      text: This word is formed from mieten (to rent) plus the suffix -er, which denotes a person performing
+        an action.
+      wiktionary_quote: mieten + er
+  Miete|noun|f:
+    lemma: Miete
+    pos: noun
+    ipa: /ˈmiːtə/
+    morphology:
+      gender: f
+      genitive: Miete
+      plural: Mieten
+    definition: clamp, heap of vegetables
+    example:
+      de: Die Bauern lagerten die Kartoffeln in einer **Miete**.
+      en: The farmers stored the potatoes in a clamp.
+    story:
+      text: The word comes from the Latin root meta, meaning cone, describing the conical shape of a vegetable
+        heap.
+      wiktionary_quote: Latin meta ("cone")
+    mnemonic: Think of a mountain of potatoes shaped like a cone.
+  Migration|noun|f:
+    lemma: Migration
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Migration
+      plural: Migrationen
+    definition: migration
+    example:
+      de: Die **Migration** von Menschen nimmt weltweit zu.
+      en: The migration of people is increasing worldwide.
+  Milch|noun|f:
+    lemma: Milch
+    pos: noun
+    ipa: /mɪlç/
+    morphology:
+      gender: f
+      genitive: Milch
+      plural: Milchen
+    definition: milk
+    example:
+      de: Ich trinke meine **Milch** immer ohne Zucker.
+      en: I always drink my milk without sugar.
+  Militär|noun|n:
+    lemma: Militär
+    pos: noun
+    ipa: /miliˈtɛːr/
+    morphology:
+      gender: n
+      genitive: Militärs
+      uncountable: true
+    definition: military
+    example:
+      de: Er arbeitet seit zwei Jahren für das **Militär**.
+      en: He has been working for the military for two years.
+    story:
+      text: The word comes from the Latin root militaris, meaning of a soldier or the military.
+      wiktionary_quote: of a soldier or the military
+  Milliarde|noun|f:
+    lemma: Milliarde
+    pos: noun
+    ipa: /mɪˈli̯aʁdə/
+    morphology:
+      gender: f
+      genitive: Milliarde
+      plural: Milliarden
+    definition: billion
+    example:
+      de: Die Firma hat eine **Milliarde** Euro verdient.
+      en: The company earned one billion euros.
+    story:
+      text: Borrowed from the French word milliard, it follows the feminine gender of Million.
+      wiktionary_quote: borrowed from French milliard m.
+  Millimeter|noun|m:
+    lemma: Millimeter
+    pos: noun
+    ipa: /ˈmɪliˌmeːtɐ/
+    morphology:
+      gender: m
+      genitive: Millimeters
+      plural: Millimeter
+    parts:
+    - text: milli-
+      role: affix
+    - text: Meter
+      role: promotable
+      ref: Meter|noun|m
+      gloss: meter (unit of length)
+    definition: millimeter
+    example:
+      de: Die Schraube ist nur einen **Millimeter** zu kurz.
+      en: The screw is only one millimeter too short.
+    story:
+      text: The word combines the prefix milli- with Meter, which was borrowed from French.
+      wiktionary_quote: Borrowed from French metre
+  Million|noun|f:
+    lemma: Million
+    pos: noun
+    ipa: /mɪˈli̯oːn/
+    morphology:
+      gender: f
+      genitive: Million
+      plural: Millionen
+    definition: million
+    example:
+      de: Das Haus kostet eine **Million** Euro.
+      en: The house costs one million euros.
+    story:
+      text: Borrowed from Italian, this word took on a feminine gender in German to match other number-related
+        words and nouns ending in -ion.
+      wiktionary_quote: borrowed from Italian millione m.
+  Minderheit|noun|f:
+    lemma: Minderheit
+    pos: noun
+    ipa: /ˈmɪndɐhaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Minderheit
+      plural: Minderheiten
+    parts:
+    - text: wenig
+      role: promotable
+      ref: wenig|adj|
+      gloss: little, few (a small amount, a small number)
+    - text: -heit
+      role: affix
+    definition: minority
+    example:
+      de: In diesem Land gibt es viele verschiedene **Minderheiten**.
+      en: There are many different minorities in this country.
+    story:
+      text: Built from minder (less/fewer) and -heit (a suffix creating abstract nouns), it literally
+        describes the state of being fewer in number.
+      wiktionary_quote: From minder + -heit
+  Mindestlohn|noun|m:
+    lemma: Mindestlohn
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Mindestlohns
+      plural: Mindestlöhne
+    parts:
+    - text: mindest
+      role: excluded
+      reason: low_freq
+      gloss: minimum
+    - text: Lohn
+      role: promotable
+      ref: Lohn|noun|m
+      gloss: wage
+    definition: minimum wage
+    example:
+      de: Die Regierung will den **Mindestlohn** im nächsten Jahr erhöhen.
+      en: The government wants to increase the minimum wage next year.
+    story:
+      text: The word combines mindest, meaning minimum, and Lohn, meaning wage.
+      wiktionary_quote: mindest ("minimum") + Lohn ("wage")
+  Mineralwasser|noun|n:
+    lemma: Mineralwasser
+    pos: noun
+    ipa: /mɪnəˈʁaːlˌvasɐ/
+    morphology:
+      gender: n
+      genitive: Mineralwassers
+      plural: Mineralwässer
+    parts:
+    - text: Mineral
+      role: promotable
+      ref: Mineral|noun|n
+      gloss: mineral
+    - text: Wasser
+      role: promotable
+      ref: Wasser|noun|n
+      gloss: water (H₂O)
+    definition: mineral water
+    example:
+      de: Ich trinke am liebsten **Mineralwasser** mit Kohlensäure.
+      en: I prefer drinking carbonated mineral water.
+  Mineral|noun|n:
+    lemma: Mineral
+    pos: noun
+    ipa: /ˌmɪnəˈʁaːl/
+    morphology:
+      gender: n
+      genitive: Minerales
+      plural: Mineralien
+    definition: mineral
+    example:
+      de: Dieses **Mineral** ist sehr selten.
+      en: This mineral is very rare.
+    story:
+      text: The word comes from the Medieval Latin minerale, which refers to things found in a mine.
+      wiktionary_quote: Borrowed from Medieval Latin minerale
+  Ministerium|noun|n:
+    lemma: Ministerium
+    pos: noun
+    ipa: /minɪsˈteːʁiʊm/
+    morphology:
+      gender: n
+      genitive: Ministeriums
+      plural: Ministerien
+    definition: ministry, government department
+    example:
+      de: Er arbeitet im **Ministerium** für Gesundheit.
+      en: He works at the Ministry of Health.
+    story:
+      text: Borrowed from Latin, this word refers to the office or department managed by a minister.
+      wiktionary_quote: Borrowed from Latin ministerium
+  Ministerpräsident|noun|m:
+    lemma: Ministerpräsident
+    pos: noun
+    ipa: /miˈnɪstɐpʁɛ(ː)ziˌdɛnt/
+    morphology:
+      gender: m
+      genitive: Ministerpräsidenten
+      plural: Ministerpräsidenten
+      weak_masc: true
+    parts:
+    - text: Minister
+      role: promotable
+      ref: Minister|noun|m
+      gloss: minister (a person who is commissioned by the government for public service)
+    - text: Präsident
+      role: promotable
+      ref: Präsident|noun|m
+      gloss: president; chairman, chairperson, chair (male or of unspecified gender)
+    definition: prime minister
+    disambig_hint: head of a state government (e.g. Bavaria)
+    example:
+      de: Der **Ministerpräsident** besucht heute das neue Krankenhaus.
+      en: The prime minister is visiting the new hospital today.
+    story:
+      text: A compound of Minister and Präsident, combining the roles of a government official and a presiding
+        leader.
+      wiktionary_quote: Minister ("minister") + Präsident ("president")
+  Minister|noun|m:
+    lemma: Minister
+    pos: noun
+    ipa: /miˈnɪstɐ/
+    morphology:
+      gender: m
+      genitive: Ministers
+      plural: Minister
+    definition: government minister
+    example:
+      de: Der **Minister** besucht heute die Schule.
+      en: The minister is visiting the school today.
+    story:
+      text: Borrowed from French and Latin, this word refers to a high-ranking official in government.
+      wiktionary_quote: Borrowed from French ministre
+  Minus|noun|n:
+    lemma: Minus
+    pos: noun
+    ipa: /ˈmiːnʊs/
+    morphology:
+      gender: n
+      genitive: Minus
+      plural: Minusse
+    definition: minus sign, negative quantity
+    example:
+      de: Das Ergebnis hat ein **Minus**.
+      en: The result has a minus.
+    story:
+      text: Borrowed from Latin, this word is used in German for both the mathematical sign and a negative
+        value.
+      wiktionary_quote: Borrowed from Latin minus
+  Minute|noun|f:
+    lemma: Minute
+    pos: noun
+    ipa: /miˈnuːtə/
+    morphology:
+      gender: f
+      genitive: Minute
+      plural: Minuten
+    definition: minute
+    example:
+      de: Ich warte eine **Minute**.
+      en: I will wait one minute.
+  Mischung|noun|f:
+    lemma: Mischung
+    pos: noun
+    ipa: /ˈmɪʃʊŋ/
+    morphology:
+      gender: f
+      genitive: Mischung
+      plural: Mischungen
+    parts:
+    - text: mischen
+      role: promotable
+      ref: mischen|verb|insep
+      gloss: to mix
+    - text: -ung
+      role: affix
+    definition: mix, mixture
+    example:
+      de: Diese **Mischung** aus Farben sieht toll aus.
+      en: This mixture of colors looks great.
+    story:
+      text: A combination of the verb mischen (to mix) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: mischen + -ung
+  Missbrauch|noun|m:
+    lemma: Missbrauch
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Missbrauchs
+      plural: Missbräuche
+    definition: abuse, misuse
+    example:
+      de: Der **Missbrauch** von privaten Daten ist illegal.
+      en: The misuse of private data is illegal.
+    mnemonic: Think of 'mis-use' combined with the German word for custom (Brauch).
+  Mission|noun|f:
+    lemma: Mission
+    pos: noun
+    ipa: /mɪˈsjoːn/
+    morphology:
+      gender: f
+      genitive: Mission
+      plural: Missionen
+    definition: mission, set of tasks
+    example:
+      de: Seine **Mission** ist es, den Plan zu retten.
+      en: His mission is to save the plan.
+    story:
+      text: Borrowed from Latin missio, this word refers to the act of sending someone on a specific task.
+      wiktionary_quote: learned borrowing from Latin missio
+  Mist|noun|m:
+    lemma: Mist
+    pos: noun
+    ipa: /ˈmɪst/
+    morphology:
+      gender: m
+      genitive: Mistes
+      uncountable: true
+    definition: manure, animal waste
+    example:
+      de: Der Bauer verteilt den **Mist** auf dem Feld.
+      en: The farmer spreads the manure on the field.
+  Mitarbeiterin|noun|f:
+    lemma: Mitarbeiterin
+    pos: noun
+    ipa: '[ˈmɪtʔaʁbaɪ̯təʁɪn]'
+    morphology:
+      gender: f
+      genitive: Mitarbeiterin
+      plural: Mitarbeiterinnen
+    parts:
+    - text: Mitarbeiter
+      role: promotable
+      ref: Mitarbeiter|noun|m
+      gloss: employee (person who works, together with others, in a particular business or institution)
+    - text: -in
+      role: affix
+    definition: female employee, colleague
+    example:
+      de: Unsere neue **Mitarbeiterin** ist sehr kompetent.
+      en: Our new employee is very competent.
+    story:
+      text: Built from 'mit' (with) and 'Arbeiter' (worker), it literally describes someone working with
+        others. The suffix '-in' specifies that the employee is female.
+      wiktionary_quote: mit- + Arbeiter
+  Mitarbeiter|noun|m:
+    lemma: Mitarbeiter
+    pos: noun
+    ipa: /ˈmɪtarˌbaɪ̯tər/
+    morphology:
+      gender: m
+      genitive: Mitarbeiters
+      plural: Mitarbeiter
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: Arbeiter
+      role: promotable
+      ref: Arbeiter|noun|m
+      gloss: worker (male or of unspecified gender)
+    definition: employee, staff member
+    disambig_hint: 'colleague/staff member · not: Arbeitnehmer'
+    example:
+      de: Er ist ein fleißiger **Mitarbeiter**.
+      en: He is a hardworking employee.
+    story:
+      text: A compound of mit (with) and Arbeiter (worker), literally meaning someone who works 'alongside'
+        others in a company.
+      wiktionary_quote: mit- + Arbeiter
+  Mitarbeit|noun|f:
+    lemma: Mitarbeit
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Mitarbeit
+      uncountable: true
+    definition: cooperation, collaboration
+    disambig_hint: active assistance/contribution
+    example:
+      de: Vielen Dank für Ihre **Mitarbeit** bei diesem Projekt.
+      en: Thank you very much for your cooperation on this project.
+  Mitgliederversammlung|noun|f:
+    lemma: Mitgliederversammlung
+    pos: noun
+    ipa: /ˈmɪtɡliːdɐ.fɛɐ̯ˌzamlʊŋ/
+    morphology:
+      gender: f
+      genitive: Mitgliederversammlung
+      plural: Mitgliederversammlungen
+    parts:
+    - text: Mitglied
+      role: promotable
+      ref: Mitglied|noun|n
+      gloss: member
+    - text: Versammlung
+      role: promotable
+      ref: Versammlung|noun|f
+      gloss: gathering, meeting, assembly, congregation
+    definition: general assembly
+    example:
+      de: Die **Mitgliederversammlung** findet nächsten Samstag im Gemeindezentrum statt.
+      en: The general assembly takes place next Saturday at the community center.
+    story:
+      text: A compound of Mitglied (member) and Versammlung (gathering), referring to a meeting where
+        all members gather.
+      wiktionary_quote: Mitglied + -er- + Versammlung
+  Mitgliedschaft|noun|f:
+    lemma: Mitgliedschaft
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Mitgliedschaft
+      plural: Mitgliedschaften
+    definition: membership
+    example:
+      de: Meine **Mitgliedschaft** im Fitnessstudio läuft nächsten Monat aus.
+      en: My gym membership expires next month.
+  Mitglied|noun|n:
+    lemma: Mitglied
+    pos: noun
+    ipa: /ˈmɪtˌɡliːt/
+    morphology:
+      gender: n
+      genitive: Mitgliedes
+      plural: Mitglieder
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: Glied
+      role: excluded
+      reason: opaque
+      gloss: limb, joint
+    definition: member
+    example:
+      de: Er ist ein **Mitglied** im Club.
+      en: He is a member of the club.
+    story:
+      text: A combination of mit (with) and Glied (limb), imagining a member as a limb attached to the
+        body of an organization.
+      wiktionary_quote: From mit- + Glied
+  Mitleid|noun|n:
+    lemma: Mitleid
+    pos: noun
+    ipa: /ˈmɪtlaɪ̯t/
+    morphology:
+      gender: n
+      genitive: Mitleides
+      uncountable: true
+    word_sub_hint: mit + Dat
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: Leid
+      role: promotable
+      ref: Leid|noun|n
+      gloss: woe, grief, distress, sorrow, suffering, affliction
+    definition: pity, compassion
+    example:
+      de: Ich habe großes **Mitleid** mit den Opfern der Katastrophe.
+      en: I have great compassion for the victims of the catastrophe.
+    story:
+      text: A compound of mit ("with") and Leid ("sorrow, suffering"), literally meaning to suffer with
+        someone.
+      wiktionary_quote: mit ("with") + Leid ("sorrow, suffering")
+  Mittagessen|noun|n:
+    lemma: Mittagessen
+    pos: noun
+    ipa: '[ˈmɪtakʔɛsn̩]'
+    morphology:
+      gender: n
+      genitive: Mittagessens
+      plural: Mittagessen
+    parts:
+    - text: Mittag
+      role: promotable
+      ref: Mittag|noun|m
+      gloss: noon, midday, late morning, early afternoon (time from about 11 a.m. to 2 p.m)
+    - text: Essen
+      role: promotable
+      ref: Essen|noun|n
+      gloss: eating
+    definition: lunch
+    example:
+      de: Was gibt es heute zum **Mittagessen**?
+      en: What is for lunch today?
+    story:
+      text: A compound of Mittag (midday) and Essen (meal), literally meaning the meal eaten at midday.
+      wiktionary_quote: Mittag ("midday") + Essen ("meal")
+  Mittag|noun|m:
+    lemma: Mittag
+    pos: noun
+    ipa: /ˈmɪtaːk/
+    morphology:
+      gender: m
+      genitive: Mittags
+      plural: Mittage
+    definition: noon, midday
+    example:
+      de: Wir treffen uns heute um **Mittag**.
+      en: We are meeting today at noon.
+    story:
+      text: A compound of Mitte (middle) and Tag (day), literally meaning the middle of the day.
+      wiktionary_quote: compound of mitti (see German Mitte) and tac (see Tag)
+  Mitteilung|noun|f:
+    lemma: Mitteilung
+    pos: noun
+    ipa: /ˈmɪtˌtaɪ̯lʊŋ/
+    morphology:
+      gender: f
+      genitive: Mitteilung
+      plural: Mitteilungen
+    parts:
+    - text: mitteilen
+      role: promotable
+      ref: mitteilen|verb|sep
+      gloss: to inform about, to tell, to disclose, to impart, to report, to announce
+    - text: -ung
+      role: affix
+    definition: message, announcement
+    disambig_hint: 'notification/announcement · not: Botschaft'
+    example:
+      de: Ich habe eine wichtige **Mitteilung** für euch.
+      en: I have an important message for you.
+    story:
+      text: Formed from mitteilen (to inform) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: mitteilen ("to inform, communicate") + -ung
+  Mittelalter|noun|n:
+    lemma: Mittelalter
+    pos: noun
+    ipa: /ˈmɪtəlˌaltər/
+    morphology:
+      gender: n
+      genitive: Mittelalters
+      uncountable: true
+    parts:
+    - text: mittel
+      role: promotable
+      ref: mittel|adj|
+      gloss: average, middling
+    - text: Alter
+      role: promotable
+      ref: Alter|noun|m
+      gloss: nominalization of alt (“someone or something old or bygone”)
+    definition: the Middle Ages
+    example:
+      de: Viele Burgen stammen aus dem **Mittelalter**.
+      en: Many castles date back to the Middle Ages.
+    story:
+      text: A compound of mittel- ("middle") and Alter ("age"). It describes the era seen as the interim
+        between Antiquity and Modernity.
+      wiktionary_quote: interim between Antiquity and Modernity
+  Mittelfeld|noun|n:
+    lemma: Mittelfeld
+    pos: noun
+    ipa: /ˈmɪtəlˌfɛlt/
+    morphology:
+      gender: n
+      genitive: Mittelfeldes
+      plural: Mittelfelder
+    parts:
+    - text: mittel
+      role: promotable
+      ref: mittel|adj|
+      gloss: average, middling
+    - text: Feld
+      role: promotable
+      ref: Feld|noun|n
+      gloss: field (plot of open land, especially one used to grow crops)
+    definition: midfield, middle area
+    example:
+      de: Der Spieler im **Mittelfeld** verteilt die Bälle geschickt.
+      en: The player in the midfield distributes the balls skillfully.
+    story:
+      text: A compound of mittel (middle) and Feld (field), referring to the central area of a sports
+        pitch or a general spectrum.
+      wiktionary_quote: mittel- ("mid-, central") + Feld ("field")
+  Mittelpunkt|noun|m:
+    lemma: Mittelpunkt
+    pos: noun
+    ipa: /ˈmɪtl̩ˌpʊŋkt/
+    morphology:
+      gender: m
+      genitive: Mittelpunktes
+      plural: Mittelpunkte
+    parts:
+    - text: mittel
+      role: promotable
+      ref: mittel|adj|
+      gloss: average, middling
+    - text: Punkt
+      role: promotable
+      ref: Punkt|noun|m
+      gloss: dot (marking an abbreviation)
+    definition: center, middle point
+    disambig_hint: geometric center point
+    example:
+      de: Die Stadt ist der **Mittelpunkt** der Region.
+      en: The city is the center of the region.
+    story:
+      text: A compound of 'mittel' (middle) and 'Punkt' (point), literally meaning the point in the middle.
+      wiktionary_quote: From mittel- + Punkt
+  Mittel|noun|n:
+    lemma: Mittel
+    pos: noun
+    ipa: /ˈmɪtəl/
+    morphology:
+      gender: n
+      genitive: Mittels
+      plural: Mittel
+    definition: means, remedy, funds
+    example:
+      de: Wir suchen ein **Mittel** gegen die Kopfschmerzen.
+      en: We are looking for a remedy for the headache.
+    story:
+      text: Derived from the concept of 'middle', as a means or remedy is seen as the middle path to solve
+        a problem. It is closely related to the word Mitte (center).
+      wiktionary_quote: English middle
+  Mitternacht|noun|f:
+    lemma: Mitternacht
+    pos: noun
+    ipa: /ˈmɪtɐnaχt/
+    morphology:
+      gender: f
+      genitive: Mitternacht
+      plural: Mitternächte
+    definition: midnight
+    example:
+      de: Wir treffen uns pünktlich um **Mitternacht**.
+      en: We are meeting exactly at midnight.
+    story:
+      text: A compound of 'mitte' (middle) and 'Nacht' (night), literally meaning the middle of the night.
+      wiktionary_quote: from Old High German mittinaht
+  Mitte|noun|f:
+    lemma: Mitte
+    pos: noun
+    ipa: /ˈmɪ.tə/
+    morphology:
+      gender: f
+      genitive: Mitte
+      plural: Mitten
+    definition: middle; center
+    example:
+      de: Das Buch liegt in der **Mitte**.
+      en: The book is in the middle.
+    story:
+      text: This word is a cognate to the English word mid.
+      wiktionary_quote: English mid
+  Mittwoch|noun|m:
+    lemma: Mittwoch
+    pos: noun
+    ipa: /ˈmɪtvɔx/
+    morphology:
+      gender: m
+      genitive: Mittwochs
+      plural: Mittwoche
+    parts:
+    - text: Mitte
+      role: promotable
+      ref: Mitte|noun|f
+      gloss: middle
+    - text: Woche
+      role: promotable
+      ref: Woche|noun|f
+      gloss: week (period of seven days counting from Monday to Sunday, or from Sunday to Saturday)
+    definition: Wednesday
+    example:
+      de: Wir sehen uns am **Mittwoch**.
+      en: We will see each other on Wednesday.
+    story:
+      text: A compound of Mitte (middle) and Woche (week), literally meaning the middle of the week.
+      wiktionary_quote: literally "middle of the week"
+  Mix|noun|m:
+    lemma: Mix
+    pos: noun
+    ipa: /mɪks/
+    morphology:
+      gender: m
+      genitive: Mix
+      plural: Mixe
+    definition: mixture, blend
+    example:
+      de: Dieser **Mix** aus Obst und Nüssen schmeckt sehr gut.
+      en: This mix of fruit and nuts tastes very good.
+  Mobilität|noun|f:
+    lemma: Mobilität
+    pos: noun
+    ipa: /mobiliˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Mobilität
+      plural: Mobilitäten
+    definition: mobility
+    example:
+      de: Die Stadt möchte die **Mobilität** durch mehr Radwege verbessern.
+      en: The city wants to improve mobility by adding more bike lanes.
+    story:
+      text: Derived from Latin mobilitas, referring to the ability to move freely.
+      wiktionary_quote: From Latin mobilitas
+  Mobiltelefon|noun|n:
+    lemma: Mobiltelefon
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Mobiltelefones
+      plural: Mobiltelefone
+    parts:
+    - text: mobil
+      role: promotable
+      ref: mobil|adj|
+      gloss: mobile
+    - text: Telefon
+      role: promotable
+      ref: Telefon|noun|n
+      gloss: telephone
+    definition: cell phone
+    disambig_hint: formal
+    example:
+      de: Ich habe mein **Mobiltelefon** in der Tasche vergessen.
+      en: I forgot my cell phone in my pocket.
+    story:
+      text: This is a compound of mobil, borrowed from the French word for mobile, and Telefon.
+      wiktionary_quote: Borrowed from French mobile
+  Modell|noun|n:
+    lemma: Modell
+    pos: noun
+    ipa: /moˈdɛl/
+    morphology:
+      gender: n
+      genitive: Modells
+      plural: Modelle
+    definition: a model, a prototype
+    example:
+      de: Das **Modell** des Autos ist sehr klein.
+      en: The model of the car is very small.
+    story:
+      text: Borrowed from Italian modello, this word refers to a representation or prototype of something.
+      wiktionary_quote: Borrowed from Italian modello
+  Model|noun|m:
+    lemma: Model
+    pos: noun
+    ipa: '[ˈmoː.dl̩]'
+    morphology:
+      gender: m
+      genitive: Models
+      plural: Model
+    definition: mold, cast
+    example:
+      de: Der Handwerker gießt das Metall in ein **Model**.
+      en: The craftsman pours the metal into a mold.
+    story:
+      text: The word comes from the Latin root modulus, which means a small measure.
+      wiktionary_quote: Borrowed from Latin modulus
+  Moderator|noun|m:
+    lemma: Moderator
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Moderators
+      plural: Moderatoren
+    definition: host, presenter, moderator
+    disambig_hint: 'of a show/panel · not: Gastgeber'
+    example:
+      de: Der **Moderator** stellt den nächsten Gast vor.
+      en: The host introduces the next guest.
+  Moderne|noun|f:
+    lemma: Moderne
+    pos: noun
+    ipa: /moˈdɛʁnə/
+    morphology:
+      gender: f
+      genitive: Moderne
+      uncountable: true
+    parts:
+    - text: modern
+      role: promotable
+      ref: modern|adj|
+      gloss: modern
+    - text: -e
+      role: affix
+    definition: modernity, the modern era
+    example:
+      de: Die Architektur der **Moderne** ist oft sehr funktional.
+      en: The architecture of the modern era is often very functional.
+    story:
+      text: The word comes from the French moderne and Latin modernus, referring to things that are current
+        or state-of-the-art.
+      wiktionary_quote: From French moderne, from Latin modernus
+  Modernisierung|noun|f:
+    lemma: Modernisierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Modernisierung
+      plural: Modernisierungen
+    parts:
+    - text: modernisieren
+      role: promotable
+      ref: modernisieren|verb|insep
+      gloss: to modernize
+    - text: -ung
+      role: affix
+    definition: modernization
+    example:
+      de: Die **Modernisierung** des alten Hauses hat sehr lange gedauert.
+      en: The modernization of the old house took a very long time.
+    story:
+      text: This word is formed by taking the verb modernisieren (to modernize) and adding the suffix
+        -ung, which turns verbs into nouns describing a process.
+      wiktionary_quote: modernisieren + -ung
+  Mode|noun|f:
+    lemma: Mode
+    pos: noun
+    ipa: /ˈmoːdə/
+    morphology:
+      gender: f
+      genitive: Mode
+      plural: Moden
+    definition: fashion, trend
+    example:
+      de: Diese **Mode** ist dieses Jahr sehr beliebt.
+      en: This fashion is very popular this year.
+    story:
+      text: Borrowed from French mode.
+      wiktionary_quote: Borrowed from French mode
+  Modus|noun|m:
+    lemma: Modus
+    pos: noun
+    ipa: /ˈmoːdʊs/
+    morphology:
+      gender: m
+      genitive: Modus
+      plural: Modi
+    definition: mode, mood
+    example:
+      de: Welchen **Modus** hat das Handy gerade?
+      en: Which mode is the phone in right now?
+    story:
+      text: Borrowed from Latin modus.
+      wiktionary_quote: Borrowed from Latin modus
+  Moment|noun|m:
+    lemma: Moment
+    pos: noun
+    ipa: /moˈmɛnt/
+    morphology:
+      gender: m
+      genitive: Momentes
+      plural: Momente
+    definition: moment
+    disambig_hint: 'a brief period · not: Augenblick'
+    example:
+      de: Warte bitte einen **Moment**.
+      en: Please wait a moment.
+    story:
+      text: Derived from the Latin word momentum, referring to a brief period of time.
+      wiktionary_quote: From Latin momentum.
+  Moment|noun|n:
+    lemma: Moment
+    pos: noun
+    ipa: /moˈmɛnt/
+    morphology:
+      gender: n
+      genitive: Momentes
+      plural: Momente
+    definition: momentum
+    disambig_hint: physics term
+    example:
+      de: Das Auto hat viel **Moment**.
+      en: The car has a lot of momentum.
+  Monat|noun|m:
+    lemma: Monat
+    pos: noun
+    ipa: /ˈmoːnat/
+    morphology:
+      gender: m
+      genitive: Monates
+      plural: Monate
+    definition: month
+    example:
+      de: Ein **Monat** hat vier Wochen.
+      en: A month has four weeks.
+    story:
+      text: This word is closely related to Mond (moon), as months were originally based on the moon's
+        cycle.
+      wiktionary_quote: English month
+  Mond|noun|m:
+    lemma: Mond
+    pos: noun
+    ipa: /moːnt/
+    morphology:
+      gender: m
+      genitive: Mondes
+      plural: Monde
+    definition: the moon
+    example:
+      de: Der **Mond** scheint heute Nacht sehr hell.
+      en: The moon is shining very brightly tonight.
+    story:
+      text: This word is closely related to Monat (month), as the lunar cycle originally defined how we
+        measured months.
+      wiktionary_quote: confusion with manot ("month")
+  Monitor|noun|m:
+    lemma: Monitor
+    pos: noun
+    ipa: '[ˈmoːnitoːɐ̯]'
+    morphology:
+      gender: m
+      genitive: Monitors
+      plural: Monitoren
+    definition: computer screen, display
+    example:
+      de: Ich brauche einen neuen **Monitor** für mein Büro.
+      en: I need a new monitor for my office.
+    story:
+      text: This word was borrowed directly from English to describe the display screen.
+      wiktionary_quote: Borrowed from English monitor
+  Monster|noun|n:
+    lemma: Monster
+    pos: noun
+    ipa: /ˈmɔnstər/
+    morphology:
+      gender: n
+      genitive: Monsters
+      plural: Monster
+    definition: monster
+    example:
+      de: Das Kind hat Angst vor dem **Monster** unter dem Bett.
+      en: The child is afraid of the monster under the bed.
+  Montag|noun|m:
+    lemma: Montag
+    pos: noun
+    ipa: /ˈmoːnˌtaːk/
+    morphology:
+      gender: m
+      genitive: Montages
+      plural: Montage
+    parts:
+    - text: Mond
+      role: promotable
+      ref: Mond|noun|m
+      gloss: moon (a natural satellite that is orbiting its corresponding planet)
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: Monday
+    example:
+      de: Am **Montag** arbeite ich.
+      en: I work on Monday.
+    story:
+      text: A compound of Mond (moon) and Tag (day), meaning "day of the moon." It is related to the English
+        word Monday.
+      wiktionary_quote: day of the moon
+  Moral|noun|f:
+    lemma: Moral
+    pos: noun
+    ipa: /moˈʁaːl/
+    morphology:
+      gender: f
+      genitive: Moral
+      plural: Moralen
+    definition: morality, moral principles
+    example:
+      de: Seine **Moral** ist in dieser Situation sehr fragwürdig.
+      en: His morality is very questionable in this situation.
+    story:
+      text: Borrowed from French, referring to the system of values and principles that guide behavior.
+      wiktionary_quote: Borrowed from French morale
+  Mord|noun|m:
+    lemma: Mord
+    pos: noun
+    ipa: /mɔrt/
+    morphology:
+      gender: m
+      genitive: Mordes
+      plural: Morde
+    definition: murder
+    example:
+      de: Die Polizei untersucht den **Mord** an dem jungen Mann.
+      en: The police are investigating the murder of the young man.
+    story:
+      text: This word is related to the English word murder.
+      wiktionary_quote: related with English murder
+  Morgen|noun|m:
+    lemma: Morgen
+    pos: noun
+    ipa: /ˈmɔrɡən/
+    morphology:
+      gender: m
+      genitive: Morgens
+      plural: Morgen
+    definition: morning
+    example:
+      de: Ich trinke **Morgen** meinen Kaffee.
+      en: I drink my coffee in the morning.
+    story:
+      text: Related to English words morn and morrow.
+      wiktionary_quote: English morn, morrow
+  Moschee|noun|f:
+    lemma: Moschee
+    pos: noun
+    ipa: /mɔˈʃeː/
+    morphology:
+      gender: f
+      genitive: Moschee
+      plural: Moscheen
+    definition: mosque
+    example:
+      de: Die Stadt hat eine sehr schöne **Moschee**.
+      en: The city has a very beautiful mosque.
+    story:
+      text: Borrowed via French and Italian from Arabic, where the original word literally meant a place
+        of prostration.
+      wiktionary_quote: place of prostration
+  Motivation|noun|f:
+    lemma: Motivation
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Motivation
+      plural: Motivationen
+    parts:
+    - text: motivieren
+      role: promotable
+      ref: motivieren|verb|insep
+      gloss: to motivate (encourage)
+    - text: -ation
+      role: affix
+    definition: motivation, drive
+    example:
+      de: Ich habe heute leider gar keine **Motivation** zum Lernen.
+      en: Unfortunately, I have no motivation to study today.
+    story:
+      text: Formed from the verb motivieren (to motivate) and the suffix -ation. The root comes from the
+        French word motiver.
+      wiktionary_quote: Borrowed from French motiver
+  Motiv|noun|n:
+    lemma: Motiv
+    pos: noun
+    ipa: /moˈtʰiːf/
+    morphology:
+      gender: n
+      genitive: Motivs
+      plural: Motive
+    definition: motive, motif
+    example:
+      de: Was war sein **Motiv** für diese Tat?
+      en: What was his motive for this act?
+    story:
+      text: Borrowed from French, referring to the reason behind an action or a recurring theme in art.
+      wiktionary_quote: Borrowed from French motif
+  Motorrad|noun|n:
+    lemma: Motorrad
+    pos: noun
+    ipa: '[ˈmoːtoːɐ̯ˌʁaːt]'
+    morphology:
+      gender: n
+      genitive: Motorrades
+      plural: Motorräder
+    parts:
+    - text: Motor
+      role: promotable
+      ref: Motor|noun|m
+      gloss: engine (mechanical device)
+    - text: Rad
+      role: promotable
+      ref: Rad|noun|n
+      gloss: wheel
+    definition: motorcycle
+    example:
+      de: Er fährt mit seinem neuen **Motorrad** zur Arbeit.
+      en: He rides his new motorcycle to work.
+    story:
+      text: A compound of Motor (engine) and Rad (wheel), literally an engine-wheel.
+      wiktionary_quote: Motor ("engine") + Rad ("wheel")
+  Motorroller|noun|m:
+    lemma: Motorroller
+    pos: noun
+    ipa: /ˈmoːtoːɐ̯ˌʁɔlɐ/
+    morphology:
+      gender: m
+      genitive: Motorrollers
+      plural: Motorroller
+    parts:
+    - text: Motor
+      role: promotable
+      ref: Motor|noun|m
+      gloss: engine (mechanical device)
+    - text: Roller
+      role: promotable
+      ref: Roller|noun|m
+      gloss: anything that rolls, roller
+    definition: motor scooter
+    example:
+      de: Er fährt jeden Morgen mit seinem **Motorroller** zur Arbeit.
+      en: He rides his motor scooter to work every morning.
+    story:
+      text: This is a compound of Motor, meaning engine, and Roller, referring to something that rolls.
+      wiktionary_quote: Motor ("motor") + Roller (a derivation of rollen)
+  Motor|noun|m:
+    lemma: Motor
+    pos: noun
+    ipa: /ˈmoːtoːɐ̯/
+    morphology:
+      gender: m
+      genitive: Motors
+      plural: Motoren
+    definition: engine
+    example:
+      de: Das Auto hat einen sehr starken **Motor**.
+      en: The car has a very powerful engine.
+    story:
+      text: A learned borrowing from Latin, referring to the device that provides motion.
+      wiktionary_quote: borrowing from Latin motor
+  Motto|noun|n:
+    lemma: Motto
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Mottos
+      plural: Mottos
+    definition: motto, slogan
+    example:
+      de: 'Mein **Motto** ist: Weniger ist mehr.'
+      en: 'My motto is: Less is more.'
+    story:
+      text: Borrowed from Italian motto.
+      wiktionary_quote: Borrowed from Italian motto
+  Mund|noun|m:
+    lemma: Mund
+    pos: noun
+    ipa: /mʊnt/
+    morphology:
+      gender: m
+      genitive: Mundes
+      plural: Münder
+    definition: mouth
+    example:
+      de: Bitte halte deinen **Mund** beim Essen geschlossen.
+      en: Please keep your mouth closed while eating.
+    story:
+      text: This word is a cognate with the English word mouth.
+      wiktionary_quote: English mouth
+  Munition|noun|f:
+    lemma: Munition
+    pos: noun
+    ipa: '[muniˈt͡si̯oːn]'
+    morphology:
+      gender: f
+      genitive: Munition
+      plural: Munitionen
+    definition: ammunition
+    example:
+      de: Die Soldaten haben nicht mehr genug **Munition**.
+      en: The soldiers no longer have enough ammunition.
+    story:
+      text: Derived from the Latin word for fortification or defense, referring to the supplies needed
+        to hold a position.
+      wiktionary_quote: Latin munitio ("a defence, fortification")
+  Museum|noun|n:
+    lemma: Museum
+    pos: noun
+    ipa: /muˈzeːʊm/
+    morphology:
+      gender: n
+      genitive: Museums
+      plural: Museen
+    definition: museum
+    example:
+      de: Wir besuchen heute das **Museum**.
+      en: We are visiting the museum today.
+    story:
+      text: Borrowed from Latin, originally referring to a shrine of the Muses.
+      wiktionary_quote: shrine of the Muses
+  Musical|noun|n:
+    lemma: Musical
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Musicals
+      plural: Musicals
+    definition: a musical
+    example:
+      de: Wir gehen heute Abend in das neue **Musical**.
+      en: We are going to the new musical tonight.
+  Musiker|noun|m:
+    lemma: Musiker
+    pos: noun
+    ipa: /ˈmuːzikər/
+    morphology:
+      gender: m
+      genitive: Musikers
+      plural: Musiker
+    parts:
+    - text: Musik
+      role: promotable
+      ref: Musik|noun|f
+      gloss: music
+    - text: -er
+      role: affix
+    definition: musician
+    example:
+      de: Der **Musiker** spielt wunderschön Klavier.
+      en: The musician plays the piano beautifully.
+    story:
+      text: This word is formed by adding the agent suffix -er (meaning 'person who does') to Musik.
+      wiktionary_quote: from Musik + -er
+  Musik|noun|f:
+    lemma: Musik
+    pos: noun
+    ipa: /muˈziːk/
+    morphology:
+      gender: f
+      genitive: Musik
+      plural: Musiken
+    definition: music
+    example:
+      de: Ich liebe **Musik**.
+      en: I love music.
+    story:
+      text: This word comes from Latin musica, which is the root for the English word music.
+      wiktionary_quote: from Latin musica ("music")
+  Muster|noun|n:
+    lemma: Muster
+    pos: noun
+    ipa: /ˈmʊstɐ/
+    morphology:
+      gender: n
+      genitive: Musters
+      plural: Muster
+    definition: pattern, example
+    example:
+      de: Das Kleid hat ein schönes **Muster**.
+      en: The dress has a beautiful pattern.
+    story:
+      text: Derived from the Latin word for 'showing' or 'omen', it refers to something shown as a model.
+        It is cognate with the English word muster.
+      wiktionary_quote: Cognate with English muster
+  Mutter|noun|f:
+    lemma: Mutter
+    pos: noun
+    ipa: /ˈmʊtər/
+    morphology:
+      gender: f
+      genitive: Mutter
+      plural: Mütter
+    definition: mother
+    example:
+      de: Meine **Mutter** ist sehr nett.
+      en: My mother is very kind.
+    story:
+      text: This word is a cognate of the English word mother.
+      wiktionary_quote: English mother
+  Mut|noun|m:
+    lemma: Mut
+    pos: noun
+    ipa: /muːt/
+    morphology:
+      gender: m
+      genitive: Mutes
+      uncountable: true
+    definition: courage, bravery
+    example:
+      de: Er braucht viel **Mut**, um die Wahrheit zu sagen.
+      en: He needs a lot of courage to tell the truth.
+    story:
+      text: While it now primarily means courage, this word is related to the English word mood, reflecting
+        an older sense of one's inner emotional state.
+      wiktionary_quote: Cognate with Dutch moed, English mood
+  Mythos|noun|m:
+    lemma: Mythos
+    pos: noun
+    ipa: /ˈmyːtɔs/
+    morphology:
+      gender: m
+      genitive: Mythos
+      plural: Mythen
+    definition: myth, legend
+    example:
+      de: Der **Mythos** über den Drachen ist in diesem Dorf sehr bekannt.
+      en: The myth about the dragon is very well known in this village.
+  Mädchen|noun|n:
+    lemma: Mädchen
+    pos: noun
+    ipa: /ˈmɛːtçən/
+    morphology:
+      gender: n
+      genitive: Mädchens
+      plural: Mädchen
+    parts:
+    - text: Magd
+      role: excluded
+      reason: opaque
+      gloss: maid; female servant, especially on a farm
+    - text: -chen
+      role: affix
+    definition: girl
+    disambig_hint: standard term
+    example:
+      de: Das **Mädchen** spielt im Garten.
+      en: The girl is playing in the garden.
+    story:
+      text: It comes from Magd (maid/servant) plus the diminutive suffix -chen, which makes it 'little
+        maid'.
+      wiktionary_quote: Equivalent to Magd + -chen
+  Märchen|noun|n:
+    lemma: Märchen
+    pos: noun
+    ipa: /ˈmɛːɐ̯çn̩/
+    morphology:
+      gender: n
+      genitive: Märchens
+      plural: Märchen
+    definition: fairy tale, folk tale
+    example:
+      de: Meine Oma erzählt mir jeden Abend ein **Märchen**.
+      en: My grandma tells me a fairy tale every evening.
+    story:
+      text: It is the diminutive form of Mär (tale) plus -chen, making it a 'little tale'.
+      wiktionary_quote: Diminutive of the noun Mär(e) f with -chen
+  März|noun|m:
+    lemma: März
+    pos: noun
+    ipa: /mɛrts/
+    morphology:
+      gender: m
+      genitive: März
+      plural: Märze
+    definition: March
+    example:
+      de: Im **März** ist es oft windig.
+      en: In March it is often windy.
+  Möbel|noun|n:
+    lemma: Möbel
+    pos: noun
+    ipa: /ˈmøːbəl/
+    morphology:
+      gender: n
+      genitive: Möbels
+      plural: Möbel
+    definition: piece of furniture
+    example:
+      de: Wir müssen das alte **Möbel** endlich entsorgen.
+      en: We finally need to get rid of the old piece of furniture.
+    story:
+      text: Derived from Latin mobilis (movable), referring to household goods that can be moved. It is
+        a doublet of the German word mobil.
+      wiktionary_quote: from Latin mobilis
+    mnemonic: Think of 'mobile'—furniture is the stuff in your house that is mobile.
+  Möglichkeit|noun|f:
+    lemma: Möglichkeit
+    pos: noun
+    ipa: /ˈmøːklɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Möglichkeit
+      plural: Möglichkeiten
+    parts:
+    - text: möglich
+      role: promotable
+      ref: möglich|adj|
+      gloss: possible (what can be done or achieved)
+    - text: -keit
+      role: affix
+    definition: possibility, option
+    example:
+      de: Es gibt eine **Möglichkeit**.
+      en: There is a possibility.
+    story:
+      text: Formed from möglich (possible) and the suffix -keit, which turns adjectives into abstract
+        nouns similar to English -ness or -ity.
+      wiktionary_quote: möglich ("possible") + -keit ("-ness, -ity")
+  Mörder|noun|m:
+    lemma: Mörder
+    pos: noun
+    ipa: /ˈmœʁdɐ/
+    morphology:
+      gender: m
+      genitive: Mörders
+      plural: Mörder
+    parts:
+    - text: Mord
+      role: promotable
+      ref: Mord|noun|m
+      gloss: murder
+    - text: -er
+      role: affix
+    definition: murderer, killer
+    example:
+      de: Die Polizei hat den **Mörder** endlich gefasst.
+      en: The police have finally caught the murderer.
+    story:
+      text: This word is formed from Mord (murder) and the suffix -er, which denotes a person who performs
+        an action.
+      wiktionary_quote: Mord + -er
+  Mühe|noun|f:
+    lemma: Mühe
+    pos: noun
+    ipa: /ˈmyːə/
+    morphology:
+      gender: f
+      genitive: Mühe
+      plural: Mühen
+    definition: effort, difficulty
+    disambig_hint: 'hard work/struggle · not: Aufwand'
+    example:
+      de: Es war eine große **Mühe**, das Paket zu tragen.
+      en: It was a great effort to carry the package.
+    story:
+      text: This noun comes from the verb mühen, meaning to toil or work hard.
+      wiktionary_quote: root of the verb mühen ("to toil")
+  Mühle|noun|f:
+    lemma: Mühle
+    pos: noun
+    ipa: /ˈmyːlə/
+    morphology:
+      gender: f
+      genitive: Mühle
+      plural: Mühlen
+    definition: mill, grinder
+    example:
+      de: Das Mehl kommt aus der alten **Mühle**.
+      en: The flour comes from the old mill.
+  Müller|noun|m:
+    lemma: Müller
+    pos: noun
+    ipa: /ˈmʏlɐ/
+    morphology:
+      gender: m
+      genitive: Müllers
+      plural: Müller
+    definition: miller
+    example:
+      de: Der **Müller** mahlt das Getreide zu Mehl.
+      en: The miller grinds the grain into flour.
+  Müll|noun|m:
+    lemma: Müll
+    pos: noun
+    ipa: /mʏl/
+    morphology:
+      gender: m
+      genitive: Mülles
+      uncountable: true
+    definition: trash, garbage
+    example:
+      de: Bitte bring den **Müll** heute Abend raus.
+      en: Please take out the trash tonight.
+    story:
+      text: The word comes from mullen, meaning to crush or grind, referring to the crushed waste materials
+        left over.
+      wiktionary_quote: nominal formation from mullen ("to crush, grind")
+  Münze|noun|f:
+    lemma: Münze
+    pos: noun
+    ipa: '[ˈmʏnt͡sə]'
+    morphology:
+      gender: f
+      genitive: Münze
+      plural: Münzen
+    definition: a coin
+    example:
+      de: Ich habe eine **Münze** auf dem Boden gefunden.
+      en: I found a coin on the ground.
+  Mütze|noun|f:
+    lemma: Mütze
+    pos: noun
+    ipa: /ˈmʏt͡sə/
+    morphology:
+      gender: f
+      genitive: Mütze
+      plural: Mützen
+    definition: cap, bonnet
+    example:
+      de: Im Winter trage ich immer eine warme **Mütze**.
+      en: In winter, I always wear a warm cap.
+    story:
+      text: The word comes from the Medieval Latin almutia, which meant hood or cowl.
+      wiktionary_quote: Medieval Latin almutia ("hood, cowl")
+  machen|verb|insep:
+    lemma: machen
+    pos: verb
+    ipa: /ˈmaxən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: macht
+        wir: machen
+        du: machst
+        ihr: macht
+        sie: machen
+        ich: mache
+      preterite: machte
+      participle: gemacht
+      auxiliaries:
+      - haben
+    definition: to do, to make
+    disambig_hint: 'to make, produce · not: tun'
+    example:
+      de: Was **machst** du heute?
+      en: What are you doing today?
+    story:
+      text: This word is a cognate with the English word make.
+      wiktionary_quote: Cognate with Dutch maken, Low German maken, English make
+  malen|verb|insep:
+    lemma: malen
+    pos: verb
+    ipa: /ˈmaːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: malt
+        wir: malen
+        du: malst
+        ihr: malt
+        sie: malen
+        ich: male
+      preterite: malte
+      participle: gemalt
+      auxiliaries:
+      - haben
+    definition: to paint or draw
+    example:
+      de: Das Kind **malt** ein schönes Bild von seinem Hund.
+      en: The child is painting a beautiful picture of their dog.
+    story:
+      text: This word comes from the old German word 'mal', meaning a spot or stain, which originally
+        referred to dark colors.
+      wiktionary_quote: denominative of mal ("spot, stain")
+  mal|adv|:
+    lemma: mal
+    pos: adv
+    ipa: /maːl/
+    definition: once, for a moment
+    disambig_hint: 'casual/filler · not: einst'
+    example:
+      de: Komm **mal** bitte hierher.
+      en: Please come over here for a second.
+    story:
+      text: This adverb is a shortened version of 'einmal' (one time), which comes from the noun 'Mal'
+        meaning 'time' or 'occasion'.
+      wiktionary_quote: shortened from einmal
+  manchmal|adv|:
+    lemma: manchmal
+    pos: adv
+    ipa: /ˈmançmaːl/
+    definition: sometimes
+    example:
+      de: Ich gehe **manchmal** im Park spazieren.
+      en: I sometimes go for a walk in the park.
+    story:
+      text: A compound of manch (many) and Mal (time/occurrence), literally meaning 'many a time'.
+      wiktionary_quote: manch + Mal
+  manch|pron|:
+    lemma: manch
+    pos: pron
+    ipa: /manç/
+    definition: many a; some
+    example:
+      de: '**Manch** einer glaubt, dass das einfach ist.'
+      en: Many a person believes that this is easy.
+    story:
+      text: The root manag meant many. Over time, the g sound shifted to a ch sound in Central German
+        dialects, which became the standard spelling.
+      wiktionary_quote: from Old High German manag
+    mnemonic: It sounds like many, and it means exactly that.
+  man|pron|:
+    lemma: man
+    pos: pron
+    ipa: /man/
+    definition: one, you, people
+    example:
+      de: '**Man** lernt hier viel.'
+      en: One learns a lot here.
+    story:
+      text: The word comes from the root mann, meaning person, and is a cognate with English man.
+      wiktionary_quote: Proto-Germanic *mann- ("person")
+  markieren|verb|insep:
+    lemma: markieren
+    pos: verb
+    ipa: /maʁˈkiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: markiert
+        wir: markieren
+        du: markierst
+        ihr: markiert
+        sie: markieren
+        ich: markiere
+      preterite: markierte
+      participle: markiert
+      auxiliaries:
+      - haben
+    definition: to mark or tag
+    example:
+      de: Kannst du mich bitte auf dem Foto **markieren**?
+      en: Can you please tag me in the photo?
+    story:
+      text: Borrowed from French marquer.
+      wiktionary_quote: Borrowed from French marquer
+  massiv|adj|:
+    lemma: massiv
+    pos: adj
+    ipa: /maˈsiːf/
+    morphology:
+      comparative: massiver
+      superlative: am massivsten
+    definition: solid, heavy
+    example:
+      de: Der Tisch ist aus **massivem** Holz.
+      en: The table is made of solid wood.
+    story:
+      text: Borrowed from French massif.
+      wiktionary_quote: Borrowed from French massif.
+  maximal|adj|:
+    lemma: maximal
+    pos: adj
+    ipa: /maksiˈmaːl/
+    definition: maximum, most possible
+    example:
+      de: Das ist die **maximale** Geschwindigkeit.
+      en: That is the maximum speed.
+  maßgeblich|adj|:
+    lemma: maßgeblich
+    pos: adj
+    ipa: '[ˈmaːsˌɡeːplɪç]'
+    morphology:
+      comparative: maßgeblicher
+      superlative: am maßgeblichsten
+    parts:
+    - text: Maß
+      role: promotable
+      ref: Maß|noun|n
+      gloss: measure (standard against which something can be judged)
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    - text: -lich
+      role: affix
+    definition: decisive, significant
+    disambig_hint: significant, authoritative
+    example:
+      de: Seine Hilfe war **maßgeblich** für den Erfolg des Projekts.
+      en: His help was decisive for the success of the project.
+    story:
+      text: Built from Maß (measure) and geben (to give), it literally describes something that 'gives
+        the measure' or sets the standard for others.
+      wiktionary_quote: Maß + geben + -lich
+  medizinisch|adj|:
+    lemma: medizinisch
+    pos: adj
+    ipa: '[mediˈtsiːnɪʃ]'
+    parts:
+    - text: Medizin
+      role: promotable
+      ref: Medizin|noun|f
+      gloss: medicine (the study of disease and treatment; the profession based thereon)
+    - text: -isch
+      role: affix
+    definition: medical
+    example:
+      de: Er arbeitet in einem **medizinischen** Zentrum.
+      en: He works in a medical center.
+    story:
+      text: This word is formed by adding the suffix -isch (similar to -ish or -ic) to Medizin, referring
+        to anything related to the field of medicine.
+      wiktionary_quote: Medizin + -isch
+  mega|adv|:
+    lemma: mega
+    pos: adv
+    ipa: /meɡa/
+    definition: very, super
+    disambig_hint: slang/colloquial
+    example:
+      de: Das Konzert gestern war einfach **mega**!
+      en: The concert yesterday was just awesome!
+    story:
+      text: The word comes from the prefix mega-, which was originally used as youth slang to emphasize
+        something.
+      wiktionary_quote: originally youth slang
+  mehrere|pron|:
+    lemma: mehrere
+    pos: pron
+    ipa: /meːrərə/
+    definition: several, multiple
+    disambig_hint: 'some, multiple · not: etliche'
+    example:
+      de: Ich habe **mehrere** Fragen.
+      en: I have several questions.
+    story:
+      text: This word is derived from mehr, meaning "more."
+      wiktionary_quote: Derived from mehr
+  mehrfach|adj|:
+    lemma: mehrfach
+    pos: adj
+    ipa: /ˈmeːɐ̯fax/
+    parts:
+    - text: mehr
+      role: promotable
+      ref: mehr|adv|
+      gloss: more
+    - text: -fach
+      role: affix
+    definition: several, multiple
+    example:
+      de: Ich habe das Buch **mehrfach** gelesen.
+      en: I have read the book several times.
+    story:
+      text: Combines mehr (more) with the suffix -fach, which indicates a multiplier or fold. It is related
+        to the English word more.
+      wiktionary_quote: See English more for more
+  mehrheitlich|adj|:
+    lemma: mehrheitlich
+    pos: adj
+    ipa: ''
+    definition: by majority
+    example:
+      de: Die Entscheidung wurde **mehrheitlich** gegen den Plan getroffen.
+      en: The decision was made by majority against the plan.
+  mehrmals|adv|:
+    lemma: mehrmals
+    pos: adv
+    ipa: /ˈmeːɐ̯maːls/
+    definition: several times, repeatedly
+    example:
+      de: Ich habe ihn **mehrmals** angerufen.
+      en: I called him several times.
+    story:
+      text: Built from mehr (more) and Mal (time), with an adverbial suffix to indicate repetition.
+      wiktionary_quote: mehr ("more") + Mal ("time")
+  mehr|adv|:
+    lemma: mehr
+    pos: adv
+    ipa: /meːr/
+    definition: more
+    example:
+      de: Ich möchte **mehr** Kaffee.
+      en: I would like more coffee.
+    story:
+      text: The root me- meant many, which evolved into the word for a greater amount.
+      wiktionary_quote: Proto-Indo-European *me- ("many")
+  meiden|verb|insep:
+    lemma: meiden
+    pos: verb
+    ipa: /ˈmaɪ̯dən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: meidet
+        wir: meiden
+        du: meidest
+        ihr: meidet
+        sie: meiden
+        ich: meide
+      preterite: mied
+      participle: gemieden
+      auxiliaries:
+      - haben
+    definition: to avoid, to shun
+    disambig_hint: to shun / stay away from
+    example:
+      de: Ich **meide** diesen Ort.
+      en: I avoid this place.
+    mnemonic: Think of 'meiden' as wanting to be 'mid-way' or far away from something you dislike.
+  meinen|verb|insep:
+    lemma: meinen
+    pos: verb
+    ipa: /ˈmaɪ̯nən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: meint
+        wir: meinen
+        du: meinst
+        ihr: meint
+        sie: meinen
+        ich: meine
+      preterite: meinte
+      participle: gemeint
+      auxiliaries:
+      - haben
+    definition: to think, to mean
+    disambig_hint: 'to have an opinion · not: denken'
+    example:
+      de: Was **meinst** du dazu?
+      en: What do you think about that?
+    story:
+      text: This word is a cognate of the English word mean.
+      wiktionary_quote: English mean
+  mein|det|:
+    lemma: mein
+    pos: det
+    ipa: /maɪ̯n/
+    definition: my
+    example:
+      de: Das ist **mein** Hund.
+      en: That is my dog.
+    story:
+      text: This word is a cognate of the English words my and mine.
+      wiktionary_quote: Compare English my and mine
+  meistens|adv|:
+    lemma: meistens
+    pos: adv
+    ipa: /ˈmaɪ̯stn̩s/
+    definition: mostly, usually
+    disambig_hint: usually (common spoken)
+    example:
+      de: Ich trinke **meistens** Tee zum Frühstück.
+      en: I usually drink tea for breakfast.
+    story:
+      text: This adverb is formed by adding the suffix -s to 'meisten' (the superlative of viel/mehr),
+        effectively meaning 'in most cases'.
+      wiktionary_quote: meisten + -s
+  meist|adv|:
+    lemma: meist
+    pos: adv
+    ipa: /maɪ̯st/
+    definition: mostly, usually
+    disambig_hint: usually · short form
+    example:
+      de: Ich trinke **meist** Tee.
+      en: I usually drink tea.
+    story:
+      text: This word is a cognate of the English word most.
+      wiktionary_quote: English most
+  melden|verb|insep:
+    lemma: melden
+    pos: verb
+    ipa: /ˈmɛldən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: meldet
+        wir: melden
+        du: meldest
+        ihr: meldet
+        sie: melden
+        ich: melde
+      preterite: meldete
+      participle: gemeldet
+      auxiliaries:
+      - haben
+    definition: to report, to inform
+    disambig_hint: 'to notify/inform · not: berichten'
+    example:
+      de: Bitte **melden** Sie den Fehler sofort.
+      en: Please report the error immediately.
+  menschlich|adj|:
+    lemma: menschlich
+    pos: adj
+    ipa: /mɛnʃlɪç/
+    morphology:
+      comparative: menschlicher
+      superlative: am menschlichsten
+    parts:
+    - text: Mensch
+      role: promotable
+      ref: Mensch|noun|m
+      gloss: human, human being, person, man
+    - text: -lich
+      role: affix
+    definition: human, humane, kind
+    example:
+      de: Es ist nur **menschlich**, in dieser Situation traurig zu sein.
+      en: It is only human to be sad in this situation.
+    story:
+      text: Formed from Mensch (human being) and the suffix -lich, describing qualities typical of people.
+      wiktionary_quote: Mensch + -lich
+  merken|verb|insep:
+    lemma: merken
+    pos: verb
+    ipa: /ˈmɛʁkŋ̍/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: merkt
+        wir: merken
+        du: merkst
+        ihr: merkt
+        sie: merken
+        ich: merke
+      preterite: merkte
+      participle: gemerkt
+      auxiliaries:
+      - haben
+    definition: to notice, realize, memorize
+    disambig_hint: realize or memorize
+    example:
+      de: Ich konnte den Unterschied sofort **merken**.
+      en: I was able to notice the difference immediately.
+    story:
+      text: The word comes from a root meaning 'to mark,' as in making a mental mark to notice or remember
+        something. It is related to the modern German word Marke (brand/mark).
+      wiktionary_quote: to mark, notice
+    mnemonic: Think of making a 'mark' in your mind to remember or notice something.
+  merkwürdig|adj|:
+    lemma: merkwürdig
+    pos: adj
+    ipa: /ˈmɛʁkˌvʏʁdɪç/
+    morphology:
+      comparative: merkwürdiger
+      superlative: am merkwürdigsten
+    parts:
+    - text: merken
+      role: promotable
+      ref: merken|verb|insep
+      gloss: to notice, to sense, to be able to tell (the difference in a situation or state)
+    - text: -würdig
+      role: affix
+    definition: strange, odd
+    disambig_hint: odd, peculiar
+    example:
+      de: Das ist eine sehr **merkwürdige** Geschichte.
+      en: That is a very strange story.
+    story:
+      text: Combines merken (to notice) and -würdig (worthy), literally meaning something 'worthy of being
+        noticed'. It is related to the English word markworthy.
+      wiktionary_quote: merken ("to notice, to mark") + -würdig ("-worthy")
+  messen|verb|insep:
+    lemma: messen
+    pos: verb
+    ipa: /ˈmɛsn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: misst
+        wir: messen
+        du: misst
+        ihr: messt
+        sie: messen
+        ich: messe
+      preterite: maß
+      participle: gemessen
+      auxiliaries:
+      - haben
+    definition: to measure
+    example:
+      de: Wir **messen** die Länge des Tisches.
+      en: We are measuring the length of the table.
+  mieten|verb|insep:
+    lemma: mieten
+    pos: verb
+    ipa: /ˈmiːtn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: mietet
+        wir: mieten
+        du: mietest
+        ihr: mietet
+        sie: mieten
+        ich: miete
+      preterite: mietete
+      participle: gemietet
+      auxiliaries:
+      - haben
+    definition: to rent
+    example:
+      de: Wir wollen für den Urlaub ein kleines Haus **mieten**.
+      en: We want to rent a small house for the vacation.
+    story:
+      text: The verb is formed from Miete, which means rent, turning the noun into an action.
+      wiktionary_quote: verbal formation from Miete ("rent")
+  militärisch|adj|:
+    lemma: militärisch
+    pos: adj
+    ipa: /miliˈtɛːʁɪʃ/
+    morphology:
+      comparative: militärischer
+      superlative: am militärischsten
+    parts:
+    - text: Militär
+      role: promotable
+      ref: Militär|noun|n
+      gloss: military
+    - text: -isch
+      role: affix
+    definition: military
+    example:
+      de: Die Regierung plant eine **militärische** Operation.
+      en: The government is planning a military operation.
+    story:
+      text: Formed from Militär (military) and the adjective suffix -isch. It comes via French from Latin,
+        meaning 'of a soldier'.
+      wiktionary_quote: Borrowed from French militaire
+  mindestens|adv|:
+    lemma: mindestens
+    pos: adv
+    ipa: /ˈmɪndəstəns/
+    definition: at least
+    disambig_hint: numerical minimum
+    example:
+      de: Ich brauche **mindestens** zwei Stunden.
+      en: I need at least two hours.
+    story:
+      text: This word is formed from mindest (least) and the suffix -ens, creating a term for a minimum
+        limit.
+      wiktionary_quote: mindest ("least") + -ens
+  minus|adv|:
+    lemma: minus
+    pos: adv
+    ipa: '[ˈmiːnʊs]'
+    definition: minus, less
+    example:
+      de: Zehn **minus** drei ist sieben.
+      en: Ten minus three is seven.
+    story:
+      text: The word comes from the Latin root minus, which literally means less.
+      wiktionary_quote: borrowing from Latin minus ("less")
+  mischen|verb|insep:
+    lemma: mischen
+    pos: verb
+    ipa: /ˈmɪʃn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: mischt
+        wir: mischen
+        du: mischst
+        ihr: mischt
+        sie: mischen
+        ich: mische
+      preterite: mischte
+      participle: gemischt
+      auxiliaries:
+      - haben
+    definition: to mix, to shuffle
+    example:
+      de: Kannst du bitte die Karten **mischen**?
+      en: Can you please shuffle the cards?
+    story:
+      text: This word is akin to English 'to mix'.
+      wiktionary_quote: Akin to English to mix
+  mitbekommen|verb|sep:
+    lemma: mitbekommen
+    pos: verb
+    ipa: /ˈmɪtbəˌkɔmən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: bekommen
+      verb_class: strong
+      present:
+        er: bekommt mit
+        wir: bekommen mit
+        du: bekommst mit
+        ihr: bekommt mit
+        sie: bekommen mit
+        ich: bekomme mit
+      preterite: bekam mit
+      participle: mitbekommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: bekommen
+      role: promotable
+      ref: bekommen|verb|insep
+      gloss: to receive; to get
+    definition: to notice, learn, or understand
+    disambig_hint: to catch/hear something happen
+    example:
+      de: Ich habe die Nachricht leider nicht **mitbekommen**.
+      en: Unfortunately, I didn't notice the news.
+    story:
+      text: A compound of mit (with) and bekommen (to receive). It literally means to 'receive along with'
+        others, which evolved into the sense of picking up on information or noticing something happening
+        around you.
+      wiktionary_quote: mit- + bekommen
+  mitbringen|verb|sep:
+    lemma: mitbringen
+    pos: verb
+    ipa: /ˈmɪtˌbʁɪŋən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: bringen
+      verb_class: weak
+      present:
+        er: bringt mit
+        wir: bringen mit
+        du: bringst mit
+        ihr: bringt mit
+        sie: bringen mit
+        ich: bringe mit
+      preterite: brachte mit
+      participle: mitgebracht
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: bringen
+      role: promotable
+      ref: bringen|verb|insep
+      gloss: to bring, to fetch, to take, to convey, to bear
+    definition: to bring along
+    example:
+      de: Kannst du bitte einen Salat zur Party **mitbringen**?
+      en: Can you please bring a salad to the party?
+    story:
+      text: A compound of mit (with) and bringen (to bring), meaning to carry something along with you.
+      wiktionary_quote: mit- + bringen
+  miteinander|adv|:
+    lemma: miteinander
+    pos: adv
+    ipa: /ˌmɪt.(ʔ)aɪ̯ˈnan.dɐ/
+    definition: together, with each other
+    example:
+      de: Wir müssen **miteinander** sprechen.
+      en: We need to talk with each other.
+    story:
+      text: A combination of mit (with) and einander (each other).
+      wiktionary_quote: mit- + einander
+  mithalten|verb|sep:
+    lemma: mithalten
+    pos: verb
+    ipa: '[ˈmɪtˌhaltn̩]'
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: halten
+      verb_class: strong
+      present:
+        er: hält mit
+        wir: halten mit
+        du: hältst mit
+        ihr: haltet mit
+        sie: halten mit
+        ich: halte mit
+      preterite: hielt mit
+      participle: mitgehalten
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    definition: to keep up with
+    example:
+      de: Ich kann beim schnellen Gehen leider nicht **mithalten**.
+      en: Unfortunately, I cannot keep up with the fast walking pace.
+    story:
+      text: The word combines mit, meaning with, and halten, meaning to hold. It literally suggests holding
+        your position alongside others to stay even.
+      wiktionary_quote: mit + halten
+  mithilfe|prep|:
+    lemma: mithilfe
+    pos: prep
+    ipa: /mɪtˈhɪlfə/
+    word_sub_hint: + Gen
+    definition: by means of, with
+    disambig_hint: with the aid of someone/something
+    example:
+      de: Er hat das Problem **mithilfe** eines Freundes gelöst.
+      en: He solved the problem with the help of a friend.
+  mitkommen|verb|sep:
+    lemma: mitkommen
+    pos: verb
+    ipa: /ˈmɪtˌkɔmən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: kommen
+      verb_class: strong
+      present:
+        er: kommt mit
+        wir: kommen mit
+        du: kommst mit
+        ihr: kommt mit
+        sie: kommen mit
+        ich: komme mit
+      preterite: kam mit
+      participle: mitgekommen
+      auxiliaries:
+      - sein
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    definition: to come along, to join
+    example:
+      de: Ich gehe ins Kino; willst du auch **mitkommen**?
+      en: I am going to the movies; do you want to come along too?
+  mitmachen|verb|sep:
+    lemma: mitmachen
+    pos: verb
+    ipa: /ˈmɪtˌmaχən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: machen
+      verb_class: weak
+      present:
+        er: macht mit
+        wir: machen mit
+        du: machst mit
+        ihr: macht mit
+        sie: machen mit
+        ich: mache mit
+      preterite: machte mit
+      participle: mitgemacht
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: machen
+      role: promotable
+      ref: machen|verb|insep
+      gloss: to make, to produce, to create (an object, arrangement, situation, etc.)
+    definition: to participate, to join in
+    disambig_hint: to join in/go along with
+    example:
+      de: Möchtest du bei dem Spiel **mitmachen**?
+      en: Would you like to join in the game?
+    story:
+      text: A compound of mit (with) and machen (to do/make), literally meaning to 'do along' with others.
+      wiktionary_quote: mit- + machen
+  mitnehmen|verb|sep:
+    lemma: mitnehmen
+    pos: verb
+    ipa: /ˈmɪtˌneːmən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt mit
+        wir: nehmen mit
+        du: nimmst mit
+        ihr: nehmt mit
+        sie: nehmen mit
+        ich: nehme mit
+      preterite: nahm mit
+      participle: mitgenommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to take along
+    example:
+      de: Kannst du bitte deinen Regenschirm **mitnehmen**?
+      en: Can you please take your umbrella with you?
+    story:
+      text: A compound of mit (with) and nehmen (to take), literally meaning to take something along with
+        you.
+      wiktionary_quote: mit- + nehmen
+  mitspielen|verb|sep:
+    lemma: mitspielen
+    pos: verb
+    ipa: /ˈmɪtˌʃpiːlən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: spielen
+      verb_class: weak
+      present:
+        er: spielt mit
+        wir: spielen mit
+        du: spielst mit
+        ihr: spielt mit
+        sie: spielen mit
+        ich: spiele mit
+      preterite: spielte mit
+      participle: mitgespielt
+      auxiliaries:
+      - haben
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: spielen
+      role: promotable
+      ref: spielen|verb|insep
+      gloss: to play (engage in some activity for fun or entertainment)
+    definition: to play along, cooperate
+    example:
+      de: Wenn wir gewinnen wollen, musst du auch **mitspielen**.
+      en: If we want to win, you have to play along too.
+    story:
+      text: This is a compound of mit, meaning with, and spielen, meaning to play.
+      wiktionary_quote: mit- + spielen
+  mittags|adv|:
+    lemma: mittags
+    pos: adv
+    ipa: ''
+    definition: at midday
+    example:
+      de: Ich esse meistens **mittags** einen kleinen Salat.
+      en: I usually eat a small salad at midday.
+    story:
+      text: This word combines Mittag, meaning midday, with the suffix -s to indicate a recurring time
+        or habit.
+      wiktionary_quote: From Mittag + -s
+  mitteilen|verb|sep:
+    lemma: mitteilen
+    pos: verb
+    ipa: /ˈmɪtˌtaɪ̯lən/
+    morphology:
+      separable: true
+      sep_prefix: mit
+      sep_stem: teilen
+      verb_class: weak
+      present:
+        er: teilt mit
+        wir: teilen mit
+        du: teilst mit
+        ihr: teilt mit
+        sie: teilen mit
+        ich: teile mit
+      preterite: teilte mit
+      participle: mitgeteilt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: mit
+      role: promotable
+      ref: mit|prep|
+      gloss: with (in the company of, alongside)
+    - text: teilen
+      role: promotable
+      ref: teilen|verb|insep
+      gloss: to split, to share
+    definition: to inform, to tell
+    disambig_hint: 'to tell/communicate · not: informieren'
+    example:
+      de: Bitte **teilen** Sie mir den Termin per E-Mail **mit**.
+      en: Please let me know the date by email.
+    story:
+      text: Combining 'mit' (with) and 'teilen' (to share/split), it literally means to share a piece
+        of information with someone.
+      wiktionary_quote: mit- + teilen
+  mittels|prep|:
+    lemma: mittels
+    pos: prep
+    ipa: /ˈmɪtl̩s/
+    word_sub_hint: + Gen
+    definition: by means of
+    disambig_hint: 'formal/technical · not: anhand, mithilfe'
+    example:
+      de: Er löste das Problem **mittels** eines Computers.
+      en: He solved the problem by means of a computer.
+    story:
+      text: This word comes from Mittel (means/middle). It literally describes using a specific 'means'
+        to achieve a result.
+      wiktionary_quote: genitive of Mittel
+  mittel|adj|:
+    lemma: mittel
+    pos: adj
+    ipa: /ˈmɪtəl/
+    morphology:
+      comparative: mittler
+      superlative: am mittelsten
+    definition: average, middle
+    disambig_hint: 'central/mid-range · not: durchschnittlich'
+    example:
+      de: Das Hotel liegt in der **mittleren** Stadtlage.
+      en: The hotel is located in the middle of town.
+    story:
+      text: Derived from Mittel (middle/center), this adjective describes something positioned in the
+        center or of an average quality.
+      wiktionary_quote: See Mittel ("median")
+  mitten|adv|:
+    lemma: mitten
+    pos: adv
+    ipa: ''
+    definition: in the middle
+    example:
+      de: Wir stehen **mitten** im Park.
+      en: We are standing in the middle of the park.
+  mittlerweile|adv|:
+    lemma: mittlerweile
+    pos: adv
+    ipa: /mɪtlɐˈvaɪ̯lə/
+    definition: now, since then
+    disambig_hint: now / in the meantime · since then
+    example:
+      de: Ich bin **mittlerweile** fertig.
+      en: I am finished by now.
+    story:
+      text: A combination of 'mittel' (middle) and 'Weile' (while/time), literally referring to the time
+        that has passed in between.
+      wiktionary_quote: mittler Weile
+  mittwochs|adv|:
+    lemma: mittwochs
+    pos: adv
+    ipa: /ˈmɪtˌvɔxs/
+    definition: on Wednesdays
+    example:
+      de: Ich gehe **mittwochs** immer zum Sport.
+      en: I always go to sports on Wednesdays.
+    story:
+      text: This is formed by adding an s to Mittwoch, the word for Wednesday.
+      wiktionary_quote: From Mittwoch + -s
+  mitunter|adv|:
+    lemma: mitunter
+    pos: adv
+    ipa: /mɪtˈʊntɐ/
+    definition: occasionally, now and then
+    example:
+      de: Ich gehe **mitunter** im Park spazieren.
+      en: I occasionally go for a walk in the park.
+  mit|prep|:
+    lemma: mit
+    pos: prep
+    ipa: /mɪt/
+    word_sub_hint: + Dat
+    definition: with
+    example:
+      de: Ich gehe **mit** dir.
+      en: I am going with you.
+  mobil|adj|:
+    lemma: mobil
+    pos: adj
+    ipa: /moˈbiːl/
+    morphology:
+      comparative: mobiler
+      superlative: am mobilsten
+    definition: mobile
+    example:
+      de: Das neue Büro ist sehr **mobil**.
+      en: The new office is very mobile.
+  modernisieren|verb|insep:
+    lemma: modernisieren
+    pos: verb
+    ipa: '[modɛʁniˈziːʁən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: modernisiert
+        wir: modernisieren
+        du: modernisierst
+        ihr: modernisiert
+        sie: modernisieren
+        ich: modernisiere
+      preterite: modernisierte
+      participle: modernisiert
+      auxiliaries:
+      - haben
+    parts:
+    - text: modern
+      role: promotable
+      ref: modern|adj|
+      gloss: modern
+    - text: -isieren
+      role: affix
+    definition: to modernize
+    example:
+      de: Die Firma muss ihre alten Maschinen **modernisieren**.
+      en: The company must modernize its old machines.
+    story:
+      text: This word combines 'modern' with the suffix '-isieren', which is used to turn adjectives into
+        verbs meaning 'to make something [adjective]'.
+      wiktionary_quote: modern + -isieren
+  modern|adj|:
+    lemma: modern
+    pos: adj
+    ipa: /moˈdɛʁn/
+    morphology:
+      comparative: moderner
+      superlative: am modernsten
+    definition: modern, state-of-the-art
+    example:
+      de: Das neue Museum hat eine sehr **moderne** Architektur.
+      en: The new museum has a very modern architecture.
+  momentan|adj|:
+    lemma: momentan
+    pos: adj
+    ipa: '[momɛnˈtaːn]'
+    definition: current, present
+    disambig_hint: at this single moment
+    example:
+      de: Ich habe **momentan** leider keine Zeit.
+      en: Unfortunately, I have no time at the moment.
+    story:
+      text: Borrowed from Latin, this word describes something happening right now.
+      wiktionary_quote: Borrowed from Latin momentaneus
+  monatlich|adj|:
+    lemma: monatlich
+    pos: adj
+    ipa: /ˈmoːnatlɪç/
+    parts:
+    - text: Monat
+      role: promotable
+      ref: Monat|noun|m
+      gloss: month (division of a year, usually one twelfth ≈ 30 days)
+    - text: -lich
+      role: affix
+    definition: monthly
+    example:
+      de: Ich zahle meine Miete **monatlich**.
+      en: I pay my rent monthly.
+    story:
+      text: Formed from Monat (month) and the suffix -lich, which turns nouns into adjectives describing
+        frequency or quality.
+      wiktionary_quote: Monat + -lich
+  montags|adv|:
+    lemma: montags
+    pos: adv
+    ipa: /ˈmoːnˌtaːks/
+    definition: on Mondays
+    example:
+      de: Ich gehe **montags** immer ins Fitnessstudio.
+      en: I always go to the gym on Mondays.
+    story:
+      text: This is formed by adding an -s to Montag, the word for Monday.
+      wiktionary_quote: From Montag + -s
+  morgens|adv|:
+    lemma: morgens
+    pos: adv
+    ipa: /ˈmɔʁɡəns/
+    definition: in the morning
+    disambig_hint: early day
+    example:
+      de: Ich trinke **morgens** immer einen Kaffee.
+      en: I always drink a coffee in the morning.
+    story:
+      text: This adverb is formed by adding an -s to the noun Morgen (morning), creating a recurring time
+        expression.
+      wiktionary_quote: adverbial genitive of morgen
+  morgen|adv|:
+    lemma: morgen
+    pos: adv
+    ipa: /ˈmɔrɡən/
+    definition: tomorrow
+    example:
+      de: Wir sehen uns **morgen** wieder.
+      en: We will see each other again tomorrow.
+    story:
+      text: This word is a cognate with the English words morrow and morn.
+      wiktionary_quote: Cognate with English morrow, morn
+  motivieren|verb|insep:
+    lemma: motivieren
+    pos: verb
+    ipa: /motiˈviːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: motiviert
+        wir: motivieren
+        du: motivierst
+        ihr: motiviert
+        sie: motivieren
+        ich: motiviere
+      preterite: motivierte
+      participle: motiviert
+      auxiliaries:
+      - haben
+    definition: to motivate, encourage
+    example:
+      de: Ein guter Lehrer kann seine Schüler **motivieren**.
+      en: A good teacher can motivate their students.
+    story:
+      text: Borrowed from the French word motiver.
+      wiktionary_quote: Borrowed from French motiver
+  musikalisch|adj|:
+    lemma: musikalisch
+    pos: adj
+    ipa: /muziˈkaːlɪʃ/
+    morphology:
+      comparative: musikalischer
+      superlative: am musikalischsten
+    parts:
+    - text: Musik
+      role: promotable
+      ref: Musik|noun|f
+      gloss: music
+    - text: -alisch
+      role: affix
+    definition: musical
+    example:
+      de: Meine Schwester ist sehr **musikalisch** und spielt Klavier.
+      en: My sister is very musical and plays the piano.
+    story:
+      text: This word is formed from Musik (music) and the suffix -alisch, which creates adjectives describing
+        a quality or nature.
+      wiktionary_quote: Musik + -alisch
+  mutig|adj|:
+    lemma: mutig
+    pos: adj
+    ipa: /ˈmuːtɪç/
+    morphology:
+      comparative: mutiger
+      superlative: am mutigsten
+    parts:
+    - text: Mut
+      role: promotable
+      ref: Mut|noun|m
+      gloss: courage; bravery
+    - text: -ig
+      role: affix
+    definition: courageous, brave
+    example:
+      de: Die **mutige** Feuerwehrfrau rettete die Katze aus dem Baum.
+      en: The brave firefighter rescued the cat from the tree.
+    story:
+      text: This adjective is formed by adding the suffix -ig to Mut (courage).
+      wiktionary_quote: equivalent to Mut + -ig
+  mutmaßlich|adj|:
+    lemma: mutmaßlich
+    pos: adj
+    ipa: /ˈmuːtˌmaːslɪç/
+    parts:
+    - text: mutmaßen
+      role: excluded
+      reason: low_freq
+      gloss: to guess, to speculate
+    - text: -lich
+      role: affix
+    definition: alleged, suspected
+    disambig_hint: 'suspected/presumed · not: angeblich'
+    example:
+      de: Der **mutmaßliche** Täter wurde gestern von der Polizei festgenommen.
+      en: The suspected perpetrator was arrested by the police yesterday.
+    story:
+      text: Derived from mutmaßen (to guess), which literally combines Mut (courage/mood) and messen (to
+        measure). It describes something based on a guess or assumption rather than proven fact.
+      wiktionary_quote: mutmaßen + -lich
+    mnemonic: Think of 'measuring' (messen) your 'mood' (Mut) to make a guess.
+  mächtig|adj|:
+    lemma: mächtig
+    pos: adj
+    ipa: /ˈmɛçtɪç/
+    morphology:
+      comparative: mächtiger
+      superlative: am mächtigsten
+    parts:
+    - text: Macht
+      role: promotable
+      ref: Macht|noun|f
+      gloss: power, authority
+    - text: -ig
+      role: affix
+    definition: powerful, mighty
+    example:
+      de: Das Unternehmen ist auf dem Weltmarkt sehr **mächtig**.
+      en: The company is very powerful on the global market.
+    story:
+      text: Derived from Macht (power) plus the suffix -ig, meaning 'full of power'. It is related to
+        the English word mighty.
+      wiktionary_quote: Equivalent to Macht + -ig
+  männlich|adj|:
+    lemma: männlich
+    pos: adj
+    ipa: /ˈmɛnlɪç/
+    morphology:
+      comparative: männlicher
+      superlative: am männlichsten
+    parts:
+    - text: Mann
+      role: promotable
+      ref: Mann|noun|m
+      gloss: man, male human being
+    - text: -lich
+      role: affix
+    definition: male; masculine
+    example:
+      de: Das Baby ist **männlich**.
+      en: The baby is male.
+    story:
+      text: Formed from Mann (man) and the suffix -lich, similar to how English uses -ly in manly.
+      wiktionary_quote: English manly
+  mäßig|adj|:
+    lemma: mäßig
+    pos: adj
+    ipa: /ˈmɛːsɪç/
+    morphology:
+      comparative: mäßiger
+      superlative: am mäßigsten
+    parts:
+    - text: Maß
+      role: promotable
+      ref: Maß|noun|n
+      gloss: measure (standard against which something can be judged)
+    - text: -ig
+      role: affix
+    definition: moderate, so-so
+    example:
+      de: Das Essen im Hotel war leider nur **mäßig**.
+      en: The food in the hotel was unfortunately only so-so.
+    story:
+      text: Derived from Maß (measure), it describes something that stays within a certain measure or
+        limit, often implying it is mediocre.
+      wiktionary_quote: equivalent to Maß + -ig
+    mnemonic: Think of 'measuring' something and finding it only average or moderate.
+  mögen|verb|insep:
+    lemma: mögen
+    pos: verb
+    ipa: /ˈmøːɡən/
+    morphology:
+      separable: false
+      present:
+        er: mag
+        wir: mögen
+        du: magst
+        ihr: mögt
+        sie: mögen
+        ich: mag
+      preterite: mochte
+      participle: gemocht
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to like
+    example:
+      de: Ich **mag** Pizza sehr gerne.
+      en: I like pizza very much.
+    story:
+      text: Originally meaning 'to be able to,' the word shifted in the 16th century from 'not being able'
+        to 'not liking,' eventually becoming the standard word for liking something.
+      wiktionary_quote: shifting from "to not be able to do" to "to not like doing"
+    mnemonic: Think of the English word 'may' (permission/possibility) as a distant relative to this German
+      word for liking.
+  möglicherweise|adv|:
+    lemma: möglicherweise
+    pos: adv
+    ipa: /ˈmøːklɪçɐˈvaɪ̯zə/
+    definition: possibly, perhaps
+    disambig_hint: neutral/objective
+    example:
+      de: Das ist **möglicherweise** ein Fehler.
+      en: That is possibly a mistake.
+    story:
+      text: Formed from möglich (possible) and the suffix -erweise, which turns adjectives into adverbs
+        of manner or probability.
+      wiktionary_quote: möglich + -erweise
+  möglichst|adv|:
+    lemma: möglichst
+    pos: adv
+    ipa: /ˈmøːklɪçst/
+    definition: as much as possible
+    example:
+      de: Bitte antworte **möglichst** schnell.
+      en: Please answer as quickly as possible.
+    story:
+      text: This is the superlative form of 'möglich' (possible), literally meaning 'the most possible'.
+      wiktionary_quote: möglich + -st
+  möglich|adj|:
+    lemma: möglich
+    pos: adj
+    ipa: /ˈmøːklɪç/
+    parts:
+    - text: mögen
+      role: promotable
+      ref: mögen|verb|insep
+      gloss: to like (something or someone)
+    - text: -lich
+      role: affix
+    definition: possible
+    disambig_hint: feasible / able to happen
+    example:
+      de: Das ist leider nicht **möglich**.
+      en: Unfortunately, that is not possible.
+    story:
+      text: Derived from mögen (to like/be able) and the suffix -lich, it describes something that can
+        be done.
+      wiktionary_quote: From mögen + -lich
+  müde|adj|:
+    lemma: müde
+    pos: adj
+    ipa: /ˈmyːdə/
+    morphology:
+      comparative: müder
+      superlative: am müdesten
+    definition: tired
+    example:
+      de: Ich bin heute sehr **müde**.
+      en: I am very tired today.
+  müssen|verb|insep:
+    lemma: müssen
+    pos: verb
+    ipa: /ˈmʏsən/
+    morphology:
+      separable: false
+      present:
+        er: muss
+        wir: müssen
+        du: musst
+        ihr: müsst
+        sie: müssen
+        ich: muss
+      preterite: musste
+      participle: gemusst
+      auxiliaries:
+      - haben
+    definition: to have to, must
+    example:
+      de: Ich **muss** jetzt nach Hause gehen.
+      en: I have to go home now.

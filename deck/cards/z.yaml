@@ -1,0 +1,3049 @@
+schema_version: 1
+cards:
+  Zahlung|noun|f:
+    lemma: Zahlung
+    pos: noun
+    ipa: '[ˈt͡saːlʊŋ]'
+    morphology:
+      gender: f
+      genitive: Zahlung
+      plural: Zahlungen
+    parts:
+    - text: zahlen
+      role: promotable
+      ref: zahlen|verb|insep
+      gloss: to pay
+    - text: -ung
+      role: affix
+    definition: payment
+    disambig_hint: general transaction
+    example:
+      de: Die **Zahlung** erfolgt per Banküberweisung.
+      en: The payment is made via bank transfer.
+    story:
+      text: Formed from zahlen (to pay) and the suffix -ung, which turns verbs into nouns. It is related
+        to Zahl (number).
+      wiktionary_quote: From zahlen + -ung
+  Zahl|noun|f:
+    lemma: Zahl
+    pos: noun
+    ipa: /tsaːl/
+    morphology:
+      gender: f
+      genitive: Zahl
+      plural: Zahlen
+    definition: number, figure
+    disambig_hint: mathematical value
+    example:
+      de: Die **Zahl** ist sehr hoch.
+      en: The number is very high.
+    story:
+      text: This word comes from a root meaning reckoning or calculation and is related to the English
+        word tale.
+      wiktionary_quote: English tale
+  Zahn|noun|m:
+    lemma: Zahn
+    pos: noun
+    ipa: /t͡saːn/
+    morphology:
+      gender: m
+      genitive: Zahnes
+      plural: Zähne
+    definition: tooth
+    example:
+      de: Das Kind hat seinen ersten **Zahn** bekommen.
+      en: The child got their first tooth.
+    story:
+      text: This word is a cognate of the English word tooth.
+      wiktionary_quote: English tooth
+  Zaun|noun|m:
+    lemma: Zaun
+    pos: noun
+    ipa: /tsaʊ̯n/
+    morphology:
+      gender: m
+      genitive: Zauns
+      plural: Zäune
+    definition: fence
+    example:
+      de: Der Hund springt über den **Zaun**.
+      en: The dog jumps over the fence.
+    story:
+      text: This word is a cognate of the English word town, reflecting an older meaning related to enclosed
+        spaces or gardens.
+      wiktionary_quote: Cognate e.g. with Dutch tuin, English town
+  Zeichen|noun|n:
+    lemma: Zeichen
+    pos: noun
+    ipa: /ˈt͡saɪ̯çən/
+    morphology:
+      gender: n
+      genitive: Zeichens
+      plural: Zeichen
+    definition: sign, signal, or character
+    disambig_hint: symbol, signal, or character
+    example:
+      de: Das rote **Zeichen** bedeutet Stopp.
+      en: The red sign means stop.
+    story:
+      text: This word comes from a root meaning 'to show' and is related to the English word token.
+      wiktionary_quote: English token
+  Zeichnung|noun|f:
+    lemma: Zeichnung
+    pos: noun
+    ipa: /ˈt͡saɪ̯çnʊŋ/
+    morphology:
+      gender: f
+      genitive: Zeichnung
+      plural: Zeichnungen
+    parts:
+    - text: zeichnen
+      role: promotable
+      ref: zeichnen|verb|insep
+      gloss: to draw, to sketch
+    - text: -ung
+      role: affix
+    definition: drawing, sketch
+    example:
+      de: Die **Zeichnung** an der Wand sieht sehr professionell aus.
+      en: The drawing on the wall looks very professional.
+    story:
+      text: This word is formed from zeichnen (to draw) and the suffix -ung, which turns verbs into nouns.
+        It is related to the word Zeichen (sign or token).
+      wiktionary_quote: zeichnen + -ung
+  Zeile|noun|f:
+    lemma: Zeile
+    pos: noun
+    ipa: /ˈt͡saɪ̯lə/
+    morphology:
+      gender: f
+      genitive: Zeile
+      plural: Zeilen
+    definition: line, row
+    disambig_hint: line of text
+    example:
+      de: Bitte lesen Sie die zweite **Zeile** im Text.
+      en: Please read the second line in the text.
+    story:
+      text: Related to Zeit (time), coming from a root meaning 'to divide'.
+      wiktionary_quote: Related with Zeit and English time
+  Zeitalter|noun|n:
+    lemma: Zeitalter
+    pos: noun
+    ipa: /ˈtsaɪ̯tˌʔaltɐ/
+    morphology:
+      gender: n
+      genitive: Zeitalters
+      plural: Zeitalter
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: Alter
+      role: promotable
+      ref: Alter|noun|m
+      gloss: nominalization of alt (“someone or something old or bygone”)
+    definition: age, era
+    example:
+      de: Wir leben in einem **Zeitalter** der digitalen Kommunikation.
+      en: We live in an age of digital communication.
+    story:
+      text: A compound of Zeit (time) and Alter (age), referring to a distinct period in history.
+      wiktionary_quote: Zeit ("time") + Alter ("age")
+  Zeitplan|noun|m:
+    lemma: Zeitplan
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Zeitplanes
+      plural: Zeitpläne
+    definition: schedule
+    example:
+      de: Wir müssen uns strikt an den **Zeitplan** halten.
+      en: We have to stick strictly to the schedule.
+  Zeitpunkt|noun|m:
+    lemma: Zeitpunkt
+    pos: noun
+    ipa: /ˈtsaɪ̯tˌpʊŋkt/
+    morphology:
+      gender: m
+      genitive: Zeitpunktes
+      plural: Zeitpunkte
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: Punkt
+      role: promotable
+      ref: Punkt|noun|m
+      gloss: dot (marking an abbreviation)
+    definition: moment, point in time
+    disambig_hint: specific point in time
+    example:
+      de: Das ist der richtige **Zeitpunkt** für den Start.
+      en: That is the right moment to start.
+    story:
+      text: A compound of Zeit (time) and Punkt (point), literally describing a specific 'dot' on the
+        timeline.
+      wiktionary_quote: Zeit + Punkt
+  Zeitraum|noun|m:
+    lemma: Zeitraum
+    pos: noun
+    ipa: /ˈtsaɪ̯tʁaʊ̯m/
+    morphology:
+      gender: m
+      genitive: Zeitraumes
+      plural: Zeiträume
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: Raum
+      role: promotable
+      ref: Raum|noun|m
+      gloss: space
+    definition: period of time
+    example:
+      de: In diesem **Zeitraum** haben wir viel gelernt.
+      en: We learned a lot during this period.
+    story:
+      text: A compound of Zeit (time) and Raum (space), imagining time as a physical area or span.
+      wiktionary_quote: literally 'timespace', from Zeit + Raum
+  Zeitschrift|noun|f:
+    lemma: Zeitschrift
+    pos: noun
+    ipa: /ˈt͡saɪ̯tˌʃʁɪft/
+    morphology:
+      gender: f
+      genitive: Zeitschrift
+      plural: Zeitschriften
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: Schrift
+      role: promotable
+      ref: Schrift|noun|f
+      gloss: writing, script
+    definition: magazine, periodical
+    disambig_hint: 'periodical · not: Magazin'
+    example:
+      de: Ich lese jede Woche eine **Zeitschrift** über Mode.
+      en: I read a fashion magazine every week.
+    story:
+      text: A compound of Zeit (time) and Schrift (writing), literally meaning 'writings of the time'.
+      wiktionary_quote: writings of the time
+  Zeitung|noun|f:
+    lemma: Zeitung
+    pos: noun
+    ipa: /ˈt͡saɪ̯tʊŋ/
+    morphology:
+      gender: f
+      genitive: Zeitung
+      plural: Zeitungen
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: -ung
+      role: affix
+    definition: newspaper
+    example:
+      de: Ich lese jeden Morgen die **Zeitung**.
+      en: I read the newspaper every morning.
+    story:
+      text: While it looks like a compound of Zeit (time) and -ung, it actually comes from an old word
+        for 'message' or 'something that happens'. It is related to the English word tiding.
+      wiktionary_quote: English tiding
+  Zeit|noun|f:
+    lemma: Zeit
+    pos: noun
+    ipa: '[t͡saɪ̯t]'
+    morphology:
+      gender: f
+      genitive: Zeit
+      plural: Zeiten
+    definition: time
+    disambig_hint: duration or period
+    example:
+      de: Ich habe leider keine **Zeit**.
+      en: Unfortunately, I have no time.
+    story:
+      text: This word is a distant relative of the English word time and a closer relative to tide.
+      wiktionary_quote: Cognate with Low German Tiet, Tied, Dutch tijd, English tide
+  Zelle|noun|f:
+    lemma: Zelle
+    pos: noun
+    ipa: /ˈtsɛlə/
+    morphology:
+      gender: f
+      genitive: Zelle
+      plural: Zellen
+    definition: cell (biology, battery, prison)
+    example:
+      de: Das Handy hat eine sehr starke **Zelle**.
+      en: The phone has a very strong cell.
+    story:
+      text: Originally referring to small rooms in monasteries or prisons, the word was later used for
+        biological cells via a loan from English.
+      wiktionary_quote: Ecclesiastical Latin cella
+  Zelt|noun|n:
+    lemma: Zelt
+    pos: noun
+    ipa: /t͡sɛlt/
+    morphology:
+      gender: n
+      genitive: Zeltes
+      plural: Zelte
+    definition: tent
+    example:
+      de: Wir schlagen das **Zelt** im Wald auf.
+      en: We are pitching the tent in the woods.
+    story:
+      text: The word comes from the root teld, meaning a portable shelter or tent.
+      wiktionary_quote: Proto-West Germanic *teld
+  Zentimeter|noun|m:
+    lemma: Zentimeter
+    pos: noun
+    ipa: /t͡sɛntiˈmeːtər/
+    morphology:
+      gender: m
+      genitive: Zentimeters
+      plural: Zentimeter
+    definition: centimeter
+    example:
+      de: Das Buch ist zwei **Zentimeter** dick.
+      en: The book is two centimeters thick.
+    story:
+      text: This word was borrowed from the French term for centimeter.
+      wiktionary_quote: Borrowed from French centimetre
+  Zentrale|noun|f:
+    lemma: Zentrale
+    pos: noun
+    ipa: '[t͡sɛnˈtʁaːlə]'
+    morphology:
+      gender: f
+      genitive: Zentrale
+      plural: Zentralen
+    definition: headquarters, central office
+    example:
+      de: Ich muss morgen in die **Zentrale** fahren.
+      en: I have to go to the headquarters tomorrow.
+  Zentrum|noun|n:
+    lemma: Zentrum
+    pos: noun
+    ipa: /ˈt͡sɛntʁʊm/
+    morphology:
+      gender: n
+      genitive: Zentrums
+      plural: Zentren
+    definition: center, middle
+    disambig_hint: central area/hub
+    example:
+      de: Wir treffen uns im **Zentrum** der Stadt.
+      en: We are meeting in the center of the city.
+    story:
+      text: Derived from Latin centrum, which originally referred to the center of a circle.
+      wiktionary_quote: from Latin centrum ("centre")
+  Zerstörung|noun|f:
+    lemma: Zerstörung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Zerstörung
+      plural: Zerstörungen
+    parts:
+    - text: zerstören
+      role: promotable
+      ref: zerstören|verb|insep
+      gloss: to destroy, demolish, devastate, eliminate
+    - text: -ung
+      role: affix
+    definition: destruction, demolition
+    example:
+      de: Der Krieg führte zur völligen **Zerstörung** der Stadt.
+      en: The war led to the complete destruction of the city.
+    story:
+      text: Formed from zerstören (to destroy) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: From zerstören + -ung
+  Zettel|noun|m:
+    lemma: Zettel
+    pos: noun
+    ipa: /ˈt͡sɛtəl/
+    morphology:
+      gender: m
+      genitive: Zettels
+      plural: Zettel
+    definition: slip of paper, note
+    example:
+      de: Ich habe die Telefonnummer auf einen kleinen **Zettel** geschrieben.
+      en: I wrote the phone number on a small slip of paper.
+    story:
+      text: This word comes from the Latin word for a strip of papyrus and is an English cognate to schedule.
+      wiktionary_quote: English schedule
+  Zeuge|noun|m:
+    lemma: Zeuge
+    pos: noun
+    ipa: /ˈt͡sɔɪ̯ɡə/
+    morphology:
+      gender: m
+      genitive: Zeugen
+      plural: Zeugen
+      weak_masc: true
+    definition: witness
+    example:
+      de: Der **Zeuge** hat die Tat genau beobachtet.
+      en: The witness observed the crime exactly.
+    story:
+      text: Derived from the verb zeugen, which means to testify or give evidence.
+      wiktionary_quote: From the verb zeugen
+  Zeugnis|noun|n:
+    lemma: Zeugnis
+    pos: noun
+    ipa: /ˈtsɔɪ̯k.nɪs/
+    morphology:
+      gender: n
+      genitive: Zeugnisses
+      plural: Zeugnisse
+    parts:
+    - text: zeugen
+      role: promotable
+      ref: zeugen|verb|insep
+      gloss: to beget, father, procreate
+    - text: -nis
+      role: affix
+    definition: report card, certificate
+    example:
+      de: Mein **Zeugnis** in Mathematik war dieses Jahr sehr gut.
+      en: My report card in mathematics was very good this year.
+    story:
+      text: Derived from zeugen (to testify/declare) and the suffix -nis, it literally refers to a formal
+        statement or evidence of achievement.
+      wiktionary_quote: zeugen ("to testify, declare") + -nis
+  Zeug|noun|n:
+    lemma: Zeug
+    pos: noun
+    ipa: /t͡sɔʏ̯k/
+    morphology:
+      gender: n
+      genitive: Zeuges
+      plural: Zeuge
+    definition: stuff, gear, equipment
+    example:
+      de: Räum bitte dein ganzes **Zeug** aus dem Wohnzimmer!
+      en: Please clear all your stuff out of the living room!
+    story:
+      text: This word refers to gear or equipment and is related to the English word toy.
+      wiktionary_quote: More at toy
+  Zielgruppe|noun|f:
+    lemma: Zielgruppe
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Zielgruppe
+      plural: Zielgruppen
+    parts:
+    - text: Ziel
+      role: promotable
+      ref: Ziel|noun|n
+      gloss: target
+    - text: Gruppe
+      role: promotable
+      ref: Gruppe|noun|f
+      gloss: group
+    definition: target group, target audience
+    example:
+      de: Die **Zielgruppe** für dieses Produkt sind junge Erwachsene.
+      en: The target group for this product is young adults.
+    story:
+      text: A compound of Ziel (target) and Gruppe (group), referring to the specific group of people
+        a product or message is aimed at.
+      wiktionary_quote: Ziel + Gruppe
+  Ziel|noun|n:
+    lemma: Ziel
+    pos: noun
+    ipa: /tsiːl/
+    morphology:
+      gender: n
+      genitive: Zieles
+      plural: Ziele
+    definition: goal, target, destination
+    example:
+      de: Mein **Ziel** ist Berlin.
+      en: My destination is Berlin.
+  Zigarette|noun|f:
+    lemma: Zigarette
+    pos: noun
+    ipa: /ˌtsi(ː).ɡaˈʁɛ.tə/
+    morphology:
+      gender: f
+      genitive: Zigarette
+      plural: Zigaretten
+    definition: cigarette
+    example:
+      de: Er raucht eine **Zigarette** vor der Tür.
+      en: He is smoking a cigarette in front of the door.
+    story:
+      text: Borrowed from French cigarette.
+      wiktionary_quote: Borrowed from French cigarette
+  Zimmer|noun|n:
+    lemma: Zimmer
+    pos: noun
+    ipa: /ˈt͡sɪmɐ/
+    morphology:
+      gender: n
+      genitive: Zimmers
+      plural: Zimmer
+    definition: room
+    disambig_hint: 'room in a house · not: Raum'
+    example:
+      de: Mein **Zimmer** ist sehr klein.
+      en: My room is very small.
+    story:
+      text: Originally referring to building materials, it evolved from the material used for construction
+        (like English timber) to the actual room created by those materials.
+      wiktionary_quote: Cognate with English timber
+  Zirkus|noun|m:
+    lemma: Zirkus
+    pos: noun
+    ipa: /ˈt͡sɪʁkʊs/
+    morphology:
+      gender: m
+      genitive: Zirkus
+      plural: Zirkusse
+    definition: circus, chaotic fuss
+    example:
+      de: Ich habe keine Lust auf diesen ganzen **Zirkus**.
+      en: I have no desire for all this fuss.
+    story:
+      text: Borrowed from the Latin word circus, which refers to a circular arena.
+      wiktionary_quote: Borrowed from Latin circus
+  Zitat|noun|n:
+    lemma: Zitat
+    pos: noun
+    ipa: /t͡siˈtaːt/
+    morphology:
+      gender: n
+      genitive: Zitates
+      plural: Zitate
+    definition: quotation
+    example:
+      de: Das **Zitat** aus dem Buch ist sehr bekannt.
+      en: The quotation from the book is very well known.
+    story:
+      text: Borrowed from Latin citatum, this word refers to a passage repeated from another source.
+      wiktionary_quote: Borrowed from Latin citatum
+  Zitrone|noun|f:
+    lemma: Zitrone
+    pos: noun
+    ipa: /t͡siˈtʁoːnə/
+    morphology:
+      gender: f
+      genitive: Zitrone
+      plural: Zitronen
+    definition: lemon
+    example:
+      de: Ich presse eine frische **Zitrone** in meinen Tee.
+      en: I squeeze a fresh lemon into my tea.
+    story:
+      text: The word comes from the Latin citrus, which passed through French and Italian to reach German.
+      wiktionary_quote: derived from Latin citrus
+  Zoll|noun|m:
+    lemma: Zoll
+    pos: noun
+    ipa: /t͡sɔl/
+    morphology:
+      gender: m
+      genitive: Zolles
+      plural: Zölle
+    definition: customs, duty, toll
+    example:
+      de: Wir müssen am **Zoll** warten.
+      en: We have to wait at customs.
+    story:
+      text: Originally meaning 'what is counted,' it refers to the fee paid at a border or the cost of
+        a tragedy. It is cognate with English toll.
+      wiktionary_quote: Cognate with English toll
+  Zone|noun|f:
+    lemma: Zone
+    pos: noun
+    ipa: /ˈtsoːnə/
+    morphology:
+      gender: f
+      genitive: Zone
+      plural: Zonen
+    definition: zone
+    example:
+      de: Wir parken in einer anderen **Zone**.
+      en: We are parking in a different zone.
+    story:
+      text: The word comes from the Greek root zone, meaning belt, which describes a strip or area of
+        land.
+      wiktionary_quote: Ancient Greek zone (zone, "belt")
+  Zoo|noun|m:
+    lemma: Zoo
+    pos: noun
+    ipa: '[t͡soː]'
+    morphology:
+      gender: m
+      genitive: Zoos
+      plural: Zoos
+    definition: zoo
+    example:
+      de: Wir gehen am Wochenende in den **Zoo**.
+      en: We are going to the zoo this weekend.
+    story:
+      text: A shortened version of 'zoologischer Garten' (zoological garden).
+      wiktionary_quote: clipping of zoologischer Garten
+  Zucker|noun|m:
+    lemma: Zucker
+    pos: noun
+    ipa: /ˈt͡sʊ.kɐ/
+    morphology:
+      gender: m
+      genitive: Zuckers
+      uncountable: true
+    definition: sugar
+    example:
+      de: Ich trinke meinen Kaffee ohne **Zucker**.
+      en: I drink my coffee without sugar.
+    story:
+      text: The word entered German via Italian and Arabic, originating from a Sanskrit term that originally
+        referred to grit or gravel.
+      wiktionary_quote: from Arabic (sukkar)
+  Zufall|noun|m:
+    lemma: Zufall
+    pos: noun
+    ipa: /ˈt͡suːˌfal/
+    morphology:
+      gender: m
+      genitive: Zufalles
+      plural: Zufälle
+    definition: chance, coincidence
+    disambig_hint: 'coincidence · not: Chance'
+    example:
+      de: Es war ein reiner **Zufall**, dass wir uns trafen.
+      en: It was a pure coincidence that we met.
+    story:
+      text: This word is a calque of the Latin 'accidens' and is related to the verb zufallen, meaning
+        something that happens or falls upon you unexpectedly.
+      wiktionary_quote: calque of Latin accidens
+  Zugang|noun|m:
+    lemma: Zugang
+    pos: noun
+    ipa: /ˈt͡suːɡaŋ/
+    morphology:
+      gender: m
+      genitive: Zuganges
+      plural: Zugänge
+    word_sub_hint: zu + Dat
+    definition: access, entrance
+    disambig_hint: 'entrance/entry · not: Zugriff'
+    example:
+      de: Ich habe keinen **Zugang** zum Internet.
+      en: I have no access to the internet.
+    story:
+      text: This word is formed from the verb zugehen (to approach/go towards), describing the act of
+        getting to a place or resource. It is related to words like der Zug (the train/pull).
+      wiktionary_quote: deverbal from zugehen
+  Zugriff|noun|m:
+    lemma: Zugriff
+    pos: noun
+    ipa: '[ˈt͡suːɡʁɪf]'
+    morphology:
+      gender: m
+      genitive: Zugriffes
+      plural: Zugriffe
+    word_sub_hint: auf + Akk
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: Griff
+      role: promotable
+      ref: Griff|noun|m
+      gloss: grasp, reach (act of trying to grab)
+    definition: access, grasp
+    disambig_hint: 'data/system access · not: Zugang'
+    example:
+      de: Ich habe keinen **Zugriff** auf diese Datei.
+      en: I have no access to this file.
+    story:
+      text: A compound of 'zu' (towards) and 'Griff' (grasp), literally meaning the act of reaching for
+        something to grab it.
+      wiktionary_quote: zu- + Griff
+  Zug|noun|m:
+    lemma: Zug
+    pos: noun
+    ipa: /t͡suːk/
+    morphology:
+      gender: m
+      genitive: Zuges
+      plural: Züge
+    definition: train
+    example:
+      de: Der **Zug** kommt pünktlich an.
+      en: The train arrives on time.
+    story:
+      text: This word is the noun form of ziehen (to pull), describing something that pulls a load behind
+        it. It is related to the English word tug.
+      wiktionary_quote: associated noun of ziehen
+  Zuhause|noun|n:
+    lemma: Zuhause
+    pos: noun
+    ipa: /t͡suˈhaʊ̯.zə/
+    morphology:
+      gender: n
+      genitive: Zuhauses
+      uncountable: true
+    definition: home, living premises
+    disambig_hint: one's own place / where one lives
+    example:
+      de: Ich fühle mich in meinem **Zuhause** sehr wohl.
+      en: I feel very comfortable in my home.
+    story:
+      text: This noun is formed from the adverbial phrase 'zu Hause' (at home), turning the location into
+        a thing.
+      wiktionary_quote: alternative form of zu Hause
+  Zukunft|noun|f:
+    lemma: Zukunft
+    pos: noun
+    ipa: /ˈtsuːˌkʊnft/
+    morphology:
+      gender: f
+      genitive: Zukunft
+      plural: Zukünfte
+    definition: the future
+    example:
+      de: Die **Zukunft** ist sehr spannend.
+      en: The future is very exciting.
+    story:
+      text: Derived from the verb zukommen (to come towards). It literally describes that which is 'coming
+        to' us.
+      wiktionary_quote: from Old High German zuokumft
+  Zulassung|noun|f:
+    lemma: Zulassung
+    pos: noun
+    ipa: /ˈtsuː.la.sʊŋ/
+    morphology:
+      gender: f
+      genitive: Zulassung
+      plural: Zulassungen
+    parts:
+    - text: zulassen
+      role: promotable
+      ref: zulassen|verb|sep
+      gloss: to allow
+    - text: -ung
+      role: affix
+    definition: admission, approval, registration
+    example:
+      de: Ich warte noch auf die **Zulassung** zur Universität.
+      en: I am still waiting for admission to the university.
+    story:
+      text: Formed from zulassen (to allow) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: zulassen ("to allow, to permit; to license") + -ung ("-ing")
+  Zunahme|noun|f:
+    lemma: Zunahme
+    pos: noun
+    ipa: /ˈtsuːnaːmə/
+    morphology:
+      gender: f
+      genitive: Zunahme
+      plural: Zunahmen
+    definition: increase, growth
+    disambig_hint: a growth/increase in amount
+    example:
+      de: Es gibt eine starke **Zunahme** der Kriminalität in dieser Stadt.
+      en: There is a strong increase in crime in this city.
+    story:
+      text: This noun is formed from the verb zunehmen, which means to increase or gain.
+      wiktionary_quote: Back-formation from zunehmen
+  Zunge|noun|f:
+    lemma: Zunge
+    pos: noun
+    ipa: /ˈt͡sʊŋə/
+    morphology:
+      gender: f
+      genitive: Zunge
+      plural: Zungen
+    definition: tongue
+    example:
+      de: Ich kann die **Zunge** kaum bewegen, weil ich so nervös bin.
+      en: I can hardly move my tongue because I am so nervous.
+    story:
+      text: This word is a cognate of the English word tongue.
+      wiktionary_quote: Modern English tongue
+  Zusammenarbeit|noun|f:
+    lemma: Zusammenarbeit
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Zusammenarbeit
+      plural: Zusammenarbeiten
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: Arbeit
+      role: promotable
+      ref: Arbeit|noun|f
+      gloss: toil, regularly performed work, regularly pursued economic activity, labor, job, employment,
+        occupation
+    definition: collaboration, cooperation
+    example:
+      de: Die **Zusammenarbeit** im Team ist sehr wichtig.
+      en: The collaboration in the team is very important.
+    story:
+      text: A compound of zusammen (together) and Arbeit (work), literally meaning 'working together'.
+      wiktionary_quote: zusammen- + Arbeit
+  Zusammenfassung|noun|f:
+    lemma: Zusammenfassung
+    pos: noun
+    ipa: /t͡suˈzamənˌfasʊŋ/
+    morphology:
+      gender: f
+      genitive: Zusammenfassung
+      plural: Zusammenfassungen
+    parts:
+    - text: zusammenfassen
+      role: promotable
+      ref: zusammenfassen|verb|sep
+      gloss: to summarize, to sum up
+    - text: -ung
+      role: affix
+    definition: summary, synopsis
+    example:
+      de: Können Sie mir bitte eine kurze **Zusammenfassung** des Textes geben?
+      en: Could you please give me a short summary of the text?
+    story:
+      text: Formed from zusammenfassen (to summarize) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: zusammenfassen + -ung
+  Zusammenhang|noun|m:
+    lemma: Zusammenhang
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Zusammenhanges
+      plural: Zusammenhänge
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: Hang
+      role: excluded
+      reason: opaque
+      gloss: slope, hill, hillside
+    definition: connection, context
+    disambig_hint: context or logical relation
+    example:
+      de: Ich verstehe den **Zusammenhang** nicht.
+      en: I don't understand the context.
+    story:
+      text: Combines zusammen (together) and Hang (slope/inclination). It describes how things 'lean'
+        or cling together to form a connection.
+      wiktionary_quote: zusammen- + Hang
+    mnemonic: Think of things hanging together in one piece.
+  Zusammensetzung|noun|f:
+    lemma: Zusammensetzung
+    pos: noun
+    ipa: /tsuˈzamənˌzɛtsʊŋ/
+    morphology:
+      gender: f
+      genitive: Zusammensetzung
+      plural: Zusammensetzungen
+    parts:
+    - text: zusammensetzen
+      role: promotable
+      ref: zusammensetzen|verb|sep
+      gloss: to assemble, compose (put together)
+    - text: -ung
+      role: affix
+    definition: composition, compound
+    example:
+      de: Die chemische **Zusammensetzung** des Wassers ist sehr rein.
+      en: The chemical composition of the water is very pure.
+    story:
+      text: Formed from the verb zusammensetzen (to put together) and the suffix -ung, which turns verbs
+        into nouns.
+      wiktionary_quote: zusammensetzen ("to compose") + -ung ("-ing")
+  Zusatz|noun|m:
+    lemma: Zusatz
+    pos: noun
+    ipa: /ˈt͡suːzat͡s/
+    morphology:
+      gender: m
+      genitive: Zusatzes
+      plural: Zusätze
+    definition: addition, additive
+    example:
+      de: Das Brot braucht einen **Zusatz** an Salz.
+      en: The bread needs an addition of salt.
+    story:
+      text: Derived from the verb zusetzen, which means to add or put something next to another.
+      wiktionary_quote: Deverbal from zusetzen
+  Zuschauer|noun|m:
+    lemma: Zuschauer
+    pos: noun
+    ipa: /ˈt͡suːˌʃaʊ̯ɐ/
+    morphology:
+      gender: m
+      genitive: Zuschauers
+      plural: Zuschauer
+    parts:
+    - text: zuschauen
+      role: promotable
+      ref: zuschauen|verb|sep
+      gloss: to look on
+    - text: -er
+      role: affix
+    definition: spectator, viewer
+    example:
+      de: Der **Zuschauer** klatscht laut.
+      en: The spectator claps loudly.
+    story:
+      text: A combination of zuschauen (to look on) and the suffix -er, describing someone who watches
+        an event.
+      wiktionary_quote: zuschauen + -er
+  Zustand|noun|m:
+    lemma: Zustand
+    pos: noun
+    ipa: /ˈt͡suːˌʃtant/
+    morphology:
+      gender: m
+      genitive: Zustandes
+      plural: Zustände
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: condition, state
+    example:
+      de: Das Auto ist in einem sehr guten **Zustand**.
+      en: The car is in very good condition.
+    story:
+      text: A compound of 'zu' (towards) and 'Stand' (standing/position), describing the way something
+        currently stands or exists. It is related to the verb 'zustehen'.
+      wiktionary_quote: equivalent to zu- + Stand
+  Zustimmung|noun|f:
+    lemma: Zustimmung
+    pos: noun
+    ipa: /ˈt͡suːʃtɪmʊŋ/
+    morphology:
+      gender: f
+      genitive: Zustimmung
+      plural: Zustimmungen
+    parts:
+    - text: zustimmen
+      role: promotable
+      ref: zustimmen|verb|sep
+      gloss: to agree
+    - text: -ung
+      role: affix
+    definition: agreement, approval, consent
+    disambig_hint: approval or consent
+    example:
+      de: Ich brauche deine **Zustimmung** für diesen Plan.
+      en: I need your approval for this plan.
+    story:
+      text: Created from the verb zustimmen (to agree) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: From zustimmen + -ung
+  Zuwachs|noun|m:
+    lemma: Zuwachs
+    pos: noun
+    ipa: '[ˈtsuːvaks]'
+    morphology:
+      gender: m
+      genitive: Zuwachses
+      plural: Zuwächse
+    definition: growth, increase
+    disambig_hint: numerical increase/addition
+    example:
+      de: Die Firma verzeichnet einen starken **Zuwachs** an neuen Kunden.
+      en: The company is seeing a strong increase in new customers.
+    story:
+      text: This word is formed from the verb zuwachsen, combining 'zu' (towards/to) and 'wachsen' (to
+        grow). It refers to the result of growing or adding more to something.
+      wiktionary_quote: deverbal from zuwachsen
+  Zwang|noun|m:
+    lemma: Zwang
+    pos: noun
+    ipa: /t͡svaŋ/
+    morphology:
+      gender: m
+      genitive: Zwanges
+      plural: Zwänge
+    definition: compulsion, obligation
+    example:
+      de: Er handelte unter großem **Zwang**.
+      en: He acted under great pressure.
+    story:
+      text: The word comes from a root meaning constraint or clamp, similar to how a strap holds something
+        tight. It is related to the English word thong.
+      wiktionary_quote: coercion, constraint, band, clamp, strap
+  Zweck|noun|m:
+    lemma: Zweck
+    pos: noun
+    ipa: /t͡svɛk/
+    morphology:
+      gender: m
+      genitive: Zweckes
+      plural: Zwecke
+    definition: purpose; point
+    example:
+      de: Was ist der **Zweck** dieser Übung?
+      en: What is the purpose of this exercise?
+    story:
+      text: Originally meaning a 'nail' or 'peg', it referred to the center point of a target, eventually
+        evolving into the idea of a goal or purpose. It is related to the word Zweig (branch).
+      wiktionary_quote: nail, pin made of wood or iron
+    mnemonic: Think of a target's center being marked by a 'peg' (Zweck) to define the purpose of the
+      shot.
+  Zweifel|noun|m:
+    lemma: Zweifel
+    pos: noun
+    ipa: /ˈtsvaɪ̯fəl/
+    morphology:
+      gender: m
+      genitive: Zweifels
+      plural: Zweifel
+    definition: doubt
+    example:
+      de: Ich habe an seinem Plan **Zweifel**.
+      en: I have doubts about his plan.
+    story:
+      text: This word is related to the root of 'zwei' (two). It describes the feeling of being split
+        between two opposite opinions.
+      wiktionary_quote: related to root of zwei
+    mnemonic: Think of 'two' (zwei) paths; you are split between them.
+  Zweiter|noun|m:
+    lemma: Zweiter
+    pos: noun
+    ipa: /ˈt͡svaɪ̯tɐ/
+    morphology:
+      gender: m
+      genitive: Zweiten
+      plural: Zweiten
+      definite_pl: die Zweiten
+      adjectival: true
+      definite_nom: der Zweite
+    definition: runner-up
+    example:
+      de: Er wurde **Zweiter** beim Marathon.
+      en: He came in second in the marathon.
+  Zwiebel|noun|f:
+    lemma: Zwiebel
+    pos: noun
+    ipa: /ˈt͡sviːbəl/
+    morphology:
+      gender: f
+      genitive: Zwiebel
+      plural: Zwiebeln
+    definition: onion, plant bulb
+    example:
+      de: Ich schneide eine **Zwiebel** für die Suppe.
+      en: I am cutting an onion for the soup.
+    story:
+      text: The word comes from the Latin cepa, meaning onion, and was modified into a diminutive form
+        to describe the small bulb.
+      wiktionary_quote: diminutive of Latin cepa
+  Zwischenzeit|noun|f:
+    lemma: Zwischenzeit
+    pos: noun
+    ipa: /ˈt͡svɪʃn̩ˌt͡saɪ̯t/
+    morphology:
+      gender: f
+      genitive: Zwischenzeit
+      plural: Zwischenzeiten
+    word_sub_hint: in der + Dat
+    parts:
+    - text: zwischen
+      role: promotable
+      ref: zwischen|prep|
+      gloss: between
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: meantime, interim period
+    example:
+      de: Ich lese ein Buch in der **Zwischenzeit**.
+      en: I am reading a book in the meantime.
+    story:
+      text: A compound of zwischen (between) and Zeit (time), literally meaning the time that falls between
+        two events.
+      wiktionary_quote: zwischen + Zeit
+  Zähler|noun|m:
+    lemma: Zähler
+    pos: noun
+    ipa: /ˈt͡sɛːlɐ/
+    morphology:
+      gender: m
+      genitive: Zählers
+      plural: Zähler
+    parts:
+    - text: zählen
+      role: promotable
+      ref: zählen|verb|insep
+      gloss: to count (to determine the number of objects in a group)
+    - text: -er
+      role: affix
+    definition: counter, numerator
+    example:
+      de: Der **Zähler** im Keller ist kaputt.
+      en: The meter in the basement is broken.
+    story:
+      text: Formed from zählen (to count) and the suffix -er, referring to a person or device that counts.
+      wiktionary_quote: zählen + -er
+  zahlen|verb|insep:
+    lemma: zahlen
+    pos: verb
+    ipa: /ˈtsaːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zahlt
+        wir: zahlen
+        du: zahlst
+        ihr: zahlt
+        sie: zahlen
+        ich: zahle
+      preterite: zahlte
+      participle: gezahlt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Zahl
+      role: promotable
+      ref: Zahl|noun|f
+      gloss: number, numeral, figure
+    - text: -en
+      role: affix
+    definition: to pay
+    disambig_hint: general / to settle a bill
+    example:
+      de: Ich **zahle** die Rechnung morgen.
+      en: I will pay the bill tomorrow.
+    story:
+      text: Derived from Zahl (number), this word originally meant to count or reckon, as paying money
+        involves counting it out. It is related to the English word tale.
+      wiktionary_quote: English tale
+  zahlreich|adj|:
+    lemma: zahlreich
+    pos: adj
+    ipa: '[ˈtsaːlʁaɪ̯ç]'
+    morphology:
+      comparative: zahlreicher
+      superlative: am zahlreichsten
+    parts:
+    - text: Zahl
+      role: promotable
+      ref: Zahl|noun|f
+      gloss: number, numeral, figure
+    - text: -reich
+      role: affix
+    definition: numerous
+    example:
+      de: Es gibt **zahlreiche** Möglichkeiten, dieses Problem zu lösen.
+      en: There are numerous ways to solve this problem.
+    story:
+      text: Combines Zahl (number) and -reich (rich), literally meaning 'rich in numbers'.
+      wiktionary_quote: From Zahl + -reich
+  zehn|num|:
+    lemma: zehn
+    pos: num
+    ipa: /t͡seːn/
+    definition: ten
+    example:
+      de: Ich habe **zehn** Euro.
+      en: I have ten euros.
+    story:
+      text: This word is a cognate of the English word ten.
+      wiktionary_quote: English ten
+  zeichnen|verb|insep:
+    lemma: zeichnen
+    pos: verb
+    ipa: /ˈt͡saɪ̯çnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zeichnet
+        wir: zeichnen
+        du: zeichnest
+        ihr: zeichnet
+        sie: zeichnen
+        ich: zeichne
+      preterite: zeichnete
+      participle: gezeichnet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Zeichen
+      role: promotable
+      ref: Zeichen|noun|n
+      gloss: sign, token (object representing something)
+    - text: -en
+      role: affix
+    definition: to draw, to sketch
+    example:
+      de: Kannst du ein Bild von mir **zeichnen**?
+      en: Can you draw a picture of me?
+    story:
+      text: This verb comes from the word Zeichen (sign/token). To draw is essentially to create signs
+        or marks on a page.
+      wiktionary_quote: Zeichen ("token") + -en
+  zeigen|verb|insep:
+    lemma: zeigen
+    pos: verb
+    ipa: /ˈt͡saɪ̯ɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zeigt
+        wir: zeigen
+        du: zeigst
+        ihr: zeigt
+        sie: zeigen
+        ich: zeige
+      preterite: zeigte
+      participle: gezeigt
+      auxiliaries:
+      - haben
+    definition: to show, point
+    example:
+      de: Kannst du mir den Weg **zeigen**?
+      en: Can you show me the way?
+    story:
+      text: This word is related to Zeichen (sign). It shares a root with the English word teach.
+      wiktionary_quote: English teach
+  zeitgleich|adv|:
+    lemma: zeitgleich
+    pos: adv
+    ipa: ''
+    definition: at the same time
+    disambig_hint: 'synchronized in time · not: zugleich'
+    example:
+      de: Die beiden Ereignisse passierten **zeitgleich**.
+      en: The two events happened at the same time.
+    story:
+      text: A compound of Zeit (time) and -gleich (equal/same), literally meaning 'time-equal'.
+      wiktionary_quote: Zeit + -gleich
+  zeitlich|adj|:
+    lemma: zeitlich
+    pos: adj
+    ipa: ''
+    parts:
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: -lich
+      role: affix
+    definition: temporal, chronological
+    example:
+      de: Die **zeitliche** Abfolge der Ereignisse ist wichtig.
+      en: The chronological sequence of events is important.
+    story:
+      text: Formed from Zeit (time) and the suffix -lich, meaning 'related to time'.
+      wiktionary_quote: equivalent to Zeit + -lich
+  zeitweise|adv|:
+    lemma: zeitweise
+    pos: adv
+    ipa: /ˈt͡saɪ̯tˌvaɪ̯.zə/
+    definition: at times, occasionally
+    example:
+      de: Das Wetter ist **zeitweise** sehr wechselhaft.
+      en: The weather is very changeable at times.
+    story:
+      text: A combination of Zeit (time) and the suffix -weise, which indicates a manner or frequency.
+      wiktionary_quote: Zeit + -weise
+  zentral|adj|:
+    lemma: zentral
+    pos: adj
+    ipa: /t͡sɛnˈtʁaːl/
+    morphology:
+      comparative: zentraler
+      superlative: am zentralsten
+    parts:
+    - text: Zentrum
+      role: promotable
+      ref: Zentrum|noun|n
+      gloss: central point, the middle, e.g. of a circle
+    - text: -al
+      role: affix
+    definition: central
+    example:
+      de: Das Hotel liegt sehr **zentral** in der Stadt.
+      en: The hotel is located very centrally in the city.
+    story:
+      text: Derived from Zentrum (center) plus the suffix -al, describing something located at or relating
+        to the center.
+      wiktionary_quote: Zentrum + -al
+  zerstören|verb|insep:
+    lemma: zerstören
+    pos: verb
+    ipa: /t͡sɛɐ̯ˈʃtøːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zerstört
+        wir: zerstören
+        du: zerstörst
+        ihr: zerstört
+        sie: zerstören
+        ich: zerstöre
+      preterite: zerstörte
+      participle: zerstört
+      auxiliaries:
+      - haben
+    parts:
+    - text: zer-
+      role: affix
+    - text: stören
+      role: promotable
+      ref: stören|verb|insep
+      gloss: to disturb, to interfere, to bother
+    definition: to destroy, demolish
+    disambig_hint: 'demolish / break · not: vernichten'
+    example:
+      de: Das Feuer hat das Haus komplett **zerstört**.
+      en: The fire completely destroyed the house.
+    story:
+      text: Built from zer- (meaning 'apart' or 'to pieces') and stören (to disturb). It literally means
+        to disturb something so much that it falls apart.
+      wiktionary_quote: Equivalent to zer- + stören
+    mnemonic: Think of 'disturbing' (stören) something so badly that it is completely destroyed.
+  zeugen|verb|insep:
+    lemma: zeugen
+    pos: verb
+    ipa: /ˈt͡sɔʏ̯ɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zeugt
+        wir: zeugen
+        du: zeugst
+        ihr: zeugt
+        sie: zeugen
+        ich: zeuge
+      preterite: zeugte
+      participle: gezeugt
+      auxiliaries:
+      - haben
+    word_sub_hint: für + Akk
+    parts:
+    - text: Zeug
+      role: excluded
+      reason: opaque
+      gloss: stuff, gear, equipment
+    - text: -en
+      role: affix
+    definition: to beget, to testify
+    example:
+      de: Er konnte vor Gericht für seinen Freund **zeugen**.
+      en: He was able to testify for his friend in court.
+    story:
+      text: The root Zeug means stuff or gear, which comes from the idea of pulling. To zeugen is to pull
+        something into existence, whether a child or a testimony.
+      wiktionary_quote: root of ziehen ("to move, pull, migrate")
+    mnemonic: Think of testifying as providing the evidence gear (Zeug) for a case.
+  ziehen|verb|insep:
+    lemma: ziehen
+    pos: verb
+    ipa: /ˈt͡siːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: zieht
+        wir: ziehen
+        du: ziehst
+        ihr: zieht
+        sie: ziehen
+        ich: ziehe
+      preterite: zog
+      participle: gezogen
+      auxiliaries:
+      - haben
+      - sein
+    definition: to pull, drag
+    example:
+      de: Bitte **ziehen** Sie an der Tür.
+      en: Please pull the door.
+    story:
+      text: This word shares a root with the English word tie.
+      wiktionary_quote: from the same root as English tie
+  zielen|verb|insep:
+    lemma: zielen
+    pos: verb
+    ipa: /ˈtsiːln̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zielt
+        wir: zielen
+        du: zielst
+        ihr: zielt
+        sie: zielen
+        ich: ziele
+      preterite: zielte
+      participle: gezielt
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    parts:
+    - text: Ziel
+      role: promotable
+      ref: Ziel|noun|n
+      gloss: target
+    - text: -en
+      role: affix
+    definition: to aim
+    example:
+      de: Der Schütze **zielt** genau auf die Mitte der Scheibe.
+      en: The shooter aims exactly at the center of the target.
+    story:
+      text: This verb is derived from the noun Ziel, meaning target or goal.
+      wiktionary_quote: From Ziel ("target, goal") + -en
+  ziemlich|adv|:
+    lemma: ziemlich
+    pos: adv
+    ipa: /ˈtsiːmlɪç/
+    definition: quite, rather
+    example:
+      de: Das Auto ist **ziemlich** teuer.
+      en: The car is quite expensive.
+    story:
+      text: The root ziemen means to be fitting or appropriate. Over time, saying something was fitting
+        evolved into describing it as being to a certain degree.
+      wiktionary_quote: befitting
+  zitieren|verb|insep:
+    lemma: zitieren
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zitiert
+        wir: zitieren
+        du: zitierst
+        ihr: zitiert
+        sie: zitieren
+        ich: zitiere
+      preterite: zitierte
+      participle: zitiert
+      auxiliaries:
+      - haben
+    definition: to cite, to quote
+    example:
+      de: Du musst die Quelle in deinem Aufsatz genau **zitieren**.
+      en: You must cite the source exactly in your essay.
+    story:
+      text: This word comes from the Latin cito, which means to summon or call upon.
+      wiktionary_quote: Derived from Latin cito
+  zudem|adv|:
+    lemma: zudem
+    pos: adv
+    ipa: '[tsuˈdeːm]'
+    definition: moreover, furthermore
+    example:
+      de: Es ist billig und **zudem** gut.
+      en: It is cheap and furthermore good.
+    story:
+      text: A combination of 'zu' (to) and 'dem' (the), literally meaning 'to that'.
+      wiktionary_quote: zu (“to”) + dem (“the”)
+  zueinander|adv|:
+    lemma: zueinander
+    pos: adv
+    ipa: ''
+    definition: to each other
+    example:
+      de: Die beiden Freunde passen sehr gut **zueinander**.
+      en: The two friends suit each other very well.
+    story:
+      text: A combination of 'zu' (to) and 'einander' (each other).
+      wiktionary_quote: zu- + einander
+  zuerst|adv|:
+    lemma: zuerst
+    pos: adv
+    ipa: /tsuˈʔeːɐ̯st/
+    definition: first, firstly
+    disambig_hint: 'at the beginning · not: erstmal'
+    example:
+      de: Ich muss **zuerst** meine Hausaufgaben machen.
+      en: First, I have to do my homework.
+    story:
+      text: A combination of 'zu' (to) and 'erst' (first), meaning the very first step in a sequence.
+      wiktionary_quote: zu ("to") + erst ("first")
+  zufolge|prep|:
+    lemma: zufolge
+    pos: prep
+    ipa: /tsuˈfɔlɡə/
+    word_sub_hint: + Dat
+    definition: according to
+    disambig_hint: 'postposition (follows noun) · not: gemäß'
+    example:
+      de: '**Zufolge** dem Bericht ist es morgen kalt.'
+      en: According to the report, it will be cold tomorrow.
+  zufrieden|adj|:
+    lemma: zufrieden
+    pos: adj
+    ipa: '[t͡suˈfʁiːdn̩]'
+    morphology:
+      comparative: zufriedener
+      superlative: am zufriedensten
+    word_sub_hint: mit + Dat
+    definition: satisfied, content
+    example:
+      de: Ich bin mit meinem neuen Job sehr **zufrieden**.
+      en: I am very satisfied with my new job.
+    story:
+      text: This word comes from the combination of 'zu' (at) and 'Frieden' (peace), literally meaning
+        to be 'at peace' with a situation.
+      wiktionary_quote: univerbation of zu + Frieden
+  zufällig|adj|:
+    lemma: zufällig
+    pos: adj
+    ipa: /ˈt͡suːfɛlɪç/
+    parts:
+    - text: Zufall
+      role: promotable
+      ref: Zufall|noun|m
+      gloss: chance, coincidence, randomness
+    - text: -ig
+      role: affix
+    definition: random, by chance
+    example:
+      de: Ich habe ihn **zufällig** im Supermarkt getroffen.
+      en: I ran into him by chance at the supermarket.
+    story:
+      text: Derived from Zufall (chance/coincidence) plus the adjective suffix -ig.
+      wiktionary_quote: Zufall ("chance, coincidence, randomness") + -ig
+  zugeben|verb|sep:
+    lemma: zugeben
+    pos: verb
+    ipa: /ˈt͡suː.ɡeːbən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: geben
+      verb_class: strong
+      present:
+        er: gibt zu
+        wir: geben zu
+        du: gibst zu
+        ihr: gebt zu
+        sie: geben zu
+        ich: gebe zu
+      preterite: gab zu
+      participle: zugegeben
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to admit, confess
+    example:
+      de: Er musste endlich **zugeben**, dass er einen Fehler gemacht hat.
+      en: He finally had to admit that he made a mistake.
+    story:
+      text: A compound of 'zu' (towards) and 'geben' (to give). Literally, it means to 'give in' or yield
+        the truth to someone.
+      wiktionary_quote: Equivalent to zu- + geben
+    mnemonic: Think of 'giving' in the facts you are admitting to.
+  zugeordnet|adj|:
+    lemma: zugeordnet
+    pos: adj
+    ipa: ''
+    definition: assigned
+    example:
+      de: Jeder Schüler ist einer bestimmten Gruppe **zugeordnet**.
+      en: Every student is assigned to a specific group.
+  zugleich|adv|:
+    lemma: zugleich
+    pos: adv
+    ipa: /t͡suˈɡlaɪ̯ç/
+    definition: at the same time
+    disambig_hint: 'simultaneously/also · not: zeitgleich'
+    example:
+      de: Ich kann nicht **zugleich** essen und sprechen.
+      en: I cannot eat and speak at the same time.
+    story:
+      text: A combination of zu- (to/at) and gleich (same), literally meaning 'at the same' time.
+      wiktionary_quote: zu- ("to, at") + gleich ("equal, same, alike")
+  zugreifen|verb|sep:
+    lemma: zugreifen
+    pos: verb
+    ipa: /ˈtsuːˌɡʁaɪ̯fən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: greifen
+      verb_class: strong
+      present:
+        er: greift zu
+        wir: greifen zu
+        du: greifst zu
+        ihr: greift zu
+        sie: greifen zu
+        ich: greife zu
+      preterite: griff zu
+      participle: zugegriffen
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: greifen
+      role: promotable
+      ref: greifen|verb|insep
+      gloss: to grab; to grasp; to grip (something)
+    definition: to grab, to help oneself
+    disambig_hint: separable · help oneself
+    example:
+      de: Das Essen ist fertig, bitte **greifen** Sie einfach **zu**!
+      en: The food is ready, please just help yourself!
+    story:
+      text: It combines zu, meaning towards, and greifen, meaning to grab. Together, they describe the
+        action of reaching toward something to seize it or serve yourself.
+      wiktionary_quote: zu- + greifen
+  zugrunde|adv|:
+    lemma: zugrunde
+    pos: adv
+    ipa: /t͡suˈɡʁʊndə/
+    definition: to destruction; as a basis
+    example:
+      de: Das alte Haus ging durch das Feuer **zugrunde**.
+      en: The old house was destroyed by the fire.
+    story:
+      text: A combination of 'zu' (to) and 'Grunde' (ground/bottom), literally meaning to go down to the
+        ground.
+      wiktionary_quote: zu + Grunde
+  zugunsten|prep|:
+    lemma: zugunsten
+    pos: prep
+    ipa: /tsuˈɡʊnstn̩/
+    word_sub_hint: + Gen
+    definition: in favor of
+    example:
+      de: Er spendete das Geld **zugunsten** der Kinderklinik.
+      en: He donated the money in favor of the children's clinic.
+    story:
+      text: A combination of 'zu' (to) and 'Gunsten' (favor), meaning to act for the benefit of someone.
+      wiktionary_quote: Univerbation of zu + Gunsten
+  zugute|adv|:
+    lemma: zugute
+    pos: adv
+    ipa: '[ˌt͡suˈɡuːtə]'
+    word_sub_hint: + Dat
+    definition: to someone's benefit
+    example:
+      de: Er hat seine Erfahrung **zugute**.
+      en: He benefits from his experience.
+    story:
+      text: A combination of 'zu' (to) and 'Gute' (the good), literally meaning something is directed
+        toward the benefit of someone.
+      wiktionary_quote: zu + Gute
+  zugänglich|adj|:
+    lemma: zugänglich
+    pos: adj
+    ipa: /ˈtsuːɡɛŋlɪç/
+    morphology:
+      comparative: zugänglicher
+      superlative: am zugänglichsten
+    parts:
+    - text: Zugang
+      role: promotable
+      ref: Zugang|noun|m
+      gloss: access
+    - text: -lich
+      role: affix
+    definition: accessible, open
+    example:
+      de: Das Gebäude ist für alle Menschen **zugänglich**.
+      en: The building is accessible to everyone.
+    story:
+      text: Formed from Zugang (access) and the suffix -lich, meaning 'able to be accessed'.
+      wiktionary_quote: Zugang + -lich
+  zuhören|verb|sep:
+    lemma: zuhören
+    pos: verb
+    ipa: /ˈt͡suːˌhøːʁən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: hören
+      verb_class: weak
+      present:
+        er: hört zu
+        wir: hören zu
+        du: hörst zu
+        ihr: hört zu
+        sie: hören zu
+        ich: höre zu
+      preterite: hörte zu
+      participle: zugehört
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: hören
+      role: promotable
+      ref: hören|verb|insep
+      gloss: to hear (to perceive sounds (or a sound) through the ear)
+    definition: to listen
+    example:
+      de: Bitte **hör** mir genau **zu**!
+      en: Please listen to me carefully!
+    story:
+      text: A combination of 'zu' (towards) and 'hören' (to hear), meaning to direct your attention toward
+        a sound.
+      wiktionary_quote: zu- + hören
+  zukommen|verb|sep:
+    lemma: zukommen
+    pos: verb
+    ipa: '[ˈtsuːˌkɔmən]'
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: kommen
+      verb_class: strong
+      present:
+        er: kommt zu
+        wir: kommen zu
+        du: kommst zu
+        ihr: kommt zu
+        sie: kommen zu
+        ich: komme zu
+      preterite: kam zu
+      participle: zugekommen
+      auxiliaries:
+      - sein
+    word_sub_hint: auf + Akk
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    definition: to approach, come towards
+    disambig_hint: to approach someone/something
+    example:
+      de: Ein Hund **kam** auf mich **zu**.
+      en: A dog came towards me.
+    story:
+      text: A compound of 'zu' (towards) and 'kommen' (to come), literally describing the act of moving
+        toward someone or something.
+      wiktionary_quote: zu + kommen
+  zukünftig|adj|:
+    lemma: zukünftig
+    pos: adj
+    ipa: /ˈt͡suːˌkʏnftɪç/
+    parts:
+    - text: Zukunft
+      role: promotable
+      ref: Zukunft|noun|f
+      gloss: future
+    - text: -ig
+      role: affix
+    definition: future, prospective
+    disambig_hint: prospective / coming
+    example:
+      de: Ich hoffe auf eine **zukünftige** Karriere in Berlin.
+      en: I hope for a future career in Berlin.
+    story:
+      text: Formed from Zukunft (future) and the adjective suffix -ig. It describes something that will
+        happen or exist in the time to come.
+      wiktionary_quote: Zukunft + -ig
+  zulassen|verb|sep:
+    lemma: zulassen
+    pos: verb
+    ipa: /ˈtsuːlasn̩/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: lassen
+      verb_class: strong
+      present:
+        er: lässt zu
+        wir: lassen zu
+        du: lässt zu
+        ihr: lasst zu
+        sie: lassen zu
+        ich: lasse zu
+      preterite: ließ zu
+      participle: zugelassen
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: lassen
+      role: promotable
+      ref: lassen|verb|insep
+      gloss: to allow; to permit; to let
+    definition: to allow; to permit
+    disambig_hint: 'to let happen/permit · not: erlauben'
+    example:
+      de: Meine Eltern **lassen** es nicht **zu**, dass ich spät komme.
+      en: My parents don't allow me to come home late.
+    story:
+      text: A combination of 'zu' (towards) and 'lassen' (to let), meaning to let something in or permit
+        it.
+      wiktionary_quote: zu- + lassen
+  zulegen|verb|sep:
+    lemma: zulegen
+    pos: verb
+    ipa: '[ˈtsuːˌleːɡən]'
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: legen
+      verb_class: weak
+      present:
+        er: legt zu
+        wir: legen zu
+        du: legst zu
+        ihr: legt zu
+        sie: legen zu
+        ich: lege zu
+      preterite: legte zu
+      participle: zugelegt
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: legen
+      role: promotable
+      ref: legen|verb|insep
+      gloss: 'causative of liegen: to lay; to put, place, position (someone or something) such that it
+        afterwards lies'
+    definition: to gain, to put on
+    example:
+      de: Ich habe im Urlaub drei Kilo **zugelegt**.
+      en: I put on three kilos during vacation.
+    story:
+      text: The word combines zu (towards) and legen (to lay). It literally means to lay something on
+        top of what is already there, like adding weight to a scale.
+      wiktionary_quote: zu- + legen
+  zuletzt|adv|:
+    lemma: zuletzt
+    pos: adv
+    ipa: /t͡suˈlɛt͡st/
+    definition: finally, most recently
+    disambig_hint: most recently / last in a series
+    example:
+      de: Wann hast du **zuletzt** mit ihm gesprochen?
+      en: When did you last speak with him?
+    story:
+      text: A combination of 'zu' (to/at) and 'letzte' (last), literally meaning 'at the last'.
+      wiktionary_quote: zu + letzter
+  zulässig|adj|:
+    lemma: zulässig
+    pos: adj
+    ipa: '[ˈtsuːlɛsɪç]'
+    definition: permissible, allowed
+    example:
+      de: Ist das Parken hier **zulässig**?
+      en: Is parking allowed here?
+    story:
+      text: Derived from the verb zulassen (to allow), combining zu- (towards) and lassen (to let).
+      wiktionary_quote: zulassen ("to allow")
+  zumachen|verb|sep:
+    lemma: zumachen
+    pos: verb
+    ipa: /ˈtsuːmaxən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: machen
+      verb_class: weak
+      present:
+        er: macht zu
+        wir: machen zu
+        du: machst zu
+        ihr: macht zu
+        sie: machen zu
+        ich: mache zu
+      preterite: machte zu
+      participle: zugemacht
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: machen
+      role: promotable
+      ref: machen|verb|insep
+      gloss: to make, to produce, to create (an object, arrangement, situation, etc.)
+    definition: to close, to shut
+    disambig_hint: colloquial · separable
+    example:
+      de: Kannst du bitte die Tür **zumachen**?
+      en: Can you please close the door?
+    story:
+      text: The word combines zu, meaning towards, and machen, meaning to make. Together, they describe
+        the action of making something closed.
+      wiktionary_quote: equivalent to zu- + machen
+  zumal|conj|:
+    lemma: zumal
+    pos: conj
+    ipa: '[tsuˈmaːl]'
+    definition: especially since
+    example:
+      de: Ich bleibe zu Hause, **zumal** es heute stark regnet.
+      en: I am staying home, especially since it is raining hard today.
+  zumeist|adv|:
+    lemma: zumeist
+    pos: adv
+    ipa: ''
+    definition: mostly
+    disambig_hint: mostly (formal)
+    example:
+      de: Im Sommer ist es **zumeist** sehr heiß.
+      en: In summer, it is mostly very hot.
+  zumindest|adv|:
+    lemma: zumindest
+    pos: adv
+    ipa: /t͡suˈmɪndəst/
+    definition: at least
+    disambig_hint: at the very least / if nothing else
+    example:
+      de: Ich brauche **zumindest** zwei Stunden.
+      en: I need at least two hours.
+    story:
+      text: A combination of 'zu' (to) and 'mindest' (the least), referring to the minimum amount required.
+      wiktionary_quote: zu + mindest
+  zum|contraction|:
+    lemma: zum
+    pos: contraction
+    ipa: /tsuːm/
+    definition: to the; for the
+    disambig_hint: masc./neut. (zu + dem)
+    example:
+      de: Ich gehe **zum** Bahnhof.
+      en: I am going to the station.
+    story:
+      text: This is a short form combining the preposition 'zu' with the definite article 'dem'.
+      wiktionary_quote: contraction of zu + dem
+  zunehmend|adj|:
+    lemma: zunehmend
+    pos: adj
+    ipa: ''
+    definition: increasing, growing
+    example:
+      de: Die Probleme werden **zunehmend** kompliziert.
+      en: The problems are becoming increasingly complicated.
+  zunehmen|verb|sep:
+    lemma: zunehmen
+    pos: verb
+    ipa: '[ˈtsuːneːmən]'
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt zu
+        wir: nehmen zu
+        du: nimmst zu
+        ihr: nehmt zu
+        sie: nehmen zu
+        ich: nehme zu
+      preterite: nahm zu
+      participle: zugenommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to increase; to gain weight
+    disambig_hint: to grow in size/weight; to increase
+    example:
+      de: Ich habe im Winter leider etwas **zugenommen**.
+      en: Unfortunately, I gained some weight in winter.
+    story:
+      text: A compound of 'zu' (towards) and 'nehmen' (to take). It literally means to 'take on' more,
+        whether referring to weight or a general amount.
+      wiktionary_quote: zu- + nehmen
+  zunächst|adv|:
+    lemma: zunächst
+    pos: adv
+    ipa: /tsuˈnɛːçst/
+    definition: first, first of all
+    disambig_hint: first of all · formal
+    example:
+      de: Ich **zunächst** einen Kaffee.
+      en: First, I'll have a coffee.
+    story:
+      text: Formed from zu (to) and nächst (next). It literally means 'the very next thing,' which is
+        why it's used to describe the first step in a sequence.
+      wiktionary_quote: zu + nächst
+    mnemonic: Think of 'next' (nächst) as the very first thing on your list.
+  zurecht|adv|:
+    lemma: zurecht
+    pos: adv
+    ipa: /t͡suːˈʁɛçt/
+    definition: correctly, properly
+    example:
+      de: Ich muss das Bild erst **zurecht** rücken.
+      en: I have to adjust the picture first.
+    story:
+      text: The word comes from 'zu' (to) and 'recht' (right/correct), literally meaning to bring something
+        into the right place or shape.
+      wiktionary_quote: putting something into desired place or shape
+  zurzeit|adv|:
+    lemma: zurzeit
+    pos: adv
+    ipa: /tsʊrˈtsaɪt/
+    definition: currently
+    disambig_hint: more colloquial
+    example:
+      de: Ich habe **zurzeit** leider keine Zeit.
+      en: Unfortunately, I have no time at the moment.
+    story:
+      text: A combination of 'zu' (to/at) and 'Zeit' (time), literally meaning 'at the time'.
+      wiktionary_quote: Univerbation of zur + Zeit
+  zur|contraction|:
+    lemma: zur
+    pos: contraction
+    ipa: /tsʊr/
+    definition: to the (feminine)
+    disambig_hint: fem. (zu + der)
+    example:
+      de: Ich gehe **zur** Bank.
+      en: I am going to the bank.
+    story:
+      text: A combination of 'zu' (to) and the feminine article 'der'.
+      wiktionary_quote: contraction of zu + der
+  zurückgeben|verb|sep:
+    lemma: zurückgeben
+    pos: verb
+    ipa: /tsuˈʁʏkˌɡeːbm̩/
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: geben
+      verb_class: strong
+      present:
+        er: gibt zurück
+        wir: geben zurück
+        du: gibst zurück
+        ihr: gebt zurück
+        sie: geben zurück
+        ich: gebe zurück
+      preterite: gab zurück
+      participle: zurückgegeben
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to give back, return
+    example:
+      de: Ich muss das Buch morgen in die Bibliothek **zurückgeben**.
+      en: I have to return the book to the library tomorrow.
+    story:
+      text: This is a compound of zurück, meaning back or backward, and geben, meaning to give.
+      wiktionary_quote: zurück- + geben
+  zurückgehen|verb|sep:
+    lemma: zurückgehen
+    pos: verb
+    ipa: '[zuˈʁʏkˌɡeːən]'
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht zurück
+        wir: gehen zurück
+        du: gehst zurück
+        ihr: geht zurück
+        sie: gehen zurück
+        ich: gehe zurück
+      preterite: ging zurück
+      participle: zurückgegangen
+      auxiliaries:
+      - sein
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to go back, return
+    example:
+      de: Ich **gehe** morgen in meine Heimatstadt **zurück**.
+      en: I am going back to my hometown tomorrow.
+    story:
+      text: A compound of zurück (back) and gehen (to go).
+      wiktionary_quote: zurück + gehen
+  zurückgreifen|verb|sep:
+    lemma: zurückgreifen
+    pos: verb
+    ipa: '[tsuˈʁʏkˌɡʁaɪfən]'
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: greifen
+      verb_class: strong
+      present:
+        er: greift zurück
+        wir: greifen zurück
+        du: greifst zurück
+        ihr: greift zurück
+        sie: greifen zurück
+        ich: greife zurück
+      preterite: griff zurück
+      participle: zurückgegriffen
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: greifen
+      role: promotable
+      ref: greifen|verb|insep
+      gloss: to grab; to grasp; to grip (something)
+    definition: to fall back on
+    example:
+      de: In einer Notlage muss man oft auf seine Ersparnisse **zurückgreifen**.
+      en: In an emergency, you often have to fall back on your savings.
+    story:
+      text: The word combines zurück, meaning back, and greifen, meaning to grab. It literally describes
+        grabbing something from your past or reserves when you need it.
+      wiktionary_quote: zurück + greifen
+  zurückkehren|verb|sep:
+    lemma: zurückkehren
+    pos: verb
+    ipa: /tsuˈʁʏkˌkeːʁən/
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: kehren
+      verb_class: weak
+      present:
+        er: kehrt zurück
+        wir: kehren zurück
+        du: kehrst zurück
+        ihr: kehrt zurück
+        sie: kehren zurück
+        ich: kehre zurück
+      preterite: kehrte zurück
+      participle: zurückgekehrt
+      auxiliaries:
+      - sein
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: kehren
+      role: promotable
+      ref: kehren|verb|insep
+      gloss: to turn (change the direction of movement)
+    definition: to return
+    disambig_hint: more formal
+    example:
+      de: Wann **kehren** Sie aus dem Urlaub **zurück**?
+      en: When are you returning from vacation?
+    story:
+      text: A compound of zurück (back) and kehren (to turn), literally meaning to turn back toward a
+        place.
+      wiktionary_quote: zurück- + kehren
+  zurückkommen|verb|sep:
+    lemma: zurückkommen
+    pos: verb
+    ipa: '[t͡suˈʁʏkˌkɔmən]'
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: kommen
+      verb_class: strong
+      present:
+        er: kommt zurück
+        wir: kommen zurück
+        du: kommst zurück
+        ihr: kommt zurück
+        sie: kommen zurück
+        ich: komme zurück
+      preterite: kam zurück
+      participle: zurückgekommen
+      auxiliaries:
+      - sein
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    definition: to return
+    disambig_hint: more colloquial
+    example:
+      de: Wann **kommst** du aus dem Urlaub **zurück**?
+      en: When are you coming back from vacation?
+    story:
+      text: This is a compound of zurück, meaning back or backward, and kommen, meaning to come.
+      wiktionary_quote: zurück- + kommen
+  zurücktreten|verb|sep:
+    lemma: zurücktreten
+    pos: verb
+    ipa: /tsuˈʁʏkˌtʁeːtən/
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: treten
+      verb_class: strong
+      present:
+        er: tritt zurück
+        wir: treten zurück
+        du: trittst zurück
+        ihr: tretet zurück
+        sie: treten zurück
+        ich: trete zurück
+      preterite: trat zurück
+      participle: zurückgetreten
+      auxiliaries:
+      - haben
+      - sein
+    word_sub_hint: von + Dat
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: treten
+      role: promotable
+      ref: treten|verb|insep
+      gloss: to step, to walk (a short distance)
+    definition: to resign, step down
+    example:
+      de: Der Minister muss leider von seinem Amt **zurücktreten**.
+      en: The minister unfortunately has to resign from his office.
+    story:
+      text: A compound of zurück (back) and treten (step), literally meaning to step back from a position.
+      wiktionary_quote: zurück- ("back") + treten ("step")
+  zurückziehen|verb|sep:
+    lemma: zurückziehen
+    pos: verb
+    ipa: '[tsuˈʁʏkˌtsiːən]'
+    morphology:
+      separable: true
+      sep_prefix: zurück
+      sep_stem: ziehen
+      verb_class: strong
+      present:
+        er: zieht zurück
+        wir: ziehen zurück
+        du: ziehst zurück
+        ihr: zieht zurück
+        sie: ziehen zurück
+        ich: ziehe zurück
+      preterite: zog zurück
+      participle: zurückgezogen
+      auxiliaries:
+      - haben
+      - sein
+    parts:
+    - text: zurück
+      role: promotable
+      ref: zurück|adv|
+      gloss: back, backward, backwards, to the rear.
+    - text: ziehen
+      role: promotable
+      ref: ziehen|verb|insep
+      gloss: to pull; to drag
+    definition: to pull back, withdraw
+    example:
+      de: Die Armee musste sich langsam aus dem Gebiet **zurückziehen**.
+      en: The army had to slowly withdraw from the area.
+    story:
+      text: A compound of zurück (back) and ziehen (to pull), literally meaning to pull something backward.
+      wiktionary_quote: zurück- + ziehen
+  zurück|adv|:
+    lemma: zurück
+    pos: adv
+    ipa: /t͡suˈʁʏk/
+    definition: back, backwards
+    example:
+      de: Komm bitte schnell **zurück**!
+      en: Please come back quickly!
+    story:
+      text: Built from zu- (to) and Rücken (back), literally meaning 'towards the back'.
+      wiktionary_quote: zu- + Rücken
+  zusagen|verb|sep:
+    lemma: zusagen
+    pos: verb
+    ipa: /ˈtsuːzaːɡn̩/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: sagen
+      verb_class: weak
+      present:
+        er: sagt zu
+        wir: sagen zu
+        du: sagst zu
+        ihr: sagt zu
+        sie: sagen zu
+        ich: sage zu
+      preterite: sagte zu
+      participle: zugesagt
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: sagen
+      role: promotable
+      ref: sagen|verb|insep
+      gloss: to say (to pronounce; communicate verbally)
+    definition: to accept, to promise
+    disambig_hint: confirm an invitation or offer
+    example:
+      de: Ich **sage** dir für morgen Abend fest **zu**.
+      en: I definitely promise to come tomorrow evening.
+    story:
+      text: The word combines zu, meaning towards, and sagen, meaning to say. It literally means saying
+        yes toward an offer or invitation.
+      wiktionary_quote: zu- + sagen
+  zusammenarbeiten|verb|sep:
+    lemma: zusammenarbeiten
+    pos: verb
+    ipa: '[t͡suˈzamənˌʔaʁbaɪ̯tn̩]'
+    morphology:
+      separable: true
+      sep_prefix: zusammen
+      sep_stem: arbeiten
+      verb_class: weak
+      present:
+        er: arbeitet zusammen
+        wir: arbeiten zusammen
+        du: arbeitest zusammen
+        ihr: arbeitet zusammen
+        sie: arbeiten zusammen
+        ich: arbeite zusammen
+      preterite: arbeitete zusammen
+      participle: zusammengearbeitet
+      auxiliaries:
+      - haben
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: arbeiten
+      role: promotable
+      ref: arbeiten|verb|insep
+      gloss: to work (to do a specific task by employing physical or mental powers)
+    definition: to work together, cooperate
+    example:
+      de: Wir müssen an diesem Projekt eng **zusammenarbeiten**.
+      en: We have to work closely together on this project.
+    story:
+      text: A compound of zusammen (together) and arbeiten (to work).
+      wiktionary_quote: zusammen- + arbeiten
+  zusammenfassen|verb|sep:
+    lemma: zusammenfassen
+    pos: verb
+    ipa: /tsuˈzamənˌfasn̩/
+    morphology:
+      separable: true
+      sep_prefix: zusammen
+      sep_stem: fassen
+      verb_class: weak
+      present:
+        er: fasst zusammen
+        wir: fassen zusammen
+        du: fasst zusammen
+        ihr: fasst zusammen
+        sie: fassen zusammen
+        ich: fasse zusammen
+      preterite: fasste zusammen
+      participle: zusammengefasst
+      auxiliaries:
+      - haben
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: fassen
+      role: promotable
+      ref: fassen|verb|insep
+      gloss: to gird, to surround, to confine into a form
+    definition: to summarize, to sum up
+    example:
+      de: Kannst du die wichtigsten Punkte bitte kurz **zusammenfassen**?
+      en: Can you please summarize the most important points briefly?
+    story:
+      text: A compound of 'zusammen' (together) and 'fassen' (to grasp/seize), literally meaning to gather
+        different points together into one concise form.
+      wiktionary_quote: zusammen- + fassen
+  zusammensetzen|verb|sep:
+    lemma: zusammensetzen
+    pos: verb
+    ipa: '[tsuˈzamənˌzɛtsn̩]'
+    morphology:
+      separable: true
+      sep_prefix: zusammen
+      sep_stem: setzen
+      verb_class: weak
+      present:
+        er: setzt zusammen
+        wir: setzen zusammen
+        du: setzt zusammen
+        ihr: setzt zusammen
+        sie: setzen zusammen
+        ich: setze zusammen
+      preterite: setzte zusammen
+      participle: zusammengesetzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to assemble, put together
+    example:
+      de: Wir müssen das Regal erst **zusammensetzen**.
+      en: We have to assemble the shelf first.
+    story:
+      text: A compound of 'zusammen' (together) and 'setzen' (to set/place), literally meaning to place
+        parts together.
+      wiktionary_quote: zusammen- + setzen
+  zusammenstellen|verb|sep:
+    lemma: zusammenstellen
+    pos: verb
+    ipa: /tsuˈzamənˌʃtɛlən/
+    morphology:
+      separable: true
+      sep_prefix: zusammen
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt zusammen
+        wir: stellen zusammen
+        du: stellst zusammen
+        ihr: stellt zusammen
+        sie: stellen zusammen
+        ich: stelle zusammen
+      preterite: stellte zusammen
+      participle: zusammengestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: zusammen
+      role: promotable
+      ref: zusammen|adj|
+      gloss: together, in the same place
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to compose, to compile
+    example:
+      de: Ich **stelle** eine Liste mit meinen Lieblingsbüchern **zusammen**.
+      en: I am compiling a list of my favorite books.
+    story:
+      text: It combines zusammen, meaning together, and stellen, meaning to place. Literally, it means
+        placing things together in one spot to create a collection.
+      wiktionary_quote: zusammen- + stellen
+  zusammen|adj|:
+    lemma: zusammen
+    pos: adj
+    ipa: /tsuˈzamən/
+    definition: together
+    example:
+      de: Wir lernen **zusammen**.
+      en: We are learning together.
+    story:
+      text: Built from zu- (towards) and sammen (together). In modern German, the root 'sammen' is no
+        longer used on its own and only appears in compounds.
+      wiktionary_quote: zu- ("to") + sammen ("together")
+  zuschauen|verb|sep:
+    lemma: zuschauen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: schauen
+      verb_class: weak
+      present:
+        er: schaut zu
+        wir: schauen zu
+        du: schaust zu
+        ihr: schaut zu
+        sie: schauen zu
+        ich: schaue zu
+      preterite: schaute zu
+      participle: zugeschaut
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: schauen
+      role: promotable
+      ref: schauen|verb|insep
+      gloss: to watch, to view (a movie or other performance)
+    definition: to watch, look on
+    disambig_hint: 'to look on (spectator) · not: beobachten'
+    example:
+      de: Ich **schaue** dir beim Kochen **zu**.
+      en: I am watching you cook.
+    story:
+      text: A combination of 'zu' (towards) and 'schauen' (to look), meaning to observe something happening.
+      wiktionary_quote: zu- + schauen
+  zuschlagen|verb|sep:
+    lemma: zuschlagen
+    pos: verb
+    ipa: /ˈtsuːˌʃlaːɡŋ̩/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: schlagen
+      verb_class: strong
+      present:
+        er: schlägt zu
+        wir: schlagen zu
+        du: schlägst zu
+        ihr: schlagt zu
+        sie: schlagen zu
+        ich: schlage zu
+      preterite: schlug zu
+      participle: zugeschlagen
+      auxiliaries:
+      - haben
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: schlagen
+      role: promotable
+      ref: schlagen|verb|insep
+      gloss: to beat; to hit; to knock; to strike; to punch; to hammer; to pound
+    definition: to grab an opportunity
+    example:
+      de: Das Angebot ist super, da muss ich einfach **zuschlagen**!
+      en: The offer is great, I just have to grab it!
+    story:
+      text: The word combines zu, meaning towards, and schlagen, meaning to strike. It describes striking
+        toward something quickly to seize a chance or close a deal.
+      wiktionary_quote: zu- + schlagen
+    mnemonic: Imagine striking fast toward a bargain to grab it before it's gone.
+  zusehen|verb|sep:
+    lemma: zusehen
+    pos: verb
+    ipa: /ˈtsuːˌzeːən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: sehen
+      verb_class: strong
+      present:
+        er: sieht zu
+        wir: sehen zu
+        du: siehst zu
+        ihr: seht zu
+        sie: sehen zu
+        ich: sehe zu
+      preterite: sah zu
+      participle: zugesehen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: to watch
+    disambig_hint: watch someone perform a task
+    example:
+      de: Ich **sehe** dir beim Kochen einfach nur **zu**.
+      en: I am just watching you cook.
+    story:
+      text: The word combines zu, meaning towards, and sehen, meaning to see. Together, they describe
+        the act of directing your sight toward someone or something.
+      wiktionary_quote: From zu- + sehen
+  zustande|adv|:
+    lemma: zustande
+    pos: adv
+    ipa: /t͡suˈʃtandə/
+    definition: to happen, to come about
+    example:
+      de: Wie ist dieser Plan eigentlich **zustande** gekommen?
+      en: How did this plan actually come about?
+  zustimmen|verb|sep:
+    lemma: zustimmen
+    pos: verb
+    ipa: /ˈt͡suːˌʃtɪmən/
+    morphology:
+      separable: true
+      sep_prefix: zu
+      sep_stem: stimmen
+      verb_class: weak
+      present:
+        er: stimmt zu
+        wir: stimmen zu
+        du: stimmst zu
+        ihr: stimmt zu
+        sie: stimmen zu
+        ich: stimme zu
+      preterite: stimmte zu
+      participle: zugestimmt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: zu
+      role: promotable
+      ref: zu|prep|
+      gloss: to, towards (indicates directionality)
+    - text: stimmen
+      role: promotable
+      ref: stimmen|verb|insep
+      gloss: to be right, to be correct, to be proper, to be true
+    definition: to agree
+    example:
+      de: Ich **stimme** deinem Plan voll und ganz **zu**.
+      en: I completely agree with your plan.
+    story:
+      text: Combines zu- (towards) and stimmen (to be correct). It literally means to bring your opinion
+        'towards' the correct or matching view.
+      wiktionary_quote: From zu- + stimmen
+  zuständig|adj|:
+    lemma: zuständig
+    pos: adj
+    ipa: /ˈt͡suːˌʃtɛndɪç/
+    word_sub_hint: für + Akk
+    definition: responsible, in charge
+    disambig_hint: 'in charge of a task/area · not: verantwortlich'
+    example:
+      de: Wer ist für dieses Projekt **zuständig**?
+      en: Who is responsible for this project?
+    mnemonic: Think of 'standing' (stehen) in the right spot to handle a task.
+  zusätzlich|adj|:
+    lemma: zusätzlich
+    pos: adj
+    ipa: '[ˈt͡suːˌzɛt͡slɪç]'
+    parts:
+    - text: Zusatz
+      role: promotable
+      ref: Zusatz|noun|m
+      gloss: addition, additive
+    - text: -lich
+      role: affix
+    definition: additional, extra
+    example:
+      de: Ich brauche **zusätzlich** eine Tasche.
+      en: I need an additional bag.
+    story:
+      text: Built from Zusatz (addition) and the adjective suffix -lich. It describes something added
+        to what already exists.
+      wiktionary_quote: From Zusatz + -lich
+  zuverlässig|adj|:
+    lemma: zuverlässig
+    pos: adj
+    ipa: /ˈt͡suːfɛɐ̯ˌlɛsɪç/
+    morphology:
+      comparative: zuverlässiger
+      superlative: am zuverlässigsten
+    definition: reliable, dependable
+    example:
+      de: Mein neues Auto ist sehr **zuverlässig**.
+      en: My new car is very reliable.
+    story:
+      text: Built from zu- (to/towards) and verlassen (to rely on), with the adjective suffix -ig. It
+        literally describes someone or something you can put your trust in.
+      wiktionary_quote: zu- + verlassen + -ig
+  zuvor|adv|:
+    lemma: zuvor
+    pos: adv
+    ipa: /t͡suˈfoːɐ̯/
+    definition: before, previously
+    example:
+      de: Ich habe **zuvor** noch nie dort gearbeitet.
+      en: I have never worked there before.
+    story:
+      text: A combination of 'zu' (to/at) and 'vor' (before).
+      wiktionary_quote: equivalent to zu + vor
+  zu|prep|:
+    lemma: zu
+    pos: prep
+    ipa: /t͡suː/
+    word_sub_hint: + Dat
+    definition: to, towards
+    disambig_hint: 'towards a person/place · not: nach'
+    example:
+      de: Ich gehe **zu** meiner Oma.
+      en: I am going to my grandma's.
+    story:
+      text: This word is a cognate with the English word to.
+      wiktionary_quote: English to, too
+  zwangsläufig|adj|:
+    lemma: zwangsläufig
+    pos: adj
+    ipa: /ˈt͡svaŋsˌlɔɪ̯fɪç/
+    parts:
+    - text: Zwang
+      role: promotable
+      ref: Zwang|noun|m
+      gloss: compulsion, obligation, duress
+    - text: läufig
+      role: excluded
+      reason: low_freq
+      gloss: in heat, on heat
+    definition: inevitable, compulsory
+    example:
+      de: Das war die **zwangsläufige** Folge seiner Entscheidung.
+      en: That was the inevitable consequence of his decision.
+    story:
+      text: Combines Zwang (compulsion) with -läufig (running/course). It describes something that must
+        'run' or follow a certain path because of an obligation or force.
+      wiktionary_quote: From Zwang + -s- + läufig
+    mnemonic: Think of something being 'forced' (Zwang) to follow a certain 'course' (lauf).
+  zwanzig|num|:
+    lemma: zwanzig
+    pos: num
+    ipa: /ˈtsvantsɪç/
+    definition: twenty
+    example:
+      de: Das Ticket kostet **zwanzig** Euro.
+      en: The ticket costs twenty euros.
+    story:
+      text: This word is a cognate with English twenty.
+      wiktionary_quote: English twenty
+  zwar|adv|:
+    lemma: zwar
+    pos: adv
+    ipa: /tsvaːr/
+    definition: indeed, admittedly
+    example:
+      de: Das ist **zwar** teuer, aber gut.
+      en: That is indeed expensive, but good.
+    story:
+      text: It comes from a combination of 'zu' (too/very) and 'wahr' (true), literally meaning 'verily'
+        or 'truly'.
+      wiktionary_quote: contraction of ze wāre
+  zweifeln|verb|insep:
+    lemma: zweifeln
+    pos: verb
+    ipa: /ˈtsvaɪ̯fəln/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zweifelt
+        wir: zweifeln
+        du: zweifelst
+        ihr: zweifelt
+        sie: zweifeln
+        ich: zweifle
+      preterite: zweifelte
+      participle: gezweifelt
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Dat
+    parts:
+    - text: Zweifel
+      role: promotable
+      ref: Zweifel|noun|m
+      gloss: doubt
+    - text: -n
+      role: affix
+    definition: to doubt
+    example:
+      de: Ich **zweifle** an seiner Ehrlichkeit.
+      en: I doubt his honesty.
+    story:
+      text: This verb is derived from the noun Zweifel (doubt). It literally relates to being 'two-fold'
+        or split in opinion, as seen in the root for the number two (zwei).
+      wiktionary_quote: Equivalent to Zweifel + -n
+    mnemonic: Think of being 'split' between two options when you doubt something.
+  zweimal|adv|:
+    lemma: zweimal
+    pos: adv
+    ipa: /ˈt͡svaɪ̯maːl/
+    definition: twice
+    example:
+      de: Ich habe **zweimal** angerufen.
+      en: I called twice.
+    story:
+      text: A compound of zwei (two) and -mal (times).
+      wiktionary_quote: zwei + -mal
+  zweitens|adv|:
+    lemma: zweitens
+    pos: adv
+    ipa: /ˈt͡svaɪ̯tn̩s/
+    definition: secondly
+    example:
+      de: '**Zweitens** ist das Hotel viel zu teuer.'
+      en: Secondly, the hotel is much too expensive.
+    story:
+      text: This word combines the number two with a suffix used to order points in an argument.
+      wiktionary_quote: zweite + -ens
+  zweite|adj|:
+    lemma: zweite
+    pos: adj
+    ipa: '[ˈtsvaɪ̯tə]'
+    parts:
+    - text: zwei
+      role: promotable
+      ref: zwei|num|
+      gloss: two (numerical value represented by the Arabic numeral 2; or describing a set with two components)
+    - text: -te
+      role: affix
+    definition: second
+    example:
+      de: Das ist mein **zweites** Auto.
+      en: That is my second car.
+    story:
+      text: It combines zwei, meaning two, with the suffix -te to turn a number into an ordinal position.
+      wiktionary_quote: From zwei + -te
+  zwei|num|:
+    lemma: zwei
+    pos: num
+    ipa: /t͡svaɪ̯/
+    definition: two
+    example:
+      de: Ich habe **zwei** Hunde.
+      en: I have two dogs.
+    story:
+      text: A cognate of the English word two.
+      wiktionary_quote: English two, twain
+  zwingend|adj|:
+    lemma: zwingend
+    pos: adj
+    ipa: /ˈt͡svɪŋənt/
+    morphology:
+      comparative: zwingender
+      superlative: am zwingendsten
+    definition: compelling, mandatory
+    example:
+      de: Es gibt keine **zwingenden** Gründe für eine Verspätung.
+      en: There are no compelling reasons for a delay.
+  zwingen|verb|insep:
+    lemma: zwingen
+    pos: verb
+    ipa: /ˈtsvɪŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: zwingt
+        wir: zwingen
+        du: zwingst
+        ihr: zwingt
+        sie: zwingen
+        ich: zwinge
+      preterite: zwang
+      participle: gezwungen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to force, to compel
+    example:
+      de: Die Eltern **zwingen** das Kind zum Aufräumen.
+      en: The parents force the child to clean up.
+    story:
+      text: This word is related to the English word twinge, reflecting a sense of pressure or sharp constriction.
+      wiktionary_quote: Compare English twinge
+  zwischendurch|adv|:
+    lemma: zwischendurch
+    pos: adv
+    ipa: /ˌtsvɪʃənˈdʊʁç/
+    definition: now and then, in between
+    example:
+      de: Ich arbeite viel, aber **zwischendurch** mache ich kurze Pausen.
+      en: I work a lot, but I take short breaks in between.
+    story:
+      text: A combination of zwischen (between) and durch (through), describing something that happens
+        while passing through a period of time.
+      wiktionary_quote: zwischen ("between") + durch ("through")
+  zwischenzeitlich|adj|:
+    lemma: zwischenzeitlich
+    pos: adj
+    ipa: /ˈt͡svɪʃn̩ˌt͡saɪ̯tlɪç/
+    parts:
+    - text: Zwischenzeit
+      role: promotable
+      ref: Zwischenzeit|noun|f
+      gloss: meantime, interim (period), intervening period, (First, Second, and Third) Intermediate Period
+        (of Ancient Egypt), interval
+    - text: -lich
+      role: affix
+    definition: interim, in the meantime
+    example:
+      de: Ich war weg, aber **zwischenzeitlich** habe ich viele E-Mails erhalten.
+      en: I was away, but in the meantime I received many emails.
+    story:
+      text: Formed from Zwischenzeit (meantime), which combines zwischen (between) and Zeit (time).
+      wiktionary_quote: Zwischenzeit + -lich
+  zwischen|prep|:
+    lemma: zwischen
+    pos: prep
+    ipa: /ˈtsvɪʃən/
+    word_sub_hint: + Dat/Akk
+    definition: between; among
+    example:
+      de: Ich sitze **zwischen** zwei Freunden.
+      en: I am sitting between two friends.
+  zwölf|num|:
+    lemma: zwölf
+    pos: num
+    ipa: /t͡svœlf/
+    definition: twelve
+    example:
+      de: Ich habe **zwölf** Äpfel gekauft.
+      en: I bought twelve apples.
+    story:
+      text: This word is a cognate of the English word twelve.
+      wiktionary_quote: English twelve
+  zählen|verb|insep:
+    lemma: zählen
+    pos: verb
+    ipa: /ˈtsɛːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zählt
+        wir: zählen
+        du: zählst
+        ihr: zählt
+        sie: zählen
+        ich: zähle
+      preterite: zählte
+      participle: gezählt
+      auxiliaries:
+      - haben
+    definition: to count
+    example:
+      de: Kannst du bitte die Gäste **zählen**?
+      en: Can you please count the guests?
+    story:
+      text: This word is the root for Zahl (number).
+      wiktionary_quote: lengthened vowel in Zahl
+  zögern|verb|insep:
+    lemma: zögern
+    pos: verb
+    ipa: /ˈtsøːɡərn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: zögert
+        wir: zögern
+        du: zögerst
+        ihr: zögert
+        sie: zögern
+        ich: zögere
+      preterite: zögerte
+      participle: gezögert
+      auxiliaries:
+      - haben
+    parts:
+    - text: ziehen
+      role: promotable
+      ref: ziehen|verb|insep
+      gloss: to pull; to drag
+    - text: -ern
+      role: affix
+    definition: to hesitate
+    example:
+      de: Bitte **zögern** Sie nicht, mich zu kontaktieren.
+      en: Please do not hesitate to contact me.
+    story:
+      text: The word comes from zogen, meaning to tug or pull. It describes the feeling of being pulled
+        back and forth when you cannot make a decision.
+      wiktionary_quote: belonging to the root of ziehen ("to pull")
+    mnemonic: Think of zögern as being pulled (ziehen) in two different directions, making you hesitate.

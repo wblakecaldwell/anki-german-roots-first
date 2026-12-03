@@ -1,0 +1,4683 @@
+schema_version: 1
+cards:
+  Fabrik|noun|f:
+    lemma: Fabrik
+    pos: noun
+    ipa: /faˈbʁiːk/
+    morphology:
+      gender: f
+      genitive: Fabrik
+      plural: Fabriken
+    definition: factory, industrial plant
+    example:
+      de: Die **Fabrik** produziert Autos.
+      en: The factory produces cars.
+    story:
+      text: Borrowed from Latin or French, referring to a place of fabrication.
+      wiktionary_quote: Borrowed from Latin fabrica or French fabrique
+  Fachmann|noun|m:
+    lemma: Fachmann
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Fachmannes
+      plural: Fachmänner
+    parts:
+    - text: Fach
+      role: promotable
+      ref: Fach|noun|n
+      gloss: compartment
+    - text: Mann
+      role: promotable
+      ref: Mann|noun|m
+      gloss: man, male human being
+    definition: expert, specialist
+    disambig_hint: 'specialist · not: Experte'
+    example:
+      de: Wir müssen einen **Fachmann** für diese Reparatur rufen.
+      en: We need to call an expert for this repair.
+    story:
+      text: Combines 'Fach' (field/subject) and 'Mann' (man), referring to someone who has mastered a
+        specific professional field.
+      wiktionary_quote: Fach + Mann
+  Fach|noun|n:
+    lemma: Fach
+    pos: noun
+    ipa: /fax/
+    morphology:
+      gender: n
+      genitive: Faches
+      plural: Fächer
+    definition: subject, compartment
+    example:
+      de: Mein liebstes **Fach** in der Schule ist Geschichte.
+      en: My favorite subject in school is history.
+  Faden|noun|m:
+    lemma: Faden
+    pos: noun
+    ipa: /ˈfaːdn̩/
+    morphology:
+      gender: m
+      genitive: Fadens
+      plural: Fäden
+    definition: thread, yarn
+    example:
+      de: Ich muss den roten **Faden** in meiner Nähmaschine ersetzen.
+      en: I need to replace the red thread in my sewing machine.
+  Fahne|noun|f:
+    lemma: Fahne
+    pos: noun
+    ipa: /ˈfaːnə/
+    morphology:
+      gender: f
+      genitive: Fahne
+      plural: Fahnen
+    definition: flag, banner
+    disambig_hint: 'banner/pennant · not: Flagge'
+    example:
+      de: Die **Fahne** weht im Wind.
+      en: The flag is waving in the wind.
+  Fahrbahn|noun|f:
+    lemma: Fahrbahn
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Fahrbahn
+      plural: Fahrbahnen
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: Bahn
+      role: promotable
+      ref: Bahn|noun|f
+      gloss: route, trail
+    definition: roadway, traffic lane
+    example:
+      de: Die Autos fahren schnell auf der **Fahrbahn**.
+      en: The cars are driving fast on the roadway.
+    story:
+      text: A compound of fahren (to drive) and Bahn (track/lane), literally the path used for driving.
+      wiktionary_quote: fahren ("drive") + Bahn ("lane")
+  Fahrer|noun|m:
+    lemma: Fahrer
+    pos: noun
+    ipa: /ˈfaːʁɐ/
+    morphology:
+      gender: m
+      genitive: Fahrers
+      plural: Fahrer
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: -er
+      role: affix
+    definition: driver
+    example:
+      de: Der **Fahrer** hält an der Ampel.
+      en: The driver stops at the traffic light.
+    story:
+      text: This word is formed from fahren (to drive) and the suffix -er, which denotes a person who
+        performs an action.
+      wiktionary_quote: fahren ("to drive") + -er
+  Fahrkarte|noun|f:
+    lemma: Fahrkarte
+    pos: noun
+    ipa: '[ˈfaːɐ̯ˌkaʁtə]'
+    morphology:
+      gender: f
+      genitive: Fahrkarte
+      plural: Fahrkarten
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: Karte
+      role: promotable
+      ref: Karte|noun|f
+      gloss: card (flat, normally rectangular piece of stiff paper, plastic etc.)
+    definition: fare ticket
+    example:
+      de: Ich muss am Automaten eine **Fahrkarte** kaufen.
+      en: I have to buy a ticket at the machine.
+    story:
+      text: This compound combines fahren, meaning to drive or travel, and Karte, meaning card. Together,
+        they describe a card used for traveling.
+      wiktionary_quote: fahren + Karte
+  Fahrplan|noun|m:
+    lemma: Fahrplan
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Fahrplanes
+      plural: Fahrpläne
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: Plan
+      role: promotable
+      ref: Plan|noun|m
+      gloss: project
+    definition: timetable
+    example:
+      de: Ich muss im **Fahrplan** nachsehen, wann der nächste Zug abfährt.
+      en: I have to check the timetable to see when the next train departs.
+    story:
+      text: This compound combines fahren, meaning to drive or travel, with Plan, meaning a project or
+        scheme, creating a literal driving plan.
+      wiktionary_quote: fahren ("drive") + Plan ("plan")
+  Fahrrad|noun|n:
+    lemma: Fahrrad
+    pos: noun
+    ipa: /ˈfaːrˌra(ː)t/
+    morphology:
+      gender: n
+      genitive: Fahrrads
+      plural: Fahrräder
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: Rad
+      role: promotable
+      ref: Rad|noun|n
+      gloss: wheel
+    definition: bicycle
+    example:
+      de: Ich fahre jeden Tag mit dem **Fahrrad** zur Arbeit.
+      en: I ride my bicycle to work every day.
+    story:
+      text: A compound of fahren (to drive/ride) and Rad (wheel), literally meaning a 'driving wheel'.
+      wiktionary_quote: fahren ("drive/ride") + Rad ("wheel")
+  Fahrt|noun|f:
+    lemma: Fahrt
+    pos: noun
+    ipa: /faːrt/
+    morphology:
+      gender: f
+      genitive: Fahrt
+      plural: Fahrten
+    definition: drive, ride, journey
+    disambig_hint: a trip or journey
+    example:
+      de: Die **Fahrt** nach Berlin dauert vier Stunden.
+      en: The trip to Berlin takes four hours.
+    story:
+      text: This noun is a deverbal form of the verb fahren (to drive/travel).
+      wiktionary_quote: deverbal from fahren
+  Fahrzeug|noun|n:
+    lemma: Fahrzeug
+    pos: noun
+    ipa: /ˈfaː(ɐ̯)tsɔʏ̯k/
+    morphology:
+      gender: n
+      genitive: Fahrzeuges
+      plural: Fahrzeuge
+    parts:
+    - text: fahren
+      role: promotable
+      ref: fahren|verb|insep
+      gloss: to go at speed
+    - text: Zeug
+      role: promotable
+      ref: Zeug|noun|n
+      gloss: stuff, gear, equipment
+    definition: vehicle, car
+    example:
+      de: Das **Fahrzeug** parkt vor dem Haus.
+      en: The vehicle is parked in front of the house.
+    story:
+      text: A compound of fahren (to drive/travel) and Zeug (stuff/equipment), literally meaning 'driving
+        equipment'.
+      wiktionary_quote: Compound of fahren ("travel") + Zeug ("equipment")
+  Fake|noun|n:
+    lemma: Fake
+    pos: noun
+    ipa: /fɛɪ̯k/
+    morphology:
+      gender: n
+      genitive: Fakes
+      plural: Fakes
+    definition: fake, rip-off
+    example:
+      de: Das Video ist ein kompletter **Fake**.
+      en: The video is a complete fake.
+  Faktor|noun|m:
+    lemma: Faktor
+    pos: noun
+    ipa: /ˈfaktoːɐ̯/
+    morphology:
+      gender: m
+      genitive: Faktors
+      plural: Faktoren
+    definition: factor
+    example:
+      de: Zeit ist ein wichtiger **Faktor** für den Erfolg.
+      en: Time is an important factor for success.
+    story:
+      text: Borrowed from Latin, this word refers to a contributing element or an integral part of a situation.
+      wiktionary_quote: Learned borrowing from Latin factor, factoris.
+  Fakt|noun|m:
+    lemma: Fakt
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Fakts
+      plural: Fakten
+    definition: fact
+    disambig_hint: 'proven datum · not: Tatsache'
+    example:
+      de: Das ist ein bekannter **Fakt**.
+      en: That is a known fact.
+  Fakultät|noun|f:
+    lemma: Fakultät
+    pos: noun
+    ipa: /fakʊlˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Fakultät
+      plural: Fakultäten
+    definition: university department, faculty
+    example:
+      de: Er arbeitet als Professor an der **Fakultät** für Physik.
+      en: He works as a professor at the faculty of physics.
+    story:
+      text: Derived from Latin facultas, meaning power or capability, referring to the specialized ability
+        of a specific academic department.
+      wiktionary_quote: power, capability
+  Falle|noun|f:
+    lemma: Falle
+    pos: noun
+    ipa: /ˈfalə/
+    morphology:
+      gender: f
+      genitive: Falle
+      plural: Fallen
+    definition: trap, snare
+    example:
+      de: Die Maus ist in die **Falle** gegangen.
+      en: The mouse walked into the trap.
+    story:
+      text: This word is derived from the verb fallen (to fall), describing something that falls onto
+        a target to catch it.
+      wiktionary_quote: deverbal from fallen
+  Fall|noun|m:
+    lemma: Fall
+    pos: noun
+    ipa: /fal/
+    morphology:
+      gender: m
+      genitive: Falles
+      plural: Fälle
+    definition: case, situation; fall
+    example:
+      de: Das ist ein schwieriger **Fall**.
+      en: That is a difficult case.
+    story:
+      text: While it literally means 'fall', the meaning 'case' (as in a situation) is a direct translation
+        of the Latin word casus.
+      wiktionary_quote: calque of Latin casus
+  Familienname|noun|m:
+    lemma: Familienname
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Familiennamens
+      plural: Familiennamen
+      weak_masc: true
+    parts:
+    - text: Familie
+      role: promotable
+      ref: Familie|noun|f
+      gloss: family
+    - text: Name
+      role: promotable
+      ref: Name|noun|m
+      gloss: name (forename, Christian name, given name)
+    definition: last name, surname
+    example:
+      de: Können Sie bitte Ihren **Familiennamen** auf das Formular schreiben?
+      en: Could you please write your last name on the form?
+    story:
+      text: A compound of Familie (family) and Name (name), referring to the name shared by family members.
+      wiktionary_quote: Familie + -n- + Name
+  Familienstand|noun|m:
+    lemma: Familienstand
+    pos: noun
+    ipa: '[faˈmiːli̯ənˌʃtant]'
+    morphology:
+      gender: m
+      genitive: Familienstandes
+      plural: Familienstände
+    parts:
+    - text: Familie
+      role: promotable
+      ref: Familie|noun|f
+      gloss: family
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: marital status
+    example:
+      de: Bitte geben Sie Ihren **Familienstand** in diesem Formular an.
+      en: Please state your marital status on this form.
+    story:
+      text: This compound combines Familie (family) and Stand (status or position) to describe a person's
+        legal standing regarding their family relationship.
+      wiktionary_quote: Familie ("family") + -n- + Stand ("stand, status")
+  Familie|noun|f:
+    lemma: Familie
+    pos: noun
+    ipa: /faˈmiːli̯ə/
+    morphology:
+      gender: f
+      genitive: Familie
+      plural: Familien
+    definition: family
+    example:
+      de: Meine **Familie** ist sehr groß.
+      en: My family is very large.
+    story:
+      text: Borrowed from Latin familia.
+      wiktionary_quote: Borrowed from Latin familia.
+  Fantasie|noun|f:
+    lemma: Fantasie
+    pos: noun
+    ipa: /fantaˈziː/
+    morphology:
+      gender: f
+      genitive: Fantasie
+      plural: Fantasien
+    definition: imagination, fantasy
+    example:
+      de: Das Kind hat eine sehr lebhafte **Fantasie**.
+      en: The child has a very vivid imagination.
+    story:
+      text: Borrowed from Latin and Greek, this word is a doublet of the English word fancy.
+      wiktionary_quote: learned borrowing from Latin phantasia
+  Fan|noun|m:
+    lemma: Fan
+    pos: noun
+    ipa: '[fɛn]'
+    morphology:
+      gender: m
+      genitive: Fans
+      plural: Fans
+    definition: fan, devotee
+    example:
+      de: Er ist ein großer **Fan** von Tennis.
+      en: He is a big fan of tennis.
+    story:
+      text: This word is borrowed from English, where it serves as a short form of the word fanatic.
+      wiktionary_quote: Borrowed from English fan, short for fanatic.
+  Farbe|noun|f:
+    lemma: Farbe
+    pos: noun
+    ipa: /ˈfarbə/
+    morphology:
+      gender: f
+      genitive: Farbe
+      plural: Farben
+    definition: color, paint
+    example:
+      de: Welche **Farbe** hat dein neues Auto?
+      en: What color is your new car?
+  Fassade|noun|f:
+    lemma: Fassade
+    pos: noun
+    ipa: /fa.saːdə/
+    morphology:
+      gender: f
+      genitive: Fassade
+      plural: Fassaden
+    definition: facade, front of building
+    example:
+      de: Die **Fassade** des alten Hauses muss dringend renoviert werden.
+      en: The facade of the old house urgently needs to be renovated.
+    story:
+      text: Borrowed from French, which comes from the Latin word for "face".
+      wiktionary_quote: Borrowed from French facade
+  Fassung|noun|f:
+    lemma: Fassung
+    pos: noun
+    ipa: /ˈfasʊŋ/
+    morphology:
+      gender: f
+      genitive: Fassung
+      plural: Fassungen
+    parts:
+    - text: fassen
+      role: promotable
+      ref: fassen|verb|insep
+      gloss: to gird, to surround, to confine into a form
+    - text: -ung
+      role: affix
+    definition: socket, version, or composure
+    example:
+      de: Die Glühbirne passt nicht in diese **Fassung**.
+      en: The lightbulb does not fit into this socket.
+    story:
+      text: Derived from fassen (to grasp or surround) and the suffix -ung, it describes something that
+        holds an object in place or a way of 'grasping' a story (a version).
+      wiktionary_quote: equivalent to fassen + -ung
+    mnemonic: Think of a socket as something that 'fastens' or grasps the bulb.
+  Fass|noun|n:
+    lemma: Fass
+    pos: noun
+    ipa: /fas/
+    morphology:
+      gender: n
+      genitive: Fasses
+      plural: Fässer
+    definition: barrel, keg
+    example:
+      de: Der Winzer füllt den Wein in ein großes **Fass**.
+      en: The winemaker fills the wine into a large barrel.
+    story:
+      text: This word is related to the English word vat.
+      wiktionary_quote: English vat
+  Faust|noun|f:
+    lemma: Faust
+    pos: noun
+    ipa: /faʊ̯st/
+    morphology:
+      gender: f
+      genitive: Faust
+      plural: Fäuste
+    definition: fist
+    example:
+      de: Er schlug mit der **Faust** auf den Tisch.
+      en: He hit the table with his fist.
+  Favorit|noun|m:
+    lemma: Favorit
+    pos: noun
+    ipa: /ˌfavoˈʁiːt/
+    morphology:
+      gender: m
+      genitive: Favoriten
+      plural: Favoriten
+      weak_masc: true
+    definition: favorite person
+    example:
+      de: Er ist der **Favorit** für den Sieg.
+      en: He is the favorite to win.
+    story:
+      text: Borrowed from French, this word describes someone who is 'favored' or preferred above others.
+      wiktionary_quote: Borrowed from Middle French favorit
+  Fax|noun|n:
+    lemma: Fax
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Faxes
+      plural: Faxe
+    definition: fax, fax machine
+    example:
+      de: Ich schicke dir das Dokument per **Fax**.
+      en: I will send you the document by fax.
+    story:
+      text: The word is a clipping of Telefax, which combines tele- meaning far and fax meaning transmission.
+      wiktionary_quote: Clipping of Telefax
+  Fazit|noun|n:
+    lemma: Fazit
+    pos: noun
+    ipa: /ˈfaːt͡sɪt/
+    morphology:
+      gender: n
+      genitive: Fazits
+      plural: Fazite
+    definition: conclusion, summary
+    example:
+      de: Das **Fazit** der Studie ist sehr positiv.
+      en: The conclusion of the study is very positive.
+    story:
+      text: Derived from the Latin word for "it makes," referring to what a set of facts adds up to.
+      wiktionary_quote: from Latin facit ("it makes, comes down to")
+  Feature|noun|n:
+    lemma: Feature
+    pos: noun
+    ipa: /ˈfiːt͡ʃɐ/
+    morphology:
+      gender: n
+      genitive: Features
+      plural: Features
+    definition: special capability, function
+    example:
+      de: Die neue App hat ein tolles **Feature**.
+      en: The new app has a great feature.
+  Februar|noun|m:
+    lemma: Februar
+    pos: noun
+    ipa: /ˈfeːbruaːr/
+    morphology:
+      gender: m
+      genitive: Februars
+      plural: Februare
+    definition: February
+    example:
+      de: Der **Februar** ist ein kurzer Monat.
+      en: February is a short month.
+    story:
+      text: A learned borrowing from Latin Februarius.
+      wiktionary_quote: borrowing from Latin Februarius
+  Feder|noun|f:
+    lemma: Feder
+    pos: noun
+    ipa: /ˈfeːdər/
+    morphology:
+      gender: f
+      genitive: Feder
+      plural: Federn
+    definition: feather; spring; pen nib
+    example:
+      de: Das Kissen ist mit weichen **Federn** gefüllt.
+      en: The pillow is filled with soft feathers.
+    story:
+      text: Coming from a root meaning 'to fly', this word describes both the feathers of a bird and mechanical
+        springs due to their shared elasticity.
+      wiktionary_quote: English feather
+  Feedback|noun|n:
+    lemma: Feedback
+    pos: noun
+    ipa: /ˈfiːdbɛk/
+    morphology:
+      gender: n
+      genitive: Feedbacks
+      plural: Feedbacks
+    definition: feedback
+    example:
+      de: Ich warte auf dein **Feedback** zu meinem Projekt.
+      en: I am waiting for your feedback on my project.
+  Fehler|noun|m:
+    lemma: Fehler
+    pos: noun
+    ipa: /ˈfeːlɐ/
+    morphology:
+      gender: m
+      genitive: Fehlers
+      plural: Fehler
+    definition: mistake, error
+    example:
+      de: Das ist ein kleiner **Fehler**.
+      en: That is a small mistake.
+    story:
+      text: This noun comes from the verb fehlen, meaning to fail or be missing; a mistake is essentially
+        where something 'fails' to be correct.
+      wiktionary_quote: From fehlen in the sense of "to fail"
+  Feiertag|noun|m:
+    lemma: Feiertag
+    pos: noun
+    ipa: /ˈfaɪɐ̯taːk/
+    morphology:
+      gender: m
+      genitive: Feiertages
+      plural: Feiertage
+    parts:
+    - text: Feier
+      role: promotable
+      ref: Feier|noun|f
+      gloss: celebration
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: public holiday
+    example:
+      de: Morgen ist ein **Feiertag**, deshalb ist die Schule geschlossen.
+      en: Tomorrow is a public holiday, so the school is closed.
+    story:
+      text: A compound of Feier (celebration) and Tag (day), literally a 'celebration day'.
+      wiktionary_quote: Compound of Feier + Tag
+  Feier|noun|f:
+    lemma: Feier
+    pos: noun
+    ipa: /ˈfa̯ɪɐ/
+    morphology:
+      gender: f
+      genitive: Feier
+      plural: Feiern
+    definition: celebration, party
+    example:
+      de: Wir planen eine große **Feier** für seinen Geburtstag.
+      en: We are planning a big party for his birthday.
+    story:
+      text: Derived from the Latin word for holidays, it refers to any festive event or ceremony.
+      wiktionary_quote: from Latin feriae
+  Feind|noun|m:
+    lemma: Feind
+    pos: noun
+    ipa: /faɪ̯nt/
+    morphology:
+      gender: m
+      genitive: Feindes
+      plural: Feinde
+    definition: enemy, foe
+    example:
+      de: Er betrachtet seinen ehemaligen Chef als seinen größten **Feind**.
+      en: He considers his former boss to be his greatest enemy.
+    story:
+      text: This word is a cognate to the English word fiend.
+      wiktionary_quote: English fiend
+  Feld|noun|n:
+    lemma: Feld
+    pos: noun
+    ipa: /fɛlt/
+    morphology:
+      gender: n
+      genitive: Feldes
+      plural: Felder
+    definition: field, area of study
+    example:
+      de: Er arbeitet in einem sehr spannenden **Feld**.
+      en: He works in a very exciting field.
+    story:
+      text: This word refers to an open area of land or a specialized domain of knowledge, and is a cognate
+        of the English word field.
+      wiktionary_quote: Cognates include Dutch veld and English field
+  Felsen|noun|m:
+    lemma: Felsen
+    pos: noun
+    ipa: /ˈfɛlzən/
+    morphology:
+      gender: m
+      genitive: Felsens
+      plural: Felsen
+    definition: rock, cliff
+    example:
+      de: Der Bergsteiger klettert vorsichtig auf den steilen **Felsen**.
+      en: The climber is carefully climbing the steep rock.
+  Fenster|noun|n:
+    lemma: Fenster
+    pos: noun
+    ipa: /ˈfɛnstɐ/
+    morphology:
+      gender: n
+      genitive: Fensters
+      plural: Fenster
+    definition: window
+    example:
+      de: Kannst du bitte das **Fenster** öffnen?
+      en: Can you please open the window?
+  Ferien|noun|pl:
+    lemma: Ferien
+    pos: noun
+    ipa: /ˈfeːri̯ən/
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    definition: vacation, school break
+    disambig_hint: school or university break
+    example:
+      de: Ich verbringe meine **Ferien** dieses Jahr in Italien.
+      en: I am spending my vacation in Italy this year.
+    story:
+      text: The word comes from the Latin root feriae, meaning days of rest or religious festivals.
+      wiktionary_quote: from Latin feriae
+  Ferne|noun|f:
+    lemma: Ferne
+    pos: noun
+    ipa: /ˈfɛʁnə/
+    morphology:
+      gender: f
+      genitive: Ferne
+      plural: Fernen
+    definition: distance, distant lands
+    disambig_hint: the far-off distance / remote lands
+    example:
+      de: Ich sehne mich nach der **Ferne**.
+      en: I long for distant lands.
+    story:
+      text: Derived from the adjective 'fern' (far).
+      wiktionary_quote: From fern
+  Fernsehen|noun|n:
+    lemma: Fernsehen
+    pos: noun
+    ipa: /ˈfɛʁnˌzeːn/
+    morphology:
+      gender: n
+      genitive: Fernsehens
+      uncountable: true
+    parts:
+    - text: fern
+      role: promotable
+      ref: fern|prep|
+      gloss: far away from something
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: television
+    example:
+      de: Ich schaue gerne **Fernsehen**.
+      en: I like watching television.
+    story:
+      text: A compound of fern (remote) and sehen (to see), literally meaning "far-seeing".
+      wiktionary_quote: fern + sehen ("far-see")
+  Fernseher|noun|m:
+    lemma: Fernseher
+    pos: noun
+    ipa: /ˈfɛʁnzeːɐ/
+    morphology:
+      gender: m
+      genitive: Fernsehers
+      plural: Fernseher
+    parts:
+    - text: fernsehen
+      role: promotable
+      ref: fernsehen|verb|sep
+      gloss: to watch television
+    - text: -er
+      role: affix
+    definition: television set, TV
+    example:
+      de: Mein neuer **Fernseher** ist sehr groß.
+      en: My new TV is very large.
+    story:
+      text: A combination of fern (far) and sehen (to see), referring to the act of watching television,
+        with the suffix -er denoting the device.
+      wiktionary_quote: Compound of fern + sehen
+  Fertigstellung|noun|f:
+    lemma: Fertigstellung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Fertigstellung
+      plural: Fertigstellungen
+    parts:
+    - text: fertigstellen
+      role: promotable
+      ref: fertigstellen|verb|sep
+      gloss: to finish, to complete (something one is constructing or creating)
+    - text: -ung
+      role: affix
+    definition: completion, finalization
+    example:
+      de: Die **Fertigstellung** des neuen Hauses dauert noch zwei Wochen.
+      en: The completion of the new house will take another two weeks.
+    story:
+      text: A compound of fertig (ready) and stellen (to place/set), combined with the suffix -ung to
+        turn the action of finishing into a noun.
+      wiktionary_quote: fertigstellen + -ung
+  Festival|noun|n:
+    lemma: Festival
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Festivals
+      plural: Festivals
+    definition: festival
+    example:
+      de: Wir gehen dieses Wochenende zu einem **Festival**.
+      en: We are going to a festival this weekend.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: Borrowed from English festival.
+  Festnahme|noun|f:
+    lemma: Festnahme
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Festnahme
+      plural: Festnahmen
+    definition: arrest
+    example:
+      de: Die **Festnahme** des Verdächtigen erfolgte gestern Abend.
+      en: The arrest of the suspect took place yesterday evening.
+  Feststellung|noun|f:
+    lemma: Feststellung
+    pos: noun
+    ipa: /ˈfɛstˌʃtɛlʊŋ/
+    morphology:
+      gender: f
+      genitive: Feststellung
+      plural: Feststellungen
+    parts:
+    - text: feststellen
+      role: promotable
+      ref: feststellen|verb|sep
+      gloss: to determine, to ascertain, to establish, to find, to see
+    - text: -ung
+      role: affix
+    definition: finding, assessment, determination
+    example:
+      de: Die **Feststellung** der Ursache dauerte mehrere Tage.
+      en: The determination of the cause took several days.
+    story:
+      text: Formed from the verb feststellen (to determine) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: feststellen ("to notice, determine") + -ung ("-ing")
+  Festung|noun|f:
+    lemma: Festung
+    pos: noun
+    ipa: /ˈfɛstʊŋ/
+    morphology:
+      gender: f
+      genitive: Festung
+      plural: Festungen
+    definition: fortress, fortification
+    example:
+      de: Die alte **Festung** steht auf einem hohen Berg.
+      en: The old fortress stands on a high mountain.
+    story:
+      text: Derived from the root for 'firm' or 'secure', referring to a place that is fastened and defended.
+        It shares the same root as the English word fastness.
+      wiktionary_quote: English fastness ("fortress")
+  Fest|noun|n:
+    lemma: Fest
+    pos: noun
+    ipa: /fɛst/
+    morphology:
+      gender: n
+      genitive: Festes
+      plural: Feste
+    definition: party, celebration
+    disambig_hint: celebration, festival
+    example:
+      de: Wir feiern heute ein großes **Fest**.
+      en: We are celebrating a big party today.
+    story:
+      text: Derived from Latin festum, this word is a cognate with the English word feast.
+      wiktionary_quote: Cognate with English feast
+  Fett|noun|n:
+    lemma: Fett
+    pos: noun
+    ipa: /fɛt/
+    morphology:
+      gender: n
+      genitive: Fettes
+      plural: Fette
+    definition: fat, grease
+    example:
+      de: Dieses Fleisch hat zu viel **Fett**.
+      en: This meat has too much fat.
+    story:
+      text: Related to the adjective fett (fat).
+      wiktionary_quote: Borrowed from Middle Low German vette
+  Feuerwehr|noun|f:
+    lemma: Feuerwehr
+    pos: noun
+    ipa: /ˈfɔɪ̯ɐˌveːɐ̯/
+    morphology:
+      gender: f
+      genitive: Feuerwehr
+      plural: Feuerwehren
+    parts:
+    - text: Feuer
+      role: promotable
+      ref: Feuer|noun|n
+      gloss: fire (chemical process)
+    - text: Wehr
+      role: excluded
+      reason: opaque
+      gloss: defense
+    definition: fire brigade, fire department
+    example:
+      de: Die **Feuerwehr** kommt schnell zum Haus.
+      en: The fire department arrives quickly at the house.
+    story:
+      text: A compound of Feuer (fire) and Wehr (defense), meaning a force used to defend against fire.
+        It is related to the word wehren (to defend).
+      wiktionary_quote: Feuer ("fire") + Wehr ("defense")
+  Feuerwerk|noun|n:
+    lemma: Feuerwerk
+    pos: noun
+    ipa: /ˈfɔʏ̯ərˌvɛrk/
+    morphology:
+      gender: n
+      genitive: Feuerwerks
+      plural: Feuerwerke
+    parts:
+    - text: Feuer
+      role: promotable
+      ref: Feuer|noun|n
+      gloss: fire (chemical process)
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    definition: fireworks
+    example:
+      de: Das **Feuerwerk** an Silvester war wirklich beeindruckend.
+      en: The fireworks on New Year's Eve were really impressive.
+    story:
+      text: A compound of Feuer (fire) and Werk (work/product). While it originally meant firewood, it
+        evolved to describe the 'works' of pyrotechnics.
+      wiktionary_quote: Feuer ("fire") + Werk ("works, implement")
+  Feuer|noun|n:
+    lemma: Feuer
+    pos: noun
+    ipa: /ˈfɔʏ̯ər/
+    morphology:
+      gender: n
+      genitive: Feuers
+      plural: Feuer
+    definition: fire
+    disambig_hint: combustion/flame
+    example:
+      de: Wir machen ein **Feuer** im Garten.
+      en: We are making a fire in the garden.
+    story:
+      text: This word is a cognate with the English word fire.
+      wiktionary_quote: English fire
+  Fieber|noun|n:
+    lemma: Fieber
+    pos: noun
+    ipa: /ˈfiːbər/
+    morphology:
+      gender: n
+      genitive: Fiebers
+      plural: Fieber
+    definition: fever
+    example:
+      de: Das Kind hat hohes **Fieber** und muss im Bett bleiben.
+      en: The child has a high fever and must stay in bed.
+    story:
+      text: Borrowed from the Latin word febris, meaning fever.
+      wiktionary_quote: borrowed from Latin febris
+  Figur|noun|f:
+    lemma: Figur
+    pos: noun
+    ipa: /fiˈɡuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Figur
+      plural: Figuren
+    definition: figure, character, shape
+    example:
+      de: Die **Figur** in dem Buch ist sehr mutig.
+      en: The character in the book is very brave.
+    story:
+      text: Derived from Latin figura, it refers to any represented form, whether a person's body shape
+        or a character in a story.
+      wiktionary_quote: Ultimately from Latin figura.
+  Filiale|noun|f:
+    lemma: Filiale
+    pos: noun
+    ipa: /fiˈli̯aːlə/
+    morphology:
+      gender: f
+      genitive: Filiale
+      plural: Filialen
+    definition: branch office
+    example:
+      de: Unsere Bank hat eine **Filiale** in jeder Stadt.
+      en: Our bank has a branch in every city.
+    story:
+      text: Derived from the Latin word for 'filial', comparing branch offices to the children of a parent
+        organization.
+      wiktionary_quote: branches of an organization are akin to "sons and daughters"
+    mnemonic: Think of 'filial' (relating to a son or daughter) to remember that a branch is the 'child'
+      of the main office.
+  Film|noun|m:
+    lemma: Film
+    pos: noun
+    ipa: /ˈfɪlm/
+    morphology:
+      gender: m
+      genitive: Filmes
+      plural: Filme
+    definition: movie, motion picture
+    example:
+      de: Der **Film** ist sehr spannend.
+      en: The movie is very exciting.
+    story:
+      text: Borrowed from English film.
+      wiktionary_quote: Borrowed from English film.
+  Filter|noun|m:
+    lemma: Filter
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Filters
+      plural: Filter
+    definition: filter
+    example:
+      de: Ich muss den **Filter** in der Kaffeemaschine wechseln.
+      en: I need to change the filter in the coffee machine.
+    story:
+      text: The word was borrowed from Medieval Latin and now includes modern meanings for light, signals,
+        and images borrowed from English.
+      wiktionary_quote: Borrowed from Medieval Latin filtrum
+  Finale|noun|n:
+    lemma: Finale
+    pos: noun
+    ipa: /fiˈnaːlə/
+    morphology:
+      gender: n
+      genitive: Finales
+      plural: Finale
+    definition: final, finale
+    example:
+      de: Wer gewinnt das **Finale**?
+      en: Who will win the final?
+    story:
+      text: Borrowed from Italian, this word originally referred to a concluding part of a performance
+        before becoming the term for a sports championship match.
+      wiktionary_quote: Borrowed from Italian finale
+  Finanzamt|noun|n:
+    lemma: Finanzamt
+    pos: noun
+    ipa: /fiˈnantsˌʔamt/
+    morphology:
+      gender: n
+      genitive: Finanzamtes
+      plural: Finanzämter
+    parts:
+    - text: Finanz
+      role: promotable
+      ref: Finanz|noun|f
+      gloss: finance
+    - text: Amt
+      role: promotable
+      ref: Amt|noun|n
+      gloss: agency; department; office (state institution responsible for specified concerns)
+    definition: tax office
+    example:
+      de: Ich muss meine Steuererklärung beim **Finanzamt** abgeben.
+      en: I have to submit my tax return to the tax office.
+    story:
+      text: A compound of Finanz (finance) and Amt (office/agency), referring to the state institution
+        responsible for taxes.
+      wiktionary_quote: Finanz + Amt
+  Finanzierung|noun|f:
+    lemma: Finanzierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Finanzierung
+      plural: Finanzierungen
+    parts:
+    - text: finanzieren
+      role: promotable
+      ref: finanzieren|verb|insep
+      gloss: to pay for, to finance, to fund
+    - text: -ung
+      role: affix
+    definition: financing, funding
+    example:
+      de: Die **Finanzierung** des neuen Hauses ist gesichert.
+      en: The financing for the new house is secured.
+    story:
+      text: This word combines the verb finanzieren (to finance) with the suffix -ung, which turns verbs
+        into nouns describing a process.
+      wiktionary_quote: finanzieren + -ung
+  Finanzkrise|noun|f:
+    lemma: Finanzkrise
+    pos: noun
+    ipa: /fɪˈnant͡sˌkʁiːzə/
+    morphology:
+      gender: f
+      genitive: Finanzkrise
+      plural: Finanzkrisen
+    parts:
+    - text: Finanz
+      role: promotable
+      ref: Finanz|noun|f
+      gloss: finance
+    - text: Krise
+      role: promotable
+      ref: Krise|noun|f
+      gloss: crisis (unstable situation)
+    definition: financial crisis
+    example:
+      de: Die **Finanzkrise** hat viele Menschen weltweit betroffen.
+      en: The financial crisis affected many people worldwide.
+    story:
+      text: A compound of Finanz (finance) and Krise (crisis).
+      wiktionary_quote: Finanz + Krise
+  Finanzminister|noun|m:
+    lemma: Finanzminister
+    pos: noun
+    ipa: '[fiˈnant͡smiˌnɪstɐ]'
+    morphology:
+      gender: m
+      genitive: Finanzministers
+      plural: Finanzminister
+    parts:
+    - text: Finanz
+      role: promotable
+      ref: Finanz|noun|f
+      gloss: finance
+    - text: Minister
+      role: promotable
+      ref: Minister|noun|m
+      gloss: minister (a person who is commissioned by the government for public service)
+    definition: finance minister
+    example:
+      de: Der **Finanzminister** plant das neue Budget für das nächste Jahr.
+      en: The finance minister is planning the new budget for next year.
+    story:
+      text: A compound of Finanz (finance) and Minister (minister).
+      wiktionary_quote: Finanz + Minister
+  Finanz|noun|f:
+    lemma: Finanz
+    pos: noun
+    ipa: /fiˈnant͡s/
+    morphology:
+      gender: f
+      genitive: Finanz
+      plural: Finanzen
+    definition: finance, tax authorities
+    example:
+      de: Die **Finanz** hat mir einen Brief geschickt.
+      en: The tax office sent me a letter.
+    story:
+      text: This word was adapted from the French word finance(s).
+      wiktionary_quote: from French finance(s)
+  Finger|noun|m:
+    lemma: Finger
+    pos: noun
+    ipa: /ˈfɪŋɐ/
+    morphology:
+      gender: m
+      genitive: Fingers
+      plural: Finger
+    definition: finger
+    example:
+      de: Ich habe einen Ring am **Finger**.
+      en: I have a ring on my finger.
+    story:
+      text: This word is a direct cognate of the English word finger.
+      wiktionary_quote: English finger
+  Finne|noun|f:
+    lemma: Finne
+    pos: noun
+    ipa: /ˈfɪnə/
+    morphology:
+      gender: f
+      genitive: Finne
+      plural: Finnen
+    definition: dorsal fin, hammer head
+    example:
+      de: Der Hai hat eine sehr große **Finne** auf dem Rücken.
+      en: The shark has a very large dorsal fin on its back.
+    story:
+      text: The word comes from the root finno, which refers to a fin.
+      wiktionary_quote: from Proto-Germanic *finno
+  Firma|noun|f:
+    lemma: Firma
+    pos: noun
+    ipa: /fɪrma/
+    morphology:
+      gender: f
+      genitive: Firma
+      plural: Firmen
+    definition: company, business
+    disambig_hint: commercial name / legal firm
+    example:
+      de: Meine **Firma** ist sehr groß.
+      en: My company is very large.
+    story:
+      text: Borrowed from Italian, this word is a cognate with the English word firm.
+      wiktionary_quote: Cognate with English firm
+  First|noun|m:
+    lemma: First
+    pos: noun
+    ipa: /fɪʁst/
+    morphology:
+      gender: m
+      genitive: Firstes
+      plural: Firste
+    definition: roof ridge
+    example:
+      de: Die Katze läuft vorsichtig über den **First** des Hauses.
+      en: The cat walks carefully across the ridge of the house.
+    mnemonic: Think of the 'first' (highest) point of the roof.
+  Fischer|noun|m:
+    lemma: Fischer
+    pos: noun
+    ipa: /ˈfɪʃɐ/
+    morphology:
+      gender: m
+      genitive: Fischers
+      plural: Fischer
+    definition: fisherman
+    example:
+      de: Der **Fischer** fängt viele Fische im See.
+      en: The fisherman catches many fish in the lake.
+  Fisch|noun|m:
+    lemma: Fisch
+    pos: noun
+    ipa: /fɪʃ/
+    morphology:
+      gender: m
+      genitive: Fisches
+      plural: Fische
+    definition: fish
+    example:
+      de: Ich esse gerne **Fisch** mit Reis.
+      en: I like eating fish with rice.
+  Fitness|noun|f:
+    lemma: Fitness
+    pos: noun
+    ipa: /ˈfɪtnɛs/
+    morphology:
+      gender: f
+      genitive: Fitness
+      uncountable: true
+    definition: physical fitness
+    example:
+      de: Ich gehe dreimal pro Woche ins Studio, um meine **Fitness** zu verbessern.
+      en: I go to the gym three times a week to improve my fitness.
+    story:
+      text: This word is a direct borrowing from English, maintaining the same meaning and spelling.
+      wiktionary_quote: borrowing from English fitness
+  Flagge|noun|f:
+    lemma: Flagge
+    pos: noun
+    ipa: /ˈflaɡə/
+    morphology:
+      gender: f
+      genitive: Flagge
+      plural: Flaggen
+    definition: flag
+    disambig_hint: 'national symbol · not: Fahne'
+    example:
+      de: Die **Flagge** weht im Wind.
+      en: The flag is waving in the wind.
+    story:
+      text: This word was borrowed into German from English or Dutch. It is related to the German word
+        flackern (to flicker), describing the way a flag moves.
+      wiktionary_quote: Borrowed through Low German from English flag
+  Flamme|noun|f:
+    lemma: Flamme
+    pos: noun
+    ipa: /ˈflamə/
+    morphology:
+      gender: f
+      genitive: Flamme
+      plural: Flammen
+    definition: flame, romantic partner
+    example:
+      de: Er hat eine neue **Flamme** gefunden.
+      en: He has found a new flame.
+    story:
+      text: Derived from Latin flamma, this word describes both the physical fire and the 'heat' of a
+        romantic passion.
+      wiktionary_quote: from Latin flamma
+  Flasche|noun|f:
+    lemma: Flasche
+    pos: noun
+    ipa: /ˈflaʃə/
+    morphology:
+      gender: f
+      genitive: Flasche
+      plural: Flaschen
+    definition: bottle, flask
+    example:
+      de: Ich trinke das Wasser aus einer **Flasche**.
+      en: I am drinking the water from a bottle.
+    story:
+      text: The word comes from the practice of wrapping bottles in straw casing. It is a cognate to English
+        flask and related to words like Fiasko.
+      wiktionary_quote: practice of plaiting or wrapping bottles in straw casing
+  Fleck|noun|m:
+    lemma: Fleck
+    pos: noun
+    ipa: /flɛk/
+    morphology:
+      gender: m
+      genitive: Flecks
+      plural: Flecke
+    definition: stain, spot
+    example:
+      de: Ich kann diesen **Fleck** auf meinem Hemd nicht entfernen.
+      en: I cannot remove this stain on my shirt.
+    story:
+      text: The word comes from an old root meaning spot or mark and is related to the English word fleck.
+      wiktionary_quote: Proto-Germanic *flekka- ("spot, mark")
+  Fleisch|noun|n:
+    lemma: Fleisch
+    pos: noun
+    ipa: /flaɪ̯ʃ/
+    morphology:
+      gender: n
+      genitive: Fleisches
+      uncountable: true
+    definition: meat, flesh
+    example:
+      de: Ich esse kein **Fleisch**.
+      en: I do not eat meat.
+  Fleiß|noun|m:
+    lemma: Fleiß
+    pos: noun
+    ipa: /flaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Fleißes
+      uncountable: true
+    definition: diligence, hard work
+    example:
+      de: Sein **Fleiß** in der Schule hat sich wirklich ausgezahlt.
+      en: His diligence in school really paid off.
+    story:
+      text: The root flitan meant to strive or struggle. Over time, this shifted from the idea of a conflict
+        or strife toward the positive effort and zeal put into hard work.
+      wiktionary_quote: to strive
+    mnemonic: Think of someone who is 'fly' because they are so focused and diligent with their work.
+  Flexibilität|noun|f:
+    lemma: Flexibilität
+    pos: noun
+    ipa: /flɛksibiliˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Flexibilität
+      uncountable: true
+    parts:
+    - text: flexibel
+      role: promotable
+      ref: flexibel|adj|
+      gloss: flexible (easily bent without breaking)
+    - text: -ität
+      role: affix
+    definition: flexibility
+    example:
+      de: In diesem Job ist **Flexibilität** sehr wichtig.
+      en: Flexibility is very important in this job.
+    story:
+      text: This word is formed from 'flexibel' (flexible) and the suffix '-ität', which creates abstract
+        nouns similar to English '-ity'.
+      wiktionary_quote: flexibel + -ität
+  Flieger|noun|m:
+    lemma: Flieger
+    pos: noun
+    ipa: /ˈfliːɡɐ/
+    morphology:
+      gender: m
+      genitive: Fliegers
+      plural: Flieger
+    parts:
+    - text: fliegen
+      role: promotable
+      ref: fliegen|verb|insep
+      gloss: to fly; to travel by air
+    - text: -er
+      role: affix
+    definition: aviator, pilot
+    example:
+      de: Der **Flieger** landet sicher auf der Landebahn.
+      en: The pilot lands safely on the runway.
+    story:
+      text: This word is formed from fliegen (to fly) and the suffix -er, which denotes a person who performs
+        an action.
+      wiktionary_quote: fliegen ("to fly") + -er
+  Flohmarkt|noun|m:
+    lemma: Flohmarkt
+    pos: noun
+    ipa: '[ˈfloːˌmaʁkt]'
+    morphology:
+      gender: m
+      genitive: Flohmarktes
+      plural: Flohmärkte
+    parts:
+    - text: Floh
+      role: excluded
+      reason: low_freq
+      gloss: flea (parasitic insect)
+    - text: Markt
+      role: promotable
+      ref: Markt|noun|m
+      gloss: market (gathering for sale and purchase)
+    definition: flea market
+    example:
+      de: Am Wochenende besuche ich gerne einen **Flohmarkt**.
+      en: I like to visit a flea market on the weekend.
+    story:
+      text: The word combines Floh, meaning flea, and Markt, meaning market. It refers to a place where
+        old items are sold, suggesting they might have fleas.
+      wiktionary_quote: Floh ("flea") + Markt ("market")
+  Flotte|noun|f:
+    lemma: Flotte
+    pos: noun
+    ipa: /ˈflɔtə/
+    morphology:
+      gender: f
+      genitive: Flotte
+      plural: Flotten
+    definition: fleet
+    example:
+      de: Die **Flotte** des Landes ist sehr modern.
+      en: The country's fleet is very modern.
+    story:
+      text: The word comes from a root meaning "to flow," which is why it describes groups of ships moving
+        through water. It shares this root with the verb fließen.
+      wiktionary_quote: pertains to fließen ("to flow")
+  Flucht|noun|f:
+    lemma: Flucht
+    pos: noun
+    ipa: /flʊxt/
+    morphology:
+      gender: f
+      genitive: Flucht
+      plural: Fluchten
+    definition: escape, flight
+    example:
+      de: Die **Flucht** aus dem brennenden Haus war sehr gefährlich.
+      en: The escape from the burning house was very dangerous.
+    story:
+      text: The word comes from the root fluhti, meaning escape, and is directly related to the verb fliehen,
+        which means to flee.
+      wiktionary_quote: pertaining to fliehen ("to flee")
+  Flughafen|noun|m:
+    lemma: Flughafen
+    pos: noun
+    ipa: /ˈfluːkˌhaːfɱ̩/
+    morphology:
+      gender: m
+      genitive: Flughafens
+      plural: Flughäfen
+    parts:
+    - text: Flug
+      role: promotable
+      ref: Flug|noun|m
+      gloss: flight (in the air)
+    - text: Hafen
+      role: promotable
+      ref: Hafen|noun|m
+      gloss: harbor; port; haven
+    definition: airport
+    example:
+      de: Ich fahre morgen zum **Flughafen**.
+      en: I am going to the airport tomorrow.
+    story:
+      text: A compound of Flug (flight) and Hafen (harbor), literally describing a 'flight harbor' where
+        planes dock like ships.
+      wiktionary_quote: Flug ("flight") + Hafen ("port")
+  Flugzeug|noun|n:
+    lemma: Flugzeug
+    pos: noun
+    ipa: /ˈfluːkt͡sɔʏ̯k/
+    morphology:
+      gender: n
+      genitive: Flugzeuges
+      plural: Flugzeuge
+    parts:
+    - text: Flug
+      role: promotable
+      ref: Flug|noun|m
+      gloss: flight (in the air)
+    - text: Zeug
+      role: promotable
+      ref: Zeug|noun|n
+      gloss: stuff, gear, equipment
+    definition: airplane
+    example:
+      de: Das **Flugzeug** landet pünktlich auf der Landebahn.
+      en: The airplane lands on time on the runway.
+    story:
+      text: A compound of Flug (flight) and Zeug (stuff/equipment), literally meaning 'flight-gear'.
+      wiktionary_quote: From Flug + Zeug
+  Flug|noun|m:
+    lemma: Flug
+    pos: noun
+    ipa: /fluːk/
+    morphology:
+      gender: m
+      genitive: Fluges
+      plural: Flüge
+    definition: flight, airfare
+    example:
+      de: Der **Flug** nach Berlin war sehr günstig.
+      en: The flight to Berlin was very cheap.
+  Flur|noun|f:
+    lemma: Flur
+    pos: noun
+    ipa: /fluːr/
+    morphology:
+      gender: f
+      genitive: Flur
+      plural: Fluren
+    definition: farmland, field
+    example:
+      de: Die Bauern arbeiten hart auf der **Flur**.
+      en: The farmers work hard in the fields.
+  Fluss|noun|m:
+    lemma: Fluss
+    pos: noun
+    ipa: /flʊs/
+    morphology:
+      gender: m
+      genitive: Flusses
+      plural: Flüsse
+    definition: river
+    disambig_hint: general term
+    example:
+      de: Der **Fluss** fließt durch die Stadt.
+      en: The river flows through the city.
+    story:
+      text: This word comes from the same root as fließen (to flow), describing a body of water that is
+        constantly moving.
+      wiktionary_quote: same root of fließen ("to flow")
+  Flut|noun|f:
+    lemma: Flut
+    pos: noun
+    ipa: /fluːt/
+    morphology:
+      gender: f
+      genitive: Flut
+      plural: Fluten
+    definition: flood, high tide
+    example:
+      de: Nach dem Sturm stieg die **Flut** sehr schnell an.
+      en: After the storm, the tide rose very quickly.
+    story:
+      text: This word is a cognate of the English word flood.
+      wiktionary_quote: English flood
+  Fläche|noun|f:
+    lemma: Fläche
+    pos: noun
+    ipa: /ˈflɛçə/
+    morphology:
+      gender: f
+      genitive: Fläche
+      plural: Flächen
+    parts:
+    - text: flach
+      role: promotable
+      ref: flach|adj|
+      gloss: shallow (wide and not deep)
+    - text: -e
+      role: affix
+    definition: surface, area
+    disambig_hint: area, 2D extent
+    example:
+      de: Die **Fläche** des Tisches ist sehr groß.
+      en: The surface of the table is very large.
+    story:
+      text: Derived from flach (flat), this word describes the quality of being flat, referring to a surface
+        or area.
+      wiktionary_quote: Analysable as flach + -e ("ness")
+  Flüchtling|noun|m:
+    lemma: Flüchtling
+    pos: noun
+    ipa: '[ˈflʏçtlɪŋ]'
+    morphology:
+      gender: m
+      genitive: Flüchtlings
+      plural: Flüchtlinge
+    parts:
+    - text: Flucht
+      role: promotable
+      ref: Flucht|noun|f
+      gloss: escape, flight (act of fleeing)
+    - text: -ling
+      role: affix
+    definition: refugee, fugitive
+    example:
+      de: Der **Flüchtling** sucht Sicherheit in einem anderen Land.
+      en: The refugee seeks safety in another country.
+    story:
+      text: Built from flüchten (to flee) and the suffix -ling, which describes a person characterized
+        by a specific action or quality.
+      wiktionary_quote: flüchten + -ling
+  Flügel|noun|m:
+    lemma: Flügel
+    pos: noun
+    ipa: /ˈflyːɡəl/
+    morphology:
+      gender: m
+      genitive: Flügels
+      plural: Flügel
+    definition: wing, leaf (of a door)
+    example:
+      de: Der Vogel schlägt mit seinem **Flügel**.
+      en: The bird flaps its wing.
+    story:
+      text: Originally referring to a bird's wing, the word was later applied to grand pianos because
+        of their wing-like shape.
+      wiktionary_quote: similarity in form to a bird's wing
+  Flüssigkeit|noun|f:
+    lemma: Flüssigkeit
+    pos: noun
+    ipa: '[ˈflʏ.sɪçˌkaɪ̯t]'
+    morphology:
+      gender: f
+      genitive: Flüssigkeit
+      plural: Flüssigkeiten
+    parts:
+    - text: flüssig
+      role: promotable
+      ref: flüssig|adj|
+      gloss: fluid, liquid, molten
+    - text: -keit
+      role: affix
+    definition: liquid
+    example:
+      de: Trinken Sie genug **Flüssigkeit**, wenn es draußen sehr heiß ist.
+      en: Drink enough liquid when it is very hot outside.
+    story:
+      text: This word combines flüssig (liquid/fluid) with the suffix -keit, which turns adjectives into
+        abstract nouns. It is related to Fluss (river).
+      wiktionary_quote: From flüssig + -keit
+  Fokus|noun|m:
+    lemma: Fokus
+    pos: noun
+    ipa: /ˈfoːkʊs/
+    morphology:
+      gender: m
+      genitive: Fokus
+      plural: Fokusse
+    definition: focus
+    disambig_hint: center of attention / optical
+    example:
+      de: Wir müssen den **Fokus** auf die Qualität legen.
+      en: We need to focus on the quality.
+    story:
+      text: Borrowed from Latin, this word refers to the center of interest or activity.
+      wiktionary_quote: From Latin focus.
+  Folge|noun|f:
+    lemma: Folge
+    pos: noun
+    ipa: /ˈfɔlɡə/
+    morphology:
+      gender: f
+      genitive: Folge
+      plural: Folgen
+    definition: sequence, consequence, episode
+    example:
+      de: Die nächste **Folge** beginnt jetzt.
+      en: The next episode starts now.
+  Fonds|noun|m:
+    lemma: Fonds
+    pos: noun
+    ipa: /fɔ̃ː/
+    morphology:
+      gender: m
+      genitive: Fonds
+      plural: Fonds
+    definition: fund
+    example:
+      de: Die Regierung hat einen neuen **Fonds** für Bildung gegründet.
+      en: The government has established a new fund for education.
+    story:
+      text: Borrowed from French, this word refers to a pool of money for a specific purpose.
+      wiktionary_quote: Borrowed from French fonds
+  Forderung|noun|f:
+    lemma: Forderung
+    pos: noun
+    ipa: /ˈfɔʁdəʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Forderung
+      plural: Forderungen
+    parts:
+    - text: fordern
+      role: promotable
+      ref: fordern|verb|insep
+      gloss: to demand, ask
+    - text: -ung
+      role: affix
+    definition: a demand, a claim
+    disambig_hint: a claim or requirement
+    example:
+      de: Die **Forderung** nach mehr Geld ist hoch.
+      en: The demand for more money is high.
+    story:
+      text: Built from the verb fordern (to demand) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: fordern ("to demand") + -ung ("-ing")
+  Format|noun|n:
+    lemma: Format
+    pos: noun
+    ipa: /fɔʁˈmaːt/
+    morphology:
+      gender: n
+      genitive: Formats
+      plural: Formate
+    definition: format, size
+    example:
+      de: Welches **Format** hat das Dokument?
+      en: What format does the document have?
+    story:
+      text: Derived from Latin formatus, meaning formed.
+      wiktionary_quote: From Latin formatus ("formed")
+  Formel|noun|f:
+    lemma: Formel
+    pos: noun
+    ipa: /ˈfɔʁml̩/
+    morphology:
+      gender: f
+      genitive: Formel
+      plural: Formeln
+    definition: mathematical or chemical formula
+    example:
+      de: Kannst du mir die **Formel** für den Flächeninhalt erklären?
+      en: Can you explain the formula for the area to me?
+    story:
+      text: Borrowed from Latin formula.
+      wiktionary_quote: Borrowed from Latin formula.
+  Formular|noun|n:
+    lemma: Formular
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Formulars
+      plural: Formulare
+    definition: a form (document)
+    example:
+      de: Bitte füllen Sie dieses **Formular** vollständig aus.
+      en: Please fill out this form completely.
+  Formulierung|noun|f:
+    lemma: Formulierung
+    pos: noun
+    ipa: '[fɔʁmuˈliːʁʊŋ]'
+    morphology:
+      gender: f
+      genitive: Formulierung
+      plural: Formulierungen
+    parts:
+    - text: formulieren
+      role: promotable
+      ref: formulieren|verb|insep
+      gloss: to formulate, to put into words (a thought, question, request)
+    - text: -ung
+      role: affix
+    definition: wording, phrasing
+    example:
+      de: Die **Formulierung** dieses Satzes ist etwas kompliziert.
+      en: The wording of this sentence is a bit complicated.
+    story:
+      text: Built from formulieren (to put into words) and the suffix -ung, which turns verbs into nouns.
+        It relates to Form (shape/form).
+      wiktionary_quote: Borrowed from French formuler
+  Form|noun|f:
+    lemma: Form
+    pos: noun
+    ipa: /fɔʁm/
+    morphology:
+      gender: f
+      genitive: Form
+      plural: Formen
+    definition: shape, form
+    disambig_hint: general outline or structure
+    example:
+      de: Das Brot hat eine runde **Form**.
+      en: The bread has a round shape.
+    story:
+      text: Derived from the Latin word forma, referring to the external appearance or structure of something.
+      wiktionary_quote: from Latin forma
+  Forscher|noun|m:
+    lemma: Forscher
+    pos: noun
+    ipa: /ˈfɔʁʃɐ/
+    morphology:
+      gender: m
+      genitive: Forschers
+      plural: Forscher
+    parts:
+    - text: forschen
+      role: promotable
+      ref: forschen|verb|insep
+      gloss: to research
+    - text: -er
+      role: affix
+    definition: researcher
+    example:
+      de: Der **Forscher** arbeitet an einem neuen Medikament.
+      en: The researcher is working on a new medicine.
+    story:
+      text: This word is formed from the verb forschen (to research) and the suffix -er, which denotes
+        a person who performs an action.
+      wiktionary_quote: From forschen ("to research") + -er
+  Forschung|noun|f:
+    lemma: Forschung
+    pos: noun
+    ipa: /ˈfɔʁʃʊŋ/
+    morphology:
+      gender: f
+      genitive: Forschung
+      plural: Forschungen
+    parts:
+    - text: forschen
+      role: promotable
+      ref: forschen|verb|insep
+      gloss: to research
+    - text: -ung
+      role: affix
+    definition: research
+    disambig_hint: scientific research (general)
+    example:
+      de: Die **Forschung** macht große Fortschritte.
+      en: The research is making great progress.
+    story:
+      text: Created from the verb forschen (to research) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: forschen ("to research") + -ung
+  Fortschritt|noun|m:
+    lemma: Fortschritt
+    pos: noun
+    ipa: /ˈfɔʁtˌʃʁɪt/
+    morphology:
+      gender: m
+      genitive: Fortschrittes
+      plural: Fortschritte
+    parts:
+    - text: fort
+      role: promotable
+      ref: fort|adv|
+      gloss: away
+    - text: Schritt
+      role: promotable
+      ref: Schritt|noun|m
+      gloss: step, footstep (a single instance of walking)
+    definition: progress, advancement
+    example:
+      de: Die Medizin macht große **Fortschritte**.
+      en: Medicine is making great progress.
+    story:
+      text: A compound of fort (away/forward) and Schritt (step), literally meaning a 'step forward'.
+        It is related to the verb fortschreiten.
+      wiktionary_quote: calque of Latin progressus
+  Fortsetzung|noun|f:
+    lemma: Fortsetzung
+    pos: noun
+    ipa: /ˈfɔʁtˌzɛt͡sʊŋ/
+    morphology:
+      gender: f
+      genitive: Fortsetzung
+      plural: Fortsetzungen
+    parts:
+    - text: fortsetzen
+      role: promotable
+      ref: fortsetzen|verb|sep
+      gloss: to continue with something
+    - text: -ung
+      role: affix
+    definition: continuation, sequel
+    example:
+      de: Ich warte gespannt auf die **Fortsetzung** des Films.
+      en: I am eagerly waiting for the sequel to the movie.
+    story:
+      text: Built from fortsetzen (to continue) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: fortsetzen + -ung
+  Forum|noun|n:
+    lemma: Forum
+    pos: noun
+    ipa: /ˈfoːʁʊm/
+    morphology:
+      gender: n
+      genitive: Forums
+      plural: Foren
+    definition: forum, public meeting place
+    example:
+      de: Wir diskutieren das Thema in einem Online-**Forum**.
+      en: We are discussing the topic in an online forum.
+    story:
+      text: A learned borrowing from Latin, referring to a public space for meetings and legal affairs.
+      wiktionary_quote: Learned borrowing from Latin forum.
+  Fotoapparat|noun|m:
+    lemma: Fotoapparat
+    pos: noun
+    ipa: /ˈfoːtoʔapaˌʁaːt/
+    morphology:
+      gender: m
+      genitive: Fotoapparates
+      plural: Fotoapparate
+    parts:
+    - text: foto-
+      role: affix
+    - text: Apparat
+      role: promotable
+      ref: Apparat|noun|m
+      gloss: apparatus, device, machine (complex instrument)
+    definition: camera
+    disambig_hint: still photography device
+    example:
+      de: Ich habe einen neuen **Fotoapparat** gekauft.
+      en: I bought a new camera.
+    story:
+      text: It combines foto- with Apparat, meaning a complex device or machine.
+      wiktionary_quote: apparatus, device, machine (complex instrument)
+  Fotografie|noun|f:
+    lemma: Fotografie
+    pos: noun
+    ipa: /fotoɡʁaˈfiː/
+    morphology:
+      gender: f
+      genitive: Fotografie
+      plural: Fotografien
+    definition: photography, photograph
+    example:
+      de: Die **Fotografie** ist ein sehr beliebtes Hobby.
+      en: Photography is a very popular hobby.
+    story:
+      text: The word combines the roots for "light" and "writing," literally meaning writing with light.
+      wiktionary_quote: phos, "light"
+  Fotograf|noun|m:
+    lemma: Fotograf
+    pos: noun
+    ipa: '[fotoˈɡʀaːf]'
+    morphology:
+      gender: m
+      genitive: Fotografen
+      plural: Fotografen
+      weak_masc: true
+    definition: photographer
+    example:
+      de: Der **Fotograf** macht ein tolles Bild von uns.
+      en: The photographer is taking a great picture of us.
+    story:
+      text: A compound of 'foto-' (light) and '-graf' (writer/recorder), literally meaning someone who
+        records with light.
+      wiktionary_quote: foto- + -graf
+  Foto|noun|n:
+    lemma: Foto
+    pos: noun
+    ipa: /ˈfoːto/
+    morphology:
+      gender: n
+      genitive: Fotos
+      plural: Fotos
+    definition: photograph, picture
+    example:
+      de: Das **Foto** ist sehr schön.
+      en: The photo is very beautiful.
+    story:
+      text: A shortened version of the word Fotografie.
+      wiktionary_quote: Clipping of Fotografie
+  Frage|noun|f:
+    lemma: Frage
+    pos: noun
+    ipa: /ˈfʁaːɡə/
+    morphology:
+      gender: f
+      genitive: Frage
+      plural: Fragen
+    definition: question, issue
+    example:
+      de: Ich habe eine **Frage**.
+      en: I have a question.
+  Fraktion|noun|f:
+    lemma: Fraktion
+    pos: noun
+    ipa: /fʁakˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Fraktion
+      plural: Fraktionen
+    definition: parliamentary group, faction
+    example:
+      de: Die **Fraktion** diskutiert über das neue Gesetz.
+      en: The parliamentary group is discussing the new law.
+    story:
+      text: Derived from Latin fractio, meaning a breaking or fragment. In politics, it refers to a 'fraction'
+        or piece of a larger party.
+      wiktionary_quote: from Latin fractio
+    mnemonic: Think of a political group as a 'fraction' of the parliament.
+  Franke|noun|m:
+    lemma: Franke
+    pos: noun
+    ipa: /ˈfʁaŋkə/
+    morphology:
+      gender: m
+      genitive: Franken
+      plural: Franken
+      weak_masc: true
+    definition: Franconian, Frank
+    example:
+      de: Mein Onkel ist ein **Franke** und lebt in Bayern.
+      en: My uncle is a Franconian and lives in Bavaria.
+    story:
+      text: The word comes from the root franko, which referred to the Germanic tribe of the Franks.
+      wiktionary_quote: from Proto-Germanic *franko
+  Franzose|noun|m:
+    lemma: Franzose
+    pos: noun
+    ipa: /fʁanˈtsoːzə/
+    morphology:
+      gender: m
+      genitive: Franzosen
+      plural: Franzosen
+      weak_masc: true
+    definition: Frenchman
+    example:
+      de: Mein bester Freund ist ein **Franzose** aus Paris.
+      en: My best friend is a Frenchman from Paris.
+    story:
+      text: Derived from the Old French word for a person of France.
+      wiktionary_quote: from Old French francois
+  Französisch|noun|n:
+    lemma: Französisch
+    pos: noun
+    ipa: /fʁanˈtsøːzɪʃ/
+    morphology:
+      gender: n
+      uncountable: true
+    definition: French language
+    example:
+      de: Ich lerne seit zwei Jahren **Französisch**.
+      en: I have been learning French for two years.
+    story:
+      text: This noun is derived from the adjective französisch, which describes things related to France.
+      wiktionary_quote: From französisch
+  Frau|noun|f:
+    lemma: Frau
+    pos: noun
+    ipa: /fʁaʊ̯/
+    morphology:
+      gender: f
+      genitive: Frau
+      plural: Frauen
+    definition: woman, wife
+    example:
+      de: Die **Frau** liest ein Buch.
+      en: The woman is reading a book.
+    story:
+      text: Originally derived from a word meaning 'mistress' or the feminine form of 'lord'.
+      wiktionary_quote: feminine form of *frawj
+  Freie|noun|n:
+    lemma: Freie
+    pos: noun
+    ipa: /fʁaɪ̯ə/
+    morphology:
+      gender: n
+      genitive: Freies
+      uncountable: true
+    definition: the open air
+    example:
+      de: Wir verbringen den ganzen Tag im **Freien**.
+      en: We are spending the whole day outdoors.
+  Freiheit|noun|f:
+    lemma: Freiheit
+    pos: noun
+    ipa: /ˈfʁaɪ̯haɪ̯t/
+    morphology:
+      gender: f
+      genitive: Freiheit
+      plural: Freiheiten
+    parts:
+    - text: frei
+      role: promotable
+      ref: frei|adj|
+      gloss: free; unenslaved; unimprisoned
+    - text: -heit
+      role: affix
+    definition: freedom; liberty
+    example:
+      de: Alle Menschen haben ein Recht auf **Freiheit**.
+      en: All humans have a right to freedom.
+    story:
+      text: This word combines frei (free) with the suffix -heit, which functions like the English '-hood'
+        or '-ness' to turn an adjective into a noun.
+      wiktionary_quote: frei ("free") + heit ("-hood")
+  Freitag|noun|m:
+    lemma: Freitag
+    pos: noun
+    ipa: /ˈfʁaɪ̯taːk/
+    morphology:
+      gender: m
+      genitive: Freitages
+      plural: Freitage
+    definition: Friday
+    example:
+      de: Wir sehen uns am **Freitag**.
+      en: We will see each other on Friday.
+    story:
+      text: The word comes from the name of the goddess Frigg, meaning "day of Frigg." It is a cognate
+        of English Friday.
+      wiktionary_quote: day of Frigg
+  Freizeit|noun|f:
+    lemma: Freizeit
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Freizeit
+      plural: Freizeiten
+    parts:
+    - text: frei
+      role: promotable
+      ref: frei|adj|
+      gloss: free; unenslaved; unimprisoned
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: free time, leisure
+    example:
+      de: Was machst du in deiner **Freizeit**?
+      en: What do you do in your free time?
+    story:
+      text: A compound of frei (free) and Zeit (time), referring to time when you are free from work.
+      wiktionary_quote: frei ("free") + Zeit ("time")
+  Fresse|noun|f:
+    lemma: Fresse
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Fresse
+      plural: Fressen
+    parts:
+    - text: fressen
+      role: promotable
+      ref: fressen|verb|insep
+      gloss: to eat; to feed on; to devour
+    - text: -e
+      role: affix
+    definition: face, mug
+    disambig_hint: vulgar/slang
+    example:
+      de: Halt endlich deine **Fresse**!
+      en: Finally shut your mouth!
+    story:
+      text: The word comes from fressen, meaning to devour or eat greedily. It describes the face as a
+        mouth used for eating like an animal.
+      wiktionary_quote: deverbal from fressen + -e
+    mnemonic: Think of someone greedily eating (fressen) to remember this rude word for a face.
+  Freude|noun|f:
+    lemma: Freude
+    pos: noun
+    ipa: /ˈfʁɔɪ̯də/
+    morphology:
+      gender: f
+      genitive: Freude
+      plural: Freuden
+    definition: joy, delight
+    disambig_hint: emotional happiness
+    example:
+      de: Ich habe große **Freude** an meinem neuen Hobby.
+      en: I take great joy in my new hobby.
+    story:
+      text: The word comes from a root meaning 'to jump or hop,' capturing the physical energy of being
+        happy.
+      wiktionary_quote: to jump; hop
+  Freundin|noun|f:
+    lemma: Freundin
+    pos: noun
+    ipa: /ˈfʁɔʏ̯ndɪn/
+    morphology:
+      gender: f
+      genitive: Freundin
+      plural: Freundinnen
+    parts:
+    - text: Freund
+      role: promotable
+      ref: Freund|noun|m
+      gloss: friend
+    - text: -in
+      role: affix
+    definition: female friend, girlfriend
+    example:
+      de: Meine **Freundin** kommt aus Berlin.
+      en: My friend is from Berlin.
+    story:
+      text: This word is formed by adding the feminine suffix -in to Freund (friend).
+      wiktionary_quote: Analyzable as Freund + -in
+  Freundschaft|noun|f:
+    lemma: Freundschaft
+    pos: noun
+    ipa: /ˈfʁɔɪ̯ntʃaft/
+    morphology:
+      gender: f
+      genitive: Freundschaft
+      plural: Freundschaften
+    parts:
+    - text: Freund
+      role: promotable
+      ref: Freund|noun|m
+      gloss: friend
+    - text: -schaft
+      role: affix
+    definition: friendship
+    example:
+      de: Unsere **Freundschaft** hält schon viele Jahre.
+      en: Our friendship has lasted for many years.
+    story:
+      text: A combination of Freund (friend) and the suffix -schaft, which functions like the English
+        suffix -ship to describe a state or collective.
+      wiktionary_quote: Equivalent to Freund ("friend") + -schaft ("-ship")
+  Freund|noun|m:
+    lemma: Freund
+    pos: noun
+    ipa: /frɔʏ̯nt/
+    morphology:
+      gender: m
+      genitive: Freundes
+      plural: Freunde
+    definition: friend; boyfriend
+    example:
+      de: Er ist mein **Freund**.
+      en: He is my friend.
+  Frieden|noun|m:
+    lemma: Frieden
+    pos: noun
+    ipa: /ˈfʁiːdn̩/
+    morphology:
+      gender: m
+      genitive: Friedens
+      uncountable: true
+    definition: peace
+    example:
+      de: Wir alle wünschen uns den **Frieden**.
+      en: We all wish for peace.
+    story:
+      text: This word is related to the English term frith, meaning peace.
+      wiktionary_quote: English frith ("peace")
+  Friedhof|noun|m:
+    lemma: Friedhof
+    pos: noun
+    ipa: /ˈfʁiːtˌhoːf/
+    morphology:
+      gender: m
+      genitive: Friedhofes
+      plural: Friedhöfe
+    definition: cemetery, graveyard
+    example:
+      de: Wir besuchen heute das Grab auf dem **Friedhof**.
+      en: We are visiting the grave at the cemetery today.
+    story:
+      text: Originally from 'enclosing' (friten) and 'yard' (Hof), it later became associated with Frieden
+        (peace), evolving into the idea of a 'place of final peace'.
+      wiktionary_quote: place of final peace
+  Friseur|noun|m:
+    lemma: Friseur
+    pos: noun
+    ipa: /friˈzøːr/
+    morphology:
+      gender: m
+      genitive: Friseurs
+      plural: Friseure
+    parts:
+    - text: frisieren
+      role: excluded
+      reason: low_freq
+      gloss: to dress the hair
+    - text: -eur
+      role: affix
+    definition: hairdresser, barber
+    example:
+      de: Ich habe einen Termin bei meinem **Friseur**.
+      en: I have an appointment with my hairdresser.
+    story:
+      text: The word comes from frisieren, meaning to dress the hair, combined with the suffix -eur to
+        describe a person who performs that action.
+      wiktionary_quote: independent pseudo-French formation from frisieren + -eur
+  Frist|noun|f:
+    lemma: Frist
+    pos: noun
+    ipa: /fʁɪst/
+    morphology:
+      gender: f
+      genitive: Frist
+      plural: Fristen
+    definition: deadline, time limit
+    example:
+      de: Die **Frist** für die Hausaufgabe endet morgen.
+      en: The deadline for the homework ends tomorrow.
+    story:
+      text: This word is a cognate with the English word first.
+      wiktionary_quote: Cognate with English frist, first
+  Front|noun|f:
+    lemma: Front
+    pos: noun
+    ipa: /fʁɔnt/
+    morphology:
+      gender: f
+      genitive: Front
+      plural: Fronten
+    definition: the front side
+    example:
+      de: Das Haus hat eine schöne **Front**.
+      en: The house has a beautiful front.
+  Frucht|noun|f:
+    lemma: Frucht
+    pos: noun
+    ipa: /frʊxt/
+    morphology:
+      gender: f
+      genitive: Frucht
+      plural: Früchte
+    definition: fruit, crop, or result
+    disambig_hint: single piece, crop or result
+    example:
+      de: Die **Frucht** seiner harten Arbeit war ein großer Erfolg.
+      en: The fruit of his hard work was a great success.
+  Frust|noun|m:
+    lemma: Frust
+    pos: noun
+    ipa: /fʁʊst/
+    morphology:
+      gender: m
+      genitive: Frustes
+      uncountable: true
+    definition: frustration
+    example:
+      de: Nach der Niederlage war der **Frust** im Team sehr groß.
+      en: After the defeat, the frustration within the team was very great.
+    story:
+      text: This word is a shortened version of the longer noun Frustration.
+      wiktionary_quote: Clipping of Frustration
+  Frühjahr|noun|n:
+    lemma: Frühjahr
+    pos: noun
+    ipa: /ˈfryːˌjaːr/
+    morphology:
+      gender: n
+      genitive: Frühjahrs
+      plural: Frühjahre
+    parts:
+    - text: früh
+      role: promotable
+      ref: früh|adj|
+      gloss: early
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    definition: spring
+    disambig_hint: season (formal)
+    example:
+      de: Im **Frühjahr** blühen die Blumen.
+      en: The flowers bloom in spring.
+    story:
+      text: A compound of früh (early) and Jahr (year), literally meaning the early part of the year.
+      wiktionary_quote: früh ("early") + Jahr ("year")
+  Frühling|noun|m:
+    lemma: Frühling
+    pos: noun
+    ipa: /ˈfʁyːlɪŋ/
+    morphology:
+      gender: m
+      genitive: Frühlings
+      plural: Frühlinge
+    parts:
+    - text: früh
+      role: promotable
+      ref: früh|adj|
+      gloss: early
+    - text: -ling
+      role: affix
+    definition: spring
+    disambig_hint: season (common)
+    example:
+      de: Im **Frühling** blühen die ersten Blumen.
+      en: The first flowers bloom in spring.
+    story:
+      text: Combining früh (early) with the suffix -ling creates a word for the 'early' season of the
+        year.
+      wiktionary_quote: from früh ("early") + -ling ("-ness")
+  Frühstück|noun|n:
+    lemma: Frühstück
+    pos: noun
+    ipa: /ˈfʁyːʃtʏk/
+    morphology:
+      gender: n
+      genitive: Frühstücks
+      plural: Frühstücke
+    parts:
+    - text: früh
+      role: promotable
+      ref: früh|adj|
+      gloss: early
+    - text: Stück
+      role: promotable
+      ref: Stück|noun|n
+      gloss: one, item, piece, unit(of something countable; often untranslated in English)
+    definition: breakfast
+    example:
+      de: Ich esse ein großes **Frühstück**.
+      en: I am eating a big breakfast.
+    story:
+      text: It combines früh, meaning early, and Stück, meaning piece or bite. Literally, it is the first
+        bite of the day.
+      wiktionary_quote: From Middle High German vrüestücke
+  Fuchs|noun|m:
+    lemma: Fuchs
+    pos: noun
+    ipa: /fʊks/
+    morphology:
+      gender: m
+      genitive: Fuchses
+      plural: Füchse
+    definition: fox; a cunning person
+    example:
+      de: Der **Fuchs** stiehlt heimlich das Hühnchen aus dem Garten.
+      en: The fox secretly steals the chicken from the garden.
+    story:
+      text: The word comes from a root meaning "the tailed one," referring to the animal's most distinctive
+        feature. It is a cognate with English fox.
+      wiktionary_quote: Cognate with English fox
+  Fundament|noun|n:
+    lemma: Fundament
+    pos: noun
+    ipa: /fʊndaˈmɛnt/
+    morphology:
+      gender: n
+      genitive: Fundamentes
+      plural: Fundamente
+    definition: foundation; base
+    disambig_hint: physical base (building)
+    example:
+      de: Ein Haus braucht ein stabiles **Fundament**.
+      en: A house needs a stable foundation.
+  Fund|noun|m:
+    lemma: Fund
+    pos: noun
+    ipa: /fʊnt/
+    morphology:
+      gender: m
+      genitive: Fundes
+      plural: Funde
+    definition: discovery, finding
+    disambig_hint: 'physical object found · not: Entdeckung'
+    example:
+      de: Der archäologische **Fund** ist sehr wertvoll.
+      en: The archaeological find is very valuable.
+    story:
+      text: This noun comes from the root of finden (to find).
+      wiktionary_quote: root of finden
+  Funktion|noun|f:
+    lemma: Funktion
+    pos: noun
+    ipa: '[fʊŋkˈt͡si̯oːn]'
+    morphology:
+      gender: f
+      genitive: Funktion
+      plural: Funktionen
+    definition: role, feature, function
+    disambig_hint: 'purpose or duty · not: Rolle'
+    example:
+      de: Diese **Funktion** ist sehr nützlich.
+      en: This feature is very useful.
+  Funk|noun|m:
+    lemma: Funk
+    pos: noun
+    ipa: /faŋk/
+    morphology:
+      gender: m
+      genitive: Funks
+      uncountable: true
+    definition: funk music
+    example:
+      de: Ich höre gerne **Funk** beim Kochen.
+      en: I like listening to funk while cooking.
+    story:
+      text: This word was borrowed directly from English to describe the specific music genre.
+      wiktionary_quote: Borrowed from English funk.
+  Furcht|noun|f:
+    lemma: Furcht
+    pos: noun
+    ipa: /fʊrçt/
+    morphology:
+      gender: f
+      genitive: Furcht
+      uncountable: true
+    word_sub_hint: vor + Dat
+    definition: fear, fright
+    disambig_hint: 'specific fright · not: Angst'
+    example:
+      de: Sie hat große **Furcht** vor Spinnen.
+      en: She has a great fear of spiders.
+    story:
+      text: This noun is closely related to the English word fright and shares a root with the verb fürchten.
+      wiktionary_quote: closely related with English fright
+  Fusion|noun|f:
+    lemma: Fusion
+    pos: noun
+    ipa: /fuˈzi̯oːn/
+    morphology:
+      gender: f
+      genitive: Fusion
+      plural: Fusionen
+    definition: merger, fusion
+    example:
+      de: Die **Fusion** der beiden Firmen war sehr erfolgreich.
+      en: The merger of the two companies was very successful.
+  Futter|noun|n:
+    lemma: Futter
+    pos: noun
+    ipa: /ˈfʊtər/
+    morphology:
+      gender: n
+      genitive: Futters
+      uncountable: true
+    definition: animal food, fodder
+    example:
+      de: Die Pferde bekommen im Winter extra **Futter**.
+      en: The horses get extra feed in winter.
+    story:
+      text: This word is related to the English word fodder.
+      wiktionary_quote: English fodder
+  Fußballer|noun|m:
+    lemma: Fußballer
+    pos: noun
+    ipa: /ˈfuːsˌbalɐ/
+    morphology:
+      gender: m
+      genitive: Fußballers
+      plural: Fußballer
+    parts:
+    - text: Fußball
+      role: promotable
+      ref: Fußball|noun|m
+      gloss: soccer; association football
+    - text: -er
+      role: affix
+    definition: soccer player
+    disambig_hint: standard term
+    example:
+      de: Der junge **Fußballer** trainiert jeden Tag im Park.
+      en: The young soccer player practices every day in the park.
+    story:
+      text: It is a compound of Fuß meaning foot and Ball, which was originally a calque of the English
+        word football.
+      wiktionary_quote: calque of English football
+  Fußball|noun|m:
+    lemma: Fußball
+    pos: noun
+    ipa: /ˈfuːsˌbal/
+    morphology:
+      gender: m
+      genitive: Fußballs
+      plural: Fußbälle
+    parts:
+    - text: Fuß
+      role: promotable
+      ref: Fuß|noun|m
+      gloss: foot (body part)
+    - text: Ball
+      role: promotable
+      ref: Ball|noun|m
+      gloss: ball (round or roundish object, most commonly used in games)
+    definition: soccer, soccer ball
+    example:
+      de: Wir spielen heute **Fußball**.
+      en: We are playing soccer today.
+    story:
+      text: A compound of Fuß (foot) and Ball (ball), created as a direct translation of the English word
+        football.
+      wiktionary_quote: calque of English football
+  Fußgänger|noun|m:
+    lemma: Fußgänger
+    pos: noun
+    ipa: /ˈfuːsˌɡɛŋɐ/
+    morphology:
+      gender: m
+      genitive: Fußgängers
+      plural: Fußgänger
+    parts:
+    - text: Fuß
+      role: promotable
+      ref: Fuß|noun|m
+      gloss: foot (body part)
+    - text: Gänger
+      role: excluded
+      reason: archaic
+      gloss: walker
+    definition: pedestrian
+    example:
+      de: Der **Fußgänger** überquert die Straße an der Ampel.
+      en: The pedestrian crosses the street at the traffic light.
+    story:
+      text: A compound of Fuß (foot) and Gänger (walker), literally describing someone who goes on foot.
+      wiktionary_quote: Fuß + Gänger
+  Fuß|noun|m:
+    lemma: Fuß
+    pos: noun
+    ipa: /fuːs/
+    morphology:
+      gender: m
+      genitive: Fußes
+      plural: Füße
+    definition: foot (body part)
+    example:
+      de: Mein linker **Fuß** tut weh.
+      en: My left foot hurts.
+    story:
+      text: This word is a cognate of the English word foot.
+      wiktionary_quote: English foot
+  Fähigkeit|noun|f:
+    lemma: Fähigkeit
+    pos: noun
+    ipa: /ˈfɛːɪçkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Fähigkeit
+      plural: Fähigkeiten
+    parts:
+    - text: fähig
+      role: promotable
+      ref: fähig|adj|
+      gloss: capable (having the general capability to)
+    - text: -keit
+      role: affix
+    definition: ability, capability
+    example:
+      de: Sie hat die **Fähigkeit**, schnell neue Sprachen zu lernen.
+      en: She has the ability to learn new languages quickly.
+    story:
+      text: Built from fähig (capable) and the suffix -keit. It originally comes from the verb fangen
+        (to catch), meaning something that could be 'grasped' or comprehended.
+      wiktionary_quote: from vahen ("to catch") (whence modern fangen)
+    mnemonic: Think of 'catching' a concept to describe your ability to understand it.
+  Förderung|noun|f:
+    lemma: Förderung
+    pos: noun
+    ipa: /ˈfœʁdəʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Förderung
+      plural: Förderungen
+    parts:
+    - text: fördern
+      role: promotable
+      ref: fördern|verb|insep
+      gloss: to further, foster, advance, encourage, support (promote the development of)
+    - text: -ung
+      role: affix
+    definition: support, promotion
+    disambig_hint: promotion/funding
+    example:
+      de: Die staatliche **Förderung** hilft vielen jungen Künstlern.
+      en: Government support helps many young artists.
+    story:
+      text: Built from fördern (to promote/support) and the suffix -ung, which turns verbs into nouns.
+        It is cognate with English further.
+      wiktionary_quote: Cognate with English further
+  Führerschein|noun|m:
+    lemma: Führerschein
+    pos: noun
+    ipa: /ˈfyːrərˌʃaɪ̯n/
+    morphology:
+      gender: m
+      genitive: Führerscheines
+      plural: Führerscheine
+    parts:
+    - text: Führer
+      role: promotable
+      ref: Führer|noun|m
+      gloss: guide (person who assists people by providing information, giving directions, etc.)
+    - text: Schein
+      role: promotable
+      ref: Schein|noun|m
+      gloss: shine, gleam, flash
+    definition: driver's license
+    example:
+      de: Ich habe meinen **Führerschein** gestern endlich bekommen.
+      en: I finally got my driver's license yesterday.
+    story:
+      text: A compound of Führer (driver/guide) and Schein (document/certificate). While Schein can mean
+        'shine', in this context it refers to an official piece of paper.
+      wiktionary_quote: Führer + Schein
+  Führer|noun|m:
+    lemma: Führer
+    pos: noun
+    ipa: /ˈfyː.ʁɐ/
+    morphology:
+      gender: m
+      genitive: Führers
+      plural: Führer
+    parts:
+    - text: führen
+      role: promotable
+      ref: führen|verb|insep
+      gloss: to lead
+    - text: -er
+      role: affix
+    definition: guide, leader
+    example:
+      de: Unser **Führer** zeigt uns die Stadt.
+      en: Our guide is showing us the city.
+    story:
+      text: Derived from führen (to lead) and the suffix -er, referring to a person who leads others.
+      wiktionary_quote: equivalent to führen ("to lead") + -er
+  Führung|noun|f:
+    lemma: Führung
+    pos: noun
+    ipa: /ˈfyːʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Führung
+      plural: Führungen
+    parts:
+    - text: führen
+      role: promotable
+      ref: führen|verb|insep
+      gloss: to lead
+    - text: -ung
+      role: affix
+    definition: leadership, management, guided tour
+    example:
+      de: Die **Führung** durch das Museum dauert eine Stunde.
+      en: The guided tour of the museum lasts one hour.
+    story:
+      text: Created from führen (to lead) and the suffix -ung, which turns verbs into nouns. It is related
+        to fahren (to drive/go).
+      wiktionary_quote: führen + -ung
+  Fürst|noun|m:
+    lemma: Fürst
+    pos: noun
+    ipa: /fʏɐ̯st/
+    morphology:
+      gender: m
+      genitive: Fürsten
+      plural: Fürsten
+      weak_masc: true
+    definition: prince, sovereign
+    disambig_hint: 'sovereign ruler · not: Prinz'
+    example:
+      de: Der **Fürst** regiert sein kleines Land seit vielen Jahren.
+      en: The prince has ruled his small country for many years.
+    story:
+      text: The word comes from a root meaning "first," mirroring the Latin word princeps. It describes
+        someone who holds the first or highest rank.
+      wiktionary_quote: from Proto-Germanic *furistaz ("first")
+    mnemonic: Think of the 'first' person in line for power to remember Fürst.
+  fahren|verb|insep:
+    lemma: fahren
+    pos: verb
+    ipa: /ˈfaːʁɛn/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: fährt
+        wir: fahren
+        du: fährst
+        ihr: fahrt
+        sie: fahren
+        ich: fahre
+      preterite: fuhr
+      participle: gefahren
+      auxiliaries:
+      - haben
+      - sein
+    definition: to drive, to travel
+    disambig_hint: to operate a vehicle
+    example:
+      de: Ich **fahre** mit dem Zug.
+      en: I am traveling by train.
+    story:
+      text: This word is a cognate with the English word fare, which originally referred to a journey
+        or the cost of travel.
+      wiktionary_quote: English fare
+  fair|adj|:
+    lemma: fair
+    pos: adj
+    ipa: /fɛːr/
+    morphology:
+      comparative: fairer
+      superlative: am fairsten
+    definition: just, honest, equitable
+    disambig_hint: 'equitable · not: gerecht'
+    example:
+      de: Das ist eine **faire** Entscheidung für alle Beteiligten.
+      en: That is a fair decision for everyone involved.
+  fallen|verb|insep:
+    lemma: fallen
+    pos: verb
+    ipa: /ˈfal̩n/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: fällt
+        wir: fallen
+        du: fällst
+        ihr: fallt
+        sie: fallen
+        ich: falle
+      preterite: fiel
+      participle: gefallen
+      auxiliaries:
+      - sein
+    definition: to fall, to drop
+    example:
+      de: Die Blätter **fallen** vom Baum.
+      en: The leaves are falling from the tree.
+    story:
+      text: This word is a cognate of the English word fall.
+      wiktionary_quote: English fall
+  falls|conj|:
+    lemma: falls
+    pos: conj
+    ipa: /fals/
+    definition: if, in case
+    disambig_hint: 'in case · not: ob'
+    example:
+      de: Ich nehme einen Regenschirm mit, **falls** es regnet.
+      en: I'll take an umbrella in case it rains.
+    story:
+      text: This word comes from the noun 'Fall' (case/event), literally meaning 'in the case that'.
+      wiktionary_quote: genitive of Fall
+  falsch|adj|:
+    lemma: falsch
+    pos: adj
+    ipa: /falʃ/
+    definition: wrong, false
+    disambig_hint: incorrect or untrue
+    example:
+      de: Diese Antwort ist **falsch**.
+      en: This answer is wrong.
+  fangen|verb|insep:
+    lemma: fangen
+    pos: verb
+    ipa: /ˈfaŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: fängt
+        wir: fangen
+        du: fängst
+        ihr: fangt
+        sie: fangen
+        ich: fange
+      preterite: fing
+      participle: gefangen
+      auxiliaries:
+      - haben
+    definition: to catch or capture
+    example:
+      de: Der Hund kann den Ball sehr gut **fangen**.
+      en: The dog can catch the ball very well.
+    story:
+      text: This word is related to the English word fang, which refers to laying hold of something.
+      wiktionary_quote: English fang ("to lay hold of")
+  fantastisch|adj|:
+    lemma: fantastisch
+    pos: adj
+    ipa: '[fanˈtastɪʃ]'
+    morphology:
+      comparative: fantastischer
+      superlative: am fantastischsten
+    parts:
+    - text: Fantast
+      role: excluded
+      reason: low_freq
+      gloss: fantasist, dreamer
+    - text: -isch
+      role: affix
+    definition: fantastic, wonderful
+    example:
+      de: Das Wetter in den Bergen ist einfach **fantastisch**!
+      en: The weather in the mountains is simply fantastic!
+    story:
+      text: Derived from 'Fantast' (dreamer) and the suffix '-isch', it describes something so great it
+        seems like a fantasy.
+      wiktionary_quote: Fantast ("fantasist, dreamer") + -isch
+  fassen|verb|insep:
+    lemma: fassen
+    pos: verb
+    ipa: /ˈfasn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fasst
+        wir: fassen
+        du: fasst
+        ihr: fasst
+        sie: fassen
+        ich: fasse
+      preterite: fasste
+      participle: gefasst
+      auxiliaries:
+      - haben
+    definition: to grasp, seize, or catch
+    disambig_hint: physically seize
+    example:
+      de: Die Polizei konnte den Dieb schnell **fassen**.
+      en: The police were able to catch the thief quickly.
+    story:
+      text: This word comes from a root meaning to fetch or hold and is related to the English word fetch.
+      wiktionary_quote: Cognate with English fetch
+  fast|adv|:
+    lemma: fast
+    pos: adv
+    ipa: /fast/
+    definition: almost, nearly
+    disambig_hint: most common / general
+    example:
+      de: Ich bin **fast** fertig.
+      en: I am almost finished.
+    story:
+      text: Originally meaning 'solidly' or 'strictly', it shifted to mean 'nearly' in the sense of being
+        close to a fixed point. It is a cognate with English fast.
+      wiktionary_quote: English fast (adverb)
+  faszinierend|adj|:
+    lemma: faszinierend
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: faszinierender
+      superlative: am faszinierendsten
+    definition: fascinating
+    example:
+      de: Die Ausstellung im Museum ist absolut **faszinierend**.
+      en: The exhibition at the museum is absolutely fascinating.
+  faul|adj|:
+    lemma: faul
+    pos: adj
+    ipa: /faʊ̯l/
+    morphology:
+      comparative: fauler
+      superlative: am faulsten
+    definition: lazy; rotten, foul
+    example:
+      de: Er ist zu **faul**, um heute die Wohnung zu putzen.
+      en: He is too lazy to clean the apartment today.
+    story:
+      text: The word originally meant 'rotten' (like food), and later expanded to mean 'lazy' because
+        idleness was seen as morally rotten.
+      wiktionary_quote: idleness is morally rotten
+    mnemonic: Think of someone so lazy they just lie there until they get foul.
+  fehlen|verb|insep:
+    lemma: fehlen
+    pos: verb
+    ipa: /ˈfeːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fehlt
+        wir: fehlen
+        du: fehlst
+        ihr: fehlt
+        sie: fehlen
+        ich: fehle
+      preterite: fehlte
+      participle: gefehlt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to be missing, absent
+    example:
+      de: Mir **fehlt** ein Knopf.
+      en: I am missing a button.
+    story:
+      text: This word comes from the same root as English fail, describing something that is lacking or
+        missing.
+      wiktionary_quote: Cognate with English fail
+  feiern|verb|insep:
+    lemma: feiern
+    pos: verb
+    ipa: /ˈfaɪ̯ɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: feiert
+        wir: feiern
+        du: feierst
+        ihr: feiert
+        sie: feiern
+        ich: feiere
+      preterite: feierte
+      participle: gefeiert
+      auxiliaries:
+      - haben
+    definition: to celebrate, to party
+    example:
+      de: Wir **feiern** heute meinen Geburtstag.
+      en: We are celebrating my birthday today.
+    story:
+      text: This verb is the root for the noun Feier (celebration/party).
+      wiktionary_quote: modern Feier
+  fein|adj|:
+    lemma: fein
+    pos: adj
+    ipa: /faɪ̯n/
+    morphology:
+      comparative: feiner
+      superlative: am feinsten
+    definition: fine, refined, fancy
+    example:
+      de: Sie trägt heute ein sehr **feines** Kleid.
+      en: She is wearing a very fancy dress today.
+    story:
+      text: Derived from the Latin word for 'end' or 'limit', it describes something processed to its
+        final, most refined state. It is related to the English word fine.
+      wiktionary_quote: ultimately from Latin finis
+  fernsehen|verb|sep:
+    lemma: fernsehen
+    pos: verb
+    ipa: /ˈfɛʁnˌzeːn/
+    morphology:
+      separable: true
+      sep_prefix: fern
+      sep_stem: sehen
+      verb_class: strong
+      present:
+        er: sieht fern
+        wir: sehen fern
+        du: siehst fern
+        ihr: seht fern
+        sie: sehen fern
+        ich: sehe fern
+      preterite: sah fern
+      participle: ferngesehen
+      auxiliaries:
+      - haben
+    parts:
+    - text: fern
+      role: promotable
+      ref: fern|prep|
+      gloss: far away from something
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: to watch television
+    example:
+      de: Ich **sehe** jeden Abend zwei Stunden **fern**.
+      en: I watch television for two hours every evening.
+    story:
+      text: A compound of 'fern' (far) and 'sehen' (to see), referring to the act of watching television.
+      wiktionary_quote: Compound of fern + sehen
+  fern|prep|:
+    lemma: fern
+    pos: prep
+    ipa: /fɛʁn/
+    word_sub_hint: von + Dat
+    definition: far away from
+    example:
+      de: Das Hotel liegt sehr **fern** vom Stadtzentrum.
+      en: The hotel is very far from the city center.
+    story:
+      text: The word comes from the root ferrai, meaning far, which is also where the English word far
+        originates.
+      wiktionary_quote: same as English far
+  fertigen|verb|insep:
+    lemma: fertigen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fertigt
+        wir: fertigen
+        du: fertigst
+        ihr: fertigt
+        sie: fertigen
+        ich: fertige
+      preterite: fertigte
+      participle: gefertigt
+      auxiliaries:
+      - haben
+    parts:
+    - text: fertig
+      role: promotable
+      ref: fertig|adj|
+      gloss: ready for use; done; fully prepared
+    - text: -en
+      role: affix
+    definition: to produce, to manufacture
+    disambig_hint: to craft/fabricate · formal
+    example:
+      de: Die Firma **fertigt** hochwertige Ersatzteile für Autos.
+      en: The company manufactures high-quality spare parts for cars.
+    story:
+      text: This verb comes from the word 'fertig' (ready), meaning to make something ready or complete.
+        It is part of the same family as 'fertigstellen' (to finish).
+      wiktionary_quote: to prepare, make ready, keep ready
+  fertigstellen|verb|sep:
+    lemma: fertigstellen
+    pos: verb
+    ipa: '[ˈfɛʁtɪçˌʃtɛlən]'
+    morphology:
+      separable: true
+      sep_prefix: fertig
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt fertig
+        wir: stellen fertig
+        du: stellst fertig
+        ihr: stellt fertig
+        sie: stellen fertig
+        ich: stelle fertig
+      preterite: stellte fertig
+      participle: fertiggestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: fertig
+      role: promotable
+      ref: fertig|adj|
+      gloss: ready for use; done; fully prepared
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to finish, to complete
+    disambig_hint: finalize a project or construction
+    example:
+      de: Wir **stellen** das Projekt bis nächsten Freitag **fertig**.
+      en: We will finish the project by next Friday.
+    story:
+      text: The word combines fertig, meaning ready, and stellen, meaning to place. It literally means
+        to put something into a state of being ready or complete.
+      wiktionary_quote: fertig + stellen
+  fertig|adj|:
+    lemma: fertig
+    pos: adj
+    ipa: /ˈfɛrtɪç/
+    morphology:
+      comparative: fertiger
+      superlative: am fertigsten
+    definition: ready; finished
+    disambig_hint: 'finished/completed · not: bereit'
+    example:
+      de: Bist du mit deinen Hausaufgaben **fertig**?
+      en: Are you finished with your homework?
+    story:
+      text: Originally derived from the word for 'journey', it described being fully prepared to set off
+        on a trip.
+      wiktionary_quote: from the noun fart ("journey")
+  festgelegt|adj|:
+    lemma: festgelegt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: festgelegter
+      superlative: am festgelegtesten
+    definition: fixed, determined
+    disambig_hint: determined/stipulated
+    example:
+      de: Der Termin für das Treffen ist bereits **festgelegt**.
+      en: The date for the meeting is already fixed.
+  festhalten|verb|sep:
+    lemma: festhalten
+    pos: verb
+    ipa: '[ˈfɛstˌhaltn̩]'
+    morphology:
+      separable: true
+      sep_prefix: fest
+      sep_stem: halten
+      verb_class: strong
+      present:
+        er: hält fest
+        wir: halten fest
+        du: hältst fest
+        ihr: haltet fest
+        sie: halten fest
+        ich: halte fest
+      preterite: hielt fest
+      participle: festgehalten
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Dat
+    parts:
+    - text: fest
+      role: promotable
+      ref: fest|adj|
+      gloss: firm; compact; hard
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    definition: to hold on, to grip
+    example:
+      de: Bitte **halten** Sie sich am Geländer **fest**!
+      en: Please hold on to the railing!
+    story:
+      text: A compound of 'fest' (firm) and 'halten' (to hold), meaning to hold something firmly in place.
+      wiktionary_quote: fest- + halten
+  festlegen|verb|sep:
+    lemma: festlegen
+    pos: verb
+    ipa: /ˈfɛstleːɡn̩/
+    morphology:
+      separable: true
+      sep_prefix: fest
+      sep_stem: legen
+      verb_class: weak
+      present:
+        er: legt fest
+        wir: legen fest
+        du: legst fest
+        ihr: legt fest
+        sie: legen fest
+        ich: lege fest
+      preterite: legte fest
+      participle: festgelegt
+      auxiliaries:
+      - haben
+    parts:
+    - text: fest
+      role: promotable
+      ref: fest|adj|
+      gloss: firm; compact; hard
+    - text: legen
+      role: promotable
+      ref: legen|verb|insep
+      gloss: 'causative of liegen: to lay; to put, place, position (someone or something) such that it
+        afterwards lies'
+    definition: to set, to determine
+    example:
+      de: Wir müssen den Termin für das Meeting **festlegen**.
+      en: We need to set the date for the meeting.
+    story:
+      text: A compound of fest (firm) and legen (to lay/put). Literally, it means to 'lay something firmly'
+        so that it is fixed and decided.
+      wiktionary_quote: fest- + legen
+  festnehmen|verb|sep:
+    lemma: festnehmen
+    pos: verb
+    ipa: '[ˈfɛstˌneːmən]'
+    morphology:
+      separable: true
+      sep_prefix: fest
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt fest
+        wir: nehmen fest
+        du: nimmst fest
+        ihr: nehmt fest
+        sie: nehmen fest
+        ich: nehme fest
+      preterite: nahm fest
+      participle: festgenommen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: fest
+      role: promotable
+      ref: fest|adj|
+      gloss: firm; compact; hard
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to arrest
+    example:
+      de: Die Polizei **nimmt** den Dieb **fest**.
+      en: The police are arresting the thief.
+    story:
+      text: A compound of fest (firm) and nehmen (to take), literally meaning to 'take firmly' or hold
+        someone securely.
+      wiktionary_quote: fest- ("firmly") + nehmen ("take")
+  feststellen|verb|sep:
+    lemma: feststellen
+    pos: verb
+    ipa: /ˈfɛstˌʃtɛlən/
+    morphology:
+      separable: true
+      sep_prefix: fest
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt fest
+        wir: stellen fest
+        du: stellst fest
+        ihr: stellt fest
+        sie: stellen fest
+        ich: stelle fest
+      preterite: stellte fest
+      participle: festgestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: fest
+      role: promotable
+      ref: fest|adj|
+      gloss: firm; compact; hard
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to determine, to realize
+    disambig_hint: to realize/ascertain a fact
+    example:
+      de: Ich konnte **feststellen**, dass der Fehler mein Versäumnis war.
+      en: I was able to determine that the error was my fault.
+    story:
+      text: A compound of fest (firm) and stellen (to place). It literally means to 'place something firmly,'
+        which evolved into the sense of establishing or confirming a fact.
+      wiktionary_quote: fest- + stellen
+  fest|adj|:
+    lemma: fest
+    pos: adj
+    ipa: /fɛst/
+    morphology:
+      comparative: fester
+      superlative: am festesten
+    definition: firm, fixed, solid
+    example:
+      de: Der Tisch ist sehr **fest**.
+      en: The table is very sturdy.
+    story:
+      text: This word shares a root with the English word fast, which originally meant 'firmly fixed'
+        (as in 'fasten').
+      wiktionary_quote: cognates and further etymology
+  fett|adj|:
+    lemma: fett
+    pos: adj
+    ipa: /fɛt/
+    morphology:
+      comparative: fetter
+      superlative: am fettesten
+    definition: fat, rich
+    example:
+      de: Dieses Steak ist viel zu **fett**.
+      en: This steak is way too fatty.
+  feucht|adj|:
+    lemma: feucht
+    pos: adj
+    ipa: /fɔʏ̯çt/
+    morphology:
+      comparative: feuchter
+      superlative: am feuchtesten
+    definition: wet, humid, moist
+    disambig_hint: 'damp, humid · not: nass'
+    example:
+      de: Nach dem Regen ist die Wäsche noch **feucht**.
+      en: After the rain, the laundry is still damp.
+  filmen|verb|insep:
+    lemma: filmen
+    pos: verb
+    ipa: /ˈfɪlmən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: filmt
+        wir: filmen
+        du: filmst
+        ihr: filmt
+        sie: filmen
+        ich: filme
+      preterite: filmte
+      participle: gefilmt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Film
+      role: promotable
+      ref: Film|noun|m
+      gloss: film (a thin layer of some substance)
+    - text: -en
+      role: affix
+    definition: to film, to shoot
+    example:
+      de: Wir **filmen** den Sonnenuntergang mit dem Handy.
+      en: We are filming the sunset with the phone.
+    story:
+      text: This verb is derived from the noun Film, which was borrowed from English.
+      wiktionary_quote: Borrowed from English film
+  finanziell|adj|:
+    lemma: finanziell
+    pos: adj
+    ipa: /ˌfinanˈt͡si̯ɛl/
+    parts:
+    - text: Finanz
+      role: promotable
+      ref: Finanz|noun|f
+      gloss: finance
+    - text: -ell
+      role: affix
+    definition: financial
+    example:
+      de: Wir haben momentan keine **finanziellen** Probleme.
+      en: We currently have no financial problems.
+    story:
+      text: The word is built from Finanz, which comes from the French word for finance, combined with
+        a common adjective ending.
+      wiktionary_quote: from French finance(s)
+  finanzieren|verb|insep:
+    lemma: finanzieren
+    pos: verb
+    ipa: /finanˈtsiːɐ̯n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: finanziert
+        wir: finanzieren
+        du: finanzierst
+        ihr: finanziert
+        sie: finanzieren
+        ich: finanziere
+      preterite: finanzierte
+      participle: finanziert
+      auxiliaries:
+      - haben
+    definition: to pay for, to fund
+    example:
+      de: Wie **finanzieren** Sie Ihr neues Auto?
+      en: How are you financing your new car?
+    story:
+      text: Derived from the French word financer, this verb describes providing the money needed for
+        something.
+      wiktionary_quote: From French financer + -ieren.
+  finden|verb|insep:
+    lemma: finden
+    pos: verb
+    ipa: '[ˈfɪndn̩]'
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: findet
+        wir: finden
+        du: findest
+        ihr: findet
+        sie: finden
+        ich: finde
+      preterite: fand
+      participle: gefunden
+      auxiliaries:
+      - haben
+    definition: to find; to consider
+    example:
+      de: Ich **finde** den Schlüssel nicht.
+      en: I cannot find the key.
+    story:
+      text: This word is a cognate with the English word find.
+      wiktionary_quote: English find
+  fit|adj|:
+    lemma: fit
+    pos: adj
+    ipa: /fɪt/
+    morphology:
+      comparative: fitter
+      superlative: am fittesten
+    definition: healthy, in good shape
+    disambig_hint: in good shape / athletic
+    example:
+      de: Ich mache Sport, um **fit** zu bleiben.
+      en: I exercise to stay fit.
+  fix|adj|:
+    lemma: fix
+    pos: adj
+    ipa: '[fɪks]'
+    morphology:
+      comparative: fixer
+      superlative: am fixesten
+    definition: fixed, permanent
+    disambig_hint: permanent/unmoving
+    example:
+      de: Die Preise für das Ticket sind **fix**.
+      en: The prices for the ticket are fixed.
+    story:
+      text: This word entered German via French and refers to something that is set or stationary.
+      wiktionary_quote: influenced by French fixe
+  flach|adj|:
+    lemma: flach
+    pos: adj
+    ipa: /flaχ/
+    morphology:
+      comparative: flacher
+      superlative: am flachsten
+    definition: flat, shallow
+    example:
+      de: Das Wasser im Pool ist hier sehr **flach**.
+      en: The water in the pool is very shallow here.
+  fleißig|adj|:
+    lemma: fleißig
+    pos: adj
+    ipa: /ˈflaɪ̯sɪç/
+    morphology:
+      comparative: fleißiger
+      superlative: am fleißigsten
+    parts:
+    - text: Fleiß
+      role: promotable
+      ref: Fleiß|noun|m
+      gloss: diligence, industriousness, assiduity, assiduousness, effort, hard work
+    - text: -ig
+      role: affix
+    definition: hard-working, diligent
+    example:
+      de: Sie ist eine sehr **fleißige** Studentin und lernt jeden Tag.
+      en: She is a very hardworking student and studies every day.
+    story:
+      text: This word is built from Fleiß (diligence/effort) and the suffix -ig, which turns nouns into
+        adjectives.
+      wiktionary_quote: Fleiß + -ig
+  flexibel|adj|:
+    lemma: flexibel
+    pos: adj
+    ipa: /flɛˈksiːbl̩/
+    morphology:
+      comparative: flexibler
+      superlative: am flexibelsten
+    definition: flexible, adaptable
+    example:
+      de: Wir müssen bei der Planung **flexibel** bleiben.
+      en: We have to remain flexible with the planning.
+    story:
+      text: Derived from the Latin word for "to bend," describing something that can be bent without breaking.
+      wiktionary_quote: from flectere ("to bend")
+  fliegen|verb|insep:
+    lemma: fliegen
+    pos: verb
+    ipa: /ˈfliːɡn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: fliegt
+        wir: fliegen
+        du: fliegst
+        ihr: fliegt
+        sie: fliegen
+        ich: fliege
+      preterite: flog
+      participle: geflogen
+      auxiliaries:
+      - sein
+      - haben
+    definition: to fly
+    example:
+      de: Die Vögel **fliegen** nach Süden.
+      en: The birds fly south.
+    story:
+      text: This word is a cognate of the English word fly.
+      wiktionary_quote: English fly
+  fliehen|verb|insep:
+    lemma: fliehen
+    pos: verb
+    ipa: /ˈfliː.ən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: flieht
+        wir: fliehen
+        du: fliehst
+        ihr: flieht
+        sie: fliehen
+        ich: fliehe
+      preterite: floh
+      participle: geflohen
+      auxiliaries:
+      - sein
+    word_sub_hint: vor + Dat
+    definition: to flee, to escape
+    disambig_hint: 'to run away from danger · not: flüchten'
+    example:
+      de: Die Menschen mussten vor dem Krieg aus ihrer Heimat **fliehen**.
+      en: The people had to flee their homeland because of the war.
+    story:
+      text: This word is a cognate with the English word flee.
+      wiktionary_quote: Cognate with Dutch vlieden and English flee
+  fließen|verb|insep:
+    lemma: fließen
+    pos: verb
+    ipa: /ˈfliːsn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: fließt
+        wir: fließen
+        du: fließt
+        ihr: fließt
+        sie: fließen
+        ich: fließe
+      preterite: floss
+      participle: geflossen
+      auxiliaries:
+      - sein
+    definition: to flow
+    example:
+      de: Das Wasser **fließt** langsam durch den Bach.
+      en: The water flows slowly through the stream.
+    story:
+      text: This word is related to the English verb fleet, meaning to move swiftly.
+      wiktionary_quote: akin to English fleet (verb)
+  flüchten|verb|insep:
+    lemma: flüchten
+    pos: verb
+    ipa: /ˈflʏç.tən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: flüchtet
+        wir: flüchten
+        du: flüchtest
+        ihr: flüchtet
+        sie: flüchten
+        ich: flüchte
+      preterite: flüchtete
+      participle: geflüchtet
+      auxiliaries:
+      - sein
+      - haben
+    word_sub_hint: vor + Dat
+    parts:
+    - text: Flucht
+      role: promotable
+      ref: Flucht|noun|f
+      gloss: escape, flight (act of fleeing)
+    - text: -en
+      role: affix
+    definition: to flee, escape
+    disambig_hint: 'to seek refuge · not: fliehen'
+    example:
+      de: Die Menschen **flüchten** vor dem Krieg in ein anderes Land.
+      en: The people are fleeing the war to another country.
+    story:
+      text: Originally, this word meant to drive others away; over time, the meaning shifted to describe
+        the act of fleeing oneself. It is closely related to the noun Flucht (escape).
+      wiktionary_quote: meaning shifting from making others flee to fleeing oneself
+  flüssig|adj|:
+    lemma: flüssig
+    pos: adj
+    ipa: '[ˈflʏ.sɪç]'
+    morphology:
+      comparative: flüssiger
+      superlative: am flüssigsten
+    parts:
+    - text: Fluss
+      role: promotable
+      ref: Fluss|noun|m
+      gloss: river
+    - text: -ig
+      role: affix
+    definition: liquid; fluent
+    example:
+      de: Sie spricht sehr **flüssig** Deutsch.
+      en: She speaks German very fluently.
+    story:
+      text: Derived from Fluss (river/flow) plus the suffix -ig, describing anything that flows, whether
+        it is water or a language.
+      wiktionary_quote: Fluss + -ig
+  folgen|verb|insep:
+    lemma: folgen
+    pos: verb
+    ipa: /ˈfɔlɡŋ̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: folgt
+        wir: folgen
+        du: folgst
+        ihr: folgt
+        sie: folgen
+        ich: folge
+      preterite: folgte
+      participle: gefolgt
+      auxiliaries:
+      - sein
+    word_sub_hint: + Dat
+    definition: to follow
+    example:
+      de: Ich **folge** dir nach Hause.
+      en: I am following you home.
+    story:
+      text: A sibling of the English word follow.
+      wiktionary_quote: Doublet of followen
+  folglich|adv|:
+    lemma: folglich
+    pos: adv
+    ipa: ''
+    definition: therefore, consequently
+    disambig_hint: consequently / logically follows
+    example:
+      de: Es hat geregnet, **folglich** ist die Straße nass.
+      en: It rained, therefore the street is wet.
+  fordern|verb|insep:
+    lemma: fordern
+    pos: verb
+    ipa: /ˈfɔʁdəʁn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fordert
+        wir: fordern
+        du: forderst
+        ihr: fordert
+        sie: fordern
+        ich: fordere
+      preterite: forderte
+      participle: gefordert
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to demand, require
+    disambig_hint: 'to demand/require · not: verlangen'
+    example:
+      de: Die Firma **fordert** eine schnelle Antwort.
+      en: The company demands a quick answer.
+    story:
+      text: This word is related to 'vorder' (front), as in bringing a demand to the forefront.
+      wiktionary_quote: More at vorder
+  formen|verb|insep:
+    lemma: formen
+    pos: verb
+    ipa: /ˈfɔʁmən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: formt
+        wir: formen
+        du: formst
+        ihr: formt
+        sie: formen
+        ich: forme
+      preterite: formte
+      participle: geformt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Form
+      role: promotable
+      ref: Form|noun|f
+      gloss: shape
+    - text: -en
+      role: affix
+    definition: to shape, to form
+    disambig_hint: to mold or give shape to
+    example:
+      de: Der Künstler **formt** den Ton mit seinen Händen.
+      en: The artist shapes the clay with his hands.
+    story:
+      text: This verb is derived from the noun Form (shape).
+      wiktionary_quote: equivalent to Form + -en
+  formulieren|verb|insep:
+    lemma: formulieren
+    pos: verb
+    ipa: /fɔʁmuˈliːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: formuliert
+        wir: formulieren
+        du: formulierst
+        ihr: formuliert
+        sie: formulieren
+        ich: formuliere
+      preterite: formulierte
+      participle: formuliert
+      auxiliaries:
+      - haben
+    definition: to phrase, to put into words
+    example:
+      de: Können Sie Ihre Frage bitte anders **formulieren**?
+      en: Could you please phrase your question differently?
+    story:
+      text: Derived from the Latin word for a small mold or pattern, it describes shaping an idea into
+        a specific form. It is part of the same family as Form.
+      wiktionary_quote: from Latin formula ("a small pattern or mold, form, rule, principle, method, formula")
+  forschen|verb|insep:
+    lemma: forschen
+    pos: verb
+    ipa: /ˈfɔʁʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: forscht
+        wir: forschen
+        du: forschst
+        ihr: forscht
+        sie: forschen
+        ich: forsche
+      preterite: forschte
+      participle: geforscht
+      auxiliaries:
+      - haben
+    definition: to research
+    example:
+      de: Wissenschaftler **forschen** an einem neuen Medikament.
+      en: Scientists are researching a new medicine.
+  fortan|adv|:
+    lemma: fortan
+    pos: adv
+    ipa: ''
+    definition: from now on
+    disambig_hint: 'standard usage · not: nunmehr'
+    example:
+      de: Ich werde **fortan** jeden Morgen Sport treiben.
+      en: From now on, I will exercise every morning.
+    mnemonic: Think of 'forth' (forward) and 'an' to remember it means moving forward from this point.
+  fortsetzen|verb|sep:
+    lemma: fortsetzen
+    pos: verb
+    ipa: /ˈfɔʁtˌzɛt͡sən/
+    morphology:
+      separable: true
+      sep_prefix: fort
+      sep_stem: setzen
+      verb_class: weak
+      present:
+        er: setzt fort
+        wir: setzen fort
+        du: setzt fort
+        ihr: setzt fort
+        sie: setzen fort
+        ich: setze fort
+      preterite: setzte fort
+      participle: fortgesetzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: fort
+      role: promotable
+      ref: fort|adv|
+      gloss: away
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to continue with something
+    example:
+      de: Wir **setzen** das Gespräch morgen **fort**.
+      en: We will continue the conversation tomorrow.
+    story:
+      text: Combines fort (away/onward) and setzen (to set). It literally means to 'set something further'
+        along its path.
+      wiktionary_quote: fort- + setzen
+  fort|adv|:
+    lemma: fort
+    pos: adv
+    ipa: '[fɔɐ̯t]'
+    definition: away; gone
+    disambig_hint: gone; no longer here
+    example:
+      de: Bitte geh jetzt **fort**!
+      en: Please go away now!
+    story:
+      text: This word is related to the English word forth.
+      wiktionary_quote: compare English forth
+  fotografieren|verb|insep:
+    lemma: fotografieren
+    pos: verb
+    ipa: /fotoɡʁaˈfiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fotografiert
+        wir: fotografieren
+        du: fotografierst
+        ihr: fotografiert
+        sie: fotografieren
+        ich: fotografiere
+      preterite: fotografierte
+      participle: fotografiert
+      auxiliaries:
+      - haben
+    definition: to photograph
+    example:
+      de: Ich möchte dich im Urlaub **fotografieren**.
+      en: I want to photograph you on vacation.
+  fragen|verb|insep:
+    lemma: fragen
+    pos: verb
+    ipa: /ˈfʁaːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fragt
+        wir: fragen
+        du: fragst
+        ihr: fragt
+        sie: fragen
+        ich: frage
+      preterite: fragte
+      participle: gefragt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to ask
+    example:
+      de: Darf ich dich etwas **fragen**?
+      en: May I ask you something?
+  fraglich|adj|:
+    lemma: fraglich
+    pos: adj
+    ipa: /ˈfʁaːklɪç/
+    morphology:
+      comparative: fraglicher
+      superlative: am fraglichsten
+    parts:
+    - text: Frage
+      role: promotable
+      ref: Frage|noun|f
+      gloss: question (interrogative sentence or phrase)
+    - text: -lich
+      role: affix
+    definition: questionable, doubtful
+    example:
+      de: Die Qualität dieses Produkts ist sehr **fraglich**.
+      en: The quality of this product is very questionable.
+    story:
+      text: Built from Frage (question) and the suffix -lich, it literally describes something that is
+        'open to question'.
+      wiktionary_quote: Frage + -lich
+  französisch|adj|:
+    lemma: französisch
+    pos: adj
+    ipa: /fʁanˈt͡søːzɪʃ/
+    parts:
+    - text: Franzose
+      role: promotable
+      ref: Franzose|noun|m
+      gloss: Frenchman (person of French birth or nationality)
+    - text: -isch
+      role: affix
+    definition: French
+    example:
+      de: Ich lese ein **französisches** Buch.
+      en: I am reading a French book.
+    story:
+      text: The word comes from the Old French term francois, which refers to people of France, combined
+        with the suffix -isch.
+      wiktionary_quote: borrowed from Old French francois + -isch
+  freigeben|verb|sep:
+    lemma: freigeben
+    pos: verb
+    ipa: '[ˈfʁaɪˌɡeːbən]'
+    morphology:
+      separable: true
+      sep_prefix: frei
+      sep_stem: geben
+      verb_class: strong
+      present:
+        er: gibt frei
+        wir: geben frei
+        du: gibst frei
+        ihr: gebt frei
+        sie: geben frei
+        ich: gebe frei
+      preterite: gab frei
+      participle: freigegeben
+      auxiliaries:
+      - haben
+    parts:
+    - text: frei
+      role: promotable
+      ref: frei|adj|
+      gloss: free; unenslaved; unimprisoned
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to release, to unlock
+    example:
+      de: Der Administrator muss den Zugriff auf die Datei erst **freigeben**.
+      en: The administrator must first unlock access to the file.
+    story:
+      text: The word combines frei, meaning free, and geben, meaning to give. Literally giving something
+        back to a state of freedom results in releasing or unlocking it.
+      wiktionary_quote: frei + geben
+  freilich|adv|:
+    lemma: freilich
+    pos: adv
+    ipa: /ˈfʁaɪ̯lɪç/
+    definition: of course, certainly
+    example:
+      de: Das ist **freilich** eine sehr gute Idee.
+      en: That is, of course, a very good idea.
+    story:
+      text: Originally meaning 'freely' or 'without fear,' it evolved into a way to confirm something
+        as an obvious fact. It is built from frei (free) and the suffix -lich (-ly).
+      wiktionary_quote: freely, without fear or inhibition
+  freitags|adv|:
+    lemma: freitags
+    pos: adv
+    ipa: /ˈfʁaɪ̯ˌtaːks/
+    definition: on Fridays
+    example:
+      de: Ich gehe **freitags** immer ins Kino.
+      en: I always go to the movies on Fridays.
+    story:
+      text: This is a compound of Freitag, meaning Friday, and the suffix -s, which indicates a repeating
+        event.
+      wiktionary_quote: From Freitag + -s
+  freiwillig|adj|:
+    lemma: freiwillig
+    pos: adj
+    ipa: /ˈfʁaɪ̯ˌvɪ.lɪç/
+    morphology:
+      comparative: freiwilliger
+      superlative: am freiwilligsten
+    parts:
+    - text: frei
+      role: promotable
+      ref: frei|adj|
+      gloss: free; unenslaved; unimprisoned
+    - text: willig
+      role: excluded
+      reason: low_freq
+      gloss: willing
+    definition: voluntary
+    disambig_hint: of one's own free will
+    example:
+      de: Sie hilft **freiwillig** im Tierheim aus.
+      en: She volunteers at the animal shelter.
+    story:
+      text: A combination of frei ("free") and willig ("willing"), referring to the concept of free will.
+      wiktionary_quote: frei ("free") + willig ("willing")
+  frei|adj|:
+    lemma: frei
+    pos: adj
+    ipa: /fʁaɪ̯/
+    morphology:
+      comparative: freier
+      superlative: am freiesten
+    definition: free; unrestricted
+    disambig_hint: unrestricted / not imprisoned
+    example:
+      de: Heute bin ich endlich **frei**.
+      en: Today I am finally free.
+    story:
+      text: This word shares a common root with the English word free.
+      wiktionary_quote: English free
+  fremd|adj|:
+    lemma: fremd
+    pos: adj
+    ipa: /fʁɛmt/
+    morphology:
+      comparative: fremder
+      superlative: am fremdesten
+    definition: strange; foreign
+    disambig_hint: foreign, unfamiliar
+    example:
+      de: In dieser Stadt fühle ich mich völlig **fremd**.
+      en: I feel completely like a stranger in this city.
+  fressen|verb|insep:
+    lemma: fressen
+    pos: verb
+    ipa: /ˈfʁɛsn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: frisst
+        wir: fressen
+        du: frisst
+        ihr: fresst
+        sie: fressen
+        ich: fresse
+      preterite: fraß
+      participle: gefressen
+      auxiliaries:
+      - haben
+    definition: to eat (animals), devour
+    disambig_hint: for animals / devour
+    example:
+      de: Der Hund **frisst** sein Futter sehr schnell.
+      en: The dog eats its food very quickly.
+    story:
+      text: While humans 'essen', animals 'fressen'. It can also describe things being eaten away, like
+        rust on metal.
+      wiktionary_quote: English fret
+    mnemonic: Think of 'fret' (as in eating away at something) to remember the destructive side of fressen.
+  freuen|verb|insep:
+    lemma: freuen
+    pos: verb
+    ipa: /ˈfʁɔʏ̯ən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: freut
+        wir: freuen
+        du: freust
+        ihr: freut
+        sie: freuen
+        ich: freue
+      preterite: freute
+      participle: gefreut
+      auxiliaries:
+      - haben
+    parts:
+    - text: froh
+      role: promotable
+      ref: froh|adj|
+      gloss: glad; (momentarily) happy; (momentarily) cheerful
+    - text: -en
+      role: affix
+    definition: to gladden, to make happy
+    example:
+      de: Das Geschenk **freut** mich sehr.
+      en: The gift makes me very happy.
+    story:
+      text: This verb is derived from the word froh (glad).
+      wiktionary_quote: derivation of Old High German fro, frao ("glad")
+  freundlich|adj|:
+    lemma: freundlich
+    pos: adj
+    ipa: /ˈfʁɔɪ̯ntlɪç/
+    morphology:
+      comparative: freundlicher
+      superlative: am freundlichsten
+    parts:
+    - text: Freund
+      role: promotable
+      ref: Freund|noun|m
+      gloss: friend
+    - text: -lich
+      role: affix
+    definition: friendly, nice
+    example:
+      de: Die Verkäuferin im Laden ist sehr **freundlich**.
+      en: The saleswoman in the shop is very friendly.
+    story:
+      text: Formed from Freund (friend) and the suffix -lich, literally meaning 'friend-like'. It is a
+        cognate with English friendly.
+      wiktionary_quote: Cognate with Dutch vriendelijk, English friendly
+  friedlich|adj|:
+    lemma: friedlich
+    pos: adj
+    ipa: /ˈfʁiːtlɪç/
+    morphology:
+      comparative: friedlicher
+      superlative: am friedlichsten
+    parts:
+    - text: Frieden
+      role: promotable
+      ref: Frieden|noun|m
+      gloss: peace
+    - text: -lich
+      role: affix
+    definition: peaceful, tranquil
+    example:
+      de: Wir wünschen uns eine **friedliche** Welt.
+      en: We wish for a peaceful world.
+    story:
+      text: Formed from Frieden (peace) and the suffix -lich, meaning 'characterized by peace'.
+      wiktionary_quote: equivalent to Frieden + -lich
+  frisch|adj|:
+    lemma: frisch
+    pos: adj
+    ipa: /fʁɪʃ/
+    morphology:
+      comparative: frischer
+      superlative: am frischesten
+    definition: fresh; recent
+    example:
+      de: Das Brot ist noch ganz **frisch**.
+      en: The bread is still very fresh.
+    story:
+      text: This word shares a root with the English word fresh.
+      wiktionary_quote: English fresh
+  froh|adj|:
+    lemma: froh
+    pos: adj
+    ipa: /fʁoː/
+    morphology:
+      comparative: froher
+      superlative: am frohsten
+    definition: glad, happy
+    disambig_hint: relieved or joyful
+    example:
+      de: Ich bin **froh**, dass du heute kommen kannst.
+      en: I am glad that you can come today.
+    story:
+      text: This word describes a feeling of gladness and is related to the English word frolic.
+      wiktionary_quote: English frolic
+  fröhlich|adj|:
+    lemma: fröhlich
+    pos: adj
+    ipa: /ˈfʁøːlɪç/
+    morphology:
+      comparative: fröhlicher
+      superlative: am fröhlichsten
+    parts:
+    - text: froh
+      role: promotable
+      ref: froh|adj|
+      gloss: glad; (momentarily) happy; (momentarily) cheerful
+    - text: -lich
+      role: affix
+    definition: cheerful, merry
+    example:
+      de: Sie ist ein sehr **fröhlicher** Mensch.
+      en: She is a very cheerful person.
+    story:
+      text: This word combines 'froh' (happy) with the suffix '-lich', which turns adjectives into character
+        traits or states of being.
+      wiktionary_quote: froh + -lich
+  früher|adj|:
+    lemma: früher
+    pos: adj
+    ipa: ''
+    definition: former, previous
+    example:
+      de: Mein **früherer** Job war sehr stressig.
+      en: My former job was very stressful.
+    story:
+      text: This is the comparative form of 'früh' (early). While it literally means 'earlier', it is
+        used as an adjective to describe something from a previous time.
+      wiktionary_quote: Comparative of früh
+  frühstücken|verb|insep:
+    lemma: frühstücken
+    pos: verb
+    ipa: /ˈfʁyːˌʃtʏkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: frühstückt
+        wir: frühstücken
+        du: frühstückst
+        ihr: frühstückt
+        sie: frühstücken
+        ich: frühstücke
+      preterite: frühstückte
+      participle: gefrühstückt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Frühstück
+      role: promotable
+      ref: Frühstück|noun|n
+      gloss: breakfast
+    - text: -en
+      role: affix
+    definition: to eat breakfast
+    example:
+      de: Ich **frühstücke** jeden Morgen mit einem Apfel.
+      en: I eat breakfast every morning with an apple.
+    story:
+      text: The word combines früh, meaning early, and Stück, meaning piece. It literally describes eating
+        an early piece of food to start the day.
+      wiktionary_quote: früh ("early") + Stück ("piece", here in the sense of "bite")
+  frühzeitig|adj|:
+    lemma: frühzeitig
+    pos: adj
+    ipa: /ˈfʁyːˌt͡saɪ̯tɪç/
+    parts:
+    - text: früh
+      role: promotable
+      ref: früh|adj|
+      gloss: early
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: -ig
+      role: affix
+    definition: early, ahead of time
+    disambig_hint: 'ahead of time · not: vorzeitig'
+    example:
+      de: Bitte informieren Sie uns **frühzeitig** über Ihre Ankunft.
+      en: Please inform us early about your arrival.
+    story:
+      text: A compound of früh (early) and Zeit (time), meaning something happens before the expected
+        time.
+      wiktionary_quote: früh ("early") + Zeit ("time") + -ig
+  früh|adj|:
+    lemma: früh
+    pos: adj
+    ipa: /fʁyː/
+    morphology:
+      comparative: früher
+      superlative: am frühesten
+    definition: early
+    disambig_hint: general / early in the day
+    example:
+      de: Ich stehe meistens **früh** auf.
+      en: I usually get up early.
+  funktionieren|verb|insep:
+    lemma: funktionieren
+    pos: verb
+    ipa: /ˌfʊŋ(k)tsjoˈniːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: funktioniert
+        wir: funktionieren
+        du: funktionierst
+        ihr: funktioniert
+        sie: funktionieren
+        ich: funktioniere
+      preterite: funktionierte
+      participle: funktioniert
+      auxiliaries:
+      - haben
+    parts:
+    - text: Funktion
+      role: promotable
+      ref: Funktion|noun|f
+      gloss: role
+    - text: -ieren
+      role: affix
+    definition: to work, function
+    disambig_hint: 'to function · not: arbeiten'
+    example:
+      de: Mein Handy **funktioniert** leider nicht mehr.
+      en: Unfortunately, my phone doesn't work anymore.
+    story:
+      text: This word is built from Funktion (function/role) and the verb-forming suffix -ieren, modeled
+        after the French word fonctionner.
+      wiktionary_quote: from Funktion + -ieren
+  furchtbar|adj|:
+    lemma: furchtbar
+    pos: adj
+    ipa: /ˈfuʁçtbaːɐ̯/
+    morphology:
+      comparative: furchtbarer
+      superlative: am furchtbarsten
+    parts:
+    - text: Furcht
+      role: promotable
+      ref: Furcht|noun|f
+      gloss: fear; fright; anxiety
+    - text: -bar
+      role: affix
+    definition: terrible, awful
+    example:
+      de: Das Wetter heute ist einfach **furchtbar**.
+      en: The weather today is simply terrible.
+    story:
+      text: Combines Furcht (fear) and the suffix -bar (able), literally meaning 'fear-able' or something
+        that causes fear.
+      wiktionary_quote: Furcht + -bar
+  fähig|adj|:
+    lemma: fähig
+    pos: adj
+    ipa: /ˈfɛːɪç/
+    morphology:
+      comparative: fähiger
+      superlative: am fähigsten
+    definition: capable, able
+    example:
+      de: Sie ist **fähig**, dieses Projekt alleine zu leiten.
+      en: She is capable of leading this project alone.
+    story:
+      text: Originally derived from the verb fangen (to catch), it literally meant something that could
+        be 'grasped' or comprehended.
+      wiktionary_quote: from vahen ("to catch")
+    mnemonic: Think of being able to 'catch' (fangen) a concept or a skill.
+  fällen|verb|insep:
+    lemma: fällen
+    pos: verb
+    ipa: /ˈfɛlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fällt
+        wir: fällen
+        du: fällst
+        ihr: fällt
+        sie: fällen
+        ich: fälle
+      preterite: fällte
+      participle: gefällt
+      auxiliaries:
+      - haben
+    definition: to cut down (a tree)
+    example:
+      de: Der Gärtner muss den alten Baum **fällen**.
+      en: The gardener has to cut down the old tree.
+    story:
+      text: This word is a causative form, meaning literally 'to make fall'. It is cognate with the English
+        word fell.
+      wiktionary_quote: to make fall
+  fällig|adj|:
+    lemma: fällig
+    pos: adj
+    ipa: /ˈfɛlɪç/
+    parts:
+    - text: Fall
+      role: promotable
+      ref: Fall|noun|m
+      gloss: fall, drop (the act of falling or an instance thereof)
+    - text: -ig
+      role: affix
+    definition: due, payable
+    example:
+      de: Die Rechnung ist morgen **fällig**.
+      en: The bill is due tomorrow.
+    story:
+      text: Derived from Fall (fall/drop) and -ig, it originally described something 'inclined to fall'
+        or yield, evolving into the sense of a payment that must now be made.
+      wiktionary_quote: inclined to fall, obliged to yield or pay
+    mnemonic: Think of a deadline 'falling' on you today.
+  fördern|verb|insep:
+    lemma: fördern
+    pos: verb
+    ipa: /ˈfœrdərn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fördert
+        wir: fördern
+        du: förderst
+        ihr: fördert
+        sie: fördern
+        ich: fördere
+      preterite: förderte
+      participle: gefördert
+      auxiliaries:
+      - haben
+    parts:
+    - text: fürder
+      role: excluded
+      reason: archaic
+      gloss: further
+    - text: -n
+      role: affix
+    definition: to promote, support, or fund
+    example:
+      de: Der Staat **fördert** junge Künstler finanziell.
+      en: The state provides financial support for young artists.
+    story:
+      text: Based on the idea of moving something 'further' (fürder), this word means to push a project
+        or person forward. It is cognate with the English word further.
+      wiktionary_quote: Cognate with English further
+  fügen|verb|insep:
+    lemma: fügen
+    pos: verb
+    ipa: /ˈfyːɡŋ̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fügt
+        wir: fügen
+        du: fügst
+        ihr: fügt
+        sie: fügen
+        ich: füge
+      preterite: fügte
+      participle: gefügt
+      auxiliaries:
+      - haben
+    word_sub_hint: reflexive + Dat
+    definition: to join, to comply
+    example:
+      de: Er musste sich schließlich dem Willen des Chefs **fügen**.
+      en: He finally had to comply with the boss's will.
+    story:
+      text: This word describes the act of fitting things together or, metaphorically, fitting oneself
+        into a rule or order. It is distantly related to the English words peace and pact.
+      wiktionary_quote: to join, attach
+    mnemonic: Think of 'fitting' something in; when you comply, you fit yourself into the plan.
+  fühlen|verb|insep:
+    lemma: fühlen
+    pos: verb
+    ipa: /ˈfyːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fühlt
+        wir: fühlen
+        du: fühlst
+        ihr: fühlt
+        sie: fühlen
+        ich: fühle
+      preterite: fühlte
+      participle: gefühlt
+      auxiliaries:
+      - haben
+    definition: to feel, to touch
+    disambig_hint: 'physical touch or emotion · not: empfinden'
+    example:
+      de: Ich **fühle** mich heute sehr glücklich.
+      en: I feel very happy today.
+  führen|verb|insep:
+    lemma: führen
+    pos: verb
+    ipa: /ˈfyːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: führt
+        wir: führen
+        du: führst
+        ihr: führt
+        sie: führen
+        ich: führe
+      preterite: führte
+      participle: geführt
+      auxiliaries:
+      - haben
+    definition: to lead, to guide
+    disambig_hint: to guide or direct
+    example:
+      de: Er **führt** die Gruppe zum Hotel.
+      en: He leads the group to the hotel.
+    story:
+      text: This word is the causative form of fahren (to drive/go), meaning it literally describes making
+        someone or something move forward.
+      wiktionary_quote: causative of faran (“to proceed”), modern fahren
+  füllen|verb|insep:
+    lemma: füllen
+    pos: verb
+    ipa: /ˈfʏlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: füllt
+        wir: füllen
+        du: füllst
+        ihr: füllt
+        sie: füllen
+        ich: fülle
+      preterite: füllte
+      participle: gefüllt
+      auxiliaries:
+      - haben
+    definition: to fill; to stuff
+    example:
+      de: Ich **fülle** das Glas mit Wasser.
+      en: I am filling the glass with water.
+    story:
+      text: This word is an English cognate, meaning the same thing as fill.
+      wiktionary_quote: English fill
+  fünfte|adj|:
+    lemma: fünfte
+    pos: adj
+    ipa: /fʏnftə/
+    parts:
+    - text: fünf
+      role: promotable
+      ref: fünf|num|
+      gloss: five (numerical value represented by the Arabic numeral 5; or describing a set with five
+        elements)
+    - text: -te
+      role: affix
+    definition: fifth
+    example:
+      de: Das ist das **fünfte** Haus in dieser Straße.
+      en: That is the fifth house on this street.
+    story:
+      text: This is a derivation formed by adding the ordinal suffix -te to fünf (five).
+      wiktionary_quote: fünf + -te
+  fünfzehn|num|:
+    lemma: fünfzehn
+    pos: num
+    ipa: /ˈfʏnft͡seːn/
+    definition: fifteen
+    example:
+      de: Ich habe **fünfzehn** Euro in meiner Tasche.
+      en: I have fifteen euros in my pocket.
+  fünfzig|num|:
+    lemma: fünfzig
+    pos: num
+    ipa: /ˈfʏnftsɪç/
+    definition: fifty
+    example:
+      de: Das Ticket kostet **fünfzig** Euro.
+      en: The ticket costs fifty euros.
+    story:
+      text: This word is a combination of fünf, meaning five, and the suffix -zig, which comes from an
+        old word for ten.
+      wiktionary_quote: fünf + -zig
+  fünf|num|:
+    lemma: fünf
+    pos: num
+    ipa: /fʏnf/
+    definition: five
+    example:
+      de: Ich habe **fünf** Euro.
+      en: I have five euros.
+    story:
+      text: A formal cognate of the English word five.
+      wiktionary_quote: English five
+  fürchten|verb|insep:
+    lemma: fürchten
+    pos: verb
+    ipa: /ˈfʏʁçtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: fürchtet
+        wir: fürchten
+        du: fürchtest
+        ihr: fürchtet
+        sie: fürchten
+        ich: fürchte
+      preterite: fürchtete
+      participle: gefürchtet
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: Furcht
+      role: promotable
+      ref: Furcht|noun|f
+      gloss: fear; fright; anxiety
+    - text: -en
+      role: affix
+    definition: to fear, be afraid
+    example:
+      de: Viele Menschen **fürchten** die Dunkelheit.
+      en: Many people fear the dark.
+    story:
+      text: This verb is derived from the noun Furcht (fear).
+      wiktionary_quote: Synchronically analyzed as Furcht + -en
+  für|prep|:
+    lemma: für
+    pos: prep
+    ipa: /fyːr/
+    word_sub_hint: + Akk
+    definition: for
+    example:
+      de: Das Geschenk ist **für** dich.
+      en: The gift is for you.

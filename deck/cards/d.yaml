@@ -1,0 +1,3381 @@
+schema_version: 1
+cards:
+  DJ|noun|m:
+    lemma: DJ
+    pos: noun
+    ipa: /ˈdiːd͡ʒɛɪ̯/
+    morphology:
+      gender: m
+      genitive: DJs
+      plural: DJs
+    definition: disc jockey
+    example:
+      de: Der **DJ** spielt heute Abend coole Musik.
+      en: The DJ is playing cool music tonight.
+  DNA|noun|f:
+    lemma: DNA
+    pos: noun
+    ipa: '[deːʔɛnˈʔaː]'
+    morphology:
+      gender: f
+      genitive: DNA
+      uncountable: true
+    definition: DNA
+    example:
+      de: Die **DNA** enthält alle genetischen Informationen eines Lebewesens.
+      en: The DNA contains all the genetic information of a living organism.
+    story:
+      text: The word is borrowed from the English term DNA, which stands for deoxyribonucleic acid.
+      wiktionary_quote: Borrowed from English DNA, from deoxyribonucleic acid
+  DVD|noun|f:
+    lemma: DVD
+    pos: noun
+    ipa: /ˌdeːfaʊ̯ˈdeː/
+    morphology:
+      gender: f
+      genitive: DVD
+      plural: DVDs
+    definition: DVD, optical disc
+    example:
+      de: Ich schaue mir heute Abend eine **DVD** an.
+      en: I am watching a DVD tonight.
+  Dach|noun|n:
+    lemma: Dach
+    pos: noun
+    ipa: /dax/
+    morphology:
+      gender: n
+      genitive: Daches
+      plural: Dächer
+    definition: roof
+    example:
+      de: Das **Dach** des Hauses ist rot.
+      en: The roof of the house is red.
+    story:
+      text: This word is related to the English word thatch, referring to a covering for a roof.
+      wiktionary_quote: English thack, thatch
+  Dame|noun|f:
+    lemma: Dame
+    pos: noun
+    ipa: /ˈdaːmə/
+    morphology:
+      gender: f
+      genitive: Dame
+      plural: Damen
+    definition: lady, woman
+    disambig_hint: polite term for woman
+    example:
+      de: Die **Dame** dort drüben ist sehr freundlich.
+      en: The lady over there is very friendly.
+    story:
+      text: Derived from the Latin word for mistress or lady, it is a cognate with English dame.
+      wiktionary_quote: from Latin domina ("mistress, lady")
+  Dankeschön|noun|n:
+    lemma: Dankeschön
+    pos: noun
+    ipa: '[ˈdaŋkə ʃøːn]'
+    morphology:
+      gender: n
+      genitive: Dankeschöns
+      uncountable: true
+    definition: thanks, thank-you message
+    disambig_hint: a thank-you note/message
+    example:
+      de: Ein kleines **Dankeschön** für deine Hilfe wäre sehr nett.
+      en: A small thank-you for your help would be very nice.
+    story:
+      text: This noun is formed by combining the phrase 'danke schön' (thank you very much) into a single
+        word.
+      wiktionary_quote: Univerbation of danke schön
+  Dank|noun|m:
+    lemma: Dank
+    pos: noun
+    ipa: /daŋk/
+    morphology:
+      gender: m
+      genitive: Dankes
+      uncountable: true
+    definition: thanks, gratitude
+    disambig_hint: gratitude
+    example:
+      de: Vielen **Dank** für deine Hilfe!
+      en: Many thanks for your help!
+    story:
+      text: This word is a cognate of the English word thank.
+      wiktionary_quote: English thank
+  Darsteller|noun|m:
+    lemma: Darsteller
+    pos: noun
+    ipa: /ˈdaːɐ̯ʃtɛlɐ/
+    morphology:
+      gender: m
+      genitive: Darstellers
+      plural: Darsteller
+    parts:
+    - text: darstellen
+      role: promotable
+      ref: darstellen|verb|sep
+      gloss: to depict; represent
+    - text: -er
+      role: affix
+    definition: actor, performer
+    disambig_hint: 'performer/cast member · not: Schauspieler'
+    example:
+      de: Der **Darsteller** spielt seine Rolle sehr überzeugend.
+      en: The actor plays his role very convincingly.
+    story:
+      text: Built from darstellen (to represent/depict) and the suffix -er, it literally describes someone
+        who represents a character.
+      wiktionary_quote: From darstellen + -er
+  Darstellung|noun|f:
+    lemma: Darstellung
+    pos: noun
+    ipa: /ˈdaːɐ̯ˌʃtɛlʊŋ/
+    morphology:
+      gender: f
+      genitive: Darstellung
+      plural: Darstellungen
+    definition: depiction, presentation, performance
+    example:
+      de: Die **Darstellung** des Schauspielers war sehr überzeugend.
+      en: The actor's performance was very convincing.
+  Datei|noun|f:
+    lemma: Datei
+    pos: noun
+    ipa: /daˈtaɪ̯/
+    morphology:
+      gender: f
+      genitive: Datei
+      plural: Dateien
+    parts:
+    - text: Daten
+      role: promotable
+      ref: Daten|noun|pl
+      gloss: data, plural of Datum (“piece of information”)
+    - text: -ei
+      role: affix
+    definition: computer file
+    example:
+      de: Ich muss die **Datei** auf meinem Computer speichern.
+      en: I have to save the file on my computer.
+    story:
+      text: It combines Daten (data) with the suffix -ei, modeled after Kartei (card index).
+      wiktionary_quote: after Kartei ("card index, card catalogue")
+  Datenbank|noun|f:
+    lemma: Datenbank
+    pos: noun
+    ipa: /ˈdaːtn̩ˌbaŋk/
+    morphology:
+      gender: f
+      genitive: Datenbank
+      plural: Datenbanken
+    definition: database
+    example:
+      de: Die **Datenbank** enthält alle Kundeninformationen.
+      en: The database contains all customer information.
+  Datenschutz|noun|m:
+    lemma: Datenschutz
+    pos: noun
+    ipa: /ˈdaːtn̩ˌʃʊt͡s/
+    morphology:
+      gender: m
+      genitive: Datenschutzes
+      uncountable: true
+    parts:
+    - text: Daten
+      role: promotable
+      ref: Daten|noun|pl
+      gloss: data, plural of Datum (“piece of information”)
+    - text: Schutz
+      role: promotable
+      ref: Schutz|noun|m
+      gloss: protection
+    definition: data privacy
+    example:
+      de: Die Firma muss den **Datenschutz** ernst nehmen.
+      en: The company must take data privacy seriously.
+    story:
+      text: A compound of Daten (data) and Schutz (protection), literally meaning the protection of data.
+      wiktionary_quote: Daten ("data") + Schutz ("protection")
+  Daten|noun|pl:
+    lemma: Daten
+    pos: noun
+    ipa: /ˈdaːt(ə)n/
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    parts:
+    - text: Data
+      role: excluded
+      reason: archaic
+      gloss: archaic form of Daten
+    - text: -en
+      role: affix
+    definition: data
+    example:
+      de: Ich brauche die **Daten**.
+      en: I need the data.
+    story:
+      text: The word comes from the Latin root data, meaning things given, which evolved into the modern
+        term for pieces of information.
+      wiktionary_quote: Borrowed from Latin data
+  Date|noun|n:
+    lemma: Date
+    pos: noun
+    ipa: /dɛɪ̯t/
+    morphology:
+      gender: n
+      genitive: Dates
+      plural: Dates
+    definition: romantic or social meeting
+    example:
+      de: Ich habe heute Abend ein **Date** mit Sarah.
+      en: I have a date with Sarah tonight.
+  Datum|noun|n:
+    lemma: Datum
+    pos: noun
+    ipa: /ˈdaːtʊm/
+    morphology:
+      gender: n
+      genitive: Datums
+      plural: Daten
+    definition: date, piece of data
+    example:
+      de: Welches **Datum** haben wir heute?
+      en: What is today's date?
+    story:
+      text: Borrowed from Latin, this word refers to something 'given' (a given point in time or a given
+        piece of information).
+      wiktionary_quote: Borrowed from Latin datum
+  Dauer|noun|f:
+    lemma: Dauer
+    pos: noun
+    ipa: /ˈdaʊ̯ɐ/
+    morphology:
+      gender: f
+      genitive: Dauer
+      plural: Dauern
+    definition: duration, length of time
+    example:
+      de: Die **Dauer** des Films ist zwei Stunden.
+      en: The duration of the movie is two hours.
+    story:
+      text: This noun is derived from the verb dauern (to last).
+      wiktionary_quote: Back-formation from dauern
+  Daumen|noun|m:
+    lemma: Daumen
+    pos: noun
+    ipa: /ˈdaʊ̯mən/
+    morphology:
+      gender: m
+      genitive: Daumens
+      plural: Daumen
+    definition: thumb
+    example:
+      de: Er hat sich den **Daumen** verletzt.
+      en: He injured his thumb.
+    story:
+      text: A cognate of the English word thumb.
+      wiktionary_quote: English thumb
+  Deal|noun|m:
+    lemma: Deal
+    pos: noun
+    ipa: /diːl/
+    morphology:
+      gender: m
+      genitive: Deals
+      plural: Deals
+    definition: a deal, agreement
+    example:
+      de: Wir haben einen guten **Deal** gemacht.
+      en: We made a good deal.
+    story:
+      text: This word is borrowed from English and is a doublet of the German word Teil.
+      wiktionary_quote: Borrowed from English deal
+  Debatte|noun|f:
+    lemma: Debatte
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Debatte
+      plural: Debatten
+    definition: debate, formal discussion
+    example:
+      de: Die **Debatte** im Parlament war sehr hitzig.
+      en: The debate in parliament was very heated.
+    story:
+      text: Borrowed from the French word debattre.
+      wiktionary_quote: Borrowed from French debattre
+  Debüt|noun|n:
+    lemma: Debüt
+    pos: noun
+    ipa: /deˈbyː/
+    morphology:
+      gender: n
+      genitive: Debüts
+      plural: Debüts
+    definition: first public appearance
+    example:
+      de: Die junge Schauspielerin feierte gestern ihr **Debüt** auf der Bühne.
+      en: The young actress made her debut on stage yesterday.
+    story:
+      text: Borrowed from French, this word refers to the first time a performer appears in public.
+      wiktionary_quote: Borrowed from French debut
+  Deckel|noun|m:
+    lemma: Deckel
+    pos: noun
+    ipa: /ˈdɛkəl/
+    morphology:
+      gender: m
+      genitive: Deckels
+      plural: Deckel
+    parts:
+    - text: decken
+      role: promotable
+      ref: decken|verb|insep
+      gloss: to cover (a roof, with a blanket, etc.)
+    - text: -el
+      role: affix
+    definition: lid, cap
+    example:
+      de: Bitte setz den **Deckel** auf den Topf.
+      en: Please put the lid on the pot.
+    story:
+      text: Derived from decken (to cover), this word refers to anything that acts as a covering, such
+        as a pot lid or even a hat.
+      wiktionary_quote: equivalent to decken + -el
+  Deck|noun|n:
+    lemma: Deck
+    pos: noun
+    ipa: /dɛk/
+    morphology:
+      gender: n
+      genitive: Deckes
+      plural: Decks
+    definition: deck (of a ship or boat)
+    disambig_hint: the floor of a ship
+    example:
+      de: Die Passagiere stehen auf dem **Deck** des Schiffes.
+      en: The passengers are standing on the deck of the ship.
+    story:
+      text: This word was borrowed from Dutch dek and is a cognate with the English word deck.
+      wiktionary_quote: Cognate with English deck
+  Definition|noun|f:
+    lemma: Definition
+    pos: noun
+    ipa: /definiˈtsjoːn/
+    morphology:
+      gender: f
+      genitive: Definition
+      plural: Definitionen
+    definition: definition
+    example:
+      de: Können Sie mir die **Definition** dieses Wortes erklären?
+      en: Can you explain the definition of this word to me?
+  Demokratie|noun|f:
+    lemma: Demokratie
+    pos: noun
+    ipa: /demokʁaˈtiː/
+    morphology:
+      gender: f
+      genitive: Demokratie
+      plural: Demokratien
+    definition: democracy
+    example:
+      de: Deutschland ist eine **Demokratie**.
+      en: Germany is a democracy.
+    story:
+      text: The word comes from the Greek roots demos, meaning people, and kratie, meaning rule or power.
+      wiktionary_quote: Ancient Greek demos (demos, "people") + -kratie
+  Demokrat|noun|m:
+    lemma: Demokrat
+    pos: noun
+    ipa: /demoˈkʁaːt/
+    morphology:
+      gender: m
+      genitive: Demokraten
+      plural: Demokraten
+      weak_masc: true
+    definition: democrat
+    example:
+      de: Er ist ein überzeugter **Demokrat**.
+      en: He is a convinced democrat.
+  Demonstration|noun|f:
+    lemma: Demonstration
+    pos: noun
+    ipa: '[demɔnstʁaˈt͡si̯oːn]'
+    morphology:
+      gender: f
+      genitive: Demonstration
+      plural: Demonstrationen
+    definition: protest, rally, demonstration
+    disambig_hint: public rally/march
+    example:
+      de: Die **Demonstration** gegen den Krieg war sehr friedlich.
+      en: The demonstration against the war was very peaceful.
+  Denken|noun|n:
+    lemma: Denken
+    pos: noun
+    ipa: '[ˈdɛŋkn̩]'
+    morphology:
+      gender: n
+      genitive: Denkens
+      uncountable: true
+    definition: thinking, thought
+    example:
+      de: Kritisches **Denken** ist in der Schule sehr wichtig.
+      en: Critical thinking is very important in school.
+  Denkmal|noun|n:
+    lemma: Denkmal
+    pos: noun
+    ipa: /ˈdɛŋkˌmaːl/
+    morphology:
+      gender: n
+      genitive: Denkmales
+      plural: Denkmale
+    parts:
+    - text: denken
+      role: promotable
+      ref: denken|verb|insep
+      gloss: not to forget; to remember
+    - text: Mal
+      role: promotable
+      ref: Mal|noun|n
+      gloss: time (as in the first time; many times)
+    definition: monument, memorial
+    example:
+      de: Die Stadt hat ein neues **Denkmal** für die Opfer errichtet.
+      en: The city has erected a new monument for the victims.
+    story:
+      text: A combination of denken (to think) and Mal (sign/symbol), creating a sign that makes you think
+        or remember.
+      wiktionary_quote: denken ("to think") + Mal ("symbol, sign")
+  Depression|noun|f:
+    lemma: Depression
+    pos: noun
+    ipa: /depʁɛˈsi̯oːn/
+    morphology:
+      gender: f
+      genitive: Depression
+      plural: Depressionen
+    definition: depression
+    example:
+      de: Sie leidet seit Jahren an einer schweren **Depression**.
+      en: She has been suffering from severe depression for years.
+  Derby|noun|n:
+    lemma: Derby
+    pos: noun
+    ipa: /ˈdɛrbi/
+    morphology:
+      gender: n
+      genitive: Derbys
+      plural: Derbys
+    definition: local sports rivalry match
+    example:
+      de: Das **Derby** zwischen den beiden Städten war sehr spannend.
+      en: The derby between the two cities was very exciting.
+  Design|noun|n:
+    lemma: Design
+    pos: noun
+    ipa: /diˈzaɪn/
+    morphology:
+      gender: n
+      genitive: Designs
+      plural: Designs
+    definition: design, creative style
+    disambig_hint: 'creative style · not: Gestaltung'
+    example:
+      de: Das **Design** des Autos ist sehr modern.
+      en: The design of the car is very modern.
+    story:
+      text: This word is a direct borrowing from English.
+      wiktionary_quote: borrowing from English design
+  Detail|noun|n:
+    lemma: Detail
+    pos: noun
+    ipa: /deˈtaɪ̯/
+    morphology:
+      gender: n
+      genitive: Details
+      plural: Details
+    definition: detail
+    example:
+      de: Ich kenne jedes **Detail** der Geschichte.
+      en: I know every detail of the story.
+    story:
+      text: Borrowed from French, this word refers to a small, individual part of a larger whole.
+      wiktionary_quote: Borrowed from French detail
+  Deutscher|noun|m:
+    lemma: Deutscher
+    pos: noun
+    ipa: /ˈdɔɪ̯t͡ʃɐ/
+    morphology:
+      gender: m
+      genitive: Deutschen
+      plural: Deutschen
+      definite_pl: die Deutschen
+      adjectival: true
+      definite_nom: der Deutsche
+    definition: a German man
+    example:
+      de: Mein Nachbar ist ein **Deutscher**.
+      en: My neighbor is a German.
+    story:
+      text: This word is formed by turning the adjective deutsch (German) into a noun.
+      wiktionary_quote: Nominalization of deutsch ("German")
+  Deutschland|noun|n:
+    lemma: Deutschland
+    pos: noun
+    ipa: '[ˈdɔʏ̯t͡ʃlant]'
+    morphology:
+      gender: n
+      uncountable: true
+    definition: Germany
+    example:
+      de: Ich wohne in **Deutschland**.
+      en: I live in Germany.
+    story:
+      text: A compound of 'deutsch' (of the people) and 'Land' (country), literally meaning 'land of the
+        people'.
+      wiktionary_quote: compound word formed from phrasings
+  Deutsch|noun|n:
+    lemma: Deutsch
+    pos: noun
+    ipa: /dɔʏ̯t͡ʃ/
+    morphology:
+      gender: n
+      uncountable: true
+    definition: the German language
+    example:
+      de: Ich lerne seit einem Jahr **Deutsch**.
+      en: I have been learning German for a year.
+  Dezember|noun|m:
+    lemma: Dezember
+    pos: noun
+    ipa: /deˈtsɛmbɐ/
+    morphology:
+      gender: m
+      genitive: Dezembers
+      plural: Dezember
+    definition: December
+    example:
+      de: Im **Dezember** ist es kalt.
+      en: It is cold in December.
+  Diagnose|noun|f:
+    lemma: Diagnose
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Diagnose
+      plural: Diagnosen
+    definition: diagnosis
+    example:
+      de: Der Arzt stellt die **Diagnose** schnell.
+      en: The doctor makes the diagnosis quickly.
+    story:
+      text: Borrowed from French, this word is part of a family of medical terms used to identify diseases.
+      wiktionary_quote: From French diagnose.
+  Dialog|noun|m:
+    lemma: Dialog
+    pos: noun
+    ipa: /diaˈloːk/
+    morphology:
+      gender: m
+      genitive: Dialoges
+      plural: Dialoge
+    definition: dialogue, conversation
+    example:
+      de: Wir führen einen interessanten **Dialog** über die Zukunft.
+      en: We are having an interesting dialogue about the future.
+  Dichter|noun|m:
+    lemma: Dichter
+    pos: noun
+    ipa: /ˈdɪçtɐ/
+    morphology:
+      gender: m
+      genitive: Dichters
+      plural: Dichter
+    parts:
+    - text: dichten
+      role: promotable
+      ref: dichten|verb|insep
+      gloss: to compose (a text, almost always poetry)
+    - text: -er
+      role: affix
+    definition: poet
+    example:
+      de: Der berühmte **Dichter** schrieb ein wunderschönes Gedicht.
+      en: The famous poet wrote a beautiful poem.
+    story:
+      text: Derived from dichten (to compose) and the person-suffix -er. It describes someone who 'weaves'
+        or 'densely packs' words together to create poetry.
+      wiktionary_quote: dichten ("to compose") + -er
+  Diebstahl|noun|m:
+    lemma: Diebstahl
+    pos: noun
+    ipa: /ˈdiːpˌʃtaːl/
+    morphology:
+      gender: m
+      genitive: Diebstahles
+      plural: Diebstähle
+    definition: theft
+    example:
+      de: Die Polizei untersucht den **Diebstahl** des Autos.
+      en: The police are investigating the theft of the car.
+    story:
+      text: A compound of Dieb (thief) and stehlen (to steal), literally describing the act of a thief
+        stealing.
+      wiktionary_quote: compound of diep ("thief") (modern Dieb) and stale
+  Dieb|noun|m:
+    lemma: Dieb
+    pos: noun
+    ipa: /diːp/
+    morphology:
+      gender: m
+      genitive: Diebes
+      plural: Diebe
+    definition: thief
+    example:
+      de: Die Polizei hat den **Dieb** gestern endlich gefasst.
+      en: The police finally caught the thief yesterday.
+    story:
+      text: This word is a cognate with the English word thief.
+      wiktionary_quote: English thief
+  Dienstag|noun|m:
+    lemma: Dienstag
+    pos: noun
+    ipa: /ˈdiːnsˌtaːk/
+    morphology:
+      gender: m
+      genitive: Dienstages
+      plural: Dienstage
+    definition: Tuesday
+    example:
+      de: Wir sehen uns am **Dienstag**.
+      en: We will see each other on Tuesday.
+    story:
+      text: The word likely comes from the 'Day of Thingsus' (a Germanic god) or refers to the day of
+        the 'Thing,' which was a historic Germanic council.
+      wiktionary_quote: Day of the Thing ("historic Germanic council")
+  Dienstleistung|noun|f:
+    lemma: Dienstleistung
+    pos: noun
+    ipa: /ˈdiːnstˌlaɪ̯stʊŋ/
+    morphology:
+      gender: f
+      genitive: Dienstleistung
+      plural: Dienstleistungen
+    parts:
+    - text: Dienst
+      role: promotable
+      ref: Dienst|noun|m
+      gloss: service
+    - text: Leistung
+      role: promotable
+      ref: Leistung|noun|f
+      gloss: performance, accomplishment, achievement
+    definition: service, provision of services
+    disambig_hint: commercial provision/industry
+    example:
+      de: Die Firma bietet eine sehr gute **Dienstleistung** an.
+      en: The company offers a very good service.
+    story:
+      text: A compound of Dienst (service) and Leistung (performance/achievement), referring to the act
+        of performing a service for someone.
+      wiktionary_quote: Dienst + Leistung
+  Dienst|noun|m:
+    lemma: Dienst
+    pos: noun
+    ipa: '[diːnst]'
+    morphology:
+      gender: m
+      genitive: Dienstes
+      plural: Dienste
+    definition: service, duty
+    disambig_hint: duty or official shift
+    example:
+      de: Er ist im **Dienst**.
+      en: He is on duty.
+    story:
+      text: This word describes a service or duty and is the noun form of the verb dienen (to serve).
+      wiktionary_quote: German dienen
+  Diesel|noun|m:
+    lemma: Diesel
+    pos: noun
+    ipa: '[ˈdiːzl̩]'
+    morphology:
+      gender: m
+      genitive: Diesels
+      plural: Diesel
+    definition: diesel fuel, diesel engine
+    example:
+      de: Mein Auto braucht keinen **Diesel** mehr.
+      en: My car doesn't need diesel anymore.
+    story:
+      text: Named after Rudolf Diesel, the inventor of the diesel engine.
+      wiktionary_quote: inventor of the Diesel motor
+  Differenz|noun|f:
+    lemma: Differenz
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Differenz
+      plural: Differenzen
+    definition: difference
+    disambig_hint: mathematical result
+    example:
+      de: Es gibt eine große **Differenz** zwischen den beiden Preisen.
+      en: There is a big difference between the two prices.
+  Digitalisierung|noun|f:
+    lemma: Digitalisierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Digitalisierung
+      plural: Digitalisierungen
+    parts:
+    - text: digitalisieren
+      role: excluded
+      reason: low_freq
+      gloss: to digitize
+    - text: -ung
+      role: affix
+    definition: digitization, digitalization
+    example:
+      de: Die **Digitalisierung** verändert die Art, wie wir heute arbeiten.
+      en: Digitization is changing the way we work today.
+    story:
+      text: This word is formed from the verb digitalisieren (to digitize) and the suffix -ung, which
+        turns verbs into nouns describing a process.
+      wiktionary_quote: digitalisieren + -ung
+  Diktatur|noun|f:
+    lemma: Diktatur
+    pos: noun
+    ipa: /dɪktaˈtuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Diktatur
+      plural: Diktaturen
+    definition: dictatorship
+    example:
+      de: Das Land litt viele Jahre unter einer grausamen **Diktatur**.
+      en: The country suffered under a cruel dictatorship for many years.
+    story:
+      text: Derived from the Latin word for the office of a dictator.
+      wiktionary_quote: From Latin dictatura.
+  Dimension|noun|f:
+    lemma: Dimension
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Dimension
+      plural: Dimensionen
+    definition: dimension, size
+    example:
+      de: Das Projekt hat eine völlig neue **Dimension** erreicht.
+      en: The project has reached a completely new dimension.
+    story:
+      text: Derived from the Latin word for measurement, it refers to the measurable extent of an object.
+      wiktionary_quote: From Latin dimensio, dimensionis.
+  Ding|noun|n:
+    lemma: Ding
+    pos: noun
+    ipa: /dɪŋ/
+    morphology:
+      gender: n
+      genitive: Dinges
+      plural: Dinge
+    definition: thing
+    disambig_hint: 'physical object · not: Sache'
+    example:
+      de: Was ist das für ein **Ding**?
+      en: What kind of thing is that?
+    story:
+      text: This word is a cognate of the English word thing.
+      wiktionary_quote: English thing
+  Direktor|noun|m:
+    lemma: Direktor
+    pos: noun
+    ipa: /diˈʁɛktoːɐ̯/
+    morphology:
+      gender: m
+      genitive: Direktors
+      plural: Direktoren
+    definition: director, principal
+    example:
+      de: Der **Direktor** der Schule spricht mit den Eltern.
+      en: The school principal is speaking with the parents.
+    story:
+      text: Borrowed from Latin director, referring to someone who directs or leads.
+      wiktionary_quote: From Latin director.
+  Disco|noun|f:
+    lemma: Disco
+    pos: noun
+    ipa: /ˈdɪsko/
+    morphology:
+      gender: f
+      genitive: Disco
+      plural: Discos
+    definition: nightclub
+    example:
+      de: Wir gehen heute Abend in die **Disco**.
+      en: We are going to the nightclub tonight.
+  Diskriminierung|noun|f:
+    lemma: Diskriminierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Diskriminierung
+      plural: Diskriminierungen
+    parts:
+    - text: diskriminieren
+      role: promotable
+      ref: diskriminieren|verb|insep
+      gloss: to discriminate against
+    - text: -ung
+      role: affix
+    definition: discrimination
+    example:
+      de: Wir müssen gegen jede Form der **Diskriminierung** kämpfen.
+      en: We must fight against every form of discrimination.
+    story:
+      text: This noun is formed from the verb diskriminieren (to discriminate) and the suffix -ung, which
+        turns verbs into abstract nouns.
+      wiktionary_quote: diskriminieren + -ung
+  Diskussion|noun|f:
+    lemma: Diskussion
+    pos: noun
+    ipa: /dɪskʊˈsjoːn/
+    morphology:
+      gender: f
+      genitive: Diskussion
+      plural: Diskussionen
+    definition: discussion, debate
+    example:
+      de: Wir haben eine lange **Diskussion** über das Thema.
+      en: We had a long discussion about the topic.
+    story:
+      text: Borrowed from Latin discussio, which comes from the verb discutere.
+      wiktionary_quote: Borrowed from Latin discussio
+  Display|noun|n:
+    lemma: Display
+    pos: noun
+    ipa: /ˈdɪsˌplɛɪ̯/
+    morphology:
+      gender: n
+      genitive: Displays
+      plural: Displays
+    definition: screen, display
+    disambig_hint: small screen (e.g. smartphone, laptop)
+    example:
+      de: Das **Display** meines neuen Smartphones ist sehr hell.
+      en: The screen of my new smartphone is very bright.
+  Distanz|noun|f:
+    lemma: Distanz
+    pos: noun
+    ipa: /dɪsˈtant͡s/
+    morphology:
+      gender: f
+      genitive: Distanz
+      plural: Distanzen
+    definition: distance
+    disambig_hint: formal or athletic distance
+    example:
+      de: Die **Distanz** zwischen den Städten ist sehr groß.
+      en: The distance between the cities is very large.
+    story:
+      text: Derived from Latin distantia, it refers to the space between two points.
+      wiktionary_quote: From Latin distantia.
+  Disziplin|noun|f:
+    lemma: Disziplin
+    pos: noun
+    ipa: /dɪst͡sɪplˈiːn/
+    morphology:
+      gender: f
+      genitive: Disziplin
+      plural: Disziplinen
+    definition: discipline
+    example:
+      de: Er braucht mehr **Disziplin**, um die Prüfung zu bestehen.
+      en: He needs more discipline to pass the exam.
+    story:
+      text: Borrowed from Latin disciplina.
+      wiktionary_quote: Borrowed from Latin disciplina
+  Doktor|noun|m:
+    lemma: Doktor
+    pos: noun
+    ipa: /ˈdɔktoːr/
+    morphology:
+      gender: m
+      genitive: Doktors
+      plural: Doktoren
+    definition: doctor, physician
+    disambig_hint: academic title / PhD
+    example:
+      de: Ich muss morgen zum **Doktor** gehen.
+      en: I have to go to the doctor tomorrow.
+    story:
+      text: Borrowed from Latin, based on the root docere meaning 'to teach'.
+      wiktionary_quote: Borrowed from Latin doctor, from docere.
+  Dokumentation|noun|f:
+    lemma: Dokumentation
+    pos: noun
+    ipa: /dokumentaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Dokumentation
+      plural: Dokumentationen
+    definition: documentation; documentary
+    example:
+      de: Die **Dokumentation** über den Regenwald ist sehr spannend.
+      en: The documentary about the rainforest is very exciting.
+  Dokument|noun|n:
+    lemma: Dokument
+    pos: noun
+    ipa: /ˌdokuˈmɛnt/
+    morphology:
+      gender: n
+      genitive: Dokumentes
+      plural: Dokumente
+    definition: document
+    disambig_hint: general term / file
+    example:
+      de: Ich schicke dir das **Dokument** per E-Mail.
+      en: I am sending you the document by email.
+  Dollar|noun|m:
+    lemma: Dollar
+    pos: noun
+    ipa: /ˈdɔlaʁ/
+    morphology:
+      gender: m
+      genitive: Dollars
+      plural: Dollars
+    definition: dollar
+    example:
+      de: Ein **Dollar** kostet sehr wenig.
+      en: One dollar costs very little.
+    story:
+      text: This word comes from the English dollar, which originally derived from the German Taler.
+      wiktionary_quote: from English dollar
+  Dom|noun|m:
+    lemma: Dom
+    pos: noun
+    ipa: /doːm/
+    morphology:
+      gender: m
+      genitive: Doms
+      plural: Dome
+    definition: cathedral
+    example:
+      de: Wir besuchen morgen den **Dom** in Köln.
+      en: We are visiting the cathedral in Cologne tomorrow.
+    story:
+      text: The word comes from the Latin 'domus', meaning house, specifically referring to the bishop's
+        house. It is related to the Italian word 'duomo'.
+      wiktionary_quote: Medieval Latin domus (literally "house")
+  Donnerstag|noun|m:
+    lemma: Donnerstag
+    pos: noun
+    ipa: /ˈdɔnɐsˌtaːk/
+    morphology:
+      gender: m
+      genitive: Donnerstages
+      plural: Donnerstage
+    definition: Thursday
+    example:
+      de: Wir sehen uns am **Donnerstag**.
+      en: We will see each other on Thursday.
+    story:
+      text: A compound of Donner (thunder) and Tag (day), referring to the day of the thunder god. It
+        is related to the English word Thursday.
+      wiktionary_quote: day of the thunder god
+  Doppelzimmer|noun|n:
+    lemma: Doppelzimmer
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Doppelzimmers
+      plural: Doppelzimmer
+    parts:
+    - text: doppel-
+      role: affix
+    - text: Zimmer
+      role: promotable
+      ref: Zimmer|noun|n
+      gloss: room (separate part of a building, enclosed by walls, a floor and a ceiling)
+    definition: double room
+    example:
+      de: Wir haben ein **Doppelzimmer** mit einem großen Balkon gebucht.
+      en: We booked a double room with a large balcony.
+    story:
+      text: This is a compound of doppel- (double) and Zimmer (room).
+      wiktionary_quote: From doppel- + Zimmer.
+  Doppel|noun|n:
+    lemma: Doppel
+    pos: noun
+    ipa: /ˈdɔpl̩/
+    morphology:
+      gender: n
+      genitive: Doppels
+      plural: Doppel
+    definition: doubles, duplicate
+    example:
+      de: Wir spielen heute ein **Doppel** im Tennis.
+      en: We are playing doubles in tennis today.
+    story:
+      text: This noun is related to the verb doppeln, meaning to double or duplicate.
+      wiktionary_quote: Related to doppeln
+  Dorf|noun|n:
+    lemma: Dorf
+    pos: noun
+    ipa: /dɔrf/
+    morphology:
+      gender: n
+      genitive: Dorfes
+      plural: Dörfer
+    definition: village
+    example:
+      de: Ich wohne in einem kleinen **Dorf**.
+      en: I live in a small village.
+    story:
+      text: This word is related to the English word troop.
+      wiktionary_quote: Doublet of Truppe (English troop)
+  Download|noun|m:
+    lemma: Download
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Downloads
+      plural: Downloads
+    definition: a download
+    example:
+      de: Der **Download** der Datei dauert sehr lange.
+      en: The download of the file is taking a very long time.
+  Drama|noun|n:
+    lemma: Drama
+    pos: noun
+    ipa: /ˈdʁaː.ma/
+    morphology:
+      gender: n
+      genitive: Dramas
+      plural: Dramen
+    definition: drama, play
+    example:
+      de: Das neue **Drama** im Theater ist sehr spannend.
+      en: The new play at the theater is very exciting.
+    story:
+      text: Derived from the Greek word for 'do' or 'act', referring to a story meant to be performed.
+      wiktionary_quote: drama, "play, drama", noun
+  Dreck|noun|m:
+    lemma: Dreck
+    pos: noun
+    ipa: /dʁɛk/
+    morphology:
+      gender: m
+      genitive: Dreckes
+      uncountable: true
+    definition: dirt, filth
+    disambig_hint: filth; colloquial
+    example:
+      de: Mach bitte den **Dreck** von deinen Schuhen weg!
+      en: Please clean the dirt off your shoes!
+  Drehbuch|noun|n:
+    lemma: Drehbuch
+    pos: noun
+    ipa: '[ˈdʀeːˌbuːχ]'
+    morphology:
+      gender: n
+      genitive: Drehbuches
+      plural: Drehbücher
+    parts:
+    - text: drehen
+      role: promotable
+      ref: drehen|verb|insep
+      gloss: to turn
+    - text: Buch
+      role: promotable
+      ref: Buch|noun|n
+      gloss: book (collection of sheets of paper bound together to hinge at one edge; long work fit for
+        publication)
+    definition: screenplay, script
+    example:
+      de: Der Regisseur schreibt gerade am **Drehbuch** für den neuen Film.
+      en: The director is currently writing the screenplay for the new movie.
+    story:
+      text: A compound of drehen (to turn/rotate) and Buch (book). It refers to the 'turning' of a camera
+        or film reel, creating a script for the screen.
+      wiktionary_quote: drehen + Buch
+  Dreh|noun|m:
+    lemma: Dreh
+    pos: noun
+    ipa: /dʁeː/
+    morphology:
+      gender: m
+      genitive: Drehs
+      plural: Drehs
+    definition: a turn, spin, or trick
+    disambig_hint: a spin or a trick
+    example:
+      de: Er hat den **Dreh** schnell raus.
+      en: He quickly got the knack of it.
+    story:
+      text: Derived from the verb drehen (to turn). While it literally means a rotation, in slang it refers
+        to a 'trick' or 'knack', and in media, it refers to a film shoot.
+      wiktionary_quote: Deverbal from drehen
+    mnemonic: Think of 'turning' a camera for a movie shoot or 'twisting' the truth for a trick.
+  Drittel|noun|n:
+    lemma: Drittel
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Drittels
+      plural: Drittel
+    definition: one third
+    example:
+      de: Ich esse nur ein **Drittel** der Pizza.
+      en: I am only eating one third of the pizza.
+    story:
+      text: It combines dritte, meaning third, and Teil, meaning part, to describe one of three equal
+        pieces.
+      wiktionary_quote: dritte + Teil
+  Drohung|noun|f:
+    lemma: Drohung
+    pos: noun
+    ipa: /ˈdʁoːʊŋ/
+    morphology:
+      gender: f
+      genitive: Drohung
+      plural: Drohungen
+    parts:
+    - text: drohen
+      role: promotable
+      ref: drohen|verb|insep
+      gloss: to threaten
+    - text: -ung
+      role: affix
+    definition: threat
+    disambig_hint: a specific verbal threat
+    example:
+      de: Die **Drohung** des Chefs machte alle Mitarbeiter sehr nervös.
+      en: The boss's threat made all the employees very nervous.
+    story:
+      text: This noun is formed from the verb drohen (to threaten) and the suffix -ung, which turns verbs
+        into abstract nouns.
+      wiktionary_quote: From drohen + -ung
+  Drucker|noun|m:
+    lemma: Drucker
+    pos: noun
+    ipa: /ˈdʁʊkɐ/
+    morphology:
+      gender: m
+      genitive: Druckers
+      plural: Drucker
+    parts:
+    - text: drucken
+      role: promotable
+      ref: drucken|verb|insep
+      gloss: to print (a book, newspaper etc.)
+    - text: -er
+      role: affix
+    definition: printer (device or person)
+    example:
+      de: Mein **Drucker** hat leider kein Papier mehr.
+      en: Unfortunately, my printer has run out of paper.
+    story:
+      text: Derived from drucken (to print), which comes from a root meaning 'to press'. It is a sibling
+        of drücken (to press/push).
+      wiktionary_quote: From Middle High German drucken
+  Druck|noun|m:
+    lemma: Druck
+    pos: noun
+    ipa: /dʁʊk/
+    morphology:
+      gender: m
+      genitive: Druckes
+      plural: Drucke
+    definition: print, printing
+    example:
+      de: Der **Druck** des Buches ist sehr hochwertig.
+      en: The printing of the book is very high quality.
+    story:
+      text: This noun comes from the verb drucken, which means to print.
+      wiktionary_quote: Deverbal from drucken
+  Duell|noun|n:
+    lemma: Duell
+    pos: noun
+    ipa: /duˈ(ʔ)ɛl/
+    morphology:
+      gender: n
+      genitive: Duells
+      plural: Duelle
+    definition: duel, dispute
+    example:
+      de: Die beiden Politiker lieferten sich ein hitziges **Duell**.
+      en: The two politicians engaged in a heated debate.
+    story:
+      text: Borrowed from Latin, this word refers to a combat or contest between two people.
+      wiktionary_quote: Borrowed from Latin duellum
+  Duft|noun|m:
+    lemma: Duft
+    pos: noun
+    ipa: /dʊft/
+    morphology:
+      gender: m
+      genitive: Duftes
+      plural: Düfte
+    definition: aroma, fragrance
+    example:
+      de: Der **Duft** von frischem Kaffee erfüllt die ganze Küche.
+      en: The aroma of fresh coffee fills the whole kitchen.
+  Dunkelheit|noun|f:
+    lemma: Dunkelheit
+    pos: noun
+    ipa: /ˈdʊŋkl̩haɪ̯t/
+    morphology:
+      gender: f
+      genitive: Dunkelheit
+      plural: Dunkelheiten
+    parts:
+    - text: dunkel
+      role: promotable
+      ref: dunkel|adj|
+      gloss: dark
+    - text: -heit
+      role: affix
+    definition: darkness
+    example:
+      de: Ich habe Angst in der **Dunkelheit**.
+      en: I am afraid of the darkness.
+    story:
+      text: Formed from dunkel (dark) and the suffix -heit, which turns adjectives into abstract nouns.
+      wiktionary_quote: From dunkel + -heit
+  Duo|noun|n:
+    lemma: Duo
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Duos
+      plural: Duos
+    definition: duo, pair; duet
+    example:
+      de: Das **Duo** spielt ein wunderschönes Lied.
+      en: The duo is playing a beautiful song.
+  Durchbruch|noun|m:
+    lemma: Durchbruch
+    pos: noun
+    ipa: '[ˈdʊʁçˌbʁʊx]'
+    morphology:
+      gender: m
+      genitive: Durchbruches
+      plural: Durchbrüche
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: Bruch
+      role: promotable
+      ref: Bruch|noun|m
+      gloss: break, breaking, breach, fracture, rupture
+    definition: breakthrough, sudden progress
+    example:
+      de: Die Forscher feierten einen großen **Durchbruch** in der Medizin.
+      en: The researchers celebrated a major breakthrough in medicine.
+    story:
+      text: A combination of 'durch' (through) and 'Bruch' (break), literally meaning to break through
+        a barrier. It is related to the verb 'durchbrechen'.
+      wiktionary_quote: equivalent to durch + Bruch
+  Durchführung|noun|f:
+    lemma: Durchführung
+    pos: noun
+    ipa: '[ˈdʊɐ̯çˌfyːʁʊŋ]'
+    morphology:
+      gender: f
+      genitive: Durchführung
+      plural: Durchführungen
+    parts:
+    - text: durchführen
+      role: promotable
+      ref: durchführen|verb|sep
+      gloss: to perform, to conduct (a study, a ceremony, an operation, etc.)
+    - text: -ung
+      role: affix
+    definition: implementation, execution
+    disambig_hint: carrying out a process/plan
+    example:
+      de: Die **Durchführung** des Projekts war sehr erfolgreich.
+      en: The implementation of the project was very successful.
+    story:
+      text: This noun is formed from the verb durchführen (to carry out) and the suffix -ung, which turns
+        verbs into nouns of process or result.
+      wiktionary_quote: durchführen + -ung
+  Durchgang|noun|m:
+    lemma: Durchgang
+    pos: noun
+    ipa: '[ˈdʊʁçˌɡaŋ]'
+    morphology:
+      gender: m
+      genitive: Durchgangs
+      plural: Durchgänge
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: Gang
+      role: promotable
+      ref: Gang|noun|m
+      gloss: motion, movement, progress, way, going
+    definition: passage, corridor
+    example:
+      de: Der **Durchgang** zum Bahnhof ist leider gesperrt.
+      en: The passage to the train station is unfortunately closed.
+    story:
+      text: A compound of durch (through) and Gang (way/going), literally describing a way to go through
+        something.
+      wiktionary_quote: durch + Gang
+  Durchmesser|noun|m:
+    lemma: Durchmesser
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Durchmessers
+      plural: Durchmesser
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: messen
+      role: promotable
+      ref: messen|verb|insep
+      gloss: to measure (something) (to ascertain a quantity)
+    definition: diameter
+    example:
+      de: Wie groß ist der **Durchmesser** des Kreises?
+      en: How large is the diameter of the circle?
+    story:
+      text: A compound of durch (through) and messen (to measure), literally meaning the measurement taken
+        through the center.
+      wiktionary_quote: durch ("through") + messen ("measure")
+  Durchsage|noun|f:
+    lemma: Durchsage
+    pos: noun
+    ipa: /ˈdʊɐ̯çˌsaːɡɛ/
+    morphology:
+      gender: f
+      genitive: Durchsage
+      plural: Durchsagen
+    definition: loudspeaker announcement
+    example:
+      de: Ich habe die **Durchsage** am Bahnhof leider nicht gehört.
+      en: Unfortunately, I did not hear the announcement at the train station.
+  Durchschnitt|noun|m:
+    lemma: Durchschnitt
+    pos: noun
+    ipa: /ˈdʊɐ̯çʃnɪt/
+    morphology:
+      gender: m
+      genitive: Durchschnittes
+      plural: Durchschnitte
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: Schnitt
+      role: promotable
+      ref: Schnitt|noun|m
+      gloss: cut, the result of cutting
+    definition: average; intersection
+    example:
+      de: Im **Durchschnitt** arbeite ich acht Stunden pro Tag.
+      en: On average, I work eight hours a day.
+    story:
+      text: A combination of 'durch' (through) and 'Schnitt' (cut). It literally describes a line that
+        cuts through the middle of a data set to find the average.
+      wiktionary_quote: Deverbal from durchschneiden
+  Durst|noun|m:
+    lemma: Durst
+    pos: noun
+    ipa: /dʊʁst/
+    morphology:
+      gender: m
+      genitive: Durstes
+      uncountable: true
+    definition: thirst
+    example:
+      de: Nach dem langen Lauf hatte ich einen starken **Durst**.
+      en: After the long run, I had a strong thirst.
+    story:
+      text: The word comes from the root ters, meaning dry, which describes the feeling of having no moisture
+        in the throat.
+      wiktionary_quote: '*ters- ("dry")'
+  Dusche|noun|f:
+    lemma: Dusche
+    pos: noun
+    ipa: /ˈduːʃə/
+    morphology:
+      gender: f
+      genitive: Dusche
+      plural: Duschen
+    definition: a shower
+    example:
+      de: Ich nehme jeden Morgen eine kurze **Dusche**.
+      en: I take a short shower every morning.
+    story:
+      text: The word was adopted from French and Italian, becoming popular after WWII to replace the native
+        term Brausebad.
+      wiktionary_quote: From French douche, from Italian doccia
+  Dutzend|noun|n:
+    lemma: Dutzend
+    pos: noun
+    ipa: /ˈdʊtsn̩t/
+    morphology:
+      gender: n
+      genitive: Dutzends
+      plural: Dutzende
+    definition: dozen
+    example:
+      de: Ich kaufe ein **Dutzend** Eier im Supermarkt.
+      en: I am buying a dozen eggs at the supermarket.
+    story:
+      text: This word comes from the French 'douzaine', which is based on the Latin word for twelve (duodecim).
+      wiktionary_quote: from Latin duodecim
+  Dynamik|noun|f:
+    lemma: Dynamik
+    pos: noun
+    ipa: /dyˈnaːmɪk/
+    morphology:
+      gender: f
+      genitive: Dynamik
+      plural: Dynamiken
+    definition: driving force, dynamism
+    example:
+      de: Die **Dynamik** des Marktes ändert sich ständig.
+      en: The dynamics of the market are constantly changing.
+    story:
+      text: Borrowed from French, this word describes the energy or force behind a process.
+      wiktionary_quote: Borrowed from French dynamique
+  dabei|adv|:
+    lemma: dabei
+    pos: adv
+    ipa: /daˑˈbaɪ̯/
+    definition: with it, present
+    example:
+      de: Ich bin **dabei**!
+      en: I'm in!
+    story:
+      text: A combination of 'da' (there) and 'bei' (at/with), similar to the English word thereby.
+      wiktionary_quote: da + bei
+  dadurch|adv|:
+    lemma: dadurch
+    pos: adv
+    ipa: ''
+    definition: through that, thus
+    example:
+      de: Ich habe trainiert und **dadurch** gewonnen.
+      en: I trained and thus won.
+    story:
+      text: A combination of 'da' (there/that) and 'durch' (through), meaning something happens as a result
+        of that specific thing.
+      wiktionary_quote: da- + durch
+  dafür|adv|:
+    lemma: dafür
+    pos: adv
+    ipa: /daˈfyːʁ/
+    definition: for that, for it
+    example:
+      de: Ich danke dir **dafür**.
+      en: I thank you for that.
+    story:
+      text: A combination of 'da' (there/that) and 'für' (for).
+      wiktionary_quote: da + für
+  dagegen|conj|:
+    lemma: dagegen
+    pos: conj
+    ipa: /daˈɡeːɡən/
+    definition: however, on the other hand
+    example:
+      de: Ich mag Tee, **dagegen** hasse ich Kaffee.
+      en: I like tea; however, I hate coffee.
+    story:
+      text: The word combines da, meaning there, and gegen, meaning against, literally suggesting something
+        is positioned against another point.
+      wiktionary_quote: da ("there") + gegen
+  daheim|adv|:
+    lemma: daheim
+    pos: adv
+    ipa: /daˈhaɪ̯m/
+    definition: at home
+    example:
+      de: Ich bin endlich wieder **daheim**.
+      en: I am finally back home.
+    story:
+      text: A combination of 'da' (there) and 'Heim' (home), literally meaning 'there at home'.
+      wiktionary_quote: equivalent to da + heim
+  daher|adv|:
+    lemma: daher
+    pos: adv
+    ipa: /ˈdaːheːɐ̯/
+    definition: therefore, for that reason
+    disambig_hint: 'causal (often origin) · not: somit, folglich'
+    example:
+      de: Es regnet, **daher** bleibe ich hier.
+      en: It is raining, therefore I'm staying here.
+    story:
+      text: This word is formed from 'da' (there) and 'her' (towards the speaker), literally meaning 'from
+        there'.
+      wiktionary_quote: da + her
+  dahinter|adv|:
+    lemma: dahinter
+    pos: adv
+    ipa: /daˈhɪntəʁ/
+    definition: behind it/that
+    example:
+      de: Das Haus ist groß, und **dahinter** liegt ein Garten.
+      en: The house is large, and behind it lies a garden.
+    story:
+      text: A combination of 'da' (there/that) and 'hinter' (behind).
+      wiktionary_quote: da + hinter
+  dahin|adv|:
+    lemma: dahin
+    pos: adv
+    ipa: /daˈhɪn/
+    definition: to that place
+    disambig_hint: 'less specific direction · not: dorthin'
+    example:
+      de: Geh bitte schnell **dahin**!
+      en: Please go there quickly!
+    story:
+      text: A combination of 'da' (there) and 'hin' (away from the speaker), indicating movement toward
+        a specific spot.
+      wiktionary_quote: da + hin
+  damals|adv|:
+    lemma: damals
+    pos: adv
+    ipa: /ˈdaːmaːls/
+    definition: at that time, then
+    example:
+      de: Ich war **damals** noch ein Kind.
+      en: I was still a child back then.
+    story:
+      text: A combination of 'da' (there/then) and 'Mal' (time/occasion), referring to a specific point
+        in the past.
+      wiktionary_quote: da + Mal + -s
+  damit|conj|:
+    lemma: damit
+    pos: conj
+    ipa: /daˈmɪt/
+    definition: so that, in order that
+    disambig_hint: purpose/intention
+    example:
+      de: Ich lerne, **damit** ich reise.
+      en: I study so that I travel.
+    story:
+      text: A combination of 'da' (there) and 'mit' (with), literally meaning 'with that'.
+      wiktionary_quote: da + mit
+  danach|adv|:
+    lemma: danach
+    pos: adv
+    ipa: /daˈnaːχ/
+    definition: after that, afterwards
+    example:
+      de: Zuerst essen wir, **danach** schlafen wir.
+      en: First we eat, afterwards we sleep.
+    story:
+      text: A combination of da (there) and nach (after), literally meaning 'after that'.
+      wiktionary_quote: da ("there") + nach ("after")
+  daneben|adv|:
+    lemma: daneben
+    pos: adv
+    ipa: ''
+    definition: next to it
+    example:
+      de: Das Buch liegt **daneben**.
+      en: The book is lying next to it.
+    story:
+      text: A combination of 'da' (there/that) and 'neben' (beside).
+      wiktionary_quote: da- + neben
+  dankbar|adj|:
+    lemma: dankbar
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: dankbarer
+      superlative: am dankbarsten
+    parts:
+    - text: Dank
+      role: promotable
+      ref: Dank|noun|m
+      gloss: thanks, gratitude, appreciation
+    - text: -bar
+      role: affix
+    definition: grateful, thankful
+    example:
+      de: Ich bin dir sehr **dankbar** für deine Hilfe.
+      en: I am very grateful to you for your help.
+    story:
+      text: Formed from Dank (thanks) and the suffix -bar, which functions like the English '-able'. It
+        literally means 'capable of giving thanks'.
+      wiktionary_quote: Dank + -bar
+  danken|verb|insep:
+    lemma: danken
+    pos: verb
+    ipa: '[ˈdaŋkn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dankt
+        wir: danken
+        du: dankst
+        ihr: dankt
+        sie: danken
+        ich: danke
+      preterite: dankte
+      participle: gedankt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to thank
+    disambig_hint: direct object (dat)
+    example:
+      de: Ich **danke** dir für die Hilfe.
+      en: I thank you for the help.
+    story:
+      text: This word is a cognate of the English word thank.
+      wiktionary_quote: English thank
+  danke|intj|:
+    lemma: danke
+    pos: intj
+    ipa: '[ˈdaŋkə]'
+    definition: thanks, thank you
+    example:
+      de: '**Danke** für deine Hilfe!'
+      en: Thanks for your help!
+    story:
+      text: This is a shortened version of the full phrase "ich danke dir" (I thank you).
+      wiktionary_quote: Ellipsis of ich danke dir
+  dank|prep|:
+    lemma: dank
+    pos: prep
+    ipa: ''
+    word_sub_hint: + Dat
+    definition: thanks to, because of
+    example:
+      de: '**Dank** deinem Rat habe ich es geschafft.'
+      en: Thanks to your advice, I made it.
+    story:
+      text: This preposition evolved from the noun Dank (thanks). It shifted from a literal expression
+        of gratitude to a way of describing the cause of something positive.
+      wiktionary_quote: From the noun Dank
+  dann|adv|:
+    lemma: dann
+    pos: adv
+    ipa: /dan/
+    definition: then, after that
+    example:
+      de: Ich esse **dann** ein Brot.
+      en: I will then eat some bread.
+    story:
+      text: This word is a cognate with the English word then.
+      wiktionary_quote: Cognate with English then
+  daran|adv|:
+    lemma: daran
+    pos: adv
+    ipa: /daˈʁan/
+    definition: on it, at that
+    disambig_hint: attached to it
+    example:
+      de: Ich denke oft **daran**.
+      en: I think about it often.
+    story:
+      text: A combination of 'da' (there) and 'an' (at/on).
+      wiktionary_quote: dār ana, dāra ana
+  daraufhin|adv|:
+    lemma: daraufhin
+    pos: adv
+    ipa: ''
+    definition: consequently, after that
+    example:
+      de: Er war krank, **daraufhin** blieb er zu Hause.
+      en: He was sick, consequently he stayed home.
+    story:
+      text: A combination of 'darauf' (on that) and 'hin' (towards/forth), describing a sequence where
+        one event leads directly to the next.
+      wiktionary_quote: Univerbation of darauf + hin
+  darauf|adv|:
+    lemma: darauf
+    pos: adv
+    ipa: /daˈʁaʊ̯f/
+    definition: on it, after that
+    disambig_hint: on it / after that
+    example:
+      de: Ich warte **darauf**.
+      en: I am waiting for it.
+    story:
+      text: A combination of dar- (there) and auf (up/on), meaning 'on top of that' or referring back
+        to a previously mentioned thing.
+      wiktionary_quote: dar- ("there") + auf ("up")
+  daraus|adv|:
+    lemma: daraus
+    pos: adv
+    ipa: '[daˈraʊ̯s]'
+    definition: out of it, from that
+    example:
+      de: Ich mache **daraus** eine Suppe.
+      en: I am making a soup out of it.
+    story:
+      text: A combination of dar- (there/that) and aus (out), meaning something is coming out of a previously
+        mentioned thing.
+      wiktionary_quote: dar- ("there; from there, out of there, thence") + aus ("out")
+  darin|adv|:
+    lemma: darin
+    pos: adv
+    ipa: /daˈʁɪn/
+    definition: in it, in that
+    example:
+      de: Das ist die Box und **darin** liegt mein Schlüssel.
+      en: That is the box and my key is in it.
+    story:
+      text: A combination of the demonstrative root dar- (meaning 'that') and in.
+      wiktionary_quote: dar- + in
+  darstellen|verb|sep:
+    lemma: darstellen
+    pos: verb
+    ipa: /ˈdaːʁˌʃtɛlən/
+    morphology:
+      separable: true
+      sep_prefix: dar
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt dar
+        wir: stellen dar
+        du: stellst dar
+        ihr: stellt dar
+        sie: stellen dar
+        ich: stelle dar
+      preterite: stellte dar
+      participle: dargestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: dar-
+      role: affix
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to represent; to depict
+    disambig_hint: 'to depict or portray · not: vertreten'
+    example:
+      de: Das Bild **stellt** eine Landschaft **dar**.
+      en: The picture depicts a landscape.
+    story:
+      text: Built from 'stellen' (to place) and the prefix 'dar-' (there), it literally means to place
+        something there so it can be seen, leading to the meaning of representing or depicting.
+      wiktionary_quote: 'causative of stehen: to put, place, position'
+  darum|adv|:
+    lemma: darum
+    pos: adv
+    ipa: /ˈdaːʁʊm/
+    definition: therefore, for that reason
+    disambig_hint: 'causal (often purpose) · not: somit, folglich'
+    example:
+      de: Ich bin krank, **darum** bleibe ich.
+      en: I am sick, therefore I am staying.
+    story:
+      text: The word combines dar, meaning there, and um, meaning around. It evolved from describing something
+        physically around an object to referring to a reason.
+      wiktionary_quote: dar ("there") umbi ("around")
+    mnemonic: Think of it as being 'around' the reason why something happened.
+  darunter|adv|:
+    lemma: darunter
+    pos: adv
+    ipa: '[daˈʁʊntɐ]'
+    definition: below it, among them
+    example:
+      de: Ich habe viele Bücher, **darunter** auch diesen Roman.
+      en: I have many books, including this novel.
+    story:
+      text: A combination of 'da' (there) and 'unter' (under/among), functioning as a pointer to something
+        previously mentioned.
+      wiktionary_quote: dar- + unter
+  darüber|adv|:
+    lemma: darüber
+    pos: adv
+    ipa: /daˈʁyːbɐ/
+    definition: above it, about that
+    example:
+      de: Wir sprechen **darüber**.
+      en: We are talking about that.
+    story:
+      text: A combination of 'da' (there) and 'über' (over/about), used to refer back to a previously
+        mentioned topic or object.
+      wiktionary_quote: dar- + über
+  dass|conj|:
+    lemma: dass
+    pos: conj
+    ipa: /das/
+    definition: that
+    example:
+      de: Ich weiß, **dass** du kommst.
+      en: I know that you are coming.
+    story:
+      text: This word is a doublet of 'das', meaning they are essentially the same word but spelled differently
+        based on grammar rules. It is related to the English word 'that'.
+      wiktionary_quote: English that
+  dauerhaft|adj|:
+    lemma: dauerhaft
+    pos: adj
+    ipa: /ˈdaʊ̯ɐhaft/
+    morphology:
+      comparative: dauerhafter
+      superlative: am dauerhaftesten
+    parts:
+    - text: Dauer
+      role: promotable
+      ref: Dauer|noun|f
+      gloss: duration
+    - text: -haft
+      role: affix
+    definition: permanent, durable
+    disambig_hint: durable, long-lasting
+    example:
+      de: Wir suchen eine **dauerhafte** Lösung für dieses Problem.
+      en: We are looking for a permanent solution to this problem.
+    story:
+      text: Built from Dauer (duration) and the suffix -haft, meaning something that possesses the quality
+        of lasting.
+      wiktionary_quote: Base word Dauer (duration; permanence)
+  dauern|verb|insep:
+    lemma: dauern
+    pos: verb
+    ipa: /ˈdaʊ̯ɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dauert
+        wir: dauern
+        du: dauerst
+        ihr: dauert
+        sie: dauern
+        ich: dauere
+      preterite: dauerte
+      participle: gedauert
+      auxiliaries:
+      - haben
+    definition: to last, to take time
+    example:
+      de: Die Fahrt **dauert** zwei Stunden.
+      en: The trip takes two hours.
+    story:
+      text: Derived from the Latin word duro, which refers to hardness or durability. It is related to
+        the English word dure.
+      wiktionary_quote: borrowed from Middle Low German duren, itself from Latin duro
+  davon|adv|:
+    lemma: davon
+    pos: adv
+    ipa: /daˈfɔn/
+    definition: from it, from that
+    example:
+      de: Ich möchte nichts **davon** wissen.
+      en: I don't want to know anything about that.
+    story:
+      text: A combination of 'da' (there) and 'von' (from/of).
+      wiktionary_quote: da + von
+  davor|adv|:
+    lemma: davor
+    pos: adv
+    ipa: '[daˈfoːɐ̯]'
+    definition: before that, in front of it
+    example:
+      de: Ich hatte **davor** noch nie in Berlin gewohnt.
+      en: I had never lived in Berlin before that.
+    story:
+      text: A combination of 'da' (there/that) and 'vor' (before/in front of).
+      wiktionary_quote: da + vor
+  dazu|adv|:
+    lemma: dazu
+    pos: adv
+    ipa: /daˈtsuː/
+    definition: in addition, for that purpose
+    disambig_hint: 'for that purpose · not: außerdem, hinzu'
+    example:
+      de: Ich brauche **dazu** noch etwas Zucker.
+      en: I need some sugar for that.
+  dazwischen|adv|:
+    lemma: dazwischen
+    pos: adv
+    ipa: ''
+    definition: between them, in between
+    example:
+      de: Zwei Autos standen da und ich parkte **dazwischen**.
+      en: Two cars were standing there and I parked in between them.
+    story:
+      text: A combination of 'da' (there) and 'zwischen' (between), literally meaning 'between there'.
+      wiktionary_quote: da- + zwischen
+  da|conj|:
+    lemma: da
+    pos: conj
+    ipa: /daː/
+    definition: since, because
+    disambig_hint: causal (because)
+    example:
+      de: Ich bleibe, **da** es regnet.
+      en: I am staying since it is raining.
+    story:
+      text: The word da evolved from a merger of three different adverbs meaning there, thither, and then.
+      wiktionary_quote: merger of three interrelated adverbs
+  decken|verb|insep:
+    lemma: decken
+    pos: verb
+    ipa: /ˈdɛkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: deckt
+        wir: decken
+        du: deckst
+        ihr: deckt
+        sie: decken
+        ich: decke
+      preterite: deckte
+      participle: gedeckt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Dach
+      role: promotable
+      ref: Dach|noun|n
+      gloss: roof
+    - text: -en
+      role: affix
+    definition: to cover or set (table)
+    example:
+      de: Kannst du bitte den Tisch **decken**?
+      en: Can you please set the table?
+    story:
+      text: This word is related to Dach (roof), as in the act of putting a roof or cover over something.
+        It is also related to the English word thatch.
+      wiktionary_quote: Equivalent to Dach + -en
+  definieren|verb|insep:
+    lemma: definieren
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: definiert
+        wir: definieren
+        du: definierst
+        ihr: definiert
+        sie: definieren
+        ich: definiere
+      preterite: definierte
+      participle: definiert
+      auxiliaries:
+      - haben
+    definition: to define
+    example:
+      de: Können Sie diesen Begriff bitte genau **definieren**?
+      en: Could you please define this term precisely?
+  definitiv|adj|:
+    lemma: definitiv
+    pos: adj
+    ipa: /definiˈtiːf/
+    morphology:
+      comparative: definitiver
+      superlative: am definitivsten
+    definition: definitive, certain
+    example:
+      de: Das ist eine **definitiv** gute Entscheidung.
+      en: That is definitely a good decision.
+  dein|det|:
+    lemma: dein
+    pos: det
+    ipa: /daɪ̯n/
+    definition: your
+    disambig_hint: singular informal
+    example:
+      de: Wo ist **dein** Hund?
+      en: Where is your dog?
+    story:
+      text: This word is akin to the English words thine and thy.
+      wiktionary_quote: English thine, thy
+  dementsprechend|adj|:
+    lemma: dementsprechend
+    pos: adj
+    ipa: ''
+    definition: appropriate, corresponding
+    disambig_hint: correspondingly
+    example:
+      de: Das Wetter war schlecht und **dementsprechend** auch unsere Laune.
+      en: The weather was bad and our mood was correspondingly low.
+    story:
+      text: This word is a combination of dem (that) and entsprechend (corresponding), meaning something
+        happens in a way that matches the previous situation.
+      wiktionary_quote: Univerbation of dem entsprechend
+  demnach|adv|:
+    lemma: demnach
+    pos: adv
+    ipa: /ˌdeːmˈnaːx/
+    definition: therefore, consequently
+    disambig_hint: accordingly / consequently
+    example:
+      de: Es regnet, **demnach** bleiben wir zu Hause.
+      en: It is raining, therefore we are staying home.
+    story:
+      text: This word is a combination of 'dem' (that) and 'nach' (after/according to), literally meaning
+        'following that'.
+      wiktionary_quote: dem + nach ("following, according to")
+  demnächst|adv|:
+    lemma: demnächst
+    pos: adv
+    ipa: ''
+    definition: soon, in the near future
+    disambig_hint: 'in the near future · not: bald'
+    example:
+      de: Ich rufe dich **demnächst** an.
+      en: I will call you soon.
+  demokratisch|adj|:
+    lemma: demokratisch
+    pos: adj
+    ipa: /demoˈkʁaːtɪʃ/
+    morphology:
+      comparative: demokratischer
+      superlative: am demokratischsten
+    parts:
+    - text: Demokrat
+      role: promotable
+      ref: Demokrat|noun|m
+      gloss: democrat
+    - text: -isch
+      role: affix
+    definition: democratic
+    example:
+      de: Deutschland hat ein **demokratisches** Regierungssystem.
+      en: Germany has a democratic system of government.
+    story:
+      text: This word is formed by adding the adjective suffix -isch to Demokrat (democrat).
+      wiktionary_quote: Borrowed from French democrate
+  demonstrieren|verb|insep:
+    lemma: demonstrieren
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: demonstriert
+        wir: demonstrieren
+        du: demonstrierst
+        ihr: demonstriert
+        sie: demonstrieren
+        ich: demonstriere
+      preterite: demonstrierte
+      participle: demonstriert
+      auxiliaries:
+      - haben
+    word_sub_hint: gegen + Akk
+    definition: to protest, demonstrate
+    disambig_hint: to march in public
+    example:
+      de: Viele Menschen **demonstrieren** gegen die neuen Gesetze.
+      en: Many people are protesting against the new laws.
+    story:
+      text: Derived from the Latin word demonstro.
+      wiktionary_quote: From Latin demonstro
+  denkbar|adj|:
+    lemma: denkbar
+    pos: adj
+    ipa: '[ˈdɛŋkbaːɐ̯]'
+    morphology:
+      comparative: denkbarer
+      superlative: am denkbarsten
+    parts:
+    - text: denken
+      role: promotable
+      ref: denken|verb|insep
+      gloss: not to forget; to remember
+    - text: -bar
+      role: affix
+    definition: imaginable, thinkable
+    example:
+      de: Ein Leben ohne Internet ist heute kaum noch **denkbar**.
+      en: A life without the internet is hardly imaginable today.
+    story:
+      text: Combines denken (to think) with the suffix -bar (-able), meaning something that can be thought
+        of.
+      wiktionary_quote: denken ("think") + -bar ("-able")
+  denken|verb|insep:
+    lemma: denken
+    pos: verb
+    ipa: /ˈdɛŋkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: denkt
+        wir: denken
+        du: denkst
+        ihr: denkt
+        sie: denken
+        ich: denke
+      preterite: dachte
+      participle: gedacht
+      auxiliaries:
+      - haben
+    definition: to think, to believe
+    disambig_hint: 'mental process · not: meinen'
+    example:
+      de: Ich **denke**, das ist richtig.
+      en: I think that is correct.
+    story:
+      text: This word is a cognate with the English word think.
+      wiktionary_quote: English think
+  dennoch|adv|:
+    lemma: dennoch
+    pos: adv
+    ipa: '[ˈdɛnɔx]'
+    definition: however, nevertheless
+    disambig_hint: nevertheless/despite that
+    example:
+      de: Es regnet, **dennoch** gehe ich spazieren.
+      en: It is raining; however, I am going for a walk.
+    story:
+      text: A combination of 'denn' (then/for) and 'noch' (still), creating a sense of something persisting
+        despite a previous statement.
+      wiktionary_quote: denn + noch
+  denn|conj|:
+    lemma: denn
+    pos: conj
+    ipa: /dɛn/
+    definition: because, since
+    disambig_hint: 'main clause order · not: weil'
+    example:
+      de: Ich bleibe, **denn** es regnet.
+      en: I'm staying, because it is raining.
+    story:
+      text: It is a cognate with the English words then and than.
+      wiktionary_quote: Cognate with English then and than
+  derart|adv|:
+    lemma: derart
+    pos: adv
+    ipa: ''
+    definition: so, in such a manner
+    disambig_hint: in such a manner · formal
+    example:
+      de: Ich habe noch nie **derart** schlechtes Wetter erlebt.
+      en: I have never experienced such bad weather.
+    story:
+      text: A combination of 'die' (the/this) and 'Art' (way/manner), literally meaning 'of this kind'.
+      wiktionary_quote: der + Art
+  derjenige|pron|:
+    lemma: derjenige
+    pos: pron
+    ipa: ''
+    definition: the one; that person
+    example:
+      de: Ich glaube, **derjenige**, der dort steht, ist mein Lehrer.
+      en: I think the one standing there is my teacher.
+  derselbe|pron|:
+    lemma: derselbe
+    pos: pron
+    ipa: /deːɐ̯ˈzɛlbə/
+    definition: the same
+    example:
+      de: Ich wohne in **derselben** Straße wie mein Bruder.
+      en: I live on the same street as my brother.
+    story:
+      text: A combination of the definite article 'der' and 'selbe' (self), used to emphasize that it
+        is the exact same individual object or person, not just a similar one.
+      wiktionary_quote: der + selbe
+  derweil|conj|:
+    lemma: derweil
+    pos: conj
+    ipa: /ˈdeːɐ̯ˈvaɪ̯l/
+    definition: while
+    disambig_hint: during the time that
+    example:
+      de: Ich koche das Abendessen, **derweil** du die Wohnung aufräumst.
+      en: I will cook dinner while you clean the apartment.
+  derzeit|adv|:
+    lemma: derzeit
+    pos: adv
+    ipa: /ˈdeːɐ̯t͡saɪ̯t/
+    definition: currently, at present
+    disambig_hint: more formal
+    example:
+      de: Ich bin **derzeit** sehr beschäftigt.
+      en: I am currently very busy.
+    story:
+      text: A combination of 'der' (the) and 'Zeit' (time), literally meaning 'of the time'.
+      wiktionary_quote: Univerbation of der + Zeit
+  der|article|:
+    lemma: der
+    pos: article
+    ipa: /deːr/
+    definition: the
+    example:
+      de: '**Der** Hund ist sehr lieb.'
+      en: The dog is very sweet.
+  deshalb|adv|:
+    lemma: deshalb
+    pos: adv
+    ipa: /ˈdɛshalp/
+    definition: therefore, for that reason
+    disambig_hint: 'common causal · not: somit, folglich'
+    example:
+      de: Es regnet, **deshalb** bleibe ich hier.
+      en: It's raining, therefore I'm staying here.
+    story:
+      text: This word combines 'des' (that) and 'halp' (half/side), literally meaning 'on that side of
+        the issue'.
+      wiktionary_quote: from Middle High German des, dez
+  desto|conj|:
+    lemma: desto
+    pos: conj
+    ipa: /ˈdɛstoː/
+    definition: the more (used with je)
+    example:
+      de: Je mehr ich lerne, **desto** besser verstehe ich alles.
+      en: The more I learn, the better I understand everything.
+    story:
+      text: This word is an old contraction of 'des' (the) and 'die' (that). It functions as a pair with
+        'je' to create the English "the... the..." comparative structure.
+      wiktionary_quote: contraction of des diu
+  deswegen|adv|:
+    lemma: deswegen
+    pos: adv
+    ipa: /ˈdɛsˈveːɡn̩/
+    definition: therefore, because of that
+    disambig_hint: 'because of that · not: somit, folglich'
+    example:
+      de: Es regnet, **deswegen** bleibe ich zu Hause.
+      en: It is raining, therefore I am staying home.
+    story:
+      text: A combination of 'des' (that) and 'wegen' (because of), literally meaning 'because of that'.
+      wiktionary_quote: des ("the, that") + wegen ("because of")
+  detailliert|adj|:
+    lemma: detailliert
+    pos: adj
+    ipa: /de.taˈjiːɐ̯t/
+    morphology:
+      comparative: detaillierter
+      superlative: am detailliertesten
+    parts:
+    - text: Detail
+      role: promotable
+      ref: Detail|noun|n
+      gloss: detail
+    - text: -iert
+      role: affix
+    definition: detailed
+    disambig_hint: precise, itemized
+    example:
+      de: Der Bericht ist sehr **detailliert** geschrieben.
+      en: The report is written in great detail.
+    story:
+      text: This word combines Detail with the suffix -iert, following the pattern of the French word
+        detaille.
+      wiktionary_quote: From Detail + -iert, after French detaille
+  deuten|verb|insep:
+    lemma: deuten
+    pos: verb
+    ipa: /ˈdɔʏ̯tən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: deutet
+        wir: deuten
+        du: deutest
+        ihr: deutet
+        sie: deuten
+        ich: deute
+      preterite: deutete
+      participle: gedeutet
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    definition: to interpret or point
+    example:
+      de: Er **deutet** mit dem Finger auf das Bild.
+      en: He points with his finger at the picture.
+    story:
+      text: Originally meaning to speak the language of the people, it evolved into interpreting signs
+        or pointing something out. It is related to words for 'people' and 'nation'.
+      wiktionary_quote: derived from Proto-Germanic *þeudō (“people”)
+    mnemonic: Think of a 'deut-erpreter' (interpreter) pointing out the meaning.
+  deutlich|adj|:
+    lemma: deutlich
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: deutlicher
+      superlative: am deutlichsten
+    parts:
+    - text: deuten
+      role: promotable
+      ref: deuten|verb|insep
+      gloss: to interpret (e.g. dreams), to understand, to read (e.g. signs)
+    - text: -lich
+      role: affix
+    definition: clear, distinct
+    disambig_hint: distinct, audible, visible
+    example:
+      de: Bitte sprechen Sie **deutlich**.
+      en: Please speak clearly.
+    story:
+      text: Derived from deuten (to interpret or understand) plus the suffix -lich, meaning something
+        that is easy to interpret or perceive.
+      wiktionary_quote: equivalent to deuten + -lich
+  deutsch|adj|:
+    lemma: deutsch
+    pos: adj
+    ipa: /dɔʏ̯t͡ʃ/
+    morphology:
+      comparative: deutscher
+      superlative: am deutschesten
+    definition: German
+    example:
+      de: Ich lese ein **deutsches** Buch.
+      en: I am reading a German book.
+    story:
+      text: The root theudo means people. The word originally described the vernacular language of the
+        common people, as opposed to Latin.
+      wiktionary_quote: of the people, popular
+  dichten|verb|insep:
+    lemma: dichten
+    pos: verb
+    ipa: /ˈdɪçtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dichtet
+        wir: dichten
+        du: dichtest
+        ihr: dichtet
+        sie: dichten
+        ich: dichte
+      preterite: dichtete
+      participle: gedichtet
+      auxiliaries:
+      - haben
+    definition: to write poetry
+    example:
+      de: Sie möchte ein neues Gedicht **dichten**.
+      en: She wants to compose a new poem.
+    story:
+      text: The word comes from the root dihton, meaning to arrange or make. It evolved from generally
+        arranging text to specifically composing poetry.
+      wiktionary_quote: English dight
+    mnemonic: Think of a poet making their words dense and rich, like the word dichten sounds.
+  dicht|adj|:
+    lemma: dicht
+    pos: adj
+    ipa: /dɪçt/
+    morphology:
+      comparative: dichter
+      superlative: am dichtesten
+    definition: dense, thick, or tight
+    example:
+      de: Der Nebel im Wald ist heute sehr **dicht**.
+      en: The fog in the forest is very thick today.
+    story:
+      text: This word describes things that are packed closely together or sealed tight. It is a cognate
+        with the English word tight.
+      wiktionary_quote: Cognate with Dutch dicht, English tight
+  dicke|adv|:
+    lemma: dicke
+    pos: adv
+    ipa: /ˈdɪkə/
+    definition: amply, sufficiently
+    example:
+      de: Das reicht **dicke** für uns alle.
+      en: That is more than enough for all of us.
+  dick|adj|:
+    lemma: dick
+    pos: adj
+    ipa: /dɪk/
+    morphology:
+      comparative: dicker
+      superlative: am dicksten
+    definition: thick; fat
+    example:
+      de: Das Buch ist sehr **dick**.
+      en: The book is very thick.
+    story:
+      text: This word describes both the thickness of an object and a person's weight. It is related to
+        the English word thick.
+      wiktionary_quote: English thick
+  dienen|verb|insep:
+    lemma: dienen
+    pos: verb
+    ipa: '[ˈdiːnən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dient
+        wir: dienen
+        du: dienst
+        ihr: dient
+        sie: dienen
+        ich: diene
+      preterite: diente
+      participle: gedient
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to serve, to assist
+    disambig_hint: to be of use/assistance
+    example:
+      de: Ich **diene** Ihnen gerne.
+      en: I am happy to serve you.
+  dienstags|adv|:
+    lemma: dienstags
+    pos: adv
+    ipa: /ˈdiːnsˌtaːks/
+    definition: on Tuesdays
+    example:
+      de: Ich gehe **dienstags** immer zum Sport.
+      en: I always go to sports on Tuesdays.
+    story:
+      text: This is formed by adding an s to Dienstag, the word for Tuesday.
+      wiktionary_quote: Dienstag + -s
+  diesbezüglich|adj|:
+    lemma: diesbezüglich
+    pos: adj
+    ipa: '[ˈdiːsbəˌt͡syːklɪç]'
+    definition: regarding this, in this regard
+    example:
+      de: Ich habe **diesbezüglich** noch keine Antwort erhalten.
+      en: I haven't received an answer regarding this yet.
+  dieser|pron|:
+    lemma: dieser
+    pos: pron
+    ipa: /ˈdiːzər/
+    definition: this one, that one
+    example:
+      de: '**Dieser** Apfel schmeckt sehr gut.'
+      en: This apple tastes very good.
+  diesmal|adv|:
+    lemma: diesmal
+    pos: adv
+    ipa: ''
+    definition: this time
+    example:
+      de: '**Diesmal** klappt es bestimmt!'
+      en: This time it will definitely work!
+    story:
+      text: A combination of 'dies' (this) and 'Mal' (time/occurrence).
+      wiktionary_quote: Univerbation of dies Mal
+  digital|adj|:
+    lemma: digital
+    pos: adj
+    ipa: /diɡiˈtaːl/
+    definition: digital
+    example:
+      de: Ich lese die Nachrichten meistens **digital**.
+      en: I mostly read the news digitally.
+  direkt|adj|:
+    lemma: direkt
+    pos: adj
+    ipa: /diˈʁɛkt/
+    morphology:
+      comparative: direkter
+      superlative: am direktesten
+    definition: direct, straight
+    example:
+      de: Ich fliege **direkt** nach Berlin.
+      en: I am flying directly to Berlin.
+    story:
+      text: Derived from the Latin word for "laid straight," it describes both a physical path and a candid
+        way of speaking.
+      wiktionary_quote: laid straight, upright
+  diskriminieren|verb|insep:
+    lemma: diskriminieren
+    pos: verb
+    ipa: /dɪskʁimiˈniːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: diskriminiert
+        wir: diskriminieren
+        du: diskriminierst
+        ihr: diskriminiert
+        sie: diskriminieren
+        ich: diskriminiere
+      preterite: diskriminierte
+      participle: diskriminiert
+      auxiliaries:
+      - haben
+    definition: to discriminate against
+    example:
+      de: Niemand sollte aufgrund seiner Herkunft **diskriminiert** werden.
+      en: Nobody should be discriminated against because of their origin.
+    story:
+      text: The word comes from the Latin discrimino, meaning to separate or distinguish.
+      wiktionary_quote: Latin discrimino
+  diskutieren|verb|insep:
+    lemma: diskutieren
+    pos: verb
+    ipa: /dɪskuˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: diskutiert
+        wir: diskutieren
+        du: diskutierst
+        ihr: diskutiert
+        sie: diskutieren
+        ich: diskutiere
+      preterite: diskutierte
+      participle: diskutiert
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    definition: to discuss
+    disambig_hint: 'debate/argue a topic · not: besprechen'
+    example:
+      de: Wir **diskutieren** über das neue Projekt.
+      en: We are discussing the new project.
+    story:
+      text: This word is a derivation from Latin, using the common -ieren suffix to turn a foreign root
+        into a German verb.
+      wiktionary_quote: From Latin discutio + -ieren
+  doch|particle|:
+    lemma: doch
+    pos: particle
+    ipa: /dɔx/
+    definition: yes; on the contrary
+    example:
+      de: Kommst du nicht? **Doch**!
+      en: Aren't you coming? Yes, I am!
+    story:
+      text: This particle is used to contradict a negative statement or question, and it is cognate to
+        the English word though.
+      wiktionary_quote: Cognate to Old English þēah (English though)
+    make_prod: false
+  dokumentieren|verb|insep:
+    lemma: dokumentieren
+    pos: verb
+    ipa: /dokumɛnˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dokumentiert
+        wir: dokumentieren
+        du: dokumentierst
+        ihr: dokumentiert
+        sie: dokumentieren
+        ich: dokumentiere
+      preterite: dokumentierte
+      participle: dokumentiert
+      auxiliaries:
+      - haben
+    definition: to document
+    example:
+      de: Wir müssen alle Ergebnisse genau **dokumentieren**.
+      en: We must document all results accurately.
+  dominieren|verb|insep:
+    lemma: dominieren
+    pos: verb
+    ipa: /domiˈniːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dominiert
+        wir: dominieren
+        du: dominierst
+        ihr: dominiert
+        sie: dominieren
+        ich: dominiere
+      preterite: dominierte
+      participle: dominiert
+      auxiliaries:
+      - haben
+    definition: to dominate
+    example:
+      de: Einige wenige Firmen **dominieren** den Weltmarkt.
+      en: A few companies dominate the global market.
+  donnerstags|adv|:
+    lemma: donnerstags
+    pos: adv
+    ipa: /ˈdɔnɐsˌtaːks/
+    definition: on Thursdays
+    example:
+      de: Ich gehe **donnerstags** immer zum Sport.
+      en: I always go to sports on Thursdays.
+    story:
+      text: This is a compound of Donnerstag, meaning Thursday, and the suffix -s, which indicates a repeating
+        event.
+      wiktionary_quote: Donnerstag + -s
+  doof|adj|:
+    lemma: doof
+    pos: adj
+    ipa: /doːf/
+    morphology:
+      comparative: doofer
+      superlative: am doofsten
+    definition: stupid, dumb
+    disambig_hint: 'colloquial/childish · not: dumm, blöd'
+    example:
+      de: Das ist eine **doofe** Idee.
+      en: That is a stupid idea.
+    story:
+      text: Originally meaning 'deaf', the word shifted to mean 'stupid' because someone who cannot hear
+        is often perceived as not understanding. It is related to the modern German word taub.
+      wiktionary_quote: German Low German doof ("deaf")
+    mnemonic: Think of someone being 'deaf' (doof) to reason, making them stupid.
+  doppelt|adj|:
+    lemma: doppelt
+    pos: adj
+    ipa: /ˈdɔpəlt/
+    definition: double
+    example:
+      de: Ich möchte bitte eine **doppelte** Portion Pommes.
+      en: I would like a double portion of fries, please.
+  dorthin|adv|:
+    lemma: dorthin
+    pos: adv
+    ipa: /dɔʁtˈhɪn/
+    definition: to that place
+    disambig_hint: 'specific destination/point · not: dahin'
+    example:
+      de: Ich möchte auch **dorthin** reisen.
+      en: I want to travel there too.
+    story:
+      text: A combination of 'dort' (there) and 'hin' (indicating movement away from the speaker).
+      wiktionary_quote: dort + hin
+  dort|adv|:
+    lemma: dort
+    pos: adv
+    ipa: /dɔʁt/
+    definition: there
+    disambig_hint: at that location
+    example:
+      de: Ich bin **dort**.
+      en: I am there.
+  dramatisch|adj|:
+    lemma: dramatisch
+    pos: adj
+    ipa: /dʁaˈmaːtɪʃ/
+    morphology:
+      comparative: dramatischer
+      superlative: am dramatischsten
+    definition: dramatic
+    example:
+      de: Die Nachricht war sehr **dramatisch**.
+      en: The news was very dramatic.
+    story:
+      text: Derived from the Latin word for drama combined with the common German adjective suffix -isch.
+      wiktionary_quote: Latin dramaticos + -isch
+  dran|adv|:
+    lemma: dran
+    pos: adv
+    ipa: ''
+    definition: someone's turn
+    example:
+      de: Wer ist jetzt **dran**?
+      en: Whose turn is it now?
+    story:
+      text: A short form of 'daran', which literally means 'at it' or 'on it'.
+      wiktionary_quote: Short form of daran
+  drastisch|adj|:
+    lemma: drastisch
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: drastischer
+      superlative: am drastischsten
+    definition: drastic, extreme
+    example:
+      de: Die Regierung muss **drastische** Maßnahmen gegen die Inflation ergreifen.
+      en: The government must take drastic measures against inflation.
+  draußen|adv|:
+    lemma: draußen
+    pos: adv
+    ipa: /ˈdraʊ̯sən/
+    definition: outside; out there
+    disambig_hint: outdoors / in the open air
+    example:
+      de: Die Kinder spielen **draußen** im Garten.
+      en: The children are playing outside in the garden.
+    story:
+      text: This word is formed from a shortened version of 'da' (there) and 'außen' (outer/outside).
+      wiktionary_quote: short form of dar-
+  drehen|verb|insep:
+    lemma: drehen
+    pos: verb
+    ipa: /ˈdʁeː(ə)n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: dreht
+        wir: drehen
+        du: drehst
+        ihr: dreht
+        sie: drehen
+        ich: drehe
+      preterite: drehte
+      participle: gedreht
+      auxiliaries:
+      - haben
+    definition: to turn, rotate
+    disambig_hint: to rotate or spin
+    example:
+      de: Kannst du den Schlüssel bitte **drehen**?
+      en: Can you please turn the key?
+    story:
+      text: This word is a cognate with the English word throw.
+      wiktionary_quote: Cognate with Bavarian drahn, Dutch draaien and English throw
+  dreimal|adv|:
+    lemma: dreimal
+    pos: adv
+    ipa: /ˈdraɪ̯maːl/
+    definition: three times
+    example:
+      de: Ich habe ihn **dreimal** angerufen.
+      en: I called him three times.
+    story:
+      text: A combination of 'drei' (three) and '-mal' (times).
+      wiktionary_quote: drei + -mal
+  dreizehn|num|:
+    lemma: dreizehn
+    pos: num
+    ipa: /ˈdʁaɪ̯t͡seːn/
+    definition: thirteen
+    example:
+      de: Ich habe **dreizehn** Euro in meiner Tasche.
+      en: I have thirteen euros in my pocket.
+  drei|num|:
+    lemma: drei
+    pos: num
+    ipa: /dʁaɪ̯/
+    definition: three
+    example:
+      de: Ich habe **drei** Katzen.
+      en: I have three cats.
+    story:
+      text: This word is a cognate of the English word three.
+      wiktionary_quote: English three
+  dreißig|num|:
+    lemma: dreißig
+    pos: num
+    ipa: /ˈdʁaɪ̯sɪç/
+    definition: thirty
+    example:
+      de: Ich habe **dreißig** Euro in meiner Tasche.
+      en: I have thirty euros in my pocket.
+    story:
+      text: The word is built from drei, meaning three, and the suffix -zig, which comes from a root meaning
+        ten.
+      wiktionary_quote: drei + -zig
+  dringend|adj|:
+    lemma: dringend
+    pos: adj
+    ipa: /ˈdrɪŋənt/
+    morphology:
+      comparative: dringender
+      superlative: am dringendsten
+    definition: urgent
+    example:
+      de: Ich brauche **dringend** deine Hilfe.
+      en: I urgently need your help.
+  dringen|verb|insep:
+    lemma: dringen
+    pos: verb
+    ipa: /ˈdʁɪŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: dringt
+        wir: dringen
+        du: dringst
+        ihr: dringt
+        sie: dringen
+        ich: dringe
+      preterite: drang
+      participle: gedrungen
+      auxiliaries:
+      - haben
+      - sein
+    definition: to press or penetrate
+    example:
+      de: Das Wasser **dringt** durch die Wand.
+      en: The water is seeping through the wall.
+    story:
+      text: The word is related to throng, describing the act of pressing or pushing through a crowd or
+        barrier.
+      wiktionary_quote: English throng
+    mnemonic: Think of a throng of people trying to dringen (push) through a narrow door.
+  drinnen|adv|:
+    lemma: drinnen
+    pos: adv
+    ipa: /ˈdʁɪnən/
+    definition: inside (a room)
+    disambig_hint: inside a building/room
+    example:
+      de: Es regnet, lass uns lieber **drinnen** bleiben.
+      en: It's raining, let's rather stay inside.
+    story:
+      text: The word is formed from a short form of 'dar-' (there) and 'innen' (inside).
+      wiktionary_quote: short form of dar-
+  drin|adv|:
+    lemma: drin
+    pos: adv
+    ipa: /dʁɪn/
+    definition: inside
+    disambig_hint: colloquial/shortened form
+    example:
+      de: Es ist kalt draußen, aber **drin** ist es warm.
+      en: It is cold outside, but it's warm inside.
+    story:
+      text: This is a short form of the words darin or darinnen.
+      wiktionary_quote: Contraction of darin or darinnen
+  dritte|adj|:
+    lemma: dritte
+    pos: adj
+    ipa: /ˈdrɪtə/
+    parts:
+    - text: drei
+      role: promotable
+      ref: drei|num|
+      gloss: three (numerical value represented by the Arabic numeral 3; or describing a set with three
+        elements)
+    - text: -te
+      role: affix
+    definition: third
+    example:
+      de: Das ist mein **drittes** Auto.
+      en: This is my third car.
+    story:
+      text: The word combines drei, meaning three, with the suffix -te to create an ordinal number.
+      wiktionary_quote: Equivalent to drei + -te
+  drohen|verb|insep:
+    lemma: drohen
+    pos: verb
+    ipa: /ˈdʁoːən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: droht
+        wir: drohen
+        du: drohst
+        ihr: droht
+        sie: drohen
+        ich: drohe
+      preterite: drohte
+      participle: gedroht
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to threaten
+    disambig_hint: to imply a threat
+    example:
+      de: Das Gewitter **droht** uns.
+      en: A thunderstorm is threatening us.
+    mnemonic: Think of a 'drone' hovering over you in a threatening way.
+  drucken|verb|insep:
+    lemma: drucken
+    pos: verb
+    ipa: /ˈdrʊkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: druckt
+        wir: drucken
+        du: druckst
+        ihr: druckt
+        sie: drucken
+        ich: drucke
+      preterite: druckte
+      participle: gedruckt
+      auxiliaries:
+      - haben
+    definition: to print
+    example:
+      de: Kannst du bitte dieses Dokument **drucken**?
+      en: Can you please print this document?
+    story:
+      text: This word comes from the idea of pressing, which is why it's a doublet of drücken (to press).
+        It became the technical term for printing in the 17th century.
+      wiktionary_quote: Doublet of drücken ("to press, push")
+  drängen|verb|insep:
+    lemma: drängen
+    pos: verb
+    ipa: /ˈdʁɛŋən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: drängt
+        wir: drängen
+        du: drängst
+        ihr: drängt
+        sie: drängen
+        ich: dränge
+      preterite: drängte
+      participle: gedrängt
+      auxiliaries:
+      - haben
+    definition: to push, press, or urge
+    disambig_hint: to press into a crowd or urge
+    example:
+      de: Die Leute **drängen** sich in den Bus.
+      en: The people are crowding into the bus.
+    story:
+      text: This word is related to the noun Drang (urge/drive).
+      wiktionary_quote: related and roughly synonymous drangen
+  drüben|adv|:
+    lemma: drüben
+    pos: adv
+    ipa: /ˈdryːbən/
+    definition: over there
+    example:
+      de: Mein Bruder wohnt in dem Haus gleich **drüben**.
+      en: My brother lives in the house right over there.
+    story:
+      text: The word comes from the root über, meaning over. It was formed to match patterns like oben
+        and unten to describe a location on the other side.
+      wiktionary_quote: formed from über in analogy to pairs like unter - unten, ober - oben
+  drücken|verb|insep:
+    lemma: drücken
+    pos: verb
+    ipa: /ˈdʁʏkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: drückt
+        wir: drücken
+        du: drückst
+        ihr: drückt
+        sie: drücken
+        ich: drücke
+      preterite: drückte
+      participle: gedrückt
+      auxiliaries:
+      - haben
+    definition: to press, to push
+    example:
+      de: Bitte **drücken** Sie diesen Knopf.
+      en: Please press this button.
+    story:
+      text: This word is a doublet of drucken (to print), as printing is essentially pressing ink onto
+        paper.
+      wiktionary_quote: Doublet of drucken ("to print")
+  dumm|adj|:
+    lemma: dumm
+    pos: adj
+    ipa: /dʊm/
+    morphology:
+      comparative: dümmer
+      superlative: am dümmsten
+    definition: stupid, dumb
+    disambig_hint: 'general/intellectual · not: blöd, doof'
+    example:
+      de: Das war eine **dumme** Entscheidung.
+      en: That was a stupid decision.
+  dunkel|adj|:
+    lemma: dunkel
+    pos: adj
+    ipa: /ˈdʊŋkəl/
+    morphology:
+      comparative: dunkler
+      superlative: am dunkelsten
+    definition: dark
+    example:
+      de: Im Winter wird es schon sehr **dunkel**.
+      en: In winter, it gets very dark already.
+    story:
+      text: The word comes from a root meaning 'to smoke' or 'fume', linking the idea of darkness to thick
+        smoke.
+      wiktionary_quote: to smoke, fume
+  durchaus|adv|:
+    lemma: durchaus
+    pos: adv
+    ipa: /dʊrçˈaʊ̯s/
+    definition: absolutely, entirely
+    disambig_hint: entirely, without exception
+    example:
+      de: Das ist **durchaus** möglich.
+      en: That is absolutely possible.
+    story:
+      text: A combination of durch (through) and aus (out), literally meaning 'all the way through' to
+        express completeness.
+      wiktionary_quote: durch ("through") + aus ("out")
+  durchbrechen|verb|sep:
+    lemma: durchbrechen
+    pos: verb
+    ipa: /ˈdʊʁçˌbʁɛçən/
+    morphology:
+      separable: true
+      sep_prefix: durch
+      sep_stem: brechen
+      verb_class: strong
+      present:
+        er: bricht durch
+        wir: brechen durch
+        du: brichst durch
+        ihr: brecht durch
+        sie: brechen durch
+        ich: breche durch
+      preterite: brach durch
+      participle: durchgebrochen
+      auxiliaries:
+      - haben
+      - sein
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: brechen
+      role: promotable
+      ref: brechen|verb|insep
+      gloss: to break
+    definition: to break through, to snap
+    example:
+      de: Die Sportlerin **bricht** den Rekord endlich **durch**.
+      en: The athlete finally breaks through the record.
+    story:
+      text: This word combines durch, meaning through, and brechen, meaning to break, describing the act
+        of breaking across or through something.
+      wiktionary_quote: durch ("through") + brechen ("to break")
+  durchführen|verb|sep:
+    lemma: durchführen
+    pos: verb
+    ipa: '[ˈdʊʁçˌfyːʁən]'
+    morphology:
+      separable: true
+      sep_prefix: durch
+      sep_stem: führen
+      verb_class: weak
+      present:
+        er: führt durch
+        wir: führen durch
+        du: führst durch
+        ihr: führt durch
+        sie: führen durch
+        ich: führe durch
+      preterite: führte durch
+      participle: durchgeführt
+      auxiliaries:
+      - haben
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: führen
+      role: promotable
+      ref: führen|verb|insep
+      gloss: to lead
+    definition: to carry out, to perform
+    disambig_hint: to conduct/perform (e.g., a study)
+    example:
+      de: Wir müssen diesen Plan jetzt **durchführen**.
+      en: We have to carry out this plan now.
+    story:
+      text: A compound of 'durch' (through) and 'führen' (to lead). It literally means to lead something
+        through to completion, like leading a project from start to finish.
+      wiktionary_quote: durch- + führen
+  durchgeführt|adj|:
+    lemma: durchgeführt
+    pos: adj
+    ipa: ''
+    definition: implemented, carried out
+    example:
+      de: Der Plan wurde erfolgreich **durchgeführt**.
+      en: The plan was successfully implemented.
+  durchgehend|adj|:
+    lemma: durchgehend
+    pos: adj
+    ipa: ''
+    definition: continuous, permanent
+    disambig_hint: non-stop, throughout
+    example:
+      de: Der Service ist am Wochenende **durchgehend** verfügbar.
+      en: The service is available continuously over the weekend.
+  durchlaufen|verb|sep:
+    lemma: durchlaufen
+    pos: verb
+    ipa: '[ˈdʊʁçˌlaʊ̯fn̩]'
+    morphology:
+      separable: true
+      sep_prefix: durch
+      sep_stem: laufen
+      verb_class: strong
+      present:
+        er: läuft durch
+        wir: laufen durch
+        du: läufst durch
+        ihr: lauft durch
+        sie: laufen durch
+        ich: laufe durch
+      preterite: lief durch
+      participle: durchgelaufen
+      auxiliaries:
+      - sein
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: laufen
+      role: promotable
+      ref: laufen|verb|insep
+      gloss: to walk; to jog; to run (to move on foot; either at a normal or an increased speed)
+    definition: to go through, to complete
+    example:
+      de: Die neuen Mitarbeiter **laufen** ein kurzes Training **durch**.
+      en: The new employees are going through a short training program.
+    story:
+      text: The word combines durch, meaning through, and laufen, meaning to run or walk, describing the
+        act of moving from start to finish.
+      wiktionary_quote: durch + laufen
+  durchschnittlich|adj|:
+    lemma: durchschnittlich
+    pos: adj
+    ipa: /ˈdʊɐ̯(ç)ʃnɪtlɪç/
+    morphology:
+      comparative: durchschnittlicher
+      superlative: am durchschnittlichsten
+    parts:
+    - text: Durchschnitt
+      role: promotable
+      ref: Durchschnitt|noun|m
+      gloss: average
+    - text: -lich
+      role: affix
+    definition: average, ordinary
+    disambig_hint: 'typical/ordinary · not: mittel'
+    example:
+      de: Das ist ein **durchschnittlicher** Arbeitstag für mich.
+      en: That is an average workday for me.
+    story:
+      text: Built from Durchschnitt (average) and the suffix -lich. It comes from the verb durchschneiden,
+        meaning to cut through.
+      wiktionary_quote: Deverbal from durchschneiden
+  durchsetzen|verb|sep:
+    lemma: durchsetzen
+    pos: verb
+    ipa: /ˈdʊrçˌzɛtsən/
+    morphology:
+      separable: true
+      sep_prefix: durch
+      sep_stem: setzen
+      verb_class: weak
+      present:
+        er: setzt durch
+        wir: setzen durch
+        du: setzt durch
+        ihr: setzt durch
+        sie: setzen durch
+        ich: setze durch
+      preterite: setzte durch
+      participle: durchgesetzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to enforce, to assert oneself
+    example:
+      de: Er konnte seine Meinung im Meeting **durchsetzen**.
+      en: He was able to assert his opinion in the meeting.
+    story:
+      text: A compound of durch (through) and setzen (to set/put). It literally means to 'set something
+        through' until it is accepted or effective.
+      wiktionary_quote: durch + setzen
+  durchsuchen|verb|insep:
+    lemma: durchsuchen
+    pos: verb
+    ipa: /dʊʁçˈzuːχən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: durchsucht
+        wir: durchsuchen
+        du: durchsuchst
+        ihr: durchsucht
+        sie: durchsuchen
+        ich: durchsuche
+      preterite: durchsuchte
+      participle: durchsucht
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: suchen
+      role: promotable
+      ref: suchen|verb|insep
+      gloss: to search, to look for
+    definition: to search through
+    example:
+      de: Die Polizei **durchsucht** das ganze Haus.
+      en: The police are searching the entire house.
+    story:
+      text: A compound of 'durch' (through) and 'suchen' (to search), meaning to search through every
+        part of something.
+      wiktionary_quote: durch- + suchen
+  durchziehen|verb|sep:
+    lemma: durchziehen
+    pos: verb
+    ipa: /ˈdʊʁçˌtsiːn/
+    morphology:
+      separable: true
+      sep_prefix: durch
+      sep_stem: ziehen
+      verb_class: strong
+      present:
+        er: zieht durch
+        wir: ziehen durch
+        du: ziehst durch
+        ihr: zieht durch
+        sie: ziehen durch
+        ich: ziehe durch
+      preterite: zog durch
+      participle: durchgezogen
+      auxiliaries:
+      - haben
+      - sein
+    parts:
+    - text: durch
+      role: promotable
+      ref: durch|prep|
+      gloss: by means of; by; through
+    - text: ziehen
+      role: promotable
+      ref: ziehen|verb|insep
+      gloss: to pull; to drag
+    definition: to pull through, to pass
+    example:
+      de: Wir **ziehen** den Faden vorsichtig durch die Nadel **durch**.
+      en: We carefully pull the thread through the needle.
+    story:
+      text: The word combines durch, meaning through, and ziehen, meaning to pull, describing the action
+        of pulling something from one side to the other.
+      wiktionary_quote: durch + ziehen
+  durch|prep|:
+    lemma: durch
+    pos: prep
+    ipa: /dʊʁç/
+    word_sub_hint: + Akk
+    definition: through, via
+    example:
+      de: Wir gehen **durch** den Park.
+      en: We are walking through the park.
+    story:
+      text: A cognate with the English words through and thorough.
+      wiktionary_quote: Cognate with English through, thorough
+  duschen|verb|insep:
+    lemma: duschen
+    pos: verb
+    ipa: /ˈduːʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: duscht
+        wir: duschen
+        du: duschst
+        ihr: duscht
+        sie: duschen
+        ich: dusche
+      preterite: duschte
+      participle: geduscht
+      auxiliaries:
+      - haben
+    definition: to shower
+    example:
+      de: Ich **dusche** mich jeden Morgen schnell.
+      en: I shower quickly every morning.
+    story:
+      text: The word comes from the French douche, which originates from the Italian doccia.
+      wiktionary_quote: From French douche, from Italian doccia
+  du|pron|:
+    lemma: du
+    pos: pron
+    ipa: /duː/
+    definition: you (singular familiar)
+    disambig_hint: singular, familiar
+    example:
+      de: Wie heißt **du**?
+      en: What is your name?
+    story:
+      text: This word is akin to the English thou.
+      wiktionary_quote: English thou
+  dünn|adj|:
+    lemma: dünn
+    pos: adj
+    ipa: /dʏn/
+    morphology:
+      comparative: dünner
+      superlative: am dünnsten
+    definition: thin, slender, slim
+    example:
+      de: Das Papier ist viel zu **dünn**.
+      en: The paper is much too thin.
+  dürfen|verb|insep:
+    lemma: dürfen
+    pos: verb
+    ipa: /ˈdʏrfən/
+    morphology:
+      separable: false
+      present:
+        er: darf
+        wir: dürfen
+        du: darfst
+        ihr: dürft
+        sie: dürfen
+        ich: darf
+      preterite: durfte
+      participle: gedurft
+      auxiliaries:
+      - haben
+    definition: to be allowed
+    example:
+      de: Ich **darf** jetzt gehen.
+      en: I am allowed to go now.

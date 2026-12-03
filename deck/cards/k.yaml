@@ -1,0 +1,4272 @@
+schema_version: 1
+cards:
+  Kabel|noun|n:
+    lemma: Kabel
+    pos: noun
+    ipa: /ˈkaːbəl/
+    morphology:
+      gender: n
+      genitive: Kabels
+      plural: Kabel
+    definition: cable, thick rope
+    disambig_hint: thick rope-like cable
+    example:
+      de: Ich brauche ein längeres **Kabel** für meinen Laptop.
+      en: I need a longer cable for my laptop.
+    story:
+      text: Originally meaning a thick rope, the word was later influenced by English to include electronic
+        wires.
+      wiktionary_quote: contemporary sense is from English cable
+  Kabinett|noun|n:
+    lemma: Kabinett
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Kabinetts
+      plural: Kabinette
+    definition: cabinet, ministry
+    example:
+      de: Das **Kabinett** trifft heute eine wichtige Entscheidung.
+      en: The cabinet is making an important decision today.
+    story:
+      text: Borrowed from French, this word refers to the small private room where a leader would meet
+        their closest advisors.
+      wiktionary_quote: Borrowed from French cabinet
+  Kabine|noun|f:
+    lemma: Kabine
+    pos: noun
+    ipa: '[kaˈbiːnə]'
+    morphology:
+      gender: f
+      genitive: Kabine
+      plural: Kabinen
+    definition: cabin, cubicle
+    example:
+      de: Die **Kabine** im Schiff ist sehr klein.
+      en: The cabin on the ship is very small.
+    story:
+      text: Borrowed from French, this word refers to a small enclosed space.
+      wiktionary_quote: Borrowed from French cabine
+  Kader|noun|n:
+    lemma: Kader
+    pos: noun
+    ipa: /ˈkaːdɐ/
+    morphology:
+      gender: n
+      genitive: Kaders
+      plural: Kader
+    definition: squad, team of leaders
+    example:
+      de: Der Trainer wählt das **Kader** für die Weltmeisterschaft aus.
+      en: The coach is selecting the squad for the World Cup.
+    story:
+      text: Borrowed from French, this word refers to a core group of trained people or athletes.
+      wiktionary_quote: Borrowed from French cadre
+  Kaffee|noun|m:
+    lemma: Kaffee
+    pos: noun
+    ipa: /ˈkafe/
+    morphology:
+      gender: m
+      genitive: Kaffees
+      plural: Kaffees
+    definition: coffee
+    example:
+      de: Ich trinke morgens immer einen **Kaffee**.
+      en: I always drink a coffee in the morning.
+    story:
+      text: This word entered German via French and Italian, originating from the Arabic word for coffee.
+      wiktionary_quote: from Ottoman Turkish (kahve), from Arabic (qahwa)
+  Kaiser|noun|m:
+    lemma: Kaiser
+    pos: noun
+    ipa: /ˈkaɪ̯zər/
+    morphology:
+      gender: m
+      genitive: Kaisers
+      plural: Kaiser
+    definition: emperor
+    example:
+      de: Der **Kaiser** regierte über ein riesiges Reich.
+      en: The emperor ruled over a huge empire.
+    story:
+      text: This word was borrowed from the Latin name Caesar, who became the prototype for an emperor.
+        It is a sibling to the words Cäsar and Zar.
+      wiktionary_quote: borrowed from Latin Caesar
+  Kalender|noun|m:
+    lemma: Kalender
+    pos: noun
+    ipa: /kaˈlɛndɐ/
+    morphology:
+      gender: m
+      genitive: Kalenders
+      plural: Kalender
+    definition: calendar, planner
+    example:
+      de: Ich schreibe den Termin in meinen **Kalender**.
+      en: I am writing the appointment in my calendar.
+    story:
+      text: Derived from Latin calendarium, referring to a record of payments or dates.
+      wiktionary_quote: Latin calendarium
+  Kamera|noun|f:
+    lemma: Kamera
+    pos: noun
+    ipa: '[ˈkaməʁa]'
+    morphology:
+      gender: f
+      genitive: Kamera
+      plural: Kameras
+    definition: camera
+    disambig_hint: video or professional equipment
+    example:
+      de: Ich kaufe eine neue **Kamera**.
+      en: I am buying a new camera.
+    story:
+      text: Derived from the Latin word for 'chamber', referring to the dark box (camera obscura) used
+        in early photography. It is a sibling of the German word Kammer.
+      wiktionary_quote: chamber, bedchamber
+  Kammer|noun|f:
+    lemma: Kammer
+    pos: noun
+    ipa: /ˈkamɐ/
+    morphology:
+      gender: f
+      genitive: Kammer
+      plural: Kammern
+    definition: chamber, room
+    example:
+      de: Das Kind schläft in seiner kleinen **Kammer**.
+      en: The child is sleeping in his small room.
+    story:
+      text: This word refers to a small room and is a sibling of the modern German word Kamera (camera),
+        which originally referred to a dark chamber.
+      wiktionary_quote: Doublet of Kamera ("camera")
+  Kampagne|noun|f:
+    lemma: Kampagne
+    pos: noun
+    ipa: /kamˈpanjə/
+    morphology:
+      gender: f
+      genitive: Kampagne
+      plural: Kampagnen
+    definition: campaign
+    example:
+      de: Die Firma startet eine neue **Kampagne** für das Produkt.
+      en: The company is starting a new campaign for the product.
+    story:
+      text: Borrowed from French, this word refers to a planned series of actions, such as in politics
+        or advertising.
+      wiktionary_quote: Borrowed from French campagne
+  Kampf|noun|m:
+    lemma: Kampf
+    pos: noun
+    ipa: /kam(p)f/
+    morphology:
+      gender: m
+      genitive: Kampfes
+      plural: Kämpfe
+    definition: fight, struggle
+    example:
+      de: Der **Kampf** gegen den Stress ist schwer.
+      en: The fight against stress is difficult.
+    story:
+      text: Originally meaning 'battlefield', the word shifted to describe the actual fight taking place
+        on that field.
+      wiktionary_quote: battlefield”
+  Kanal|noun|m:
+    lemma: Kanal
+    pos: noun
+    ipa: /kaˈnaːl/
+    morphology:
+      gender: m
+      genitive: Kanales
+      plural: Kanäle
+    definition: canal, channel
+    example:
+      de: Welchen **Kanal** schaust du heute Abend?
+      en: Which channel are you watching tonight?
+    story:
+      text: Originally referring to watercourses, the meaning expanded to include biological vessels and
+        communication channels. The broadcasting sense was borrowed from English.
+      wiktionary_quote: broadcasting sense is a semantic loan from English channel
+  Kandidat|noun|m:
+    lemma: Kandidat
+    pos: noun
+    ipa: /kandiˈdaːt/
+    morphology:
+      gender: m
+      genitive: Kandidaten
+      plural: Kandidaten
+      weak_masc: true
+    definition: candidate
+    example:
+      de: Wer ist der beste **Kandidat** für diesen Job?
+      en: Who is the best candidate for this job?
+    story:
+      text: Borrowed from Latin candidatus, referring to the white (candidus) robes worn by those seeking
+        office in ancient Rome.
+      wiktionary_quote: Borrowed from Latin candidatus
+  Kanton|noun|m:
+    lemma: Kanton
+    pos: noun
+    ipa: /kanˈtoːn/
+    morphology:
+      gender: m
+      genitive: Kantons
+      plural: Kantone
+    definition: canton, state (of Switzerland)
+    example:
+      de: Zürich ist der größte **Kanton** in der Schweiz.
+      en: Zurich is the largest canton in Switzerland.
+    story:
+      text: Borrowed from French, referring to a small administrative division or corner of a territory.
+      wiktionary_quote: Borrowed from French canton
+  Kanzlerin|noun|f:
+    lemma: Kanzlerin
+    pos: noun
+    ipa: /ˈkantsləʁɪn/
+    morphology:
+      gender: f
+      genitive: Kanzlerin
+      plural: Kanzlerinnen
+    parts:
+    - text: Kanzler
+      role: promotable
+      ref: Kanzler|noun|m
+      gloss: head of the administration of a university
+    - text: -in
+      role: affix
+    definition: female chancellor
+    example:
+      de: Die **Kanzlerin** hält eine wichtige Rede vor dem Parlament.
+      en: The chancellor is giving an important speech before parliament.
+    story:
+      text: Built from Kanzler (chancellor) and the feminine suffix -in. It is related to Kanzlei (chancery/office).
+      wiktionary_quote: borrowed from Late Latin cancellarius
+  Kanzler|noun|m:
+    lemma: Kanzler
+    pos: noun
+    ipa: /ˈkan(t)sləʁ/
+    morphology:
+      gender: m
+      genitive: Kanzlers
+      plural: Kanzler
+    parts:
+    - text: Kanzel
+      role: excluded
+      reason: opaque
+      gloss: pulpit; raised, enclosed platform in a church from which a preacher preaches
+    - text: -er
+      role: affix
+    definition: chancellor, head administrator
+    example:
+      de: Der **Kanzler** leitet die Verwaltung der Universität.
+      en: The chancellor leads the university administration.
+    story:
+      text: Kanzel means pulpit or raised platform. A Kanzler is the person who manages the administration
+        from such a position of authority.
+      wiktionary_quote: derived from Latin cancellus
+  Kapazität|noun|f:
+    lemma: Kapazität
+    pos: noun
+    ipa: /ˌkapat͡siˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Kapazität
+      plural: Kapazitäten
+    definition: capacity, capability
+    example:
+      de: Die Fabrik hat leider keine **Kapazität** für weitere Aufträge.
+      en: Unfortunately, the factory has no capacity for further orders.
+    story:
+      text: Derived from the Latin word for 'capability,' it comes from a root meaning 'to hold or contain.'
+        It is related to the German words kapieren (to grasp/understand) and Kapsel (capsule).
+      wiktionary_quote: from Latin capio ("to hold, contain")
+  Kapelle|noun|f:
+    lemma: Kapelle
+    pos: noun
+    ipa: '[kaˈpɛlə]'
+    morphology:
+      gender: f
+      genitive: Kapelle
+      plural: Kapellen
+    definition: chapel
+    example:
+      de: Die kleine **Kapelle** steht direkt am Waldrand.
+      en: The small chapel stands right at the edge of the forest.
+  Kapitalismus|noun|m:
+    lemma: Kapitalismus
+    pos: noun
+    ipa: /ka.pi.taˈlɪs.mʊs/
+    morphology:
+      gender: m
+      genitive: Kapitalismus
+      plural: Kapitalismen
+    parts:
+    - text: Kapital
+      role: promotable
+      ref: Kapital|noun|n
+      gloss: capital
+    - text: -ismus
+      role: affix
+    definition: capitalism
+    example:
+      de: Viele Menschen kritisieren den modernen **Kapitalismus**.
+      en: Many people criticize modern capitalism.
+    story:
+      text: A combination of Kapital (capital) and the suffix -ismus, used to describe a systemic ideology
+        or practice.
+      wiktionary_quote: From Kapital + -ismus
+  Kapital|noun|n:
+    lemma: Kapital
+    pos: noun
+    ipa: /kapiˈtaːl/
+    morphology:
+      gender: n
+      genitive: Kapitals
+      uncountable: true
+    definition: capital, financial assets
+    example:
+      de: Die Firma braucht mehr **Kapital** für das neue Projekt.
+      en: The company needs more capital for the new project.
+    story:
+      text: Borrowed from Italian capitale, which comes from the Latin word for 'head' (caput), reflecting
+        how wealth was originally counted by heads of cattle.
+      wiktionary_quote: Borrowed from Italian capitale
+  Kapitel|noun|n:
+    lemma: Kapitel
+    pos: noun
+    ipa: /kaˈpɪtəl/
+    morphology:
+      gender: n
+      genitive: Kapitels
+      plural: Kapitel
+    definition: chapter, section of a text
+    example:
+      de: Ich lese gerade das erste **Kapitel** des Buches.
+      en: I am currently reading the first chapter of the book.
+    story:
+      text: Derived from Latin capitulum, meaning a small head. It refers to the 'head' or main point
+        of a section of text.
+      wiktionary_quote: from Latin capitulum
+  Kapitän|noun|m:
+    lemma: Kapitän
+    pos: noun
+    ipa: /kapiˈtɛːn/
+    morphology:
+      gender: m
+      genitive: Kapitäns
+      plural: Kapitäne
+    definition: captain
+    example:
+      de: Der **Kapitän** steuert das Schiff sicher in den Hafen.
+      en: The captain steers the ship safely into the harbor.
+    story:
+      text: Originally borrowed from French for military leaders, the word later expanded to include ship
+        commanders and sports team leaders.
+      wiktionary_quote: borrowed (13th c.) in the military sense from Old French capitaine
+  Karneval|noun|m:
+    lemma: Karneval
+    pos: noun
+    ipa: /ˈkaʁnəval/
+    morphology:
+      gender: m
+      genitive: Karnevals
+      uncountable: true
+    definition: carnival
+    example:
+      de: Im Februar feiern viele Menschen in Köln den **Karneval**.
+      en: In February, many people in Cologne celebrate carnival.
+    story:
+      text: The word comes from the Latin phrase for "to put away meat," referring to the period before
+        fasting.
+      wiktionary_quote: to put away meat
+  Karriere|noun|f:
+    lemma: Karriere
+    pos: noun
+    ipa: /kaˈri̯eːrə/
+    morphology:
+      gender: f
+      genitive: Karriere
+      plural: Karrieren
+    definition: career, professional path
+    example:
+      de: Sie macht eine erfolgreiche **Karriere**.
+      en: She is having a successful career.
+    story:
+      text: Borrowed from the French word for a career or racing track.
+      wiktionary_quote: from French carriere
+  Karte|noun|f:
+    lemma: Karte
+    pos: noun
+    ipa: /ˈkartə/
+    morphology:
+      gender: f
+      genitive: Karte
+      plural: Karten
+    definition: card, map, ticket, menu
+    example:
+      de: Ich brauche eine **Karte** für den Zug.
+      en: I need a ticket for the train.
+    story:
+      text: Derived from Latin charta, it refers to any stiff sheet of paper. It is the root for words
+        like Karton (cardboard) and Charter.
+      wiktionary_quote: stiff sheet of paper
+  Kartoffel|noun|f:
+    lemma: Kartoffel
+    pos: noun
+    ipa: /kaʁˈtɔfəl/
+    morphology:
+      gender: f
+      genitive: Kartoffel
+      plural: Kartoffeln
+    definition: potato
+    example:
+      de: Ich esse gerne eine gebackene **Kartoffel** mit Quark.
+      en: I like eating a baked potato with quark.
+    story:
+      text: The word comes from the Italian word for truffle, which literally means tuber of the earth.
+      wiktionary_quote: tuber of the earth
+  Kasse|noun|f:
+    lemma: Kasse
+    pos: noun
+    ipa: /ˈkasə/
+    morphology:
+      gender: f
+      genitive: Kasse
+      plural: Kassen
+    definition: cash register, checkout
+    example:
+      de: Ich stehe an der **Kasse** im Supermarkt.
+      en: I am standing at the checkout in the supermarket.
+    story:
+      text: Borrowed from Italian cassa, which comes from the Latin word for a box.
+      wiktionary_quote: Borrowed from Italian cassa, from Latin capsa
+  Kasten|noun|m:
+    lemma: Kasten
+    pos: noun
+    ipa: /ˈkastn̩/
+    morphology:
+      gender: m
+      genitive: Kastens
+      plural: Kästen
+    definition: box, crate
+    disambig_hint: 'crate / rigid case · not: Kiste'
+    example:
+      de: Stell den **Kasten** Bier bitte in die Küche.
+      en: Please put the crate of beer in the kitchen.
+  Katalog|noun|m:
+    lemma: Katalog
+    pos: noun
+    ipa: /kataˈloːk/
+    morphology:
+      gender: m
+      genitive: Kataloges
+      plural: Kataloge
+    definition: catalog, systematic list
+    example:
+      de: Ich schaue mir den neuen **Katalog** an.
+      en: I am looking at the new catalog.
+    story:
+      text: The word comes from Greek kata, meaning downwards, and lego, meaning to count. It describes
+        the process of counting or listing items down a page.
+      wiktionary_quote: katalogos, "an enrollment, a register"
+  Katastrophe|noun|f:
+    lemma: Katastrophe
+    pos: noun
+    ipa: '[ˌkatasˈtʁoːfə]'
+    morphology:
+      gender: f
+      genitive: Katastrophe
+      plural: Katastrophen
+    definition: catastrophe, disaster
+    example:
+      de: Das schwere Gewitter war eine echte **Katastrophe** für die Stadt.
+      en: The heavy thunderstorm was a real disaster for the city.
+    story:
+      text: Derived from Latin and Greek, it literally means an overturning or a turning-point of action.
+      wiktionary_quote: turning-point of an action, catastrophe
+  Kategorie|noun|f:
+    lemma: Kategorie
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Kategorie
+      plural: Kategorien
+    definition: category
+    example:
+      de: In welche **Kategorie** gehört dieses Buch?
+      en: Which category does this book belong to?
+  Kater|noun|m:
+    lemma: Kater
+    pos: noun
+    ipa: /ˈkaː.tɐ/
+    morphology:
+      gender: m
+      genitive: Katers
+      plural: Kater
+    definition: male cat, tomcat
+    example:
+      de: Der **Kater** meiner Nachbarin ist sehr verspielt.
+      en: My neighbor's male cat is very playful.
+    story:
+      text: The word comes from the root katao, which specifically referred to a male cat.
+      wiktionary_quote: Proto-West Germanic *katao ("male cat; tomcat")
+  Katze|noun|f:
+    lemma: Katze
+    pos: noun
+    ipa: /ˈkatsə/
+    morphology:
+      gender: f
+      genitive: Katze
+      plural: Katzen
+    definition: house cat
+    example:
+      de: Die **Katze** schläft auf dem Sofa.
+      en: The cat is sleeping on the sofa.
+    story:
+      text: Akin to English cat.
+      wiktionary_quote: Akin to Old English catt ("cat")
+  Kauffrau|noun|f:
+    lemma: Kauffrau
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Kauffrau
+      plural: Kauffrauen
+    definition: female merchant, businesswoman
+    example:
+      de: Die **Kauffrau** leitet ein erfolgreiches Unternehmen in Berlin.
+      en: The businesswoman manages a successful company in Berlin.
+    story:
+      text: This word is a compound of Kauf, meaning purchase, and Frau, meaning woman.
+      wiktionary_quote: Constructed in analogy to German Kaufmann
+  Kaufhaus|noun|n:
+    lemma: Kaufhaus
+    pos: noun
+    ipa: '[ˈkaʊ̯fˌhaʊ̯s]'
+    morphology:
+      gender: n
+      genitive: Kaufhauses
+      plural: Kaufhäuser
+    parts:
+    - text: kaufen
+      role: promotable
+      ref: kaufen|verb|insep
+      gloss: to buy, to purchase
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    definition: department store
+    example:
+      de: Ich gehe heute in das **Kaufhaus**, um neue Kleidung zu kaufen.
+      en: I am going to the department store today to buy new clothes.
+  Kaufmann|noun|m:
+    lemma: Kaufmann
+    pos: noun
+    ipa: /ˈkaʊ̯fˌman/
+    morphology:
+      gender: m
+      genitive: Kaufmannes
+      plural: Kaufmänner
+    parts:
+    - text: kaufen
+      role: promotable
+      ref: kaufen|verb|insep
+      gloss: to buy, to purchase
+    - text: Mann
+      role: promotable
+      ref: Mann|noun|m
+      gloss: man, male human being
+    definition: merchant, businessman
+    example:
+      de: Der **Kaufmann** verkauft hochwertige Seide aus China.
+      en: The merchant sells high-quality silk from China.
+    story:
+      text: A compound of kaufen (to buy) and Mann (man), literally describing a man who buys and sells
+        goods.
+      wiktionary_quote: kaufen + Mann
+  Kauf|noun|m:
+    lemma: Kauf
+    pos: noun
+    ipa: /kaʊ̯f/
+    morphology:
+      gender: m
+      genitive: Kaufes
+      plural: Käufe
+    definition: purchase
+    example:
+      de: Der **Kauf** des Autos war teuer.
+      en: The purchase of the car was expensive.
+    story:
+      text: This noun is closely related to the verb kaufen (to buy) and shares a root with the English
+        word cheap.
+      wiktionary_quote: English cheap
+  Keller|noun|m:
+    lemma: Keller
+    pos: noun
+    ipa: /ˈkɛlɐ/
+    morphology:
+      gender: m
+      genitive: Kellers
+      plural: Keller
+    definition: cellar, basement
+    example:
+      de: Die Waschmaschine steht im **Keller**.
+      en: The washing machine is in the basement.
+    story:
+      text: This word refers to a storage room and is the root for Kellner (waiter), who originally managed
+        the cellar.
+      wiktionary_quote: cellar, storeroom
+  Kellner|noun|m:
+    lemma: Kellner
+    pos: noun
+    ipa: /ˈkɛlnɐ/
+    morphology:
+      gender: m
+      genitive: Kellners
+      plural: Kellner
+    definition: waiter
+    example:
+      de: Der **Kellner** bringt uns die Speisekarte.
+      en: The waiter is bringing us the menu.
+    story:
+      text: It comes from the Latin word cellarium, meaning pantry. A Kellner was originally someone who
+        managed the wine cellar.
+      wiktionary_quote: cellenarius ("(wine) cellar administrator")
+    mnemonic: Think of a waiter serving drinks from the cellar.
+  Kenntnis|noun|f:
+    lemma: Kenntnis
+    pos: noun
+    ipa: /ˈkɛntnɪs/
+    morphology:
+      gender: f
+      genitive: Kenntnis
+      plural: Kenntnisse
+    parts:
+    - text: kennen
+      role: promotable
+      ref: kennen|verb|insep
+      gloss: to know; to be acquainted with; to be familiar with
+    - text: -t
+      role: affix
+    - text: -nis
+      role: affix
+    definition: knowledge, skills
+    disambig_hint: 'specific skill or acquaintance · not: Wissen'
+    example:
+      de: Er hat gute **Kenntnisse** in Mathematik.
+      en: He has good knowledge of mathematics.
+    story:
+      text: Derived from the verb kennen (to know), this word uses the suffix -nis to turn an action into
+        a noun representing the result or state of knowing.
+      wiktionary_quote: equivalent to kennen + -t + -nis
+  Kennzeichen|noun|n:
+    lemma: Kennzeichen
+    pos: noun
+    ipa: /ˈkɛn.t͡saɪ̯.çən/
+    morphology:
+      gender: n
+      genitive: Kennzeichens
+      plural: Kennzeichen
+    parts:
+    - text: kennen
+      role: promotable
+      ref: kennen|verb|insep
+      gloss: to know; to be acquainted with; to be familiar with
+    - text: Zeichen
+      role: promotable
+      ref: Zeichen|noun|n
+      gloss: sign, token (object representing something)
+    definition: characteristic, license plate
+    disambig_hint: 'identifying mark · not: Eigenschaft'
+    example:
+      de: Das Auto hat ein **Kennzeichen** aus Berlin.
+      en: The car has a license plate from Berlin.
+    story:
+      text: A combination of kennen (to know) and Zeichen (sign), literally a 'sign' used to 'identify'
+        or recognize something.
+      wiktionary_quote: kennen ("to know") + Zeichen ("sign")
+  Kerl|noun|m:
+    lemma: Kerl
+    pos: noun
+    ipa: /kɛʁl/
+    morphology:
+      gender: m
+      genitive: Kerls
+      plural: Kerle
+    definition: guy, fellow
+    disambig_hint: 'rougher/sturdier · not: Typ'
+    example:
+      de: Der **Kerl** dort drüben sieht sehr nett aus.
+      en: That guy over there looks very nice.
+    story:
+      text: This word is related to the English word churl.
+      wiktionary_quote: English churl
+  Kern|noun|m:
+    lemma: Kern
+    pos: noun
+    ipa: /kɛrn/
+    morphology:
+      gender: m
+      genitive: Kernes
+      plural: Kerne
+    definition: core, nucleus, pit
+    example:
+      de: Der Apfel hat einen kleinen **Kern**.
+      en: The apple has a small pit.
+  Kette|noun|f:
+    lemma: Kette
+    pos: noun
+    ipa: /ˈkɛtə/
+    morphology:
+      gender: f
+      genitive: Kette
+      plural: Ketten
+    definition: chain, necklace
+    example:
+      de: Sie trägt eine wunderschöne goldene **Kette**.
+      en: She is wearing a beautiful gold necklace.
+  Kicker|noun|m:
+    lemma: Kicker
+    pos: noun
+    ipa: /kɪkər/
+    morphology:
+      gender: m
+      genitive: Kickers
+      plural: Kicker
+    parts:
+    - text: kicken
+      role: promotable
+      ref: kicken|verb|insep
+      gloss: to kick (strike with one’s foot; usually in the context of sports)
+    - text: -er
+      role: affix
+    definition: soccer player
+    disambig_hint: colloquial
+    example:
+      de: Mein Bruder ist ein sehr talentierter **Kicker**.
+      en: My brother is a very talented soccer player.
+    story:
+      text: This word is borrowed from English and follows the pattern of adding -er to the verb kicken
+        (to kick).
+      wiktionary_quote: From English kicker
+  Kilogramm|noun|n:
+    lemma: Kilogramm
+    pos: noun
+    ipa: /kiloˈɡʁam/
+    morphology:
+      gender: n
+      genitive: Kilogramms
+      plural: Kilogramme
+    parts:
+    - text: kilo-
+      role: affix
+    - text: Gramm
+      role: promotable
+      ref: Gramm|noun|n
+      gloss: gram (unit of mass)
+    definition: kilogram
+    disambig_hint: formal/scientific
+    example:
+      de: Ich kaufe ein **Kilogramm** Äpfel.
+      en: I am buying one kilogram of apples.
+    story:
+      text: A compound formed from the prefix kilo- (meaning thousand) and Gramm, which was borrowed from
+        French.
+      wiktionary_quote: Borrowed from French gramme
+  Kilometer|noun|m:
+    lemma: Kilometer
+    pos: noun
+    ipa: /kiloˈmeːtɐ/
+    morphology:
+      gender: m
+      genitive: Kilometers
+      plural: Kilometer
+    parts:
+    - text: kilo-
+      role: affix
+    - text: Meter
+      role: promotable
+      ref: Meter|noun|m
+      gloss: meter (unit of length)
+    definition: kilometer
+    example:
+      de: Die Stadt ist einen **Kilometer** entfernt.
+      en: The city is one kilometer away.
+    story:
+      text: This word combines the prefix kilo- with Meter, which was borrowed from French.
+      wiktionary_quote: Borrowed from French metre
+  Kilo|noun|n:
+    lemma: Kilo
+    pos: noun
+    ipa: /ˈkiːlo/
+    morphology:
+      gender: n
+      genitive: Kilo
+      plural: Kilos
+    definition: kilogram
+    disambig_hint: colloquial
+    example:
+      de: Ich kaufe ein **Kilo** Äpfel.
+      en: I am buying a kilo of apples.
+  Kindergarten|noun|m:
+    lemma: Kindergarten
+    pos: noun
+    ipa: /ˈkɪndərˌɡartən/
+    morphology:
+      gender: m
+      genitive: Kindergartens
+      plural: Kindergärten
+    parts:
+    - text: Kind
+      role: promotable
+      ref: Kind|noun|n
+      gloss: kid; child (young person)
+    - text: Garten
+      role: promotable
+      ref: Garten|noun|m
+      gloss: garden, yard (grounds at the front or back of a house)
+    definition: nursery school, kindergarten
+    example:
+      de: Mein Sohn geht jeden Morgen in den **Kindergarten**.
+      en: My son goes to kindergarten every morning.
+    story:
+      text: A compound of Kind (child) and Garten (garden), coined as a metaphor for a place where children
+        can grow naturally.
+      wiktionary_quote: place where children can grow in a natural way
+  Kindheit|noun|f:
+    lemma: Kindheit
+    pos: noun
+    ipa: /ˈkɪnt.haɪ̯t/
+    morphology:
+      gender: f
+      genitive: Kindheit
+      plural: Kindheiten
+    parts:
+    - text: Kind
+      role: promotable
+      ref: Kind|noun|n
+      gloss: kid; child (young person)
+    - text: -heit
+      role: affix
+    definition: childhood
+    example:
+      de: Ich hatte eine sehr glückliche **Kindheit**.
+      en: I had a very happy childhood.
+    story:
+      text: A combination of Kind (child) and the suffix -heit, which is used to turn adjectives or nouns
+        into abstract states or qualities.
+      wiktionary_quote: equivalent to Kind + -heit
+  Kind|noun|n:
+    lemma: Kind
+    pos: noun
+    ipa: /kɪnt/
+    morphology:
+      gender: n
+      genitive: Kindes
+      plural: Kinder
+    definition: child, kid
+    example:
+      de: Das **Kind** spielt im Garten.
+      en: The child is playing in the garden.
+  Kino|noun|n:
+    lemma: Kino
+    pos: noun
+    ipa: /ˈkiːnoː/
+    morphology:
+      gender: n
+      genitive: Kinos
+      plural: Kinos
+    definition: cinema, movie theater
+    example:
+      de: Wir gehen heute Abend ins **Kino**.
+      en: We are going to the cinema tonight.
+    story:
+      text: A shortened version of the word Kinematograph.
+      wiktionary_quote: Clipping of Kinematograph
+  Kiosk|noun|m:
+    lemma: Kiosk
+    pos: noun
+    ipa: /ˈkiːɔsk/
+    morphology:
+      gender: m
+      genitive: Kiosks
+      plural: Kioske
+    definition: convenience store, kiosk
+    example:
+      de: Ich kaufe mir eine Zeitung am **Kiosk**.
+      en: I am buying a newspaper at the kiosk.
+    story:
+      text: The word comes from Persian kosk, meaning a pavilion or summer house, which evolved into the
+        small open-air structures used for selling goods.
+      wiktionary_quote: from Persian (kosk)
+  Kirchengemeinde|noun|f:
+    lemma: Kirchengemeinde
+    pos: noun
+    ipa: /ˈkɪʁçn̩ɡəˌmaɪ̯ndə/
+    morphology:
+      gender: f
+      genitive: Kirchengemeinde
+      plural: Kirchengemeinden
+    parts:
+    - text: Kirche
+      role: promotable
+      ref: Kirche|noun|f
+      gloss: church (building)
+    - text: Gemeinde
+      role: promotable
+      ref: Gemeinde|noun|f
+      gloss: municipality
+    definition: church parish, congregation
+    example:
+      de: Die **Kirchengemeinde** organisiert ein großes Fest für alle Mitglieder.
+      en: The parish is organizing a big festival for all members.
+    story:
+      text: A compound of Kirche (church) and Gemeinde (community/municipality), referring to the local
+        body of believers.
+      wiktionary_quote: Kirche + Gemeinde
+  Kirche|noun|f:
+    lemma: Kirche
+    pos: noun
+    ipa: /ˈkɪʁçə/
+    morphology:
+      gender: f
+      genitive: Kirche
+      plural: Kirchen
+    definition: church, building
+    example:
+      de: Die **Kirche** ist sehr alt.
+      en: The church is very old.
+  Kiste|noun|f:
+    lemma: Kiste
+    pos: noun
+    ipa: /ˈkɪstə/
+    morphology:
+      gender: f
+      genitive: Kiste
+      plural: Kisten
+    definition: box, chest, crate
+    disambig_hint: chest / shipping crate
+    example:
+      de: Wir packen die Bücher in eine große **Kiste**.
+      en: We are packing the books into a large box.
+  Kita|noun|f:
+    lemma: Kita
+    pos: noun
+    ipa: /ˈkiːta/
+    morphology:
+      gender: f
+      genitive: Kita
+      plural: Kitas
+    definition: day care center
+    example:
+      de: Ich bringe meine Tochter jeden Morgen in die **Kita**.
+      en: I take my daughter to day care every morning.
+    story:
+      text: A short form of Kindertagesstätte, combining Kinder (children) and Tagesstätte (day facility).
+      wiktionary_quote: Syllabic abbreviation of Kindertagesstätte
+  Klage|noun|f:
+    lemma: Klage
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Klage
+      plural: Klagen
+    definition: complaint, lawsuit
+    disambig_hint: legal action / lawsuit
+    example:
+      de: Die **Klage** gegen die Firma wurde abgewiesen.
+      en: The lawsuit against the company was dismissed.
+  Klang|noun|m:
+    lemma: Klang
+    pos: noun
+    ipa: /klaŋ/
+    morphology:
+      gender: m
+      genitive: Klanges
+      plural: Klänge
+    definition: sound, tone
+    disambig_hint: musical tone or resonance
+    example:
+      de: Die Gitarre hat einen sehr warmen **Klang**.
+      en: The guitar has a very warm sound.
+    story:
+      text: This word is related to the verb klingen (to sound). It shares a root with the English word
+        clank.
+      wiktionary_quote: Related to klingen. Compare English clank.
+  Klarheit|noun|f:
+    lemma: Klarheit
+    pos: noun
+    ipa: /ˈklaːrhaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Klarheit
+      plural: Klarheiten
+    parts:
+    - text: klar
+      role: promotable
+      ref: klar|adj|
+      gloss: clear; transparent; bright
+    - text: -heit
+      role: affix
+    definition: clarity, brightness
+    example:
+      de: Die **Klarheit** des Wassers im See ist beeindruckend.
+      en: The clarity of the water in the lake is impressive.
+    story:
+      text: Formed from 'klar' (clear) and the suffix '-heit', which turns adjectives into abstract nouns.
+      wiktionary_quote: From Middle High German klar, clar
+  Klasse|noun|f:
+    lemma: Klasse
+    pos: noun
+    ipa: /ˈklasə/
+    morphology:
+      gender: f
+      genitive: Klasse
+      plural: Klassen
+    definition: class, grade
+    example:
+      de: Die **Klasse** lernt heute Mathe.
+      en: The class is learning math today.
+    story:
+      text: Derived from the Latin word classis, it refers to a group of students or a social category.
+      wiktionary_quote: Ultimately from Latin classis
+  Klassiker|noun|m:
+    lemma: Klassiker
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Klassikers
+      plural: Klassiker
+    parts:
+    - text: Klassik
+      role: promotable
+      ref: Klassik|noun|f
+      gloss: classical music, classical literature or another classical thing, the noun form of classical
+    - text: -er
+      role: affix
+    definition: a classic work or situation
+    example:
+      de: Dieser Film ist ein echter **Klassiker**.
+      en: This movie is a real classic.
+    story:
+      text: Derived from the word for 'classical' (Klassik) plus the person/thing suffix -er. It refers
+        to something that has stood the test of time or is a typical, well-known example.
+      wiktionary_quote: broadening over time
+  Klassik|noun|f:
+    lemma: Klassik
+    pos: noun
+    ipa: /ˈklasɪk/
+    morphology:
+      gender: f
+      genitive: Klassik
+      uncountable: true
+    definition: classical music or literature
+    example:
+      de: Ich interessiere mich sehr für die **Klassik**.
+      en: I am very interested in classical music.
+    story:
+      text: This word was borrowed from the French word classique.
+      wiktionary_quote: Borrowed from French classique
+  Klavier|noun|n:
+    lemma: Klavier
+    pos: noun
+    ipa: /klaˈviːɐ̯/
+    morphology:
+      gender: n
+      genitive: Klavieres
+      plural: Klaviere
+    word_sub_hint: auf + Dat
+    definition: piano
+    example:
+      de: Sie spielt jeden Tag eine Stunde auf dem **Klavier**.
+      en: She plays the piano for one hour every day.
+    story:
+      text: Borrowed from the French word for keyboard, which refers to the set of keys on the instrument.
+      wiktionary_quote: Borrowed from French clavier
+  Kleidung|noun|f:
+    lemma: Kleidung
+    pos: noun
+    ipa: /ˈklaɪ̯dʊŋ/
+    morphology:
+      gender: f
+      genitive: Kleidung
+      plural: Kleidungen
+    definition: clothing, clothes
+    example:
+      de: Ich muss meine **Kleidung** für die Party wechseln.
+      en: I need to change my clothes for the party.
+    story:
+      text: Derived from kleiden (to clothe) and Kleid (dress), this word refers to the general concept
+        of apparel. It is a cognate with English clothing.
+      wiktionary_quote: Cognate with Dutch kleding, English clothing
+  Kleid|noun|n:
+    lemma: Kleid
+    pos: noun
+    ipa: /klaɪ̯t/
+    morphology:
+      gender: n
+      genitive: Kleides
+      plural: Kleider
+    definition: dress, gown
+    example:
+      de: Sie trägt ein schönes blaues **Kleid**.
+      en: She is wearing a beautiful blue dress.
+    story:
+      text: This word is related to the English word cloth.
+      wiktionary_quote: English cloth
+  Kleiner|noun|m:
+    lemma: Kleiner
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Kleinen
+      plural: Kleinen
+      definite_pl: die Kleinen
+      adjectival: true
+      definite_nom: der Kleine
+    definition: boy, young man
+    disambig_hint: colloquial; refers to age/size
+    example:
+      de: Der **Kleine** spielt im Garten.
+      en: The little boy is playing in the garden.
+  Klick|noun|m:
+    lemma: Klick
+    pos: noun
+    ipa: /klɪk/
+    morphology:
+      gender: m
+      genitive: Klicks
+      plural: Klicks
+    definition: mouse click, button press
+    example:
+      de: Ein einziger **Klick** genügt, um die Webseite zu öffnen.
+      en: A single click is enough to open the website.
+    story:
+      text: This word is borrowed directly from English to describe the action of using a computer mouse.
+      wiktionary_quote: Borrowed from English click
+  Klimaschutz|noun|m:
+    lemma: Klimaschutz
+    pos: noun
+    ipa: /ˈkliːmaˌʃʊt͡s/
+    morphology:
+      gender: m
+      genitive: Klimaschutzes
+      uncountable: true
+    parts:
+    - text: Klima
+      role: promotable
+      ref: Klima|noun|n
+      gloss: climate
+    - text: Schutz
+      role: promotable
+      ref: Schutz|noun|m
+      gloss: protection
+    definition: climate protection
+    example:
+      de: Wir müssen mehr für den **Klimaschutz** tun.
+      en: We must do more for climate protection.
+    story:
+      text: A compound of Klima (climate) and Schutz (protection).
+      wiktionary_quote: Klima + Schutz
+  Klimawandel|noun|m:
+    lemma: Klimawandel
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Klimawandels
+      plural: Klimawandel
+    parts:
+    - text: Klima
+      role: promotable
+      ref: Klima|noun|n
+      gloss: climate
+    - text: Wandel
+      role: promotable
+      ref: Wandel|noun|m
+      gloss: transformation, change
+    definition: climate change
+    example:
+      de: Der **Klimawandel** führt zu einem Anstieg des Meeresspiegels.
+      en: Climate change is leading to a rise in sea levels.
+    story:
+      text: A compound of Klima (climate) and Wandel (change/transformation).
+      wiktionary_quote: Klima ("climate") + Wandel ("transformation, change")
+  Klima|noun|n:
+    lemma: Klima
+    pos: noun
+    ipa: /ˈkliːma/
+    morphology:
+      gender: n
+      genitive: Klimas
+      plural: Klimata
+    definition: climate
+    example:
+      de: Das **Klima** in Deutschland ist sehr wechselhaft.
+      en: The climate in Germany is very changeable.
+    story:
+      text: Borrowed from Latin clima, meaning climate or clime.
+      wiktionary_quote: Borrowed from Latin clima
+  Klinik|noun|f:
+    lemma: Klinik
+    pos: noun
+    ipa: '[ˈkliːnɪk]'
+    morphology:
+      gender: f
+      genitive: Klinik
+      plural: Kliniken
+    definition: clinic, medical center
+    example:
+      de: Die **Klinik** ist in der Stadtmitte.
+      en: The clinic is in the city center.
+  Kloster|noun|n:
+    lemma: Kloster
+    pos: noun
+    ipa: /ˈkloːstɐ/
+    morphology:
+      gender: n
+      genitive: Klosters
+      plural: Klöster
+    definition: monastery, convent
+    example:
+      de: Die Nonnen leben in einem alten **Kloster**.
+      en: The nuns live in an old monastery.
+    story:
+      text: Derived from the Latin word for an enclosed place, reflecting the secluded nature of monastic
+        life.
+      wiktionary_quote: borrowed from Vulgar Latin *clostrum
+  Kläger|noun|m:
+    lemma: Kläger
+    pos: noun
+    ipa: /ˈklɛːɡɐ/
+    morphology:
+      gender: m
+      genitive: Klägers
+      plural: Kläger
+    definition: plaintiff
+    example:
+      de: Der **Kläger** hat eine hohe Entschädigung gefordert.
+      en: The plaintiff demanded high compensation.
+    story:
+      text: This word is formed from klagen (to complain/lament) and the suffix -er, describing someone
+        who brings a formal complaint or lawsuit.
+      wiktionary_quote: Klage or klagen + -er
+  Knie|noun|n:
+    lemma: Knie
+    pos: noun
+    ipa: /kniː/
+    morphology:
+      gender: n
+      genitive: Knies
+      plural: Knie
+    definition: knee
+    example:
+      de: Ich habe mir beim Sport das **Knie** verletzt.
+      en: I injured my knee during sports.
+    story:
+      text: This word is a direct cognate of the English word knee.
+      wiktionary_quote: English knee
+  Knochen|noun|m:
+    lemma: Knochen
+    pos: noun
+    ipa: '[ˈknɔχn̩]'
+    morphology:
+      gender: m
+      genitive: Knochens
+      plural: Knochen
+    definition: bone
+    example:
+      de: Der Hund kaut gerne an einem alten **Knochen**.
+      en: The dog likes to chew on an old bone.
+    story:
+      text: This word is related to the English word knuckle.
+      wiktionary_quote: English knuckle
+  Knopf|noun|m:
+    lemma: Knopf
+    pos: noun
+    ipa: /knɔpf/
+    morphology:
+      gender: m
+      genitive: Knopfes
+      plural: Knöpfe
+    definition: button, knob
+    example:
+      de: Ich kann den **Knopf** an meiner Jacke nicht schließen.
+      en: I cannot close the button on my jacket.
+  Knoten|noun|m:
+    lemma: Knoten
+    pos: noun
+    ipa: /ˈknoːtən/
+    morphology:
+      gender: m
+      genitive: Knotens
+      plural: Knoten
+    definition: knot, node
+    example:
+      de: Ich kann diesen **Knoten** in meinem Seil nicht lösen.
+      en: I cannot untie this knot in my rope.
+    story:
+      text: The word refers to a tight loop or swelling, and is related to the German word Genosse (companion).
+      wiktionary_quote: English knot
+    mnemonic: Sounds like 'knot' in English, and means the same thing.
+  Koalition|noun|f:
+    lemma: Koalition
+    pos: noun
+    ipa: /koaliˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Koalition
+      plural: Koalitionen
+    definition: coalition, political alliance
+    example:
+      de: Die **Koalition** plant ein neues Gesetz.
+      en: The coalition is planning a new law.
+    story:
+      text: Borrowed from English, which in turn took it from Latin.
+      wiktionary_quote: Borrowed in from English coalition
+  Kochen|noun|n:
+    lemma: Kochen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Kochens
+      uncountable: true
+    definition: cooking, cookery
+    example:
+      de: Das **Kochen** ist mein liebstes Hobby.
+      en: Cooking is my favorite hobby.
+  Koch|noun|m:
+    lemma: Koch
+    pos: noun
+    ipa: /kɔx/
+    morphology:
+      gender: m
+      genitive: Kochs
+      plural: Köche
+    definition: cook, chef
+    example:
+      de: Der **Koch** bereitet das Abendessen vor.
+      en: The cook is preparing dinner.
+  Koffer|noun|m:
+    lemma: Koffer
+    pos: noun
+    ipa: /ˈkɔfɐ/
+    morphology:
+      gender: m
+      genitive: Koffers
+      plural: Koffer
+    definition: suitcase, case
+    example:
+      de: Ich packe meinen **Koffer** für den Urlaub.
+      en: I am packing my suitcase for the vacation.
+  Kollege|noun|m:
+    lemma: Kollege
+    pos: noun
+    ipa: /kɔˈleːɡə/
+    morphology:
+      gender: m
+      genitive: Kollegen
+      plural: Kollegen
+      weak_masc: true
+    definition: colleague, coworker
+    example:
+      de: Mein **Kollege** hilft mir bei dem Projekt.
+      en: My colleague is helping me with the project.
+    story:
+      text: Borrowed from Latin collega, referring to someone who shares a professional or academic role.
+      wiktionary_quote: Borrowed from Latin collega
+  Kollegin|noun|f:
+    lemma: Kollegin
+    pos: noun
+    ipa: /kɔˈleːɡɪn/
+    morphology:
+      gender: f
+      genitive: Kollegin
+      plural: Kolleginnen
+    parts:
+    - text: Kollege
+      role: promotable
+      ref: Kollege|noun|m
+      gloss: colleague, coworker, workmate, fellow worker or member
+    - text: -in
+      role: affix
+    definition: female colleague, coworker
+    example:
+      de: Meine **Kollegin** hilft mir bei dem Projekt.
+      en: My colleague is helping me with the project.
+    story:
+      text: This word is formed by adding the feminine suffix -in to Kollege.
+      wiktionary_quote: From Kollege + -in
+  Kombination|noun|f:
+    lemma: Kombination
+    pos: noun
+    ipa: /kɔmbinaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Kombination
+      plural: Kombinationen
+    definition: combination; outfit
+    example:
+      de: Diese **Kombination** aus Blau und Weiß sieht toll aus.
+      en: This combination of blue and white looks great.
+  Kommando|noun|n:
+    lemma: Kommando
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Kommandos
+      plural: Kommandos
+    definition: command, order
+    disambig_hint: 'military unit or signal · not: Befehl'
+    example:
+      de: Der Soldat führt das **Kommando** aus.
+      en: The soldier carries out the command.
+    story:
+      text: Borrowed from Italian, this word refers to an authoritative order or a military unit.
+      wiktionary_quote: Borrowed from Italian comando
+  Kommentar|noun|m:
+    lemma: Kommentar
+    pos: noun
+    ipa: /kɔmɛnˈtaːɐ̯/
+    morphology:
+      gender: m
+      genitive: Kommentars
+      plural: Kommentare
+    definition: comment; commentary
+    example:
+      de: Ich schreibe einen **Kommentar** unter das Video.
+      en: I am writing a comment under the video.
+    story:
+      text: Borrowed from Latin, referring to a notebook or written explanation.
+      wiktionary_quote: Borrowed from Latin commentarius
+  Kommission|noun|f:
+    lemma: Kommission
+    pos: noun
+    ipa: /kɔ.mɪ.ˈsi̯oːn/
+    morphology:
+      gender: f
+      genitive: Kommission
+      plural: Kommissionen
+    definition: commission, committee
+    example:
+      de: Die **Kommission** prüft den Plan.
+      en: The commission is reviewing the plan.
+    story:
+      text: Borrowed from Latin, where it meant "sending together" to describe a group tasked with a specific
+        function.
+      wiktionary_quote: sending together; commission
+  Kommune|noun|f:
+    lemma: Kommune
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Kommune
+      plural: Kommunen
+    definition: municipality, local community
+    example:
+      de: Die **Kommune** beschließt neue Regeln für den Park.
+      en: The municipality is deciding on new rules for the park.
+    story:
+      text: Borrowed from French, this word refers to the smallest administrative unit of local government.
+      wiktionary_quote: Borrowed from French commune
+  Kommunikation|noun|f:
+    lemma: Kommunikation
+    pos: noun
+    ipa: /komunikaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Kommunikation
+      plural: Kommunikationen
+    definition: communication
+    example:
+      de: Die **Kommunikation** zwischen uns ist sehr wichtig.
+      en: The communication between us is very important.
+    story:
+      text: Borrowed from Latin communicatio, meaning sharing or communication.
+      wiktionary_quote: Borrowed from Latin communicatio
+  Kompetenz|noun|f:
+    lemma: Kompetenz
+    pos: noun
+    ipa: /kɔmpəˈtɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Kompetenz
+      plural: Kompetenzen
+    definition: competence, authority
+    example:
+      de: Sie hat die **Kompetenz**, diese Entscheidung zu treffen.
+      en: She has the authority to make this decision.
+    story:
+      text: Borrowed from Latin competentia.
+      wiktionary_quote: Borrowed from Latin competentia
+  Komponente|noun|f:
+    lemma: Komponente
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Komponente
+      plural: Komponenten
+    definition: component, part
+    disambig_hint: 'technical part/module · not: Bestandteil'
+    example:
+      de: Diese **Komponente** ist für den Computer sehr wichtig.
+      en: This component is very important for the computer.
+    story:
+      text: Borrowed from Latin, referring to a part that puts something together.
+      wiktionary_quote: Borrowed from Latin componens, componentis.
+  Kompromiss|noun|m:
+    lemma: Kompromiss
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Kompromisses
+      plural: Kompromisse
+    definition: compromise
+    example:
+      de: Wir müssen einen **Kompromiss** finden, damit alle zufrieden sind.
+      en: We have to find a compromise so that everyone is satisfied.
+    story:
+      text: Borrowed from the Latin word compromissum.
+      wiktionary_quote: Borrowed from Latin compromissum
+  Komödie|noun|f:
+    lemma: Komödie
+    pos: noun
+    ipa: /koˈmøːdi̯ə/
+    morphology:
+      gender: f
+      genitive: Komödie
+      plural: Komödien
+    definition: comedy
+    example:
+      de: Wir haben gestern eine sehr lustige **Komödie** im Kino gesehen.
+      en: We saw a very funny comedy at the cinema yesterday.
+    story:
+      text: Borrowed from Latin comoedia.
+      wiktionary_quote: Borrowed from Latin comoedia
+  Konferenz|noun|f:
+    lemma: Konferenz
+    pos: noun
+    ipa: /ˌkɔnfeˈʁɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Konferenz
+      plural: Konferenzen
+    definition: conference
+    disambig_hint: general term / diplomatic meeting
+    example:
+      de: Die **Konferenz** findet nächste Woche in Berlin statt.
+      en: The conference takes place next week in Berlin.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: From English conference.
+  Konflikt|noun|m:
+    lemma: Konflikt
+    pos: noun
+    ipa: /kɔnˈflɪkt/
+    morphology:
+      gender: m
+      genitive: Konfliktes
+      plural: Konflikte
+    definition: conflict, clash
+    example:
+      de: Wir müssen diesen **Konflikt** schnell lösen.
+      en: We must resolve this conflict quickly.
+    story:
+      text: Derived from Latin conflictus, referring to a clash or struggle.
+      wiktionary_quote: From Latin conflictus
+  Kongress|noun|m:
+    lemma: Kongress
+    pos: noun
+    ipa: /kɔnˈɡʁɛs/
+    morphology:
+      gender: m
+      genitive: Kongresses
+      plural: Kongresse
+    definition: congress, conference, convention
+    example:
+      de: Der **Kongress** findet dieses Jahr in Berlin statt.
+      en: The congress is taking place in Berlin this year.
+    story:
+      text: Borrowed from Latin congressus, referring to a coming together or meeting.
+      wiktionary_quote: Borrowed from Latin congressus
+  Konkurrenz|noun|f:
+    lemma: Konkurrenz
+    pos: noun
+    ipa: /kɔnkʊˈʁɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Konkurrenz
+      plural: Konkurrenzen
+    definition: competition, competitors
+    disambig_hint: 'market rivalry/competitors · not: Wettbewerb'
+    example:
+      de: Die **Konkurrenz** ist in dieser Stadt sehr stark.
+      en: The competition is very strong in this city.
+    story:
+      text: Derived from the Latin word for concurrence, it refers to the act of competing or the rival
+        businesses themselves. It is related to the English word concurrence.
+      wiktionary_quote: Latin concurrentia ("concurrence; competition")
+  Konsens|noun|m:
+    lemma: Konsens
+    pos: noun
+    ipa: /ˈkɔn.zɛns/
+    morphology:
+      gender: m
+      genitive: Konsenses
+      plural: Konsense
+    definition: general agreement
+    example:
+      de: Wir müssen einen **Konsens** finden, um das Projekt zu starten.
+      en: We need to reach a consensus to start the project.
+    story:
+      text: Borrowed from Latin consensus.
+      wiktionary_quote: Borrowed from Latin consensus
+  Konsequenz|noun|f:
+    lemma: Konsequenz
+    pos: noun
+    ipa: /kɔnzeˈkvɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Konsequenz
+      plural: Konsequenzen
+    definition: consequence, result
+    example:
+      de: Jede Entscheidung hat eine **Konsequenz**.
+      en: Every decision has a consequence.
+  Konstruktion|noun|f:
+    lemma: Konstruktion
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Konstruktion
+      plural: Konstruktionen
+    definition: construction, structure
+    disambig_hint: 'technical design · not: Errichtung'
+    example:
+      de: Die **Konstruktion** der Brücke ist sehr komplex.
+      en: The construction of the bridge is very complex.
+  Konsum|noun|m:
+    lemma: Konsum
+    pos: noun
+    ipa: /kɔnˈzuːm/
+    morphology:
+      gender: m
+      genitive: Konsums
+      uncountable: true
+    definition: consumption, intake
+    disambig_hint: 'economic spending · not: Verbrauch'
+    example:
+      de: Der übermäßige **Konsum** von Zucker ist ungesund.
+      en: The excessive consumption of sugar is unhealthy.
+    story:
+      text: Borrowed from Italian and Latin, this word refers to the act of using up or eating something.
+        It is the root for verbs like konsumieren.
+      wiktionary_quote: borrowed from Italian consumo
+  Kontakt|noun|m:
+    lemma: Kontakt
+    pos: noun
+    ipa: /kɔnˈtakt/
+    morphology:
+      gender: m
+      genitive: Kontaktes
+      plural: Kontakte
+    definition: contact, connection
+    example:
+      de: Ich habe keinen **Kontakt** mehr zu ihm.
+      en: I no longer have any contact with him.
+    story:
+      text: Borrowed from Latin contactus.
+      wiktionary_quote: Borrowed from Latin contactus
+  Kontext|noun|m:
+    lemma: Kontext
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Kontexts
+      plural: Kontexte
+    definition: context
+    example:
+      de: Bitte erkläre mir den **Kontext** dieses Satzes.
+      en: Please explain the context of this sentence to me.
+    story:
+      text: Borrowed from Latin contextus.
+      wiktionary_quote: Borrowed from Latin contextus.
+  Kontinent|noun|m:
+    lemma: Kontinent
+    pos: noun
+    ipa: /ˈkɔntinɛnt/
+    morphology:
+      gender: m
+      genitive: Kontinentes
+      plural: Kontinente
+    definition: continent
+    example:
+      de: Afrika ist ein sehr großer **Kontinent**.
+      en: Africa is a very large continent.
+    story:
+      text: Borrowed from Latin continens, meaning 'containing' or 'holding together'.
+      wiktionary_quote: Borrowed from Latin continens
+  Konto|noun|n:
+    lemma: Konto
+    pos: noun
+    ipa: /ˈkɔnto/
+    morphology:
+      gender: n
+      genitive: Kontos
+      plural: Konten
+    word_sub_hint: auf + Akk
+    definition: bank account
+    example:
+      de: Ich muss Geld auf mein **Konto** einzahlen.
+      en: I need to deposit money into my account.
+    story:
+      text: Borrowed from the Italian word for "calculation."
+      wiktionary_quote: Borrowed from Italian conto
+  Kontrolle|noun|f:
+    lemma: Kontrolle
+    pos: noun
+    ipa: /kɔnˈtʁɔlə/
+    morphology:
+      gender: f
+      genitive: Kontrolle
+      plural: Kontrollen
+    definition: inspection, control
+    example:
+      de: Die Polizei macht eine **Kontrolle**.
+      en: The police are conducting an inspection.
+    story:
+      text: Borrowed from French, this word refers to the act of checking or monitoring something.
+      wiktionary_quote: Borrowed from French controle
+  Konzentration|noun|f:
+    lemma: Konzentration
+    pos: noun
+    ipa: /kɔntsɛntʁaˈtsi̯oːn/
+    morphology:
+      gender: f
+      genitive: Konzentration
+      plural: Konzentrationen
+    definition: concentration, focus
+    example:
+      de: Ich brauche volle **Konzentration** für diese Prüfung.
+      en: I need full concentration for this exam.
+  Konzept|noun|n:
+    lemma: Konzept
+    pos: noun
+    ipa: '[kɔnˈtsɛpt]'
+    morphology:
+      gender: n
+      genitive: Konzeptes
+      plural: Konzepte
+    definition: concept, idea, blueprint
+    example:
+      de: Das **Konzept** für das Haus ist fertig.
+      en: The concept for the house is finished.
+  Konzern|noun|m:
+    lemma: Konzern
+    pos: noun
+    ipa: /kɔnˈt͡sɛʁn/
+    morphology:
+      gender: m
+      genitive: Konzernes
+      plural: Konzerne
+    definition: corporate group, business group
+    example:
+      de: Dieser **Konzern** hat viele Tochtergesellschaften in Europa.
+      en: This corporate group has many subsidiaries in Europe.
+    story:
+      text: Borrowed from the English word concern, meaning a company.
+      wiktionary_quote: Borrowed from English concern ("company")
+  Konzert|noun|n:
+    lemma: Konzert
+    pos: noun
+    ipa: /kɔnˈtsɛɐ̯t/
+    morphology:
+      gender: n
+      genitive: Konzertes
+      plural: Konzerte
+    definition: musical concert
+    example:
+      de: Wir gehen heute Abend in ein **Konzert**.
+      en: We are going to a concert tonight.
+    story:
+      text: Borrowed from the Italian word concerto, which originally comes from a Latin term meaning
+        "to dispute."
+      wiktionary_quote: Borrowed in the 17th century from Italian concerto
+  Kooperation|noun|f:
+    lemma: Kooperation
+    pos: noun
+    ipa: /ˌkoːʔoːpeʁaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Kooperation
+      plural: Kooperationen
+    definition: cooperation
+    disambig_hint: 'formal/institutional · not: Mitarbeit'
+    example:
+      de: Die **Kooperation** zwischen den Firmen ist sehr erfolgreich.
+      en: The cooperation between the companies is very successful.
+  Kopf-an-Kopf-Rennen|noun|n:
+    lemma: Kopf-an-Kopf-Rennen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+    definition: neck and neck race
+    example:
+      de: Die Wahl ist ein echtes **Kopf-an-Kopf-Rennen**.
+      en: The election is a real neck and neck race.
+  Kopf|noun|m:
+    lemma: Kopf
+    pos: noun
+    ipa: /kɔpf/
+    morphology:
+      gender: m
+      genitive: Kopfes
+      plural: Köpfe
+    definition: head
+    disambig_hint: anatomical part
+    example:
+      de: Mein **Kopf** tut heute weh.
+      en: My head hurts today.
+    story:
+      text: The word originally referred to round objects like bowls or mugs, eventually evolving to mean
+        the head. It is related to the English word cup.
+      wiktionary_quote: related to English cup
+  Kopie|noun|f:
+    lemma: Kopie
+    pos: noun
+    ipa: /koˈpiː/
+    morphology:
+      gender: f
+      genitive: Kopie
+      plural: Kopien
+    definition: a copy, duplicate
+    disambig_hint: a duplicate or reproduction
+    example:
+      de: Ich brauche eine **Kopie** von diesem Dokument.
+      en: I need a copy of this document.
+    story:
+      text: Borrowed from Latin copia, which originally referred to abundance or plenty.
+      wiktionary_quote: Borrowed from Latin copia
+  Korrektur|noun|f:
+    lemma: Korrektur
+    pos: noun
+    ipa: /kɔrɛkˈtuːr/
+    morphology:
+      gender: f
+      genitive: Korrektur
+      plural: Korrekturen
+    definition: correction
+    example:
+      de: Ich muss noch eine kleine **Korrektur** an meinem Text vornehmen.
+      en: I still need to make a small correction to my text.
+    story:
+      text: Borrowed from Latin, it originally referred to lists of errors found during the printing process.
+      wiktionary_quote: borrowed from Latin correctura
+  Korruption|noun|f:
+    lemma: Korruption
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Korruption
+      plural: Korruptionen
+    definition: corruption
+    example:
+      de: Die Regierung kämpft gegen die **Korruption** im Staat.
+      en: The government is fighting corruption in the state.
+    story:
+      text: Borrowed from Latin corruptio, corruptionis.
+      wiktionary_quote: Borrowed from Latin corruptio, corruptionis.
+  Kosmetik|noun|f:
+    lemma: Kosmetik
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Kosmetik
+      uncountable: true
+    definition: cosmetics, beauty care
+    example:
+      de: Sie gibt viel Geld für hochwertige **Kosmetik** aus.
+      en: She spends a lot of money on high-quality cosmetics.
+  Kosten|noun|pl:
+    lemma: Kosten
+    pos: noun
+    ipa: /ˈkɔstn̩/
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    definition: costs
+    example:
+      de: Die **Kosten** sind sehr hoch.
+      en: The costs are very high.
+    story:
+      text: Derived from the Latin verb constare, meaning to stand together or cost a certain amount.
+      wiktionary_quote: Latin verb constare
+  Kostüm|noun|n:
+    lemma: Kostüm
+    pos: noun
+    ipa: /kɔsˈtyːm/
+    morphology:
+      gender: n
+      genitive: Kostüms
+      plural: Kostüme
+    definition: costume, women's suit
+    example:
+      de: Sie trägt ein elegantes **Kostüm** zum Vorstellungsgespräch.
+      en: She is wearing an elegant suit for the job interview.
+    story:
+      text: Borrowed from Italian and French, this word refers to both professional women's suits and
+        theatrical outfits.
+      wiktionary_quote: borrowed in the early 18th century directly from Italian costume
+  Kraftwerk|noun|n:
+    lemma: Kraftwerk
+    pos: noun
+    ipa: /ˈkʁaftvɛʁk/
+    morphology:
+      gender: n
+      genitive: Kraftwerkes
+      plural: Kraftwerke
+    parts:
+    - text: Kraft
+      role: promotable
+      ref: Kraft|noun|f
+      gloss: power, force, strength
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    definition: power station, power plant
+    example:
+      de: Das **Kraftwerk** produziert Strom für die ganze Stadt.
+      en: The power plant produces electricity for the entire city.
+    story:
+      text: A compound of Kraft (power) and Werk (factory/work), literally a 'power factory'.
+      wiktionary_quote: Kraft ("power") + Werk ("factory")
+  Kraft|noun|f:
+    lemma: Kraft
+    pos: noun
+    ipa: /kʁaft/
+    morphology:
+      gender: f
+      genitive: Kraft
+      plural: Kräfte
+    definition: power, strength
+    disambig_hint: 'physical strength · not: Macht'
+    example:
+      de: Er hat viel **Kraft** in den Armen.
+      en: He has a lot of strength in his arms.
+    story:
+      text: This word is a cognate with the English word craft, though in modern German it refers to physical
+        or mental power rather than skill.
+      wiktionary_quote: Cognate with Dutch kracht, Low German Kracht, English craft
+  Krankenhaus|noun|n:
+    lemma: Krankenhaus
+    pos: noun
+    ipa: /ˈkʁaŋkn̩ˌhaʊ̯s/
+    morphology:
+      gender: n
+      genitive: Krankenhauses
+      plural: Krankenhäuser
+    parts:
+    - text: krank
+      role: promotable
+      ref: krank|adj|
+      gloss: ill, sick (in bad health)
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    definition: hospital
+    example:
+      de: Er arbeitet in einem großen **Krankenhaus**.
+      en: He works in a large hospital.
+    story:
+      text: A compound of krank (sick) and Haus (house), literally a 'house for the sick'.
+      wiktionary_quote: Kranker ("sick person, patient") + -en- + Haus ("house")
+  Krankenkasse|noun|f:
+    lemma: Krankenkasse
+    pos: noun
+    ipa: '[ˈkʁaŋkənˌkasə]'
+    morphology:
+      gender: f
+      genitive: Krankenkasse
+      plural: Krankenkassen
+    parts:
+    - text: krank
+      role: promotable
+      ref: krank|adj|
+      gloss: ill, sick (in bad health)
+    - text: Kasse
+      role: promotable
+      ref: Kasse|noun|f
+      gloss: cash register, cash box
+    definition: health insurance company
+    example:
+      de: Ich muss meine Adresse bei der **Krankenkasse** ändern.
+      en: I need to change my address with the health insurance company.
+    story:
+      text: A compound of krank (sick) and Kasse (cash box/fund), referring to the fund that pays for
+        medical care. It is related to words like Krankenhaus (hospital).
+      wiktionary_quote: Kranker + -en- + Kasse
+  Krankenpfleger|noun|m:
+    lemma: Krankenpfleger
+    pos: noun
+    ipa: '[ˈkʁaŋkn̩ˌpfleːɡɐ]'
+    morphology:
+      gender: m
+      genitive: Krankenpflegers
+      plural: Krankenpfleger
+    definition: male nurse
+    example:
+      de: Der **Krankenpfleger** kümmert sich liebevoll um seine Patienten.
+      en: The male nurse cares for his patients with kindness.
+    story:
+      text: This is a compound of krank, meaning sick, and pflegen, meaning to care for or tend to.
+      wiktionary_quote: krank/Kranker + pflegen/Pfleger
+  Krankenversicherung|noun|f:
+    lemma: Krankenversicherung
+    pos: noun
+    ipa: /ˈkʁaŋkn̩fɛɐ̯ˌzɪçəʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Krankenversicherung
+      plural: Krankenversicherungen
+    parts:
+    - text: krank
+      role: promotable
+      ref: krank|adj|
+      gloss: ill, sick (in bad health)
+    - text: Versicherung
+      role: promotable
+      ref: Versicherung|noun|f
+      gloss: insurance; an insurance policy
+    definition: health insurance
+    example:
+      de: Hast du eine private **Krankenversicherung**?
+      en: Do you have private health insurance?
+    story:
+      text: A compound of krank (sick) and Versicherung (insurance), literally meaning insurance for the
+        sick.
+      wiktionary_quote: Kranker + Versicherung
+  Krankheit|noun|f:
+    lemma: Krankheit
+    pos: noun
+    ipa: '[ˈkʁaŋkˌhaɪ̯t]'
+    morphology:
+      gender: f
+      genitive: Krankheit
+      plural: Krankheiten
+    parts:
+    - text: krank
+      role: promotable
+      ref: krank|adj|
+      gloss: ill, sick (in bad health)
+    - text: -heit
+      role: affix
+    definition: sickness, illness
+    example:
+      de: Seine **Krankheit** dauert schon eine Woche.
+      en: His illness has already lasted a week.
+    story:
+      text: This word is formed from 'krank' (sick) and the suffix '-heit', which turns adjectives into
+        abstract nouns, similar to '-ness' in English.
+      wiktionary_quote: krank + -heit
+  Kreativität|noun|f:
+    lemma: Kreativität
+    pos: noun
+    ipa: /ˌkʁeativiˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Kreativität
+      uncountable: true
+    parts:
+    - text: kreativ
+      role: promotable
+      ref: kreativ|adj|
+      gloss: creative
+    - text: -ität
+      role: affix
+    definition: creativity
+    example:
+      de: Sie hat viel **Kreativität**, wenn sie malt.
+      en: She has a lot of creativity when she paints.
+    story:
+      text: This word is formed by adding the suffix -ität to kreativ (creative), similar to how English
+        adds -ity.
+      wiktionary_quote: kreativ + -ität
+  Krebs|noun|m:
+    lemma: Krebs
+    pos: noun
+    ipa: /kʁeːps/
+    morphology:
+      gender: m
+      genitive: Krebses
+      plural: Krebse
+    definition: crab; cancer (disease)
+    example:
+      de: Der Arzt hat den **Krebs** frühzeitig erkannt.
+      en: The doctor detected the cancer early.
+    story:
+      text: Originally referring to the crustacean, the term was borrowed from Latin for the disease because
+        tumors with enlarged veins look like crab legs.
+      wiktionary_quote: enlarged veins resembled the legs of a crab
+  Kreditkarte|noun|f:
+    lemma: Kreditkarte
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Kreditkarte
+      plural: Kreditkarten
+    definition: credit card
+    example:
+      de: Ich bezahle die Rechnung einfach mit meiner **Kreditkarte**.
+      en: I'll just pay the bill with my credit card.
+  Kredit|noun|m:
+    lemma: Kredit
+    pos: noun
+    ipa: /kʁeˈdiːt/
+    morphology:
+      gender: m
+      genitive: Kredites
+      plural: Kredite
+    definition: loan, credit
+    example:
+      de: Ich brauche einen **Kredit** für mein neues Auto.
+      en: I need a loan for my new car.
+    story:
+      text: Borrowed from Italian, this word refers to money lent with the expectation of return.
+      wiktionary_quote: Borrowed from Italian credito
+  Kreis|noun|m:
+    lemma: Kreis
+    pos: noun
+    ipa: /kʁaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Kreises
+      plural: Kreise
+    definition: circle, district, group
+    example:
+      de: Wir sitzen in einem **Kreis**.
+      en: We are sitting in a circle.
+  Kreuzung|noun|f:
+    lemma: Kreuzung
+    pos: noun
+    ipa: /ˈkʁɔɪ̯t͡sʊŋ/
+    morphology:
+      gender: f
+      genitive: Kreuzung
+      plural: Kreuzungen
+    parts:
+    - text: kreuzen
+      role: promotable
+      ref: kreuzen|verb|insep
+      gloss: to cross (place across)
+    - text: -ung
+      role: affix
+    definition: intersection, crossing
+    example:
+      de: Wir treffen uns an der **Kreuzung**.
+      en: We will meet at the intersection.
+    story:
+      text: Formed from kreuzen (to cross) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: From kreuzen + -ung
+  Kreuz|noun|n:
+    lemma: Kreuz
+    pos: noun
+    ipa: /ˈkʁɔʏ̯ts/
+    morphology:
+      gender: n
+      genitive: Kreuzes
+      plural: Kreuze
+    definition: cross
+    example:
+      de: Das **Kreuz** hängt an der Wand.
+      en: The cross hangs on the wall.
+    story:
+      text: Derived from the Latin word crux, which refers to a cross.
+      wiktionary_quote: from Latin crux (gen. crucis)
+  Krieg|noun|m:
+    lemma: Krieg
+    pos: noun
+    ipa: '[kʁiːk]'
+    morphology:
+      gender: m
+      genitive: Krieges
+      plural: Kriege
+    definition: war, warfare
+    example:
+      de: Der **Krieg** ist schrecklich.
+      en: War is terrible.
+  Kriminalität|noun|f:
+    lemma: Kriminalität
+    pos: noun
+    ipa: /kʁiminaliˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Kriminalität
+      uncountable: true
+    parts:
+    - text: kriminal
+      role: excluded
+      reason: low_freq
+      gloss: criminal
+    - text: -ität
+      role: affix
+    definition: crime, criminality
+    disambig_hint: crime as a general social phenomenon
+    example:
+      de: Die **Kriminalität** in dieser Stadt ist leider gestiegen.
+      en: Crime in this city has unfortunately increased.
+    story:
+      text: This word is formed from 'kriminal' (criminal) and the suffix '-ität', which creates abstract
+        nouns similar to English '-ity'.
+      wiktionary_quote: From French criminalite
+  Krimi|noun|m:
+    lemma: Krimi
+    pos: noun
+    ipa: /ˈkʁɪ.mi/
+    morphology:
+      gender: m
+      genitive: Krimis
+      plural: Krimis
+    definition: crime story, thriller
+    example:
+      de: Ich lese gerade einen spannenden **Krimi**.
+      en: I am currently reading an exciting crime thriller.
+    story:
+      text: A shortened version of Kriminalroman, combining 'Kriminal' (criminal) and 'Roman' (novel).
+      wiktionary_quote: Clipping of Kriminalroman
+  Krise|noun|f:
+    lemma: Krise
+    pos: noun
+    ipa: /ˈkʁiːzə/
+    morphology:
+      gender: f
+      genitive: Krise
+      plural: Krisen
+    definition: crisis, unstable situation
+    example:
+      de: Die Firma steckt in einer schweren **Krise**.
+      en: The company is in a severe crisis.
+    story:
+      text: Borrowed from Latin crisis.
+      wiktionary_quote: Borrowed from Latin crisis
+  Kriterium|noun|n:
+    lemma: Kriterium
+    pos: noun
+    ipa: /kʁiˈteːʁiʊm/
+    morphology:
+      gender: n
+      genitive: Kriteriums
+      plural: Kriterien
+    definition: criterion, standard
+    example:
+      de: Was ist das wichtigste **Kriterium** für diesen Job?
+      en: What is the most important criterion for this job?
+  Kritiker|noun|m:
+    lemma: Kritiker
+    pos: noun
+    ipa: /ˈkʁiːtɪkɐ/
+    morphology:
+      gender: m
+      genitive: Kritikers
+      plural: Kritiker
+    definition: critic
+    example:
+      de: Der **Kritiker** schrieb eine sehr negative Rezension über den Film.
+      en: The critic wrote a very negative review of the movie.
+  Kritik|noun|f:
+    lemma: Kritik
+    pos: noun
+    ipa: /kʁiˈtiːk/
+    morphology:
+      gender: f
+      genitive: Kritik
+      plural: Kritiken
+    definition: criticism, review
+    example:
+      de: Die **Kritik** war sehr negativ.
+      en: The review was very negative.
+  Krone|noun|f:
+    lemma: Krone
+    pos: noun
+    ipa: /ˈkʁoːnə/
+    morphology:
+      gender: f
+      genitive: Krone
+      plural: Kronen
+    definition: crown
+    example:
+      de: Die Königin trägt eine goldene **Krone**.
+      en: The queen is wearing a golden crown.
+  Kuchen|noun|m:
+    lemma: Kuchen
+    pos: noun
+    ipa: /ˈkuːxən/
+    morphology:
+      gender: m
+      genitive: Kuchens
+      plural: Kuchen
+    definition: cake, tart
+    example:
+      de: Ich backe einen **Kuchen** für die Party.
+      en: I am baking a cake for the party.
+  Kugelschreiber|noun|m:
+    lemma: Kugelschreiber
+    pos: noun
+    ipa: /ˈkuːɡəlˌʃraɪ̯bər/
+    morphology:
+      gender: m
+      genitive: Kugelschreibers
+      plural: Kugelschreiber
+    parts:
+    - text: Kugel
+      role: promotable
+      ref: Kugel|noun|f
+      gloss: a ball, usually solid
+    - text: Schreiber
+      role: promotable
+      ref: Schreiber|noun|m
+      gloss: writer, author, scribe, scrivener (male or of unspecified gender)
+    definition: ballpoint pen
+    example:
+      de: Ich habe meinen **Kugelschreiber** in der Tasche vergessen.
+      en: I forgot my ballpoint pen in my pocket.
+    story:
+      text: It is a compound of Kugel, meaning ball, and Schreiber, meaning writer, referring to the tiny
+        ball that rolls ink onto the paper.
+      wiktionary_quote: Kugel ("ball") + Schreiber ("writer")
+  Kugel|noun|f:
+    lemma: Kugel
+    pos: noun
+    ipa: /ˈkuːɡəl/
+    morphology:
+      gender: f
+      genitive: Kugel
+      plural: Kugeln
+    definition: ball, bullet, sphere
+    disambig_hint: spherical object or bullet
+    example:
+      de: Das Kind spielt mit einer kleinen **Kugel** aus Glas.
+      en: The child is playing with a small glass ball.
+    story:
+      text: Originally referring to game balls, the meaning expanded to include bullets and spheres. It
+        is likely related to words for swelling or curving, such as Keule (club) and Kuhle (hollow).
+      wiktionary_quote: referring to a ball used in games
+    mnemonic: Think of a 'cudgel'—a heavy club—to remember the rounded, solid shape of a Kugel.
+  Kuh|noun|f:
+    lemma: Kuh
+    pos: noun
+    ipa: /kuː/
+    morphology:
+      gender: f
+      genitive: Kuh
+      plural: Kühe
+    definition: cow
+    example:
+      de: Die **Kuh** frisst gras auf der Wiese.
+      en: The cow eats grass in the meadow.
+  Kulisse|noun|f:
+    lemma: Kulisse
+    pos: noun
+    ipa: /kuˈlɪsə/
+    morphology:
+      gender: f
+      genitive: Kulisse
+      plural: Kulissen
+    definition: scenery, background setting
+    example:
+      de: Die **Kulisse** für das Theaterstück war sehr beeindruckend.
+      en: The scenery for the play was very impressive.
+    story:
+      text: Borrowed from French, this word refers to the side-wings or scenery of a stage.
+      wiktionary_quote: Borrowed from French coulisse
+  Kultur|noun|f:
+    lemma: Kultur
+    pos: noun
+    ipa: /kʊlˈtuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Kultur
+      plural: Kulturen
+    definition: culture
+    example:
+      de: Ich interessiere mich für die deutsche **Kultur**.
+      en: I am interested in German culture.
+    story:
+      text: Derived from the Latin word for cultivation or tending, referring to the growth of a society's
+        arts and customs.
+      wiktionary_quote: From Latin cultura.
+  Kumpel|noun|m:
+    lemma: Kumpel
+    pos: noun
+    ipa: '[ˈkʊmpl̩]'
+    morphology:
+      gender: m
+      genitive: Kumpels
+      plural: Kumpel
+    parts:
+    - text: Kumpe
+      role: excluded
+      reason: archaic
+      gloss: synonym of Kumpel
+    - text: -el
+      role: affix
+    definition: buddy, pal
+    example:
+      de: Lukas ist mein bester **Kumpel** aus der Schule.
+      en: Lukas is my best buddy from school.
+    story:
+      text: The word comes from Kumpe, meaning a mining companion, combined with a diminutive suffix to
+        describe a close friend.
+      wiktionary_quote: diminutive suffix
+    mnemonic: Think of a buddy you would go into a deep mine with.
+  Kunde|noun|f:
+    lemma: Kunde
+    pos: noun
+    ipa: /ˈkʊndə/
+    morphology:
+      gender: f
+      genitive: Kunde
+      uncountable: true
+    definition: news, tidings
+    disambig_hint: archaic · tidings
+    example:
+      de: Ich habe gute **Kunde** aus der Heimat.
+      en: I have good news from home.
+    story:
+      text: The word comes from the root künden, meaning to tell or announce, which describes the act
+        of sharing news.
+      wiktionary_quote: Abstract noun of the verb künden ("to tell, announce, declare")
+    mnemonic: Think of a customer (Kunde) bringing you some new information or tidings.
+  Kundgebung|noun|f:
+    lemma: Kundgebung
+    pos: noun
+    ipa: /ˈkʊntˌɡeːbʊŋ/
+    morphology:
+      gender: f
+      genitive: Kundgebung
+      plural: Kundgebungen
+    definition: rally, demonstration
+    example:
+      de: Die **Kundgebung** gegen den Krieg fand im Zentrum statt.
+      en: The rally against the war took place in the center.
+    story:
+      text: Formed from kund (known) and geben (to give), it literally means 'making something known'
+        to the public.
+      wiktionary_quote: kund + geben
+  Kunstwerk|noun|n:
+    lemma: Kunstwerk
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Kunstwerkes
+      plural: Kunstwerke
+    parts:
+    - text: Kunst
+      role: promotable
+      ref: Kunst|noun|f
+      gloss: art
+    - text: -werk
+      role: affix
+    definition: artwork, piece of art
+    example:
+      de: Das moderne **Kunstwerk** hängt im Wohnzimmer.
+      en: The modern artwork is hanging in the living room.
+    story:
+      text: A compound of Kunst (art) and -werk (work), referring to the result of artistic creation.
+      wiktionary_quote: Kunst ("art") + -werk ("-work")
+  Kunst|noun|f:
+    lemma: Kunst
+    pos: noun
+    ipa: /kʊnst/
+    morphology:
+      gender: f
+      genitive: Kunst
+      plural: Künste
+    definition: art; skill
+    example:
+      de: Sie studiert **Kunst** in Berlin.
+      en: She is studying art in Berlin.
+    story:
+      text: Originally meaning 'knowledge' or 'ability', this word is related to the verb können (to be
+        able to).
+      wiktionary_quote: related to the verb können
+  Kurs|noun|m:
+    lemma: Kurs
+    pos: noun
+    ipa: '[kʊʁs]'
+    morphology:
+      gender: m
+      genitive: Kurses
+      plural: Kurse
+    definition: course, class, exchange rate
+    disambig_hint: educational class or exchange rate
+    example:
+      de: Der **Kurs** beginnt um neun Uhr.
+      en: The course starts at nine o'clock.
+    story:
+      text: Derived from Latin cursus, it is a cognate with the English word course.
+      wiktionary_quote: Derived from Latin cursus
+  Kurve|noun|f:
+    lemma: Kurve
+    pos: noun
+    ipa: /ˈkʊʁvə/
+    morphology:
+      gender: f
+      genitive: Kurve
+      plural: Kurven
+    definition: curve, bend
+    example:
+      de: Das Auto fährt vorsichtig durch die **Kurve**.
+      en: The car drives carefully through the curve.
+    story:
+      text: Borrowed from Latin curva, meaning a curved line.
+      wiktionary_quote: Borrowed from Latin curva
+  Kuss|noun|m:
+    lemma: Kuss
+    pos: noun
+    ipa: '[kʰʊs]'
+    morphology:
+      gender: m
+      genitive: Kusses
+      plural: Küsse
+    definition: kiss
+    example:
+      de: Sie gab ihm einen zärtlichen **Kuss** auf die Wange.
+      en: She gave him a tender kiss on the cheek.
+    story:
+      text: This word is a cognate of the English word kiss.
+      wiktionary_quote: English kiss
+  Kälte|noun|f:
+    lemma: Kälte
+    pos: noun
+    ipa: /ˈkɛltə/
+    morphology:
+      gender: f
+      genitive: Kälte
+      uncountable: true
+    parts:
+    - text: kalt
+      role: promotable
+      ref: kalt|adj|
+      gloss: cold, chilly; the physical perception of something (objects, weather, body etc.) to have
+        a low temperature
+    - text: -e
+      role: affix
+    definition: coldness, the cold
+    example:
+      de: Ich kann die extreme **Kälte** im Winter kaum ertragen.
+      en: I can hardly bear the extreme cold in winter.
+    story:
+      text: This noun is derived from the adjective 'kalt' (cold) by adding the suffix '-e', which turns
+        an adjective into an abstract noun.
+      wiktionary_quote: Analysable as kalt + -e
+  Kämpfer|noun|m:
+    lemma: Kämpfer
+    pos: noun
+    ipa: /ˈkɛm(p)fər/
+    morphology:
+      gender: m
+      genitive: Kämpfers
+      plural: Kämpfer
+    parts:
+    - text: kämpfen
+      role: promotable
+      ref: kämpfen|verb|insep
+      gloss: to fight, to struggle
+    - text: -er
+      role: affix
+    definition: fighter
+    example:
+      de: Der junge **Kämpfer** trainiert jeden Tag im Fitnessstudio.
+      en: The young fighter trains every day at the gym.
+    story:
+      text: This word is formed from kämpfen (to fight) plus the suffix -er, which denotes a person who
+        performs an action.
+      wiktionary_quote: kämpfen ("to fight, struggle") + -er
+  Käse|noun|m:
+    lemma: Käse
+    pos: noun
+    ipa: /ˈkɛːzə/
+    morphology:
+      gender: m
+      genitive: Käses
+      plural: Käse
+    definition: cheese; nonsense
+    example:
+      de: Ich esse gerne **Käse** zum Frühstück.
+      en: I like eating cheese for breakfast.
+    story:
+      text: This word is related to the Latin word caseus.
+      wiktionary_quote: Latin caseus
+  Käufer|noun|m:
+    lemma: Käufer
+    pos: noun
+    ipa: /ˈkɔɪ̯fɐ/
+    morphology:
+      gender: m
+      genitive: Käufers
+      plural: Käufer
+    parts:
+    - text: kaufen
+      role: promotable
+      ref: kaufen|verb|insep
+      gloss: to buy, to purchase
+    - text: -er
+      role: affix
+    definition: shopper, buyer
+    example:
+      de: Der **Käufer** bezahlt die Ware an der Kasse.
+      en: The buyer pays for the goods at the checkout.
+    story:
+      text: This word is formed by adding the suffix -er (which denotes a person performing an action)
+        to the verb kaufen (to buy).
+      wiktionary_quote: kaufen + -er
+  Königin|noun|f:
+    lemma: Königin
+    pos: noun
+    ipa: /ˈkøːnɪɡɪn/
+    morphology:
+      gender: f
+      genitive: Königin
+      plural: Königinnen
+    parts:
+    - text: König
+      role: promotable
+      ref: König|noun|m
+      gloss: king (monarch, chess, card games)
+    - text: -in
+      role: affix
+    definition: queen
+    disambig_hint: standard German term
+    example:
+      de: Die **Königin** lebt in einem großen Schloss.
+      en: The queen lives in a large castle.
+    story:
+      text: This word is formed by adding the feminine suffix -in to König (king).
+      wiktionary_quote: equivalent to König + -in
+  Königreich|noun|n:
+    lemma: Königreich
+    pos: noun
+    ipa: /ˈkøːnɪkˌʁai̯ç/
+    morphology:
+      gender: n
+      genitive: Königreiches
+      plural: Königreiche
+    parts:
+    - text: König
+      role: promotable
+      ref: König|noun|m
+      gloss: king (monarch, chess, card games)
+    - text: Reich
+      role: promotable
+      ref: Reich|noun|n
+      gloss: empire or significant State
+    definition: kingdom
+    example:
+      de: Das **Königreich** hat eine sehr lange Geschichte.
+      en: The kingdom has a very long history.
+    story:
+      text: A compound of König (king) and Reich (empire or state), literally meaning the realm ruled
+        by a king.
+      wiktionary_quote: Equivalent to König ("king") + Reich ("empire")
+  König|noun|m:
+    lemma: König
+    pos: noun
+    ipa: /ˈkøː.nɪç/
+    morphology:
+      gender: m
+      genitive: Königes
+      plural: Könige
+    definition: king
+    example:
+      de: Der **König** lebt in einem großen Schloss.
+      en: The king lives in a large castle.
+    story:
+      text: This word is a cognate with the English word king.
+      wiktionary_quote: English king
+  Körperverletzung|noun|f:
+    lemma: Körperverletzung
+    pos: noun
+    ipa: /ˈkœʁpɐfɛɐ̯ˌlɛt͡sʊŋ/
+    morphology:
+      gender: f
+      genitive: Körperverletzung
+      plural: Körperverletzungen
+    parts:
+    - text: Körper
+      role: promotable
+      ref: Körper|noun|m
+      gloss: body (of a person, animal, etc.)
+    - text: Verletzung
+      role: promotable
+      ref: Verletzung|noun|f
+      gloss: injury
+    definition: bodily injury, battery
+    example:
+      de: Er wurde wegen **Körperverletzung** verurteilt.
+      en: He was convicted of bodily harm.
+    story:
+      text: A compound of Körper (body) and Verletzung (injury), literally meaning an injury to the body.
+      wiktionary_quote: Körper + Verletzung
+  Körper|noun|m:
+    lemma: Körper
+    pos: noun
+    ipa: /ˈkœrpər/
+    morphology:
+      gender: m
+      genitive: Körpers
+      plural: Körper
+    definition: body
+    example:
+      de: Sport ist gut für den **Körper**.
+      en: Exercise is good for the body.
+    story:
+      text: Derived from the Latin word for body, it replaced older German terms that now specifically
+        mean corpse. It is a sibling to the words Korpus and Korps.
+      wiktionary_quote: from Latin corpor-, inflected stem of corpus
+  Küche|noun|f:
+    lemma: Küche
+    pos: noun
+    ipa: /ˈkʏçə/
+    morphology:
+      gender: f
+      genitive: Küche
+      plural: Küchen
+    definition: kitchen; cuisine
+    example:
+      de: Ich koche in der **Küche**.
+      en: I am cooking in the kitchen.
+    story:
+      text: This word comes from Late Latin cocina, which is the root for the English word kitchen.
+      wiktionary_quote: Late Latin cocina
+  Kühlschrank|noun|m:
+    lemma: Kühlschrank
+    pos: noun
+    ipa: /ˈkyːlˌʃʁaŋk/
+    morphology:
+      gender: m
+      genitive: Kühlschrankes
+      plural: Kühlschränke
+    parts:
+    - text: kühl
+      role: promotable
+      ref: kühl|adj|
+      gloss: cool
+    - text: Schrank
+      role: promotable
+      ref: Schrank|noun|m
+      gloss: cupboard (cabinet, often built into a wall, with shelves intended for storage)
+    definition: refrigerator
+    example:
+      de: Stell die Milch bitte in den **Kühlschrank**.
+      en: Please put the milk in the refrigerator.
+    story:
+      text: A combination of kühl (cool) and Schrank (cupboard), literally meaning a 'cooling cabinet'.
+      wiktionary_quote: kühl ("cool") + Schrank ("cabinet")
+  Kündigung|noun|f:
+    lemma: Kündigung
+    pos: noun
+    ipa: /ˈkʏndɪɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Kündigung
+      plural: Kündigungen
+    parts:
+    - text: kündigen
+      role: promotable
+      ref: kündigen|verb|insep
+      gloss: to cancel, to terminate (a continuous obligation)
+    - text: -ung
+      role: affix
+    definition: termination, dismissal, resignation
+    example:
+      de: Er hat gestern seine **Kündigung** eingereicht.
+      en: He submitted his resignation yesterday.
+    story:
+      text: Formed from kündigen (to terminate) and the suffix -ung, which turns verbs into nouns. It
+        originally meant 'making something known,' as in notifying an employer or landlord of your departure.
+      wiktionary_quote: to make known
+  Künstlerin|noun|f:
+    lemma: Künstlerin
+    pos: noun
+    ipa: /ˈkʏnstləʁɪn/
+    morphology:
+      gender: f
+      genitive: Künstlerin
+      plural: Künstlerinnen
+    parts:
+    - text: Künstler
+      role: promotable
+      ref: Künstler|noun|m
+      gloss: artist
+    - text: -in
+      role: affix
+    definition: female artist
+    example:
+      de: Die **Künstlerin** stellt ihre neuen Bilder in der Galerie aus.
+      en: The artist is exhibiting her new paintings in the gallery.
+    story:
+      text: This word is formed from Kunst (art) and the suffix -ler to create Künstler (artist), then
+        adds -in to specify a female person.
+      wiktionary_quote: From Künstler ("artist") + -in
+  Künstler|noun|m:
+    lemma: Künstler
+    pos: noun
+    ipa: /ˈkʏnstlɐ/
+    morphology:
+      gender: m
+      genitive: Künstlers
+      plural: Künstler
+    parts:
+    - text: Kunst
+      role: promotable
+      ref: Kunst|noun|f
+      gloss: art
+    - text: -ler
+      role: affix
+    definition: artist
+    example:
+      de: Der **Künstler** malt ein schönes Bild.
+      en: The artist is painting a beautiful picture.
+    story:
+      text: This word combines Kunst (art) with the suffix -ler, which is often used to describe people
+        who perform a specific activity or trade.
+      wiktionary_quote: Kunst ("art") + -ler
+  Kürze|noun|f:
+    lemma: Kürze
+    pos: noun
+    ipa: /ˈkʏʁt͡sə/
+    morphology:
+      gender: f
+      genitive: Kürze
+      uncountable: true
+    parts:
+    - text: kurz
+      role: promotable
+      ref: kurz|adj|
+      gloss: short, quick, brief
+    - text: -e
+      role: affix
+    definition: brevity, shortness
+    example:
+      de: Ich schätze die **Kürze** deiner E-Mail.
+      en: I appreciate the brevity of your email.
+    story:
+      text: This noun is formed by adding the suffix -e to the adjective kurz (short).
+      wiktionary_quote: analyzable as kurz + -e
+  Küste|noun|f:
+    lemma: Küste
+    pos: noun
+    ipa: /ˈkʏstə/
+    morphology:
+      gender: f
+      genitive: Küste
+      plural: Küsten
+    definition: coast
+    example:
+      de: Wir machen einen langen Spaziergang an der **Küste**.
+      en: We are taking a long walk on the coast.
+    story:
+      text: The word comes from Latin costa, meaning rib, which describes the side or edge of a landmass.
+        It is related to the English word coast.
+      wiktionary_quote: from Latin costa ("rib")
+  kalt|adj|:
+    lemma: kalt
+    pos: adj
+    ipa: /kalt/
+    morphology:
+      comparative: kälter
+      superlative: am kältesten
+    definition: cold, chilly
+    example:
+      de: Heute ist es draußen sehr **kalt**.
+      en: It is very cold outside today.
+    story:
+      text: This word is a cognate to the English word cold.
+      wiktionary_quote: English cold
+  kaputt|adj|:
+    lemma: kaputt
+    pos: adj
+    ipa: /kaˈpʊt/
+    morphology:
+      comparative: kaputter
+      superlative: am kaputtesten
+    definition: broken, destroyed, exhausted
+    disambig_hint: non-functional, destroyed
+    example:
+      de: Mein Handy ist leider **kaputt**.
+      en: Unfortunately, my phone is broken.
+    story:
+      text: Originally from a card game term meaning to win no tricks, it evolved into a general word
+        for being broken or completely exhausted.
+      wiktionary_quote: not having won any trick in a card game
+    mnemonic: Think of 'caput' (Latin for head)—when something is kaputt, it has 'gone to its head' or
+      crashed.
+  kassieren|verb|insep:
+    lemma: kassieren
+    pos: verb
+    ipa: /kaˈsiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kassiert
+        wir: kassieren
+        du: kassierst
+        ihr: kassiert
+        sie: kassieren
+        ich: kassiere
+      preterite: kassierte
+      participle: kassiert
+      auxiliaries:
+      - haben
+    parts:
+    - text: Kasse
+      role: promotable
+      ref: Kasse|noun|f
+      gloss: cash register, cash box
+    - text: -ieren
+      role: affix
+    definition: to collect money
+    example:
+      de: Der Kellner muss die Rechnung jetzt **kassieren**.
+      en: The waiter has to collect the bill now.
+    story:
+      text: Derived from Kasse (cash register), this verb describes the act of processing a payment.
+      wiktionary_quote: from Kasse ("treasury, cash register") + -ieren
+  katholisch|adj|:
+    lemma: katholisch
+    pos: adj
+    ipa: /kaˈtoːlɪʃ/
+    morphology:
+      comparative: katholischer
+      superlative: am katholischsten
+    definition: Catholic
+    example:
+      de: Meine Großmutter ist sehr **katholisch**.
+      en: My grandmother is very Catholic.
+  kaufen|verb|insep:
+    lemma: kaufen
+    pos: verb
+    ipa: '[ˈkaʊ̯fn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kauft
+        wir: kaufen
+        du: kaufst
+        ihr: kauft
+        sie: kaufen
+        ich: kaufe
+      preterite: kaufte
+      participle: gekauft
+      auxiliaries:
+      - haben
+    definition: to buy, to purchase
+    example:
+      de: Ich **kaufe** ein neues Auto.
+      en: I am buying a new car.
+    story:
+      text: This word is related to the English word cheap, reflecting the idea of trading or bargaining.
+      wiktionary_quote: English cheap
+  kaum|adv|:
+    lemma: kaum
+    pos: adv
+    ipa: /kaʊ̯m/
+    definition: hardly, barely
+    example:
+      de: Ich kann dich **kaum** hören.
+      en: I can hardly hear you.
+    story:
+      text: Originally meaning 'weak' or 'pitiful', the word evolved to describe things that are barely
+        possible or almost non-existent.
+      wiktionary_quote: weak, pitiful, frail
+    mnemonic: Think of 'kaum' as being 'calmly' almost zero.
+  kehren|verb|insep:
+    lemma: kehren
+    pos: verb
+    ipa: /ˈkeːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kehrt
+        wir: kehren
+        du: kehrst
+        ihr: kehrt
+        sie: kehren
+        ich: kehre
+      preterite: kehrte
+      participle: gekehrt
+      auxiliaries:
+      - haben
+    definition: to turn
+    disambig_hint: 'to turn back · not: wenden'
+    example:
+      de: Der Wind **kehrt** plötzlich seine Richtung.
+      en: The wind suddenly changes its direction.
+    story:
+      text: The root kaizwijana meant to turn or rotate, which evolved into the modern German word for
+        changing direction.
+      wiktionary_quote: Proto-Germanic *kaizwijana
+  keinerlei|adj|:
+    lemma: keinerlei
+    pos: adj
+    ipa: /ˈkaɪ̯.nɐ.laɪ̯/
+    parts:
+    - text: kein
+      role: promotable
+      ref: kein|pron|
+      gloss: no; not a(n); not one; not any
+    - text: -erlei
+      role: affix
+    definition: no ... whatsoever
+    example:
+      de: Ich habe **keinerlei** Interesse an diesem Auto.
+      en: I have no interest whatsoever in this car.
+    story:
+      text: This word combines kein (no/none) with the suffix -erlei, which refers to types or sorts of
+        things. Literally, it means 'not a single kind' of something.
+      wiktionary_quote: kein + -erlei
+  keinesfalls|adv|:
+    lemma: keinesfalls
+    pos: adv
+    ipa: ''
+    definition: under no circumstances, no way
+    example:
+      de: Ich werde **keinesfalls** mit ihm darüber sprechen.
+      en: I will under no circumstances speak with him about it.
+    story:
+      text: A combination of kein (no/none) and Fall (case), literally meaning 'in no case'.
+      wiktionary_quote: kein + -es- + -falls
+  keineswegs|adv|:
+    lemma: keineswegs
+    pos: adv
+    ipa: /ˈkaɪ̯nəsˌveːks/
+    definition: not at all, by no means
+    example:
+      de: Das ist **keineswegs** die richtige Lösung.
+      en: That is by no means the right solution.
+    story:
+      text: This word is a combination of 'keines' (none) and 'Wegs' (way), literally meaning 'in no way'.
+      wiktionary_quote: Univerbation of keines + Wegs
+  kein|pron|:
+    lemma: kein
+    pos: pron
+    ipa: /kaɪ̯n/
+    definition: no, not any
+    example:
+      de: Ich habe **keine** Zeit.
+      en: I have no time.
+    story:
+      text: The word comes from the root nekein, meaning not any, which combined a negative particle with
+        the word for one.
+      wiktionary_quote: back-formation of original nekein
+  kennenlernen|verb|sep:
+    lemma: kennenlernen
+    pos: verb
+    ipa: '[ˈkɛnənˌlɛɐ̯nən]'
+    morphology:
+      separable: true
+      sep_prefix: kennen
+      sep_stem: lernen
+      verb_class: weak
+      present:
+        er: lernt kennen
+        wir: lernen kennen
+        du: lernst kennen
+        ihr: lernt kennen
+        sie: lernen kennen
+        ich: lerne kennen
+      preterite: lernte kennen
+      participle: kennengelernt
+      auxiliaries:
+      - haben
+    parts:
+    - text: kennen
+      role: promotable
+      ref: kennen|verb|insep
+      gloss: to know; to be acquainted with; to be familiar with
+    - text: lernen
+      role: promotable
+      ref: lernen|verb|insep
+      gloss: to learn, to acquire knowledge
+    definition: to get to know
+    example:
+      de: Ich möchte dich gerne **kennenlernen**.
+      en: I would like to get to know you.
+    story:
+      text: A compound of kennen (to know) and lernen (to learn), literally meaning to 'learn' someone
+        so that you 'know' them.
+      wiktionary_quote: kennen ("to be acquainted with") + lernen ("to learn")
+  kennen|verb|insep:
+    lemma: kennen
+    pos: verb
+    ipa: /ˈkɛnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kennt
+        wir: kennen
+        du: kennst
+        ihr: kennt
+        sie: kennen
+        ich: kenne
+      preterite: kannte
+      participle: gekannt
+      auxiliaries:
+      - haben
+    definition: to know, be acquainted with
+    disambig_hint: 'be acquainted with · not: wissen'
+    example:
+      de: Ich **kenne** diesen Mann nicht.
+      en: I don't know this man.
+    story:
+      text: This word is a cognate to the English word ken, which also means to know.
+      wiktionary_quote: English ken ("to know")
+  kicken|verb|insep:
+    lemma: kicken
+    pos: verb
+    ipa: /ˈkɪkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kickt
+        wir: kicken
+        du: kickst
+        ihr: kickt
+        sie: kicken
+        ich: kicke
+      preterite: kickte
+      participle: gekickt
+      auxiliaries:
+      - haben
+    definition: to kick, to play soccer
+    example:
+      de: Wollen wir am Wochenende im Park **kicken**?
+      en: Do you want to play soccer in the park this weekend?
+  kippen|verb|insep:
+    lemma: kippen
+    pos: verb
+    ipa: /ˈkɪpən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kippt
+        wir: kippen
+        du: kippst
+        ihr: kippt
+        sie: kippen
+        ich: kippe
+      preterite: kippte
+      participle: gekippt
+      auxiliaries:
+      - haben
+      - sein
+    definition: to tilt, tip over
+    example:
+      de: Pass auf, dass das Glas nicht **kippt**!
+      en: Be careful that the glass doesn't tip over!
+    mnemonic: Think of a 'kip' (a nap) where you might accidentally roll or tip over.
+  klagen|verb|insep:
+    lemma: klagen
+    pos: verb
+    ipa: /ˈklaːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klagt
+        wir: klagen
+        du: klagst
+        ihr: klagt
+        sie: klagen
+        ich: klage
+      preterite: klagte
+      participle: geklagt
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    definition: to complain or sue
+    example:
+      de: Sie **klagen** oft über das schlechte Wetter.
+      en: They often complain about the bad weather.
+    mnemonic: Think of 'clanging' a bell loudly to express your complaints.
+  klappen|verb|insep:
+    lemma: klappen
+    pos: verb
+    ipa: /ˈklapən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klappt
+        wir: klappen
+        du: klappst
+        ihr: klappt
+        sie: klappen
+        ich: klappe
+      preterite: klappte
+      participle: geklappt
+      auxiliaries:
+      - haben
+    definition: to work out, to succeed
+    disambig_hint: to succeed / go as planned
+    example:
+      de: Ich hoffe, dass alles mit dem neuen Job **klappt**.
+      en: I hope everything works out with the new job.
+    story:
+      text: While it literally means to clap or fold, in everyday German it is most commonly used to describe
+        a plan succeeding. It is related to the word klappern (to rattle).
+      wiktionary_quote: English clap
+    mnemonic: Think of a plan 'clicking' into place like a folding chair.
+  klar|adj|:
+    lemma: klar
+    pos: adj
+    ipa: /klaːr/
+    morphology:
+      comparative: klarer
+      superlative: am klarsten
+    definition: clear, transparent, unambiguous
+    disambig_hint: transparent or easy to understand
+    example:
+      de: Das Wasser ist sehr **klar**.
+      en: The water is very clear.
+    story:
+      text: Derived from Latin clarus meaning "bright," this word describes both physical transparency
+        and mental clarity.
+      wiktionary_quote: from Latin clarus ("bright")
+  klasse|adj|:
+    lemma: klasse
+    pos: adj
+    ipa: /ˈklasə/
+    definition: great, awesome
+    disambig_hint: 'top-notch (colloquial) · not: toll, super'
+    example:
+      de: Das neue Auto ist echt **klasse**!
+      en: The new car is really great!
+    story:
+      text: This adjective comes from the noun Klasse (class), referring to something of a high class
+        or excellence.
+      wiktionary_quote: Adjectival form of Klasse
+  klassisch|adj|:
+    lemma: klassisch
+    pos: adj
+    ipa: /ˈklasɪʃ/
+    morphology:
+      comparative: klassischer
+      superlative: am klassischsten
+    definition: classical
+    example:
+      de: Ich höre gerne **klassische** Musik.
+      en: I like listening to classical music.
+  klauen|verb|insep:
+    lemma: klauen
+    pos: verb
+    ipa: /ˈklaʊ̯ən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klaut
+        wir: klauen
+        du: klaust
+        ihr: klaut
+        sie: klauen
+        ich: klaue
+      preterite: klaute
+      participle: geklaut
+      auxiliaries:
+      - haben
+    definition: to steal
+    disambig_hint: colloquial
+    example:
+      de: Wer hat meine Tasche **geklaut**?
+      en: Who stole my bag?
+    story:
+      text: Originally meaning 'to grab with one's claws', it comes from the word Klaue (claw). The meaning
+        shifted to 'stealing' and became popular among soldiers during World War I.
+      wiktionary_quote: to grab with one's claws
+    mnemonic: Imagine a thief using a 'claw' to grab something quickly.
+  klein|adj|:
+    lemma: klein
+    pos: adj
+    ipa: /klaɪ̯n/
+    morphology:
+      comparative: kleiner
+      superlative: am kleinsten
+    definition: small, little
+    disambig_hint: physical size
+    example:
+      de: Das Haus ist sehr **klein**.
+      en: The house is very small.
+    story:
+      text: Originally meaning 'shining' or 'fine', the word shifted to describe something delicate and
+        eventually small. It is a cognate with the English word clean.
+      wiktionary_quote: Cognate with Dutch klein and English clean
+  klettern|verb|insep:
+    lemma: klettern
+    pos: verb
+    ipa: /ˈklɛtɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klettert
+        wir: klettern
+        du: kletterst
+        ihr: klettert
+        sie: klettern
+        ich: klettere
+      preterite: kletterte
+      participle: geklettert
+      auxiliaries:
+      - sein
+    definition: to climb
+    disambig_hint: 'to scale/scramble · not: steigen'
+    example:
+      de: Die Kinder **klettern** gerne auf den Baum.
+      en: The children like to climb the tree.
+    story:
+      text: It comes from a root meaning to stick or cling, which is why it's related to Klette (burr)
+        and Kleid (dress).
+      wiktionary_quote: to cling to, cleave, stick
+  klicken|verb|insep:
+    lemma: klicken
+    pos: verb
+    ipa: /ˈklɪkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klickt
+        wir: klicken
+        du: klickst
+        ihr: klickt
+        sie: klicken
+        ich: klicke
+      preterite: klickte
+      participle: geklickt
+      auxiliaries:
+      - haben
+    definition: to click
+    example:
+      de: Du musst auf den Link **klicken**.
+      en: You have to click on the link.
+    story:
+      text: The word is imitative of a clicking sound. Its computing meaning was borrowed from English.
+      wiktionary_quote: semantic loan from English
+  klingen|verb|insep:
+    lemma: klingen
+    pos: verb
+    ipa: /ˈklɪŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: klingt
+        wir: klingen
+        du: klingst
+        ihr: klingt
+        sie: klingen
+        ich: klinge
+      preterite: klang
+      participle: geklungen
+      auxiliaries:
+      - haben
+    definition: to sound, to ring
+    example:
+      de: Deine Stimme **klingt** heute sehr fröhlich.
+      en: Your voice sounds very happy today.
+    story:
+      text: This word describes a clear, metallic sound and is related to the English word clink.
+      wiktionary_quote: More at clink
+  klug|adj|:
+    lemma: klug
+    pos: adj
+    ipa: /kluːk/
+    morphology:
+      comparative: klüger
+      superlative: am klügsten
+    definition: intelligent, smart
+    disambig_hint: smart, clever
+    example:
+      de: Sie ist eine sehr **kluge** Frau.
+      en: She is a very smart woman.
+  klären|verb|insep:
+    lemma: klären
+    pos: verb
+    ipa: /ˈklɛːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: klärt
+        wir: klären
+        du: klärst
+        ihr: klärt
+        sie: klären
+        ich: kläre
+      preterite: klärte
+      participle: geklärt
+      auxiliaries:
+      - haben
+    definition: to clarify, to resolve
+    example:
+      de: Wir müssen dieses Problem schnell **klären**.
+      en: We need to resolve this problem quickly.
+    story:
+      text: This verb is derived from the adjective 'klar' (clear), meaning literally to make something
+        clear.
+      wiktionary_quote: from klar
+  knapp|adj|:
+    lemma: knapp
+    pos: adj
+    ipa: /knap/
+    morphology:
+      comparative: knapper
+      superlative: am knappsten
+    definition: scarce, tight, narrow
+    example:
+      de: Das Kleid ist mir zu **knapp**.
+      en: The dress is too tight for me.
+  kochen|verb|insep:
+    lemma: kochen
+    pos: verb
+    ipa: /ˈkɔχən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kocht
+        wir: kochen
+        du: kochst
+        ihr: kocht
+        sie: kochen
+        ich: koche
+      preterite: kochte
+      participle: gekocht
+      auxiliaries:
+      - haben
+    definition: to cook, to boil
+    example:
+      de: Ich **koche** heute Abend eine Suppe.
+      en: I am cooking a soup tonight.
+  komisch|adj|:
+    lemma: komisch
+    pos: adj
+    ipa: /ˈkoːmɪʃ/
+    morphology:
+      comparative: komischer
+      superlative: am komischsten
+    definition: strange, weird, or funny
+    disambig_hint: weird or funny
+    example:
+      de: Das ist eine sehr **komische** Geschichte.
+      en: That is a very strange story.
+    story:
+      text: Originally meaning 'comedic' from Latin, it evolved to mean 'funny' and eventually 'strange',
+        mirroring how the English word 'funny' is used in both ways.
+      wiktionary_quote: directly from Latin com(icus)
+    mnemonic: Think of a 'comic' book that has a 'strange' plot twist.
+  kommentieren|verb|insep:
+    lemma: kommentieren
+    pos: verb
+    ipa: '[kɔmɛnˈtiːʁən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kommentiert
+        wir: kommentieren
+        du: kommentierst
+        ihr: kommentiert
+        sie: kommentieren
+        ich: kommentiere
+      preterite: kommentierte
+      participle: kommentiert
+      auxiliaries:
+      - haben
+    definition: to comment on
+    example:
+      de: Kannst du meinen neuen Post **kommentieren**?
+      en: Can you comment on my new post?
+    story:
+      text: Borrowed from Latin, this verb follows the common pattern of adding -ieren to create a German
+        action word.
+      wiktionary_quote: Borrowed from Latin commentari
+  kommen|verb|insep:
+    lemma: kommen
+    pos: verb
+    ipa: /ˈkɔmən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: kommt
+        wir: kommen
+        du: kommst
+        ihr: kommt
+        sie: kommen
+        ich: komme
+      preterite: kam
+      participle: gekommen
+      auxiliaries:
+      - sein
+    definition: to come, to arrive
+    example:
+      de: Wann **kommst** du nach Hause?
+      en: When are you coming home?
+    story:
+      text: This word is a cognate with the English word come.
+      wiktionary_quote: English come
+  kommunizieren|verb|insep:
+    lemma: kommunizieren
+    pos: verb
+    ipa: /kɔmuniˈt͡siːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kommuniziert
+        wir: kommunizieren
+        du: kommunizierst
+        ihr: kommuniziert
+        sie: kommunizieren
+        ich: kommuniziere
+      preterite: kommunizierte
+      participle: kommuniziert
+      auxiliaries:
+      - haben
+    definition: to communicate
+    example:
+      de: Wir **kommunizieren** heutzutage meistens über soziale Medien.
+      en: Nowadays, we mostly communicate via social media.
+    story:
+      text: Borrowed from Latin communicare.
+      wiktionary_quote: Borrowed from Latin communicare
+  komplett|adj|:
+    lemma: komplett
+    pos: adj
+    ipa: /kɔmˈplɛt/
+    definition: complete, entire
+    disambig_hint: 'entire set/all parts · not: völlig'
+    example:
+      de: Das Set ist **komplett**.
+      en: The set is complete.
+    story:
+      text: This word comes from French and Latin, sharing the same root as the English word complete.
+      wiktionary_quote: From French complet, from Latin completus
+  komplex|adj|:
+    lemma: komplex
+    pos: adj
+    ipa: /kɔmˈplɛks/
+    morphology:
+      comparative: komplexer
+      superlative: am komplexesten
+    definition: complex, sophisticated
+    example:
+      de: Das neue Projekt ist sehr **komplex**.
+      en: The new project is very complex.
+    story:
+      text: Borrowed from Latin, this word describes something made of many interconnected parts.
+      wiktionary_quote: Borrowed from Latin complexus
+  kompliziert|adj|:
+    lemma: kompliziert
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: komplizierter
+      superlative: am kompliziertesten
+    definition: complicated, complex
+    example:
+      de: Die Matheaufgabe ist leider sehr **kompliziert**.
+      en: The math problem is unfortunately very complicated.
+  konkret|adj|:
+    lemma: konkret
+    pos: adj
+    ipa: /kɔŋˈkʁeːt/
+    morphology:
+      comparative: konkreter
+      superlative: am konkretesten
+    definition: concrete, specific
+    example:
+      de: Hast du schon einen **konkreten** Plan?
+      en: Do you already have a concrete plan?
+    story:
+      text: Borrowed from Latin, combining 'com-' (together) and 'crescere' (to grow), literally meaning
+        something that has grown together into a solid mass.
+      wiktionary_quote: past participle of concrescere
+  konsequent|adj|:
+    lemma: konsequent
+    pos: adj
+    ipa: /ˌkɔnzeˈkvɛnt/
+    morphology:
+      comparative: konsequenter
+      superlative: am konsequentesten
+    definition: consistent; firm, uncompromising
+    example:
+      de: Du musst **konsequent** bleiben, um dein Ziel zu erreichen.
+      en: You have to remain consistent to achieve your goal.
+  konstant|adj|:
+    lemma: konstant
+    pos: adj
+    ipa: /kɔnˈstant/
+    morphology:
+      comparative: konstanter
+      superlative: am konstantesten
+    definition: constant, stable
+    disambig_hint: 'stable, unchanging · not: ständig'
+    example:
+      de: Die Temperatur bleibt den ganzen Tag **konstant**.
+      en: The temperature remains constant all day.
+    story:
+      text: Borrowed from Latin constans, meaning steady or standing firm.
+      wiktionary_quote: borrowed from Latin constans
+  kontinuierlich|adj|:
+    lemma: kontinuierlich
+    pos: adj
+    ipa: '[kɔntinuˈiːɐ̯lɪç]'
+    morphology:
+      comparative: kontinuierlicher
+      superlative: am kontinuierlichsten
+    definition: continuous
+    disambig_hint: steady, without interruption
+    example:
+      de: Die Preise steigen **kontinuierlich**.
+      en: Prices are rising continuously.
+  kontrollieren|verb|insep:
+    lemma: kontrollieren
+    pos: verb
+    ipa: /kɔntʁɔˈliːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kontrolliert
+        wir: kontrollieren
+        du: kontrollierst
+        ihr: kontrolliert
+        sie: kontrollieren
+        ich: kontrolliere
+      preterite: kontrollierte
+      participle: kontrolliert
+      auxiliaries:
+      - haben
+    definition: to check, to control
+    disambig_hint: to monitor or supervise
+    example:
+      de: Die Polizei **kontrolliert** die Ausweise an der Grenze.
+      en: The police are checking the IDs at the border.
+    story:
+      text: Originally borrowed from French, this word's meaning expanded to include 'controlling' something
+        due to influence from English.
+      wiktionary_quote: Borrowed from French controler
+  kontrolliert|adj|:
+    lemma: kontrolliert
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: kontrollierter
+      superlative: am kontrolliertesten
+    definition: controlled, checked
+    example:
+      de: Der Zugang zum Gebäude ist streng **kontrolliert**.
+      en: Access to the building is strictly controlled.
+  konzentrieren|verb|insep:
+    lemma: konzentrieren
+    pos: verb
+    ipa: /kɔntsɛnˈtʁiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: konzentriert
+        wir: konzentrieren
+        du: konzentrierst
+        ihr: konzentriert
+        sie: konzentrieren
+        ich: konzentriere
+      preterite: konzentrierte
+      participle: konzentriert
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    definition: to concentrate, to focus
+    example:
+      de: Ich muss mich jetzt auf meine Hausaufgaben **konzentrieren**.
+      en: I have to concentrate on my homework now.
+    story:
+      text: Borrowed from French, this verb describes focusing your attention or condensing a substance.
+      wiktionary_quote: Borrowed from French concentrer
+  konzentriert|adj|:
+    lemma: konzentriert
+    pos: adj
+    ipa: /kɔnt͡sɛnˈtʁiːɐ̯t/
+    morphology:
+      comparative: konzentrierter
+      superlative: am konzentriertesten
+    definition: focused, concentrated
+    example:
+      de: Sie arbeitet sehr **konzentriert** an ihrem Projekt.
+      en: She is working very focusedly on her project.
+  korrekt|adj|:
+    lemma: korrekt
+    pos: adj
+    ipa: /kɔˈʁɛkt/
+    morphology:
+      comparative: korrekter
+      superlative: am korrektesten
+    definition: correct, accurate
+    disambig_hint: precise/proper (formal)
+    example:
+      de: Deine Antwort ist absolut **korrekt**.
+      en: Your answer is absolutely correct.
+    story:
+      text: The word comes from the Latin root correctus, which means to make straight or right.
+      wiktionary_quote: Latin correctus
+  korrigieren|verb|insep:
+    lemma: korrigieren
+    pos: verb
+    ipa: /kɔʁiˈɡiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: korrigiert
+        wir: korrigieren
+        du: korrigierst
+        ihr: korrigiert
+        sie: korrigieren
+        ich: korrigiere
+      preterite: korrigierte
+      participle: korrigiert
+      auxiliaries:
+      - haben
+    definition: to correct, to grade
+    example:
+      de: Der Lehrer muss noch die Hausaufgaben **korrigieren**.
+      en: The teacher still has to grade the homework.
+    story:
+      text: Derived from Latin corrigere, meaning to make straight or correct.
+      wiktionary_quote: from Latin corrigere
+  kostenlos|adj|:
+    lemma: kostenlos
+    pos: adj
+    ipa: /ˈkɔstn̩loːs/
+    parts:
+    - text: Kosten
+      role: promotable
+      ref: Kosten|noun|pl
+      gloss: costs
+    - text: -los
+      role: affix
+    definition: free, without cost
+    disambig_hint: without cost
+    example:
+      de: Das Ticket ist **kostenlos**.
+      en: The ticket is free.
+    story:
+      text: A combination of Kosten (costs) and the suffix -los, which functions like the English "-less".
+      wiktionary_quote: Kosten + -los
+  kosten|verb|insep:
+    lemma: kosten
+    pos: verb
+    ipa: /ˈkɔstən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kostet
+        wir: kosten
+        du: kostest
+        ihr: kostet
+        sie: kosten
+        ich: koste
+      preterite: kostete
+      participle: gekostet
+      auxiliaries:
+      - haben
+    definition: to cost
+    example:
+      de: Wie viel **kostet** das Brot?
+      en: How much does the bread cost?
+    story:
+      text: This word comes from Latin consto, which relates to the value or price of something.
+      wiktionary_quote: from Latin consto
+  krank|adj|:
+    lemma: krank
+    pos: adj
+    ipa: /kʁaŋk/
+    morphology:
+      comparative: kränker
+      superlative: am kränksten
+    definition: ill, sick
+    example:
+      de: Ich kann heute nicht kommen, ich bin **krank**.
+      en: I cannot come today, I am sick.
+    story:
+      text: Originally meaning 'crooked' or 'weak', it evolved to describe general illness. It is a cognate
+        with the English word crank.
+      wiktionary_quote: Cognate with English crank
+  krass|adj|:
+    lemma: krass
+    pos: adj
+    ipa: /kʁas/
+    morphology:
+      comparative: krasser
+      superlative: am krassesten
+    definition: extreme, amazing, incredible
+    disambig_hint: slang/colloquial
+    example:
+      de: Das Konzert gestern war echt **krass**!
+      en: The concert yesterday was really amazing!
+    story:
+      text: Originally from the Latin word for 'thick' or 'dense', it evolved in modern German slang to
+        describe anything extreme, whether positive or negative.
+      wiktionary_quote: from Latin crassus
+    mnemonic: Think of something so 'crass' (extreme) that it's unbelievable.
+  kreativ|adj|:
+    lemma: kreativ
+    pos: adj
+    ipa: /kreaˈtiːf/
+    morphology:
+      comparative: kreativer
+      superlative: am kreativsten
+    definition: creative
+    example:
+      de: Sie ist eine sehr **kreative** Künstlerin.
+      en: She is a very creative artist.
+  kreuzen|verb|insep:
+    lemma: kreuzen
+    pos: verb
+    ipa: /ˈkʁɔʏ̯tsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kreuzt
+        wir: kreuzen
+        du: kreuzt
+        ihr: kreuzt
+        sie: kreuzen
+        ich: kreuze
+      preterite: kreuzte
+      participle: gekreuzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Kreuz
+      role: promotable
+      ref: Kreuz|noun|n
+      gloss: cross
+    - text: -en
+      role: affix
+    definition: to cross, intersect
+    disambig_hint: to intersect
+    example:
+      de: Die beiden Straßen **kreuzen** sich in der Stadtmitte.
+      en: The two streets cross each other in the city center.
+    story:
+      text: Derived from Kreuz (cross), meaning to form a cross shape or intersect. It is the root for
+        words like Kreuzung (intersection).
+      wiktionary_quote: Equivalent to Kreuz + -en
+  kriegen|verb|insep:
+    lemma: kriegen
+    pos: verb
+    ipa: /ˈkriːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kriegt
+        wir: kriegen
+        du: kriegst
+        ihr: kriegt
+        sie: kriegen
+        ich: kriege
+      preterite: kriegte
+      participle: gekriegt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to get, to catch
+    example:
+      de: Ich **kriege** morgen ein Paket aus den USA.
+      en: I am getting a package from the USA tomorrow.
+    story:
+      text: Originally derived from Krieg (war), meaning to conquer or seize property, it evolved into
+        a general word for getting something.
+      wiktionary_quote: Verbalisation of Krieg ("war")
+    mnemonic: Think of 'conquering' a prize to remember it means 'to get'.
+  kritisch|adj|:
+    lemma: kritisch
+    pos: adj
+    ipa: /ˈkʁiːtɪʃ/
+    morphology:
+      comparative: kritischer
+      superlative: am kritischsten
+    definition: critical
+    example:
+      de: Die Situation im Krankenhaus ist momentan sehr **kritisch**.
+      en: The situation in the hospital is currently very critical.
+    story:
+      text: Derived from the French word for critique, combined with the German adjective suffix -isch.
+      wiktionary_quote: French crit(ique) + -isch
+  kritisieren|verb|insep:
+    lemma: kritisieren
+    pos: verb
+    ipa: /kʁitiˈziːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kritisiert
+        wir: kritisieren
+        du: kritisierst
+        ihr: kritisiert
+        sie: kritisieren
+        ich: kritisiere
+      preterite: kritisierte
+      participle: kritisiert
+      auxiliaries:
+      - haben
+    definition: to criticize
+    example:
+      de: Warum **kritisierst** du meine Entscheidung immer?
+      en: Why do you always criticize my decision?
+    story:
+      text: This word is derived from the French 'critiquer' combined with the German suffix '-isieren',
+        which is used to form verbs from nouns or adjectives.
+      wiktionary_quote: French critiquer + -isieren
+  kräftig|adj|:
+    lemma: kräftig
+    pos: adj
+    ipa: /ˈkʁɛftɪç/
+    morphology:
+      comparative: kräftiger
+      superlative: am kräftigsten
+    parts:
+    - text: Kraft
+      role: promotable
+      ref: Kraft|noun|f
+      gloss: power, force, strength
+    - text: -ig
+      role: affix
+    definition: strong, powerful
+    disambig_hint: 'physically robust/sturdy · not: stark'
+    example:
+      de: Er hat eine **kräftige** Stimme.
+      en: He has a powerful voice.
+    story:
+      text: Derived from Kraft (power/strength) plus the adjective suffix -ig. It describes anything possessing
+        a lot of power or intensity.
+      wiktionary_quote: equivalent to Kraft + -ig
+  kulturell|adj|:
+    lemma: kulturell
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: kultureller
+      superlative: am kulturellsten
+    parts:
+    - text: Kultur
+      role: promotable
+      ref: Kultur|noun|f
+      gloss: culture
+    - text: -ell
+      role: affix
+    definition: cultural
+    example:
+      de: Das Museum zeigt viele **kulturelle** Schätze aus aller Welt.
+      en: The museum shows many cultural treasures from all over the world.
+    story:
+      text: This word is formed by adding the suffix -ell to Kultur (culture), which comes from Latin
+        cultura.
+      wiktionary_quote: From Latin cultura
+  kurzfristig|adj|:
+    lemma: kurzfristig
+    pos: adj
+    ipa: /ˈkʊʁt͡sˌfʁɪstɪç/
+    morphology:
+      comparative: kurzfristiger
+      superlative: am kurzfristigsten
+    definition: short-term; on short notice
+    example:
+      de: Ich brauche **kurzfristig** einen Termin beim Arzt.
+      en: I need a doctor's appointment on short notice.
+    story:
+      text: A combination of kurz (short) and Frist (deadline/period), referring to a short window of
+        time.
+      wiktionary_quote: kurz + Frist
+  kurz|adj|:
+    lemma: kurz
+    pos: adj
+    ipa: /kʊʁt͡s/
+    morphology:
+      comparative: kürzer
+      superlative: am kürzesten
+    definition: short, brief
+    example:
+      de: Der Film ist sehr **kurz**.
+      en: The movie is very short.
+    story:
+      text: This word comes from the Latin 'curtus' and is related to the English word 'curt', which describes
+        a short or abrupt manner of speaking.
+      wiktionary_quote: Cognate with Dutch and Low German kort, English curt
+  kämpfen|verb|insep:
+    lemma: kämpfen
+    pos: verb
+    ipa: /kɛm(p)fən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kämpft
+        wir: kämpfen
+        du: kämpfst
+        ihr: kämpft
+        sie: kämpfen
+        ich: kämpfe
+      preterite: kämpfte
+      participle: gekämpft
+      auxiliaries:
+      - haben
+    word_sub_hint: für + Akk
+    definition: to fight, to struggle
+    disambig_hint: to fight/struggle
+    example:
+      de: Wir **kämpfen** für unsere Rechte.
+      en: We are fighting for our rights.
+  können|verb|insep:
+    lemma: können
+    pos: verb
+    ipa: /ˈkœnən/
+    morphology:
+      separable: false
+      present:
+        er: kann
+        wir: können
+        du: kannst
+        ihr: könnt
+        sie: können
+        ich: kann
+      preterite: konnte
+      participle: gekonnt
+      auxiliaries:
+      - haben
+    definition: to be able, can
+    example:
+      de: Ich **kann** gut schwimmen.
+      en: I can swim well.
+    story:
+      text: The root gneh3 meant to know. In German, knowing how to do something evolved into the general
+        ability to do it.
+      wiktionary_quote: '"to know"'
+  körperlich|adj|:
+    lemma: körperlich
+    pos: adj
+    ipa: /ˈkœʁpɐˌlɪç/
+    parts:
+    - text: Körper
+      role: promotable
+      ref: Körper|noun|m
+      gloss: body (of a person, animal, etc.)
+    - text: -lich
+      role: affix
+    definition: bodily, physical
+    example:
+      de: Er leidet unter starken **körperlichen** Schmerzen.
+      en: He is suffering from severe physical pain.
+    story:
+      text: Formed from Körper (body) and the suffix -lich. It comes from the Latin word for body, which
+        is also the root of English corpse.
+      wiktionary_quote: from Latin corpor-, inflected stem of corpus
+  kühlen|verb|insep:
+    lemma: kühlen
+    pos: verb
+    ipa: /ˈkyːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kühlt
+        wir: kühlen
+        du: kühlst
+        ihr: kühlt
+        sie: kühlen
+        ich: kühle
+      preterite: kühlte
+      participle: gekühlt
+      auxiliaries:
+      - haben
+    parts:
+    - text: kühl
+      role: promotable
+      ref: kühl|adj|
+      gloss: cool
+    - text: -en
+      role: affix
+    definition: to cool, to refrigerate
+    example:
+      de: Du solltest den Wein vor dem Servieren gut **kühlen**.
+      en: You should cool the wine well before serving.
+    story:
+      text: This verb is formed by adding the suffix -en to the adjective kühl (cool).
+      wiktionary_quote: Equivalent to kühl + -en
+  kühl|adj|:
+    lemma: kühl
+    pos: adj
+    ipa: /kyːl/
+    morphology:
+      comparative: kühler
+      superlative: am kühlsten
+    definition: cool, chilly
+    disambig_hint: chilly, low temperature
+    example:
+      de: Das Wasser im See ist heute sehr **kühl**.
+      en: The water in the lake is very cool today.
+    story:
+      text: This word is a cognate with the English word cool.
+      wiktionary_quote: Cognate with Dutch koel, English cool
+  kümmern|verb|insep:
+    lemma: kümmern
+    pos: verb
+    ipa: /ˈkʏ.mɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kümmert
+        wir: kümmern
+        du: kümmerst
+        ihr: kümmert
+        sie: kümmern
+        ich: kümmere
+      preterite: kümmerte
+      participle: gekümmert
+      auxiliaries:
+      - haben
+    word_sub_hint: sich + um + Akk
+    definition: to take care, look after
+    example:
+      de: Ich **kümmere** mich um den Hund.
+      en: I am taking care of the dog.
+    story:
+      text: Derived from the noun Kummer (sorrow/grief), this verb originally meant to be burdened or
+        troubled by something, which evolved into the idea of actively taking care of a responsibility.
+      wiktionary_quote: derived from the noun kumber
+    mnemonic: Think of 'care' as removing the 'clutter' or obstruction (combre) from someone's life.
+  kündigen|verb|insep:
+    lemma: kündigen
+    pos: verb
+    ipa: '[ˈkʏndɪɡən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: kündigt
+        wir: kündigen
+        du: kündigst
+        ihr: kündigt
+        sie: kündigen
+        ich: kündige
+      preterite: kündigte
+      participle: gekündigt
+      auxiliaries:
+      - haben
+    definition: to cancel, to terminate
+    disambig_hint: 'contract, employment · not: absagen'
+    example:
+      de: Ich möchte meinen Mietvertrag **kündigen**.
+      en: I would like to cancel my rental agreement.
+    story:
+      text: Originally meaning 'to make known,' this word evolved into the sense of terminating a contract.
+        It is related to the modern adjective kundig (knowledgeable).
+      wiktionary_quote: to make known
+  künftig|adj|:
+    lemma: künftig
+    pos: adj
+    ipa: /ˈkʏnftɪç/
+    parts:
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    - text: -ig
+      role: affix
+    definition: future, coming
+    disambig_hint: henceforth / from now on
+    example:
+      de: Das wird **künftig** wichtig sein.
+      en: That will be important in the future.
+    story:
+      text: Derived from kommen (to come), this word describes things that are 'coming' or arriving in
+        time. It is related to the noun Ankunft (arrival).
+      wiktionary_quote: equivalent to Kunft + -ig
+  künstlich|adj|:
+    lemma: künstlich
+    pos: adj
+    ipa: /ˈkʏnstlɪç/
+    morphology:
+      comparative: künstlicher
+      superlative: am künstlichsten
+    parts:
+    - text: Kunst
+      role: promotable
+      ref: Kunst|noun|f
+      gloss: art
+    - text: -lich
+      role: affix
+    definition: artificial
+    example:
+      de: Diese Blumen sind **künstlich**, aber sie sehen sehr echt aus.
+      en: These flowers are artificial, but they look very real.
+    story:
+      text: Built from Kunst (art) and -lich, it literally means 'made with art' or skill, referring to
+        things not occurring naturally. It is related to the verb können (to be able/know).
+      wiktionary_quote: related to the verb können
+  kürzlich|adj|:
+    lemma: kürzlich
+    pos: adj
+    ipa: /ˈkʏʁtslɪç/
+    parts:
+    - text: kurz
+      role: promotable
+      ref: kurz|adj|
+      gloss: short, quick, brief
+    - text: -lich
+      role: affix
+    definition: recent
+    example:
+      de: Ich habe **kürzlich** ein neues Auto gekauft.
+      en: I recently bought a new car.
+    story:
+      text: Derived from kurz (short), referring to a short amount of time passed since an event.
+      wiktionary_quote: kurz + -lich

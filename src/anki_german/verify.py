@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from anki_german.enrich import _SEE_REF_RE, _clean_etym_text
 from anki_german.export_apkg import (
     compute_prerequisite_for_map,
     resolve_card_audio_filename,
@@ -42,6 +43,11 @@ _SPLIT_BOLD_RE = re.compile(r"</b><b>", re.IGNORECASE)
 _WORD_TOK_RE = re.compile(r"[A-Za-zÄÖÜäöüß]+")
 _SINGLE_LOWER_TOK_RE = re.compile(r"(?:^|\s)[a-zäöüß](?:\s|$)")
 _REFLEXIVE_PRONS = frozenset({"sich", "mich", "mir", "dich", "dir", "uns", "euch"})
+_CORREL_CONJ_PARTNERS: dict[str, frozenset[str]] = {
+    "sowohl": frozenset({"als auch", "als", "auch"}),
+    "weder": frozenset({"noch"}),
+    "entweder": frozenset({"oder"}),
+}
 
 _STALE_REPO_SLUG = "wblakecaldwell/" + "anki-german"
 _STALE_REPO_URL_RE = re.compile(rf"{re.escape(_STALE_REPO_SLUG)}(?![-/]roots-first)\b")
@@ -259,6 +265,9 @@ _NON_ADJ_VERBS = frozenset(
         "heißen",
         "bleibt",
         "bleiben",
+        "bisschen",
+        "paar",
+        "wenig",
     }
 )
 _TAG_PARSE_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^<>]*?)?(/?)>")
@@ -370,10 +379,22 @@ def _candidate_forms_for_card(card: Card, wiki: WiktionaryIndex | None) -> set[s
     morph = card.morphology or {}
 
     if card.pos == "noun":
-        if card.lemma.endswith(("e", "er", "es")) and morph.get("adjectival"):
-            base = card.lemma.rstrip("ers")
-            for end in ("e", "en", "er", "es", "em"):
-                forms.add(base + end)
+        if morph.get("adjectival") or morph.get("genitive") == card.lemma + "s":
+            adj_base: str | None = None
+            if card.lemma.endswith(("er", "es", "en")) and len(card.lemma) >= 4:
+                adj_base = card.lemma[:-1]
+            elif card.lemma.endswith("e") and len(card.lemma) >= 3:
+                adj_base = card.lemma
+            if adj_base is not None:
+                forms.update(
+                    {
+                        adj_base,
+                        adj_base + "n",
+                        adj_base + "m",
+                        adj_base + "r",
+                        adj_base + "s",
+                    }
+                )
         for k in ("genitive", "plural", "definite_nom"):
             v = morph.get(k)
             if isinstance(v, str) and v:
@@ -545,17 +566,18 @@ def _verify_example_de(
                 f"{key}: separable verb ExampleDE has invalid bold span count ({len(spans)})"
             )
     else:
-        # Non-separable card: every bolded span must be target (or reflexive pron on reflexive verb)
+        # Non-separable card: every bolded span must be target (or reflexive pron on verb / correlative partner)
+        correl_partners = _CORREL_CONJ_PARTNERS.get(card.lemma.lower(), frozenset())
         for sp in spans:
             sp_tokens = _WORD_TOK_RE.findall(sp)
             if not sp_tokens:
                 errors.append(f"{key}: ExampleDE has empty bold span")
                 continue
-            if (
-                card.pos == "verb"
-                and morph.get("reflexive")
-                and sp.lower() in _REFLEXIVE_PRONS
-            ):
+            if card.pos == "verb" and sp.lower() in _REFLEXIVE_PRONS:
+                continue
+            if correl_partners and sp.lower() in correl_partners:
+                continue
+            if _matches_form(sp, valid_forms, allow_cap=allow_cap):
                 continue
             if not any(
                 _matches_form(tok, valid_forms, allow_cap=allow_cap)
@@ -571,11 +593,11 @@ def _verify_example_de(
         plural_form = str(morph.get("plural") or "")
         is_pl_same = plural_form == card.lemma
         m_art = re.search(
-            r"(?:^|[.!?]\s+|\s)(der|die|das|ein|eine|einen)\s+(?:([a-zäöüß]{2,}(?:e|en|er|es|em))\s+)?<b>("
+            r"(?:^|[.!?]\s+|\s)((?:[Dd]er|[Dd]ie|[Dd]as|[Ee]in|[Ee]ine|[Ee]inen))\s+"
+            r"(?:([a-zäöüß]{2,}(?:e|en|er|es|em))\s+)?<b>("
             + re.escape(card.lemma)
             + r")</b>",
             unescaped,
-            re.IGNORECASE,
         )
         if m_art and (
             m_art.group(2) is None or m_art.group(2).lower() not in _NON_ADJ_VERBS
@@ -640,6 +662,7 @@ def _verify_example_de(
 
 def _count_sentences(text: str) -> int:
     cleaned = re.sub(r"\b(?:e\.g|i\.e|vs|lit|ca|etc|Dr|Mr|Mrs|Ms)\.", "ABBR", text)
+    cleaned = cleaned.replace("...", "ELLIPSIS")
     parts = [p.strip() for p in re.split(r"[.!?]+(?:\s+|$)", cleaned) if p.strip()]
     return len(parts)
 
@@ -698,15 +721,37 @@ def _check_story_and_source(
         etym_blobs: list[str] = []
         for e in wiki.lookup_exact(card.lemma, include_inflections=False):
             if e.etymology_text:
-                etym_blobs.append(e.etymology_text)
+                etym_blobs.append(_clean_etym_text(e.etymology_text))
+                m_see = _SEE_REF_RE.match(e.etymology_text.strip())
+                if m_see:
+                    for se in wiki.lookup_exact(
+                        m_see.group(1), include_inflections=False
+                    ) or wiki.lookup(m_see.group(1), include_inflections=False):
+                        if se.etymology_text:
+                            gloss = (
+                                f" ({'; '.join(se.glosses[:2])})" if se.glosses else ""
+                            )
+                            etym_blobs.append(
+                                _clean_etym_text(
+                                    f"Base word {m_see.group(1)}{gloss}: {se.etymology_text}"
+                                )
+                            )
         for p in card.parts:
             if p.role in {"promotable", "excluded"}:
-                for e in wiki.lookup_exact(p.text, include_inflections=False):
+                for e in wiki.lookup_exact(
+                    p.text, include_inflections=False
+                ) or wiki.lookup(p.text, include_inflections=False):
                     if e.etymology_text:
-                        etym_blobs.append(e.etymology_text)
+                        gloss = f" ({'; '.join(e.glosses[:2])})" if e.glosses else ""
+                        etym_blobs.append(
+                            _clean_etym_text(
+                                f"Base word {p.text}{gloss}: {e.etymology_text}"
+                            )
+                        )
         if etym_blobs:
             combined = " ".join(etym_blobs).lower()
-            if src_clean.lower() not in combined:
+            norm_src = _clean_etym_text(src_clean).lower()
+            if norm_src not in combined:
                 errors.append(
                     f"{key}: StorySource quote {src_clean!r} not verified in Wiktionary etymology"
                 )
