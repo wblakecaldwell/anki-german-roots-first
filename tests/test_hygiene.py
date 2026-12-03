@@ -147,7 +147,8 @@ def _has_strong_copyleft_metadata(
         len(cleaned_field) > 400
         and any("BSD License" in c or "MIT License" in c for c in classifiers)
         and re.search(
-            r"\b(?:BSD-3-Clause|BSD License|MIT License)\b",
+            r"\b(?:BSD-3-Clause|BSD License|MIT License)\b|"
+            r"Redistribution and use in source and binary forms",
             cleaned_field[:400],
             re.IGNORECASE,
         )

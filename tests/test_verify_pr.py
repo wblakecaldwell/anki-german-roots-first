@@ -1230,3 +1230,103 @@ def test_verify_pr_reuses_shared_audio_job_and_override_helpers() -> None:
     ]
     assert jobs[0].raw_text == "Die Farbe ist sehr hell."
     assert jobs[1].separability == "sep"
+
+
+def test_format_pr_comment_caps_bulk_tables_below_github_limit_and_surfaces_failures() -> (
+    None
+):
+    from anki_german.verify_pr import (
+        COMMENT_SAFE_MAX_CHARS,
+        GITHUB_COMMENT_MAX_CHARS,
+        ASRCheckRow,
+        CardDiff,
+        PRClassification,
+        PRMetadata,
+        VerifyPRReport,
+        format_pr_comment,
+    )
+
+    diffs = tuple(
+        CardDiff(
+            shard_path="deck/cards/a.yaml",
+            canonical_key=f"Wort{i}|noun|m",
+            change_type="added",
+            changed_fields=("lemma", "example.de"),
+            audio_clips=("word", "sent"),
+        )
+        for i in range(600)
+    )
+    asr_rows = tuple(
+        ASRCheckRow(
+            canonical_key=f"Wort{i}|noun|m",
+            clip_kind="word",
+            text=f"der Wort{i}.",
+            transcript=f"der Wort{i}.",
+            wer=0.0,
+            duration_s=0.8,
+            peak=0.7,
+            rms_dbfs=-22.0,
+            passed=True,
+            status="PASS",
+        )
+        for i in range(1200)
+    ) + (
+        ASRCheckRow(
+            canonical_key="BrokenClip|noun|m",
+            clip_kind="word",
+            text="der BrokenClip.",
+            transcript="der Falsch.",
+            wer=1.0,
+            duration_s=0.9,
+            peak=0.8,
+            rms_dbfs=-21.0,
+            passed=False,
+            status="FAIL (asr_mismatch)",
+        ),
+    )
+    report = VerifyPRReport(
+        pr=PRMetadata(
+            pr_number=26,
+            title="Bulk v1.0 PR",
+            head_sha="297ba88ec7216ee53baa8282b97cdcfac016a387",
+            base_ref="main",
+            base_sha="e2b9f45",
+            head_ref="integration/v1-remediation",
+            url="https://github.com/wblakecaldwell/anki-german-roots-first/pull/26",
+            repo="wblakecaldwell/anki-german-roots-first",
+            changed_files=tuple(
+                f"deck/cards/{chr(97 + (i % 26))}_{i}.yaml" for i in range(60)
+            ),
+        ),
+        classification=PRClassification(
+            tier=2,
+            tier_label="Tier 2 (Bulk Smoke)",
+            changed_files=tuple(
+                f"deck/cards/{chr(97 + (i % 26))}_{i}.yaml" for i in range(60)
+            ),
+            card_diffs=diffs,
+            audio_clips=tuple((f"Wort{i}|noun|m", "word") for i in range(600)),
+            pipeline_code_files=("src/anki_german/audio.py",),
+            run_audio_smoke=True,
+            run_enrich_smoke=False,
+            requires_code_approval=True,
+        ),
+        verified_at="2026-12-03T18:05:00Z",
+        deck_valid=True,
+        deck_errors=(),
+        pytest_passed=True,
+        pytest_summary="357 passed",
+        asr_rows=asr_rows,
+        enrich_rows=(),
+        passed=False,
+        status_state="failure",
+        status_description="FAIL (Tier 2): 1/1201 audio/ASR clips failed",
+    )
+
+    body = format_pr_comment(report)
+    assert len(body) <= COMMENT_SAFE_MAX_CHARS < GITHUB_COMMENT_MAX_CHARS
+    assert "BrokenClip\\|noun\\|m" in body
+    assert "FAIL (asr_mismatch)" in body
+    assert "600 total" in body
+    assert "1,200/1,201 passed" in body
+    assert "Status check `local-hardware-verify` set to **`failure`**" in body

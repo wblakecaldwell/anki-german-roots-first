@@ -440,17 +440,36 @@ class VerifyPRReport:
     dry_run: bool = False
 
 
+GITHUB_COMMENT_MAX_CHARS = 65_536
+COMMENT_SAFE_MAX_CHARS = 60_000
+COMMENT_MAX_CHANGED_FILES = 30
+COMMENT_MAX_CARD_DIFF_ROWS = 50
+COMMENT_MAX_PASSING_ASR_ROWS = 50
+
+
 def _sanitize_md_cell(text: str) -> str:
     return (text or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
 def format_pr_comment(report: VerifyPRReport) -> str:
-    """Render the sticky structured PR comment (`<!-- anki-german:verify-pr -->`)."""
+    """Render the sticky structured PR comment (`<!-- anki-german:verify-pr -->`).
+
+    Caps large tables (always surfacing 100% of failures first) so bulk PRs stay
+    strictly below GitHub's 65,536-character issue comment limit.
+    """
     short_sha = report.pr.head_sha[:7]
     badge = "✅ PASS" if report.passed else "❌ FAIL"
-    changed_files_str = (
-        ", ".join(f"`{f}`" for f in report.classification.changed_files) or "_(none)_"
-    )
+    changed_files = report.classification.changed_files
+    if len(changed_files) > COMMENT_MAX_CHANGED_FILES:
+        shown_files = ", ".join(
+            f"`{f}`" for f in changed_files[:COMMENT_MAX_CHANGED_FILES]
+        )
+        changed_files_str = (
+            f"{shown_files} _(+{len(changed_files) - COMMENT_MAX_CHANGED_FILES} more; "
+            f"{len(changed_files)} total)_"
+        )
+    else:
+        changed_files_str = ", ".join(f"`{f}`" for f in changed_files) or "_(none)_"
 
     lines: list[str] = [
         STICKY_COMMENT_MARKER,
@@ -465,15 +484,17 @@ def format_pr_comment(report: VerifyPRReport) -> str:
     ]
 
     if report.classification.card_diffs:
+        total_diffs = len(report.classification.card_diffs)
+        shown_diffs = report.classification.card_diffs[:COMMENT_MAX_CARD_DIFF_ROWS]
         lines.extend(
             [
-                "### Changed Cards & Fields",
+                f"### Changed Cards & Fields ({total_diffs:,})",
                 "",
                 "| Card | Change | Changed Fields | Audio Clips |",
                 "| --- | --- | --- | --- |",
             ]
         )
-        for d in report.classification.card_diffs:
+        for d in shown_diffs:
             fields_str = ", ".join(f"`{f}`" for f in d.changed_fields[:8])
             if len(d.changed_fields) > 8:
                 fields_str += f" (+{len(d.changed_fields) - 8} more)"
@@ -481,22 +502,36 @@ def format_pr_comment(report: VerifyPRReport) -> str:
             lines.append(
                 f"| `{_sanitize_md_cell(d.canonical_key)}` | {d.change_type} | {fields_str} | {clips_str} |"
             )
+        if total_diffs > COMMENT_MAX_CARD_DIFF_ROWS:
+            omitted = total_diffs - COMMENT_MAX_CARD_DIFF_ROWS
+            lines.append(
+                f"\n_… and {omitted:,} more changed card(s) omitted ({total_diffs:,} total)._"
+            )
         lines.append("")
 
     if report.asr_rows:
+        total_asr = len(report.asr_rows)
+        failed_asr = [r for r in report.asr_rows if not r.passed]
+        passed_asr = [r for r in report.asr_rows if r.passed]
+        shown_asr = failed_asr + passed_asr[:COMMENT_MAX_PASSING_ASR_ROWS]
         lines.extend(
             [
-                "### Audio Synthesis, Acoustic & Local German ASR Checks",
+                f"### Audio Synthesis, Acoustic & Local German ASR Checks ({len(passed_asr):,}/{total_asr:,} passed)",
                 "",
                 "| Card | Clip | Dur | Peak | RMS | Local ASR Transcript | WER | Result |",
                 "| --- | --- | ---: | ---: | ---: | --- | ---: | --- |",
             ]
         )
-        for r in report.asr_rows:
+        for r in shown_asr:
             lines.append(
                 f"| `{_sanitize_md_cell(r.canonical_key)}` | {r.clip_kind} | {r.duration_s:.2f}s | "
                 f"{r.peak:.3f} | {r.rms_dbfs:.1f} dBFS | `{_sanitize_md_cell(r.transcript)}` | "
                 f"{r.wer:.2f} | **{_sanitize_md_cell(r.status)}** |"
+            )
+        if len(passed_asr) > COMMENT_MAX_PASSING_ASR_ROWS:
+            omitted_asr = len(passed_asr) - COMMENT_MAX_PASSING_ASR_ROWS
+            lines.append(
+                f"\n_… and {omitted_asr:,} more passing clip(s) omitted ({len(passed_asr):,}/{total_asr:,} passed, {len(failed_asr):,} failed)._"
             )
         lines.append("")
     elif (
@@ -528,23 +563,28 @@ def format_pr_comment(report: VerifyPRReport) -> str:
         "PASS" if report.deck_valid else f"FAIL ({len(report.deck_errors)} error(s))"
     )
     pytest_lbl = "PASS" if report.pytest_passed else "FAIL"
-    lines.extend(
-        [
-            "### Offline Invariants",
-            f"- YAML Card Source & Deck Order (`validate_deck`): **{deck_lbl}**",
-            f"- `pytest` ({_sanitize_md_cell(report.pytest_summary)}): **{pytest_lbl}**",
-        ]
-    )
+    footer_lines = [
+        "### Offline Invariants",
+        f"- YAML Card Source & Deck Order (`validate_deck`): **{deck_lbl}**",
+        f"- `pytest` ({_sanitize_md_cell(report.pytest_summary)}): **{pytest_lbl}**",
+    ]
     if report.deck_errors:
         for err in report.deck_errors[:10]:
-            lines.append(f"  - `{_sanitize_md_cell(err)}`")
-    lines.extend(
+            footer_lines.append(f"  - `{_sanitize_md_cell(err)}`")
+    footer_lines.extend(
         [
             "",
             f"_Status check `{STATUS_CONTEXT}` set to **`{report.status_state}`** on commit `{short_sha}`._",
         ]
     )
-    return "\n".join(lines)
+    footer = "\n".join(footer_lines)
+    body = "\n".join(lines) + "\n" + footer
+    if len(body) > COMMENT_SAFE_MAX_CHARS:
+        notice = "\n\n_… comment truncated to fit GitHub's 65,536-character limit._\n\n"
+        budget = max(0, COMMENT_SAFE_MAX_CHARS - len(footer) - len(notice))
+        prefix = "\n".join(lines)[:budget].rsplit("\n", 1)[0]
+        body = prefix + notice + footer
+    return body
 
 
 def _truncate_status_description(text: str, limit: int = 140) -> str:
@@ -921,6 +961,7 @@ def _default_audio_verifier(
         report = verify_audio_batch(
             jobs,
             audio_dir,
+            cache_dir=audio_dir / ".asr_cache",
             primary_model=primary_asr_model,
             secondary_model=secondary_asr_model,
         )
@@ -1042,8 +1083,13 @@ def render_verify_pr_report(console: Console, report: VerifyPRReport) -> None:
     )
 
     if report.asr_rows:
+        failed_asr = [r for r in report.asr_rows if not r.passed]
+        passed_asr = [r for r in report.asr_rows if r.passed]
+        shown_asr = failed_asr + passed_asr[:COMMENT_MAX_PASSING_ASR_ROWS]
         tbl = Table(
-            title="Local Hardware Checks (Qwen3-TTS + Acoustic + MLX Whisper German)",
+            title=(
+                f"Local Hardware Checks ({len(passed_asr):,}/{len(report.asr_rows):,} passed)"
+            ),
             box=box.SIMPLE_HEAVY,
             expand=True,
         )
@@ -1052,7 +1098,7 @@ def render_verify_pr_report(console: Console, report: VerifyPRReport) -> None:
         tbl.add_column("Local ASR Transcript", ratio=1)
         tbl.add_column("WER", justify="right", no_wrap=True)
         tbl.add_column("Result", no_wrap=True)
-        for r in report.asr_rows:
+        for r in shown_asr:
             style = "bold green" if r.passed else "bold red"
             tbl.add_row(
                 f"{r.canonical_key} ({r.clip_kind})",
