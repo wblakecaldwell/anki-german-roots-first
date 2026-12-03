@@ -31,6 +31,13 @@ from anki_german.enrich import (
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
 from anki_german.order import PlanBundle, build_clean_plan, verify_order_invariants
+from anki_german.store import (
+    DEFAULT_CARDS_DIR,
+    DEFAULT_ORDER_PATH,
+    load_cards,
+    load_order,
+    render_inspect_order,
+)
 from anki_german.verify import verify_release
 from anki_german.vocab import build_lexicon
 from anki_german.wiktionary import WiktionaryIndex, build_index
@@ -41,7 +48,9 @@ DEFAULT_WIKTIONARY_DB = Path("data/wiktionary_v2.db")
 DEFAULT_LEXICON_PATH = Path("data/lexicon_5000.json")
 DEFAULT_PLAN_PATH = Path("data/plan_5000.json")
 DEFAULT_CACHE_DB = Path("data/clean_content_cache.db")
-DEFAULT_LEIPZIG_MIXED = Path("data/leipzig/deu_mixed-typical_2011_1M/deu_mixed-typical_2011_1M-words.txt")
+DEFAULT_LEIPZIG_MIXED = Path(
+    "data/leipzig/deu_mixed-typical_2011_1M/deu_mixed-typical_2011_1M-words.txt"
+)
 DEFAULT_LEIPZIG_NEWS = Path("data/leipzig/deu_news_2024_1M/deu_news_2024_1M-words.txt")
 
 
@@ -51,7 +60,11 @@ def main() -> None:
 
 
 @main.command("index-wiktionary")
-@click.argument("jsonl_gz", type=click.Path(exists=True, path_type=Path), default=Path("data/kaikki-german.jsonl.gz"))
+@click.argument(
+    "jsonl_gz",
+    type=click.Path(exists=True, path_type=Path),
+    default=Path("data/kaikki-german.jsonl.gz"),
+)
 @click.option("--db", type=click.Path(path_type=Path), default=DEFAULT_WIKTIONARY_DB)
 def index_wiktionary_cmd(jsonl_gz: Path, db: Path) -> None:
     """Stage 1a: Build extended Wiktionary v2 morphology SQLite index."""
@@ -63,14 +76,38 @@ def index_wiktionary_cmd(jsonl_gz: Path, db: Path) -> None:
 
 
 @main.command("build-plan")
-@click.option("--wiktionary-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_WIKTIONARY_DB)
-@click.option("--lexicon-out", type=click.Path(path_type=Path), default=DEFAULT_LEXICON_PATH)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+)
+@click.option(
+    "--lexicon-out", type=click.Path(path_type=Path), default=DEFAULT_LEXICON_PATH
+)
 @click.option("--plan-out", type=click.Path(path_type=Path), default=DEFAULT_PLAN_PATH)
 @click.option("--size", type=int, default=5000)
-@click.option("--lead-gap", type=int, default=80, help="Target cards of lead time before a dependent compound.")
-@click.option("--a1-floor", type=int, default=100, help="Protect the first N core A1 words from root pull-forwards.")
-@click.option("--leipzig-mixed", type=click.Path(exists=True, path_type=Path), default=DEFAULT_LEIPZIG_MIXED)
-@click.option("--leipzig-news", type=click.Path(exists=True, path_type=Path), default=DEFAULT_LEIPZIG_NEWS)
+@click.option(
+    "--lead-gap",
+    type=int,
+    default=80,
+    help="Target cards of lead time before a dependent compound.",
+)
+@click.option(
+    "--a1-floor",
+    type=int,
+    default=100,
+    help="Protect the first N core A1 words from root pull-forwards.",
+)
+@click.option(
+    "--leipzig-mixed",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_LEIPZIG_MIXED,
+)
+@click.option(
+    "--leipzig-news",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_LEIPZIG_NEWS,
+)
 def build_plan_cmd(
     wiktionary_db: Path,
     lexicon_out: Path,
@@ -85,7 +122,9 @@ def build_plan_cmd(
     t0 = time.time()
     leipzig_files = [(leipzig_mixed, 0.65), (leipzig_news, 0.35)]
     with WiktionaryIndex(wiktionary_db) as wiki:
-        lexicon = build_lexicon(wiki, leipzig_files, target_size=size, output_path=lexicon_out)
+        lexicon = build_lexicon(
+            wiki, leipzig_files, target_size=size, output_path=lexicon_out
+        )
         analyses = analyze_lexicon(lexicon, wiki)
         bundle = build_clean_plan(
             lexicon,
@@ -98,7 +137,9 @@ def build_plan_cmd(
         ok, viols = verify_order_invariants(bundle)
 
     if not ok:
-        console.print(f"[red]Ordering invariants FAILED ({len(viols)} violations)[/red]")
+        console.print(
+            f"[red]Ordering invariants FAILED ({len(viols)} violations)[/red]"
+        )
         for v in viols[:10]:
             console.print(f"  - {v}")
         raise SystemExit(1)
@@ -113,8 +154,14 @@ def build_plan_cmd(
 
 
 @main.command("benchmark-models")
-@click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
-@click.option("--wiktionary-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_WIKTIONARY_DB)
+@click.option(
+    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+)
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--models", default="gemma-4-31b-it,qwen3-vl-30b-a3b-instruct-mlx")
 @click.option("--count", type=int, default=20)
@@ -128,7 +175,28 @@ def benchmark_models_cmd(
     """Benchmark candidate local LLMs on diverse words from plan_5000.json."""
     bundle = PlanBundle.load(plan)
     # Pick 20 diverse words across ranks, POS, compounds, separable verbs, weak nouns, contractions
-    sample_indices = [0, 4, 13, 18, 40, 140, 180, 326, 423, 540, 690, 980, 1400, 1900, 2500, 3100, 3700, 4200, 4700, 5050]
+    sample_indices = [
+        0,
+        4,
+        13,
+        18,
+        40,
+        140,
+        180,
+        326,
+        423,
+        540,
+        690,
+        980,
+        1400,
+        1900,
+        2500,
+        3100,
+        3700,
+        4200,
+        4700,
+        5050,
+    ]
     sample = [bundle.items[i] for i in sample_indices if i < len(bundle.items)][:count]
     if not sample:
         raise click.BadParameter("--count must be >= 1 and plan must be non-empty")
@@ -181,15 +249,36 @@ def benchmark_models_cmd(
 
 
 @main.command("generate-content")
-@click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
-@click.option("--wiktionary-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_WIKTIONARY_DB)
+@click.option(
+    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+)
 @click.option("--cache-db", type=click.Path(path_type=Path), default=DEFAULT_CACHE_DB)
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--model", default="gemma-4-31b-it")
-@click.option("--concurrency", type=int, default=4, help="Parallel LM Studio requests (matches PARALLEL setting).")
-@click.option("--limit", type=int, default=0, help="If > 0, only process the first N planned items (vertical slice).")
+@click.option(
+    "--concurrency",
+    type=int,
+    default=4,
+    help="Parallel LM Studio requests (matches PARALLEL setting).",
+)
+@click.option(
+    "--limit",
+    type=int,
+    default=0,
+    help="If > 0, only process the first N planned items (vertical slice).",
+)
 @click.option("--skip-disambig", is_flag=True, default=False)
-@click.option("--retry-failed", is_flag=True, default=False, help="Re-run cached items whose status != 'ok'.")
+@click.option(
+    "--retry-failed",
+    is_flag=True,
+    default=False,
+    help="Re-run cached items whose status != 'ok'.",
+)
 def generate_content_cmd(
     plan: Path,
     wiktionary_db: Path,
@@ -216,7 +305,10 @@ def generate_content_cmd(
     q_fail_cnt = 0
     inv_cnt = 0
 
-    with ContentCache(cache_db) as cache, LLMRunner(base_url=base_url, model=model) as runner:
+    with (
+        ContentCache(cache_db) as cache,
+        LLMRunner(base_url=base_url, model=model) as runner,
+    ):
         existing_map = cache.get_all_for_ver(ver_key)
         pending = []
         for item in items:
@@ -261,7 +353,9 @@ def generate_content_cmd(
                             in_flight.add(pool.submit(process_one, nxt))
 
                     while in_flight:
-                        done_futs, in_flight = wait(in_flight, return_when=FIRST_COMPLETED)
+                        done_futs, in_flight = wait(
+                            in_flight, return_when=FIRST_COMPLETED
+                        )
                         for fut in done_futs:
                             it, res = fut.result()
                             cache.put(ver_key, res)
@@ -274,7 +368,11 @@ def generate_content_cmd(
                                 inv_cnt += 1
 
                             done_total = cached_hits + generated
-                            if generated <= 5 or generated % 25 == 0 or done_total == len(items):
+                            if (
+                                generated <= 5
+                                or generated % 25 == 0
+                                or done_total == len(items)
+                            ):
                                 elapsed = time.time() - t0
                                 rate = generated / elapsed if elapsed > 0 else 0
                                 rem = len(pending) - generated
@@ -303,9 +401,18 @@ def generate_content_cmd(
                 flush=True,
             )
             hints = generate_disambig_hints(
-                items, all_contents, cache, ver_key, runner, use_llm=True, concurrency=concurrency
+                items,
+                all_contents,
+                cache,
+                ver_key,
+                runner,
+                use_llm=True,
+                concurrency=concurrency,
             )
-            print(f"Disambiguated {len(hints)} entries across {len(clusters)} synonym clusters.", flush=True)
+            print(
+                f"Disambiguated {len(hints)} entries across {len(clusters)} synonym clusters.",
+                flush=True,
+            )
 
     elapsed = time.time() - t0
     console.print(
@@ -316,8 +423,12 @@ def generate_content_cmd(
 
 
 @main.command("generate-audio")
-@click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
-@click.option("--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB)
+@click.option(
+    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+)
+@click.option(
+    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+)
 @click.option("--model", default="gemma-4-31b-it")
 @click.option(
     "--audio-dir",
@@ -325,11 +436,34 @@ def generate_content_cmd(
     default=DEFAULT_QWEN3_AUDIO_DIR,
     help="Output directory for MP3 cache.",
 )
-@click.option("--ref-audio", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_WAV, help="Reference WAV for Qwen3-TTS.")
-@click.option("--ref-text", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_TEXT, help="Reference transcript for Qwen3-TTS.")
-@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID, help="Voice hash namespace for Qwen3-TTS.")
-@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID, help="HuggingFace MLX model ID for Qwen3-TTS.")
-@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO, help="Pitch-preserving ffmpeg atempo for Qwen3-TTS.")
+@click.option(
+    "--ref-audio",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_WAV,
+    help="Reference WAV for Qwen3-TTS.",
+)
+@click.option(
+    "--ref-text",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_TEXT,
+    help="Reference transcript for Qwen3-TTS.",
+)
+@click.option(
+    "--voice-id",
+    default=DEFAULT_QWEN3_VOICE_ID,
+    help="Voice hash namespace for Qwen3-TTS.",
+)
+@click.option(
+    "--qwen3-model",
+    default=DEFAULT_QWEN3_MODEL_ID,
+    help="HuggingFace MLX model ID for Qwen3-TTS.",
+)
+@click.option(
+    "--tempo",
+    type=float,
+    default=DEFAULT_QWEN3_TEMPO,
+    help="Pitch-preserving ffmpeg atempo for Qwen3-TTS.",
+)
 @click.option("--limit", type=int, default=0)
 def generate_audio_cmd(
     plan: Path,
@@ -363,7 +497,9 @@ def generate_audio_cmd(
     def on_prog(done: int, total: int, st: dict) -> None:
         if st["generated"] <= 5 or done % 25 == 0 or done == total:
             elapsed = time.time() - t0
-            rate = st["generated"] / elapsed if elapsed > 0 and st["generated"] > 0 else 0
+            rate = (
+                st["generated"] / elapsed if elapsed > 0 and st["generated"] > 0 else 0
+            )
             rem = total - done
             eta_s = rem / rate if rate > 0 else 0
             print(
@@ -396,16 +532,27 @@ def generate_audio_cmd(
 
 
 @main.command("package-apkg")
-@click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
-@click.option("--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB)
+@click.option(
+    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+)
+@click.option(
+    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+)
 @click.option("--model", default="gemma-4-31b-it")
-@click.option("--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_AUDIO_DIR)
+@click.option(
+    "--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_AUDIO_DIR
+)
 @click.option(
     "--voice-id",
     default=DEFAULT_QWEN3_VOICE_ID,
     help="Voice hash namespace (default: 'qwen3_ref_b1_teacher_080x').",
 )
-@click.option("-o", "--output", type=click.Path(path_type=Path), default=Path("data/german-5000-roots-first.apkg"))
+@click.option(
+    "-o",
+    "--output",
+    type=click.Path(path_type=Path),
+    default=Path("data/german-5000-roots-first.apkg"),
+)
 @click.option("--deck-name", default="German 5000: Roots First")
 @click.option("--limit", type=int, default=0)
 @click.option("--preview-html", type=click.Path(path_type=Path), default=None)
@@ -468,15 +615,29 @@ def package_apkg_cmd(
             audio_dir=audio_dir,
             voice_id=resolved_voice_id,
         )
-        console.print(f"[green]Rendered {len(sample)} stratified preview cards to {preview_html}[/green]")
+        console.print(
+            f"[green]Rendered {len(sample)} stratified preview cards to {preview_html}[/green]"
+        )
 
 
 @main.command("verify-release")
 @click.argument("apkg", type=click.Path(exists=True, path_type=Path))
-@click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
-@click.option("--wiktionary-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_WIKTIONARY_DB)
-@click.option("--repo-root", type=click.Path(exists=True, path_type=Path), default=Path("."))
-@click.option("--forbidden-pattern", multiple=True, help="Optional pattern(s) that must not appear in tracked repo files.")
+@click.option(
+    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+)
+@click.option(
+    "--repo-root", type=click.Path(exists=True, path_type=Path), default=Path(".")
+)
+@click.option(
+    "--forbidden-pattern",
+    multiple=True,
+    help="Optional pattern(s) that must not appear in tracked repo files.",
+)
 def verify_release_cmd(
     apkg: Path,
     plan: Path,
@@ -502,6 +663,80 @@ def verify_release_cmd(
             console.print(f"  - {f}")
         raise SystemExit(1)
     console.print("[green]RELEASE VERIFICATION PASSED (0 critical failures)[/green]")
+
+
+@main.command("inspect-order")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--with-compounds",
+    is_flag=True,
+    default=False,
+    help="Render denormalized root table with dependent compounds, positions, and Lead Time.",
+)
+@click.option(
+    "--origin",
+    type=click.Choice(["all", "core", "pulled_forward", "added_root"]),
+    default="all",
+    help="Filter displayed entries by Deck Order origin.",
+)
+@click.option(
+    "--key",
+    default=None,
+    help="Inspect a single canonical_key in Root Lineage Tree view.",
+)
+@click.option(
+    "--violations-only",
+    is_flag=True,
+    default=False,
+    help="Show only rows with A1 Floor or Lead Time violations.",
+)
+@click.option("--limit", type=int, default=0, help="Limit displayed rows (0 = all).")
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def inspect_order_cmd(
+    cards_dir: Path,
+    order_path: Path,
+    with_compounds: bool,
+    origin: str,
+    key: str | None,
+    violations_only: bool,
+    limit: int,
+    width: int | None,
+) -> None:
+    """Inspect Deck Order (`deck/order.yaml`) with roots, dependent compounds, and Lead Time."""
+    out_console = Console(width=width) if width is not None else console
+    manifest = load_order(order_path)
+    cards = load_cards(cards_dir)
+    try:
+        render_inspect_order(
+            out_console,
+            manifest,
+            cards,
+            with_compounds=with_compounds,
+            origin=origin,
+            key=key,
+            violations_only=violations_only,
+            limit=limit,
+            order_label=str(order_path),
+        )
+    except KeyError:
+        out_console.print(
+            f"[red]Key not found in Deck Order ({order_path}): {key}[/red]"
+        )
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":
