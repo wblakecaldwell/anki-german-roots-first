@@ -4,7 +4,7 @@ A free, open-licensed (**CC BY-SA 4.0**) 5,000-word German Anki deck built from 
 
 > **A quick note from the author:** I am learning German myself, not a linguist or German teacher. I built this deck after hitting a frustrating wall in standard frequency-ordered decks—where longer compound and derived words kept appearing long before their simpler roots—and wanted a cleaner, openly licensed deck built around how German actually puts words together.
 
-- **Download the deck:** [Latest GitHub Release](https://github.com/wblakecaldwell/anki-german/releases/latest) *(5,157 notes and 10,289 offline German MP3s in one `.apkg`)*
+- **Download the deck:** [Latest GitHub Release](https://github.com/wblakecaldwell/anki-german-roots-first/releases/latest) *(5,157 notes and 10,289 offline German MP3s in one `.apkg`)*
 - **How to study this deck:** [Anki Setup & Study Guide](docs/STUDY_GUIDE.md) *(recommended Anki settings and Recognition -> Production pacing)*
 - **How it's built:** [Technical Implementation](docs/TECHNICAL.md) *(4-stage clean-room pipeline, QA gates, and rebuild commands)*
 - **Licenses & credits:** Deck content, docs, and visuals are [CC BY-SA 4.0](LICENSE.md); build scripts are [MIT](LICENSE.md). Full notices in [NOTICE.md](NOTICE.md) and [ATTRIBUTION.md](ATTRIBUTION.md).
@@ -139,4 +139,4 @@ To avoid cluttering the deck with low-value vocabulary, we apply three rules:
 
 - **[Anki Setup & Study Guide](docs/STUDY_GUIDE.md)** — How to configure Anki so card order is preserved, how to stagger Recognition and Production, and how to read each section of a card.
 - **[Technical Implementation](docs/TECHNICAL.md)** — How the clean-room 4-stage pipeline works, QA verification gates, and how to rebuild the deck from scratch.
-- **[LICENSE.md](LICENSE.md)**, **[NOTICE.md](NOTICE.md)**, and **[ATTRIBUTION.md](ATTRIBUTION.md)** — Full CC BY-SA 4.0 / MIT terms, Wiktionary/Kaikki, `wordfreq` (including SUBTLEX-DE), Leipzig Corpora, and Qwen3-TTS (Apache 2.0 model) / optional Piper-Scratch (CC0 1.0 voice) provenance.
+- **[LICENSE.md](LICENSE.md)**, **[NOTICE.md](NOTICE.md)**, and **[ATTRIBUTION.md](ATTRIBUTION.md)** — Full CC BY-SA 4.0 / MIT terms, Wiktionary/Kaikki, `wordfreq` (including SUBTLEX-DE), Leipzig Corpora, and Qwen3-TTS (Apache 2.0 model) provenance.

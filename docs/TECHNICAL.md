@@ -13,7 +13,7 @@
 | Lead time to first dependent | Median **`82` cards** (`IQR 80–86`, range `47–91` across `403` promoted/added roots) |
 | Content QA pass rates | `99.92%` full `ok` (`5,153/5,157`) · **`100.0%` `ExampleDE` (`5,157/5,157`, `0` malformed HTML)** · **`0` unverified stories shipped** |
 | Disambiguation & tables | `801` synonym clusters (`1,940` hints) · `1,067` deterministic grammar tables · `419` mnemonics (`8.1%`) |
-| Licensing | Code (`src/`): **MIT** · Shipped deck, docs & bundled media: **CC BY-SA 4.0** (upstream sources: CC BY-SA 4.0 / CC BY 4.0 / Apache 2.0 models; optional `--extra piper` CPU fallback uses CC0 1.0 voice + GPL-3.0+ `piper-tts`) |
+| Licensing | Code (`src/`): **MIT** · Shipped deck, docs & bundled media: **CC BY-SA 4.0** (upstream sources: CC BY-SA 4.0 / CC BY 4.0 / Apache 2.0 models; zero GPL/AGPL dependencies across `uv.lock`) |
 
 ---
 
@@ -36,7 +36,7 @@ flowchart TD
     WDB --> S2
     S2 --> CDB[("data/clean_content_cache.db\nSQLite WAL · content + disambig_hints")]
 
-    PLAN --> S3["Stage 3: generate-audio\n(audio.py · Qwen3-TTS MLX 0.80x or Piper CC0)\nFixed calibrated gain + ffmpeg MP3"]
+    PLAN --> S3["Stage 3: generate-audio\n(audio.py · Qwen3-TTS MLX 0.80x)\nFixed calibrated gain + ffmpeg MP3"]
     CDB --> S3
     S3 --> MP3["data/audio_cache_qwen3_080x/\n10,289 hashed MP3s (90.05 MiB)"]
 
@@ -59,8 +59,7 @@ Every upstream input was chosen specifically to avoid share-alike incompatibilit
 | Kaikki.org / English Wiktionary | Morphology, IPA, glosses, etymology templates, `form_of` | **CC BY-SA 4.0** / GFDL (used under CC BY-SA 4.0) | `data/kaikki-german.jsonl.gz` (`94.69 MiB`, `2026-11-29`, SHA-256 `e16ea346...`) -> `data/wiktionary_v2.db` (`157.59 MiB`) |
 | `wordfreq==3.1.1` (Robyn Speer) | General & spoken German Zipf (includes SUBTLEX-DE, OpenSubtitles, Wikipedia, ParaCrawl, Google Books Ngrams) | **CC BY-SA 4.0** data / **Apache 2.0** code | Pinned in `uv.lock`; verbatim upstream notices preserved in `NOTICE.md` |
 | Leipzig Corpora Collection | Case-preserving surface counts (`*-words.txt` **only**; zero corpus sentences redistributed) | **CC BY 4.0** | `deu_mixed-typical_2011_1M-words.txt` (`10.91 MiB`) + `deu_news_2024_1M-words.txt` (`15.91 MiB`) |
-| `Qwen/Qwen3-TTS-12Hz-1.7B` (`mlx-community` 8-bit) | **Shipped release Stage 3 German TTS** (`--backend qwen3`, `0.80x` learner pace; zero third-party voice recordings) | **Apache 2.0** model (bundled audio distributed under **CC BY-SA 4.0**) | `Base-8bit` commit `e7dd0585652209fa0d7783659aad4e8a324de11c`<br>`VoiceDesign-8bit` commit `f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee`<br>Ref WAV SHA-256: `a30dc755fc6e20afe0a75aa260d9b1806f8dedee46a258a673553627a0037dda` |
-| `Thorsten-Voice/Piper-Scratch` (`de_DE-thorsten_scratch-medium`) | **Optional fast CPU fallback TTS** (`uv sync --extra piper`, `--backend piper`, trained 100% from scratch on CC0) | **CC0 1.0** voice / **GPL-3.0-or-later** optional `piper-tts` runtime | HF commit `d3a970797980dbc61b50bba8852a1728426d46bc`<br>`.onnx` SHA-256: `96704e8b515096e84662182599e6c955eb3c5a10341b15619c18eff92ef83f75`<br>`.onnx.json` SHA-256: `d5909431612ff35daa899ed89c26fffa0de037a64559a9e4aecd80c7fddb9c41` |
+| `Qwen/Qwen3-TTS-12Hz-1.7B` (`mlx-community` 8-bit) | **Shipped release Stage 3 German TTS** (`0.80x` learner pace; zero third-party voice recordings) | **Apache 2.0** model (bundled audio distributed under **CC BY-SA 4.0**) | `Base-8bit` commit `e7dd0585652209fa0d7783659aad4e8a324de11c`<br>`VoiceDesign-8bit` commit `f90d617701d9f7f4ca499291e0b57f2b3c2fd2ee`<br>Ref WAV SHA-256: `a30dc755fc6e20afe0a75aa260d9b1806f8dedee46a258a673553627a0037dda` |
 | Local `gemma-4-31b-it` generation | Original learner definitions, CEFR examples, etymology summaries, mnemonics, disambiguation hints | **Apache 2.0** model -> outputs released under **CC BY-SA 4.0** | Stored in `data/clean_content_cache.db`, gated against Wiktionary ground truth |
 
 ---
@@ -248,23 +247,23 @@ When multiple testable (`MakeProd=1`) cards share an English prompt (e.g., `"to 
 
 ---
 
-## 7. Stage 3: Dual-Backend German Audio Pipeline (`src/anki_german/audio.py`)
+## 7. Stage 3: German Audio Pipeline (`src/anki_german/audio.py`)
 
-`src/anki_german/audio.py` and `anki-german generate-audio --backend [qwen3|piper]` support two clean-room local TTS backends sharing the exact same text normalization (`prepare_tts_text`), content-hashed ASCII filename contract (`ag5k_w_<sha256[:12]>.mp3`, `ag5k_s_<sha256[:12]>.mp3`), atomic `os.replace()` writer, and `ffmpeg` 22.05 kHz mono 32 kbps MP3 encoder (`alimiter=limit=0.95`, 40 ms lead-in, 150 ms trailing pad):
+`src/anki_german/audio.py` and `anki-german generate-audio` synthesize German audio with Apache 2.0 Qwen3-TTS, using text normalization (`prepare_tts_text`), content-hashed ASCII filenames (`ag5k_w_<sha256[:12]>.mp3`, `ag5k_s_<sha256[:12]>.mp3`), atomic `os.replace()` writes, and an `ffmpeg` 22.05 kHz mono 32 kbps MP3 encoder (`alimiter=limit=0.95`, 40 ms lead-in, 150 ms trailing pad):
 
-| Dimension | Shipped Release (`--backend qwen3`) | Optional CPU Fallback (`--backend piper`) |
-| --- | --- | --- |
-| Model & License | `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit` (**Apache 2.0** model; bundled MP3s under **CC BY-SA 4.0**) | `Thorsten-Voice/Piper-Scratch` (`de_DE-thorsten_scratch-medium`, **CC0 1.0** voice) |
-| Optional Dependency | Apple Silicon MLX (`uv sync --extra qwen3`, `mlx-audio==0.6.9`, MIT) — lazily imported | Optional `uv sync --extra piper` (`piper-tts>=1.8.0`, **GPL-3.0-or-later**) — lazily imported |
-| Voice Design | Two-stage: `1.7B-VoiceDesign-8bit` German female teacher clip -> frozen golden reference WAV (`qwen3_ref_b1_teacher.wav`, zero third-party voice recordings) -> `1.7B-Base-8bit` ICL cloning | Single pretrained CC0 German male voice |
-| Speaking Pace | Synthesized at native `1.00x` from unstretched ref, then single pitch-preserving `ffmpeg atempo=0.80` pass (`3.79 s -> 4.71 s`) | Native `1.00x` |
-| Calibrated Fixed Gain | **`+1.4 dB`** (16-clip `volumedetect`, mean `-19.35 dB`, peak `-5.08 dB`, targeting `-18.0 dB` mean) | **`-1.9 dB`** (20-clip `volumedetect`, mean `-16.12 dB`) |
-| QA & Retries | Autoregressive waveform QA (`check_qwen3_qa`: duration/char, `RMS >= 0.008`, `token_count < max_tokens - 2`) + up to 4 seeded attempts (`0` QA flags across all `10,289` shipped clips) | Deterministic ONNX + `size > 500` B |
-| Throughput & Size | `~1.8–2.1 clips/sec` (~80–95 min full deck, `3.18 GB` steady RAM via `mx.clear_cache()` every 20 clips) · **`90.05 MiB`** (`10,289` clips) | `~24.5 clips/sec` (~7 min, 5 `ProcessPoolExecutor` workers with `OMP_NUM_THREADS=1`) · `~77.5 MiB` |
+| Dimension | Shipped Release (`Qwen3-TTS`) |
+| --- | --- |
+| Model & License | `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit` (**Apache 2.0** model; bundled MP3s under **CC BY-SA 4.0**) |
+| Optional Dependency | Apple Silicon MLX (`uv sync --extra qwen3`, `mlx-audio==0.6.9`, MIT) — lazily imported |
+| Voice Design | Two-stage: `1.7B-VoiceDesign-8bit` German female teacher clip -> frozen golden reference WAV (`qwen3_ref_b1_teacher.wav`, zero third-party voice recordings) -> `1.7B-Base-8bit` ICL cloning |
+| Speaking Pace | Synthesized at native `1.00x` from unstretched ref, then single pitch-preserving `ffmpeg atempo=0.80` pass (`3.79 s -> 4.71 s`) |
+| Calibrated Fixed Gain | **`+1.4 dB`** (16-clip `volumedetect`, mean `-19.35 dB`, peak `-5.08 dB`, targeting `-18.0 dB` mean) |
+| QA & Retries | Autoregressive waveform QA (`check_qwen3_qa`: duration/char, `RMS >= 0.008`, `token_count < max_tokens - 2`) + up to 4 seeded attempts (`0` QA flags across all `10,289` shipped clips) |
+| Throughput & Size | `~1.8–2.1 clips/sec` (~80–95 min full deck, `3.18 GB` steady RAM via `mx.clear_cache()` every 20 clips) · **`90.05 MiB`** (`10,289` clips) |
 
 ### Key Audio Engineering Decisions
 1. **German TTS normalization (`audio.py:38-76`):** Nouns are synthesized with definite article + trailing period (`"das Haus."`) from clean `tts_word`; German abbreviations (`z.B.`, `d.h.`, `bzw.`, `usw.`, `ca.`, `€`, `%`, etc.) expand via `_ABBREV_PATTERNS` before synthesis.
-2. **Why fixed calibrated gain instead of `loudnorm`:** EBU R128 dynamic `loudnorm` pumps background noise and distorts envelope levels on 0.5-second single-word clips. Both backends run `ffmpeg volumedetect` once over representative clips, cache the fixed gain in `gain_calibration.json` (keyed by voice, model, and tempo), and apply a single-pass filter graph:
+2. **Why fixed calibrated gain instead of `loudnorm`:** EBU R128 dynamic `loudnorm` pumps background noise and distorts envelope levels on 0.5-second single-word clips. The pipeline runs `ffmpeg volumedetect` once over representative clips, caches the fixed gain in `gain_calibration.json` (keyed by voice, model, and tempo), and applies a single-pass filter graph:
    ```text
    -af "atempo=0.80,volume=+1.4dB,alimiter=limit=0.95,adelay=40,apad=pad_dur=0.15"
    -ar 22050 -ac 1 -codec:a libmp3lame -b:a 32k
@@ -277,8 +276,8 @@ When multiple testable (`MakeProd=1`) cards share an English prompt (e.g., `"to 
 
 ## 8. Stage 4: Swiss A2 Note Model, Streaming `.apkg` Packaging & Release Gates (`export_apkg.py`, `verify.py`)
 
-### Parameterized Voice Attribution (`export_apkg.py:27-90`)
-`_resolve_audio_attribution(voice_id)` inspects `--voice-id` (or `--voice`'s stem) so deck descriptions (`_build_deck_description`, complete with clickable CC BY-SA 4.0, CC BY 4.0, upstream source, SUBTLEX-DE, OpenSubtitles, Leipzig, and `NOTICE.md` links) and card footers (`_build_source_line_html`) automatically emit **Qwen3-TTS (Apache 2.0 model)** attribution for Qwen3 builds and **Thorsten-Voice CC0** attribution for Piper builds.
+### Parameterized Voice Attribution (`export_apkg.py`)
+`_resolve_audio_attribution(voice_id)` inspects `--voice-id` so deck descriptions (`_build_deck_description`, complete with clickable CC BY-SA 4.0, CC BY 4.0, upstream source, SUBTLEX-DE, OpenSubtitles, Google Books Ngrams, Leipzig, and `NOTICE.md` links) automatically emit **Qwen3-TTS (Apache 2.0 model)** attribution for Qwen3 builds.
 
 ### 24-Field Note Schema (`export_apkg.py:634-660`)
 
@@ -354,7 +353,6 @@ Rather than relying on `genanki.Package.write_to_file()` (which buffers media an
   - `data/kaikki-german.jsonl.gz` from [Kaikki.org](https://kaikki.org/dictionary/German/)
   - `data/leipzig/deu_mixed-typical_2011_1M/deu_mixed-typical_2011_1M-words.txt` and `data/leipzig/deu_news_2024_1M/deu_news_2024_1M-words.txt` from [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/German)
   - For **Qwen3-TTS** (Apple Silicon, Apache 2.0): `uv sync --extra qwen3` + a reference clip `data/voices/qwen3_ref_b1_teacher.wav` (+ `.txt` containing `"Das ist eine schwere Entscheidung, aber ich mache das Fenster auf."`), either downloaded from the GitHub Release assets or synthesized via `mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit`
-  - For **optional CPU-only Piper fallback** (CC0 1.0 voice, GPL-3.0+ `piper-tts` runtime): `uv sync --extra piper` + `data/voices/de_DE-thorsten_scratch-medium.onnx` (+ `.onnx.json`) from [`Thorsten-Voice/Piper-Scratch`](https://huggingface.co/Thorsten-Voice/Piper-Scratch)
 
 ### Full Resumable Pipeline Commands
 
@@ -374,11 +372,8 @@ uv run anki-german generate-content --model gemma-4-31b-it --concurrency 4
 # Optional retry pass for non-ok rows:
 # uv run anki-german generate-content --model gemma-4-31b-it --concurrency 4 --retry-failed
 
-# Stage 3A (Release Voice): Synthesize Qwen3-TTS 1.7B-Base-8bit 0.80x MP3s (Apple Silicon MLX, Apache 2.0)
-uv run --extra qwen3 anki-german generate-audio --backend qwen3 --model gemma-4-31b-it
-
-# Stage 3B (Optional CPU Fallback): Synthesize Piper-Scratch CC0 MP3s (5 CPU workers, ~7 min)
-# uv run --extra piper anki-german generate-audio --backend piper --model gemma-4-31b-it --workers 5
+# Stage 3: Synthesize Qwen3-TTS 1.7B-Base-8bit 0.80x MP3s (Apple Silicon MLX, Apache 2.0)
+uv run --extra qwen3 anki-german generate-audio --model gemma-4-31b-it
 
 # Stage 4: Stream-package .apkg + 50-card stratified HTML spot-check & verify all invariants
 uv run anki-german package-apkg --model gemma-4-31b-it \

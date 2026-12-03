@@ -23,14 +23,14 @@ This specification defines the mandatory release requirements for **German 5000:
 | ID | Requirement | Verification |
 | --- | --- | --- |
 | `REQ-VOC-01` | The deck must contain exactly 5,000 **Core Entries**, excluding **Added Roots**. | Deterministic script + Consensus Diagnosis |
-| `REQ-VOC-02` | The lexicon must contain zero proper names, zero pure inflections, and zero Swiss `ss` duplicate spellings. | Deterministic script + Consensus Diagnosis |
+| `REQ-VOC-02` | The lexicon must exclude all cities, person names, brands, city/state demonyms, pure inflections, and Swiss `ss` duplicate spellings, allowing only the 5 major countries/continents (`Deutschland`, `Österreich`, `die Schweiz`, `Europa`, `Amerika`) alongside common-noun languages and holidays. | Deterministic script + Consensus Diagnosis |
 | `REQ-VOC-03` | The lexicon must exclude rare common-noun homographs that inherit frequency from filtered proper names or verb inflections. | Deterministic script + Consensus Diagnosis |
 | `REQ-VOC-04` | The lexicon must follow **Bundesdeutsch** orthography with `ß` and must exclude Austrian-only or Swiss-only headwords. | Deterministic script + Consensus Diagnosis |
 | `REQ-VOC-05` | The 5,000 **Core Entries** must include 100% of closed A1 sets: 12 months, 7 weekdays, 4 seasons, numbers 0–20/tens/100/1000, basic colors, core pronouns, articles, prepositions, and modal verbs. | Deterministic script |
 | `REQ-VOC-06` | The 5,000 **Core Entries** must achieve at least 95% lemma overlap with an independent Goethe A1+A2 core German word list. | Deterministic script + Consensus Diagnosis |
 | `REQ-VOC-07` | Each headword's assigned part of speech and primary English gloss must match the dominant modern German sense that drives its corpus frequency. | Consensus Diagnosis |
 | `REQ-VOC-08` | The lexicon and English glosses must contain zero profanity, zero slurs, zero hate speech, zero sexual vulgarities, and zero crude slang. | Deterministic filter + Consensus Diagnosis |
-| `REQ-VOC-09` | Neutral medical, anatomical, historical, and news headwords that rank in the top 5,000 may remain only with strictly clinical or neutral glosses. | Consensus Diagnosis |
+| `REQ-VOC-09` | Neutral medical, anatomical, historical, and news headwords that rank in the top 5,000 may remain only with strictly clinical or neutral glosses, while sexual-violence and self-harm headwords (`Vergewaltigung`, `Selbstmord`) must be excluded from the lexicon for strict **Classroom-Safe (PG)** (`REQ-CARD-05`) alignment. | Deterministic filter + Consensus Diagnosis |
 
 ---
 
@@ -48,7 +48,7 @@ This specification defines the mandatory release requirements for **German 5000:
 | `REQ-ROOT-08` | Every promoted or added **Promotable Root** must appear with **Lead Time** `>= 80` cards before its first dependent compound or derivation. | `verify-release` |
 | `REQ-ROOT-09` | The scheduler must shift early compounds past `#0180` when necessary to satisfy both **A1 Floor** and **Lead Time** `>= 80`. | `verify-release` + `pytest` |
 | `REQ-ROOT-10` | Both `01 Recognition` and `02 Production` subdecks must preserve exact topological order and `cards.due` parity with **Deck Order**. | `verify-release` |
-| `REQ-ROOT-11` | The maintainer must sign off on **Deck Order** (`deck/order.yaml`) before release packaging. | Maintainer sign-off |
+| `REQ-ROOT-11` | **Deck Order** (`deck/order.yaml`) must pass 100% automated invariant verification across all cards, 3-agent **Consensus Diagnosis** review of all final **Added Roots** and `#0001`–`#0300` (escalating only 2/3 splits), and maintainer review of the final **Added Roots** list with an `order_sha256` sign-off stamp enforced by `verify-release`. | Automated invariants + Consensus Diagnosis + Maintainer sign-off |
 | `REQ-ROOT-12` | The CLI must provide a command (`inspect-order --with-compounds`) that prints a denormalized view listing each root alongside its dependent compounds, positions, and **Lead Time**. | CLI test + `pytest` |
 
 ---
@@ -114,12 +114,12 @@ This specification defines the mandatory release requirements for **German 5000:
 | --- | --- | --- |
 | `REQ-CODE-01` | Every stage in `src/anki_german/` must undergo deep methodology and implementation inspection under **Consensus Diagnosis**. | Consensus Diagnosis |
 | `REQ-CODE-02` | Every heuristic, threshold, regex, and pipeline stage in `src/anki_german/` must match `docs/TECHNICAL.md` with zero undocumented behavior or stale citations. | Consensus Diagnosis |
-| `REQ-CODE-03` | The CLI default audio backend and help text must target the shipped Qwen3 release voice, not the optional Piper fallback. | CLI test + code audit |
+| `REQ-CODE-03` | The CLI audio commands, defaults, and help text must target the shipped Apache 2.0 `Qwen3-TTS` release voice exclusively. | CLI test + code audit |
 | `REQ-CODE-04` | The repository must include a deterministic offline `tests/` suite runnable via `uv run pytest` covering every pipeline stage, every invariant in this specification, and every confirmed defect class. | `uv run pytest` |
 | `REQ-CODE-05` | `repo/` and the built `.apkg` must contain zero content or code copied from the out-of-scope `tainted/` directory. | Clean-room scan + Consensus Diagnosis |
 | `REQ-CODE-06` | `pytest-cov` must enforce at least 85% overall line coverage across `src/anki_german/` and at least 90% line coverage on every deterministic core module (`wiktionary.py`, `vocab.py`, `compounds.py`, `order.py`, `verify.py`, and the YAML loader/validator), plus at least one regression test per confirmed defect. | `uv run pytest --cov` |
-| `REQ-CODE-07` | A GitHub Actions workflow (`.github/workflows/ci.yml`) must run on every `push` and every `pull_request` using standard CPU runners and fail on any pytest/coverage failure, **Card Source**/**Deck Order** invariant violation, `ruff` violation, stale repo URL, or default-install GPL dependency. | GitHub Actions CI |
-| `REQ-CODE-08` | The CLI must provide a local hardware PR verification command (`verify-pr <PR#>`) that runs required local AI/audio checks on changed files, posts a structured findings comment on the PR, and sets a commit-pinned `local-hardware-verify` GitHub commit status required by `main` branch protection when German audio text, `audio.py`, or `enrich.py` change, without using a persistent self-hosted runner. | CLI test + GitHub status check |
+| `REQ-CODE-07` | A GitHub Actions workflow (`.github/workflows/ci.yml`) must run on every `push` and every `pull_request` using standard CPU runners and fail on any pytest/coverage failure, **Card Source**/**Deck Order** invariant violation, `ruff` violation, stale repo URL, or strong-copyleft GPL/AGPL dependency anywhere across `uv.lock` (all extras), with wheel-`LICENSE` verification for `locate==1.1.1` (verbatim MIT despite erroneous PyPI Trove classifier). | GitHub Actions CI + `pytest` |
+| `REQ-CODE-08` | Every PR to `main` must pass a commit-pinned `local-hardware-verify` status posted by local `anki-german verify-pr <PR#>` (Tier 0 offline-only for non-audio/non-pipeline PRs, Tier 1 Qwen3+ASR on changed cards, Tier 2 smoke tests with `--allow-code-changes` for `audio.py`/`enrich.py`) along with a sticky PR findings comment, without using a persistent self-hosted runner. | CLI test + GitHub status check |
 
 ---
 
@@ -130,8 +130,8 @@ This specification defines the mandatory release requirements for **German 5000:
 | `REQ-LIC-01` | The audit team must independently verify upstream license terms for every dataset, AI/TTS model, and direct or transitive Python dependency in `uv.lock` against primary upstream sources. | Research + Consensus Diagnosis |
 | `REQ-LIC-02` | Dual licensing (**MIT** for `src/`; **CC BY-SA 4.0** for the `.apkg`, `deck/` YAML, docs, visuals, and bundled media) must contain zero legal or ShareAlike incompatibilities across all included components. | Consensus Diagnosis |
 | `REQ-LIC-03` | Default installs (`uv sync`) and release audio installs (`uv sync --extra qwen3`) must contain zero strong-copyleft (GPL/AGPL) dependencies. | `uv.lock` license scan |
-| `REQ-LIC-04` | Optional `--extra piper` (`piper-tts`, GPL-3.0-or-later) may remain only if strictly opt-in, non-default, and cleared by **Consensus Diagnosis** for MIT compatibility; otherwise the project must remove or replace it. | Consensus Diagnosis |
-| `REQ-LIC-05` | Every required upstream attribution notice (Wiktionary/Kaikki, `wordfreq`, SUBTLEX-DE, OpenSubtitles, Google Books Ngrams, Leipzig, Qwen3-TTS, Gemma 4) must appear accurately in `LICENSE.md`, `NOTICE.md`, `ATTRIBUTION.md`, and inside the `.apkg` deck description and card footers. | Deterministic check + Consensus Diagnosis |
+| `REQ-LIC-04` | Apache 2.0 `Qwen3-TTS-12Hz-1.7B` must be the sole built-in TTS backend; `pyproject.toml`, `uv.lock`, `src/`, CLI options, and docs must contain zero `--extra piper`, `piper-tts`, or Piper backend code. | `uv.lock` license scan + `pytest` |
+| `REQ-LIC-05` | All 8 required upstream attributions with clickable links (Wiktionary/Kaikki, `wordfreq`, SUBTLEX-DE, OpenSubtitles, Google Books Ngrams, Leipzig, Qwen3-TTS, Gemma 4) must appear accurately in `NOTICE.md`, `ATTRIBUTION.md`, and the `.apkg` deck description (with `LICENSE.md` cross-referencing `NOTICE.md` for `wordfreq` sub-sources), and per-card `.source-line` footers must be removed completely. | Deterministic check + `pytest` |
 | `REQ-LIC-06` | All tracked files, docs, and `.apkg` metadata must reference `wblakecaldwell/anki-german-roots-first` and contain zero stale `wblakecaldwell/anki-german` URLs. | Deterministic grep + `verify-release` |
 | `REQ-LIC-07` | The public release git history must contain zero inaccurate prior license claims or clean-room violations. | Git history audit |
 

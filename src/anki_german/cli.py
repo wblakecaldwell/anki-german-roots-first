@@ -3,23 +3,20 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 import click
 from rich.console import Console
 from rich.table import Table
 
 from anki_german.audio import (
-    DEFAULT_AUDIO_DIR,
     DEFAULT_QWEN3_AUDIO_DIR,
     DEFAULT_QWEN3_MODEL_ID,
     DEFAULT_QWEN3_REF_TEXT,
     DEFAULT_QWEN3_REF_WAV,
     DEFAULT_QWEN3_TEMPO,
     DEFAULT_QWEN3_VOICE_ID,
-    DEFAULT_VOICE_PATH,
-    generate_audio_batch,
     generate_qwen3_audio_batch,
 )
 from anki_german.compounds import analyze_lexicon
@@ -205,8 +202,8 @@ def generate_content_cmd(
     retry_failed: bool,
 ) -> None:
     """Stage 2: Crash-safe LLM content generation + QA gates + synonym disambiguation."""
-    from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
     import threading
+    from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
     bundle = PlanBundle.load(plan)
     items = bundle.items[:limit] if limit > 0 else bundle.items
@@ -323,28 +320,22 @@ def generate_content_cmd(
 @click.option("--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB)
 @click.option("--model", default="gemma-4-31b-it")
 @click.option(
-    "--backend",
-    type=click.Choice(["piper", "qwen3"], case_sensitive=False),
-    default="piper",
-    help="TTS backend: 'piper' (fast CC0 CPU) or 'qwen3' (optional Apple Silicon MLX Apache 2.0).",
+    "--audio-dir",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_AUDIO_DIR,
+    help="Output directory for MP3 cache.",
 )
-@click.option("--voice", type=click.Path(path_type=Path), default=None, help="Piper .onnx voice path (piper backend).")
-@click.option("--audio-dir", type=click.Path(path_type=Path), default=None, help="Output directory for MP3 cache.")
-@click.option("--workers", type=int, default=5, help="Parallel Piper worker processes (piper backend).")
-@click.option("--ref-audio", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_WAV, help="Reference WAV (qwen3 backend).")
-@click.option("--ref-text", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_TEXT, help="Reference transcript (qwen3 backend).")
-@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID, help="Voice hash namespace (qwen3 backend).")
-@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID, help="HuggingFace MLX model ID (qwen3 backend).")
-@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO, help="Pitch-preserving ffmpeg atempo (qwen3 backend).")
+@click.option("--ref-audio", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_WAV, help="Reference WAV for Qwen3-TTS.")
+@click.option("--ref-text", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_REF_TEXT, help="Reference transcript for Qwen3-TTS.")
+@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID, help="Voice hash namespace for Qwen3-TTS.")
+@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID, help="HuggingFace MLX model ID for Qwen3-TTS.")
+@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO, help="Pitch-preserving ffmpeg atempo for Qwen3-TTS.")
 @click.option("--limit", type=int, default=0)
 def generate_audio_cmd(
     plan: Path,
     cache_db: Path,
     model: str,
-    backend: str,
-    voice: Path | None,
-    audio_dir: Path | None,
-    workers: int,
+    audio_dir: Path,
     ref_audio: Path,
     ref_text: Path,
     voice_id: str,
@@ -352,7 +343,7 @@ def generate_audio_cmd(
     tempo: float,
     limit: int,
 ) -> None:
-    """Stage 3: Synthesize German MP3 audio via PiperVoice (CC0 CPU) or Qwen3-TTS (Apache 2.0 MLX)."""
+    """Stage 3: Synthesize German MP3 audio via Qwen3-TTS (Apache 2.0 MLX)."""
     bundle = PlanBundle.load(plan)
     items = bundle.items[:limit] if limit > 0 else bundle.items
     ver_key = f"{model}:{PROMPT_VERSION}"
@@ -368,49 +359,33 @@ def generate_audio_cmd(
             clips.append(("sent", res.example_de))
 
     t0 = time.time()
-    backend_low = backend.lower()
 
     def on_prog(done: int, total: int, st: dict) -> None:
-        step = 25 if backend_low == "qwen3" else 200
-        if st["generated"] <= 5 or done % step == 0 or done == total:
+        if st["generated"] <= 5 or done % 25 == 0 or done == total:
             elapsed = time.time() - t0
             rate = st["generated"] / elapsed if elapsed > 0 and st["generated"] > 0 else 0
             rem = total - done
             eta_s = rem / rate if rate > 0 else 0
             print(
-                f"  [audio/{backend_low} {done:>5}/{total}] gen={st['generated']} skip={st['skipped']} "
+                f"  [audio/qwen3 {done:>5}/{total}] gen={st['generated']} skip={st['skipped']} "
                 f"size={st['total_bytes'] / (1024 * 1024):.1f}MB ETA={eta_s:.0f}s",
                 flush=True,
             )
 
-    if backend_low == "qwen3":
-        target_dir = audio_dir if audio_dir is not None else DEFAULT_QWEN3_AUDIO_DIR
-        stats = generate_qwen3_audio_batch(
-            clips,
-            ref_wav=ref_audio,
-            ref_text_path=ref_text,
-            audio_dir=target_dir,
-            voice_id=voice_id,
-            model_id=qwen3_model,
-            tempo=tempo,
-            on_progress=on_prog,
-        )
-    else:
-        voice_path = voice if voice is not None else DEFAULT_VOICE_PATH
-        if not voice_path.exists():
-            raise click.ClickException(f"Piper voice file does not exist: {voice_path}")
-        target_dir = audio_dir if audio_dir is not None else DEFAULT_AUDIO_DIR
-        stats = generate_audio_batch(
-            clips,
-            voice_path=voice_path,
-            audio_dir=target_dir,
-            workers=workers,
-            on_progress=on_prog,
-        )
+    stats = generate_qwen3_audio_batch(
+        clips,
+        ref_wav=ref_audio,
+        ref_text_path=ref_text,
+        audio_dir=audio_dir,
+        voice_id=voice_id,
+        model_id=qwen3_model,
+        tempo=tempo,
+        on_progress=on_prog,
+    )
 
     mb = stats["total_bytes"] / (1024 * 1024)
     console.print(
-        f"[green]Audio stage ({backend_low}) complete in {time.time() - t0:.1f}s:[/green] "
+        f"[green]Audio stage (qwen3) complete in {time.time() - t0:.1f}s:[/green] "
         f"unique={stats['total_unique']}, generated={stats['generated']}, skipped={stats['skipped']}, "
         f"gain={stats['gain_db']:+.1f}dB, total_size={mb:.1f}MB, errors={len(stats['errors'])}"
     )
@@ -424,17 +399,11 @@ def generate_audio_cmd(
 @click.option("--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH)
 @click.option("--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB)
 @click.option("--model", default="gemma-4-31b-it")
-@click.option("--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_AUDIO_DIR)
-@click.option(
-    "--voice",
-    type=click.Path(path_type=Path),
-    default=None,
-    help="Optional voice path whose stem sets voice_id when --voice-id is omitted.",
-)
+@click.option("--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_AUDIO_DIR)
 @click.option(
     "--voice-id",
-    default=None,
-    help="Voice hash namespace (e.g. 'qwen3_ref_b1_teacher_080x' or Piper voice stem). Takes precedence over --voice.",
+    default=DEFAULT_QWEN3_VOICE_ID,
+    help="Voice hash namespace (default: 'qwen3_ref_b1_teacher_080x').",
 )
 @click.option("-o", "--output", type=click.Path(path_type=Path), default=Path("data/german-5000-roots-first.apkg"))
 @click.option("--deck-name", default="German 5000: Roots First")
@@ -446,8 +415,7 @@ def package_apkg_cmd(
     cache_db: Path,
     model: str,
     audio_dir: Path,
-    voice: Path | None,
-    voice_id: str | None,
+    voice_id: str,
     output: Path,
     deck_name: str,
     limit: int,
@@ -458,9 +426,7 @@ def package_apkg_cmd(
     bundle = PlanBundle.load(plan)
     items = bundle.items[:limit] if limit > 0 else bundle.items
     ver_key = f"{model}:{PROMPT_VERSION}"
-    resolved_voice_id = (voice_id or "").strip() or (
-        voice.stem if voice is not None else DEFAULT_VOICE_PATH.stem
-    )
+    resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
 
     with ContentCache(cache_db) as cache:
         contents = cache.get_all_for_ver(ver_key)
@@ -474,7 +440,6 @@ def package_apkg_cmd(
         output,
         deck_name=deck_name,
         audio_dir=audio_dir,
-        voice_path=voice,
         voice_id=resolved_voice_id,
         require_audio=True,
     )
@@ -501,7 +466,6 @@ def package_apkg_cmd(
             preview_html,
             title=f"{deck_name} — Spot Check",
             audio_dir=audio_dir,
-            voice_path=voice,
             voice_id=resolved_voice_id,
         )
         console.print(f"[green]Rendered {len(sample)} stratified preview cards to {preview_html}[/green]")

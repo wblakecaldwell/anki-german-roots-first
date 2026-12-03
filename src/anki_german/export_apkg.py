@@ -7,25 +7,30 @@ import html
 import itertools
 import json
 import os
-from pathlib import Path
 import re
 import sqlite3
 import tempfile
 import time
-from typing import Any
 import zipfile
+from pathlib import Path
+from typing import Any
 
 import genanki
 
-from anki_german.audio import DEFAULT_AUDIO_DIR, DEFAULT_VOICE_PATH, audio_filename, prepare_tts_text
+from anki_german.audio import (
+    DEFAULT_QWEN3_AUDIO_DIR,
+    DEFAULT_QWEN3_VOICE_ID,
+    audio_filename,
+    prepare_tts_text,
+)
 from anki_german.enrich import ContentResult
 from anki_german.order import PlannedItem
 
 DEFAULT_DECK_NAME = "German 5000: Roots First"
 
 
-def _resolve_audio_attribution(voice_id: str) -> tuple[str, str, str]:
-    """Return (summary_phrase, deck_description_sentence_html, footer_label) for a voice_id."""
+def _resolve_audio_attribution(voice_id: str) -> tuple[str, str]:
+    """Return (summary_phrase, deck_description_sentence_html) for a voice_id."""
     vid = (voice_id or "").strip()
     vid_lower = vid.lower()
     if vid_lower.startswith("qwen3"):
@@ -39,51 +44,30 @@ def _resolve_audio_attribution(voice_id: str) -> tuple[str, str, str]:
                 "synthetic voice designed with <code>Qwen3-TTS-12Hz-1.7B-VoiceDesign</code>"
                 f"{pace_note}) and distributed under CC BY-SA 4.0 as part of this deck."
             ),
-            "Qwen3-TTS (Apache 2.0 model)",
-        )
-    if "thorsten_scratch" in vid_lower:
-        return (
-            "bundled CC0 German audio",
-            (
-                "Bundled German audio synthesized with "
-                '<a href="https://huggingface.co/Thorsten-Voice/Piper-Scratch"><code>Thorsten-Voice/Piper-Scratch</code></a> '
-                '(<code>de_DE-thorsten_scratch-medium</code>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).'
-            ),
-            "Thorsten-Voice CC0",
         )
     escaped = html.escape(vid or "local TTS")
     return (
         "bundled German audio",
         f"Bundled German audio synthesized with <code>{escaped}</code>.",
-        escaped,
     )
 
 
 def _build_deck_description(deck_name: str, voice_id: str) -> str:
-    audio_summary, audio_desc_html, _ = _resolve_audio_attribution(voice_id)
+    audio_summary, audio_desc_html = _resolve_audio_attribution(voice_id)
     return f"""<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.55;">
 <h3>{html.escape(deck_name)}</h3>
 <p>5,000 core German words plus prerequisite roots ordered so compound and derived words appear <b>after</b> their building blocks, with Wiktionary-grounded etymology stories, memory hooks, CEFR-graded example sentences, conjugation/case tables, and {audio_summary}.</p>
 <p><b>Subdecks:</b> Study <code>01 Recognition</code> (DE &rarr; EN) first, then unlock <code>02 Production</code> (EN &rarr; DE) at your own pace without back-to-back spoilers.</p>
 <hr>
 <p style="font-size: 12px; color: #666;">
-<b>License:</b> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (<a href="https://github.com/wblakecaldwell/anki-german/blob/main/LICENSE.md">LICENSE.md</a> &middot; <a href="https://github.com/wblakecaldwell/anki-german/blob/main/NOTICE.md">Full Third-Party Notices</a>).<br>
+<b>License:</b> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (<a href="https://github.com/wblakecaldwell/anki-german-roots-first/blob/main/LICENSE.md">LICENSE.md</a> &middot; <a href="https://github.com/wblakecaldwell/anki-german-roots-first/blob/main/NOTICE.md">Full Third-Party Notices</a>).<br>
 <b>Sources &amp; Attribution:</b>
 Morphology, IPA, glosses, and etymology from <a href="https://en.wiktionary.org/">English Wiktionary</a> via <a href="https://kaikki.org/dictionary/German/">Kaikki.org</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, filtered &amp; modified).
-Frequency data from <a href="https://github.com/rspeer/wordfreq"><code>wordfreq</code></a> by Robyn Speer (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, combined &amp; modified; includes <a href="http://crr.ugent.be/programs-data/subtitle-frequencies">SUBTLEX-DE</a> by Marc Brysbaert et al. &mdash; SUBTLEX is freely available data &mdash; <a href="https://www.opensubtitles.org/">OpenSubtitles</a>, Wikipedia, Leeds Internet Corpus, ParaCrawl, and Google Books Ngrams) and the <a href="https://wortschatz.uni-leipzig.de/en/download/German">Leipzig Corpora Collection</a>, Leipzig University (Goldhahn, Eckart &amp; Quasthoff 2012; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, word-frequency lists modified &amp; folded; no corpus sentences included).
+Frequency data from <a href="https://github.com/rspeer/wordfreq"><code>wordfreq</code></a> by Robyn Speer (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, combined &amp; modified; includes <a href="http://crr.ugent.be/programs-data/subtitle-frequencies">SUBTLEX-DE</a> by Marc Brysbaert et al. &mdash; SUBTLEX is freely available data &mdash; <a href="https://www.opensubtitles.org/">OpenSubtitles</a>, Wikipedia, Leeds Internet Corpus, ParaCrawl, and <a href="http://books.google.com/ngrams">Google Books Ngrams</a>) and the <a href="https://wortschatz.uni-leipzig.de/en/download/German">Leipzig Corpora Collection</a>, Leipzig University (Goldhahn, Eckart &amp; Quasthoff 2012; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, word-frequency lists modified &amp; folded; no corpus sentences included).
 {audio_desc_html}
-Original learner definitions, CEFR examples, stories, and mnemonics (generated with local <code>gemma-4-31b-it</code>, Apache 2.0 model) released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+Original learner definitions, CEFR examples, stories, and mnemonics (generated with local <a href="https://huggingface.co/google/gemma-4-31B-it"><code>gemma-4-31b-it</code></a>, Apache 2.0 model) released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
 </p>
 </div>"""
-
-
-def _build_source_line_html(voice_id: str) -> str:
-    _, _, footer_label = _resolve_audio_attribution(voice_id)
-    return (
-        '<div class="source-line mono">'
-        f"CC BY-SA 4.0 &middot; Wiktionary/Kaikki &middot; wordfreq (incl. SUBTLEX-DE) &middot; Leipzig Corpora &middot; {footer_label}"
-        "</div>"
-    )
 
 
 _BOLD_OPEN_TOKEN = "__AG_BOLD_OPEN__"
@@ -396,15 +380,6 @@ _CARD_CSS = """
   font-size: 11px;
   color: var(--muted);
 }
-
-.source-line {
-  margin-top: 14px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  font-size: 10px;
-  color: var(--muted);
-  opacity: 0.72;
-}
 """
 
 _RECOG_QFMT = """
@@ -465,13 +440,12 @@ _BACK_SECTIONS = """
   {{/Conjugation}}
 """
 
-def _build_recog_afmt(source_line_html: str) -> str:
+def _build_recog_afmt() -> str:
     return (
         "{{FrontSide}}"
         '<div class="back-wrap">'
         '<div class="meaning-hero">{{Definition}}</div>'
         + _BACK_SECTIONS
-        + source_line_html
         + "</div>"
     )
 
@@ -498,7 +472,7 @@ _PROD_QFMT = """{{#MakeProd}}
 
 
 # Production back reveals colored gender dot + full POS (NOUN · MASC/FEM/NEUT) + PrerequisiteFor!
-def _build_prod_afmt(source_line_html: str) -> str:
+def _build_prod_afmt() -> str:
     return (
         "{{FrontSide}}"
         '<div class="back-wrap {{GenderClass}}">'
@@ -511,7 +485,6 @@ def _build_prod_afmt(source_line_html: str) -> str:
         '{{#WordAudio}}<div class="audio-row">{{WordAudio}}</div>{{/WordAudio}}'
         "</div>"
         + _BACK_SECTIONS
-        + source_line_html
         + "</div>"
     )
 
@@ -666,8 +639,7 @@ def package_clean_apkg(
     output_path: str | Path,
     *,
     deck_name: str = DEFAULT_DECK_NAME,
-    audio_dir: Path = DEFAULT_AUDIO_DIR,
-    voice_path: Path | None = DEFAULT_VOICE_PATH,
+    audio_dir: Path = DEFAULT_QWEN3_AUDIO_DIR,
     voice_id: str | None = None,
     require_audio: bool = True,
 ) -> dict[str, Any]:
@@ -679,13 +651,10 @@ def package_clean_apkg(
     """
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    resolved_voice_id = (voice_id or "").strip() or (
-        voice_path.stem if voice_path is not None else DEFAULT_VOICE_PATH.stem
-    )
+    resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
     deck_description = _build_deck_description(deck_name, resolved_voice_id)
-    source_line_html = _build_source_line_html(resolved_voice_id)
-    recog_afmt = _build_recog_afmt(source_line_html)
-    prod_afmt = _build_prod_afmt(source_line_html)
+    recog_afmt = _build_recog_afmt()
+    prod_afmt = _build_prod_afmt()
 
     recog_deck_name = f"{deck_name}::01 Recognition"
     prod_deck_name = f"{deck_name}::02 Production"
@@ -895,19 +864,15 @@ def render_preview_html(
     output_path: str | Path,
     *,
     title: str = "German 5000: Roots First — Spot-Check Preview",
-    audio_dir: Path = DEFAULT_AUDIO_DIR,
-    voice_path: Path | None = DEFAULT_VOICE_PATH,
+    audio_dir: Path = DEFAULT_QWEN3_AUDIO_DIR,
     voice_id: str | None = None,
 ) -> Path:
     """Render stratified cards (Recognition Back + Production Front/Back) to a self-contained HTML spot-check page."""
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    resolved_voice_id = (voice_id or "").strip() or (
-        voice_path.stem if voice_path is not None else DEFAULT_VOICE_PATH.stem
-    )
-    source_line_html = _build_source_line_html(resolved_voice_id)
-    recog_afmt = _build_recog_afmt(source_line_html)
-    prod_afmt = _build_prod_afmt(source_line_html)
+    resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
+    recog_afmt = _build_recog_afmt()
+    prod_afmt = _build_prod_afmt()
 
     card_blocks: list[str] = []
     for item in items:
