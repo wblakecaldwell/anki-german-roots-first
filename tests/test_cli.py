@@ -314,3 +314,547 @@ def test_cli_inspect_order_default_view_without_with_compounds(tmp_path: Path) -
     assert "der|article|" in result.output
     assert "Natur|noun|f" in result.output
     assert "wickeln|verb|insep" in result.output
+
+
+def test_cli_generate_content_is_strictly_additive_into_card_source_yaml(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import json
+    import sqlite3
+
+    import anki_german.cli as cli_mod
+    from anki_german.order import PlanBundle, PlannedItem
+    from anki_german.store import load_cards, upsert_card
+
+    cards_dir = tmp_path / "deck" / "cards"
+    plan_path = tmp_path / "plan.json"
+    wiki_path = tmp_path / "wiki.db"
+
+    # Minimal empty Wiktionary sqlite schema so WiktionaryIndex opens cleanly offline
+    con = sqlite3.connect(wiki_path)
+    con.execute(
+        "CREATE TABLE entries (id INTEGER PRIMARY KEY, word TEXT NOT NULL, word_lower TEXT NOT NULL, "
+        "pos TEXT NOT NULL, etymology_text TEXT NOT NULL, etymology_templates TEXT NOT NULL, "
+        "glosses TEXT NOT NULL, ipa TEXT NOT NULL, is_archaic INTEGER NOT NULL DEFAULT 0, "
+        "is_inflection_only INTEGER NOT NULL DEFAULT 0, morph_json TEXT NOT NULL DEFAULT '{}', "
+        "sense_tags TEXT NOT NULL DEFAULT '[]', all_sense_tags TEXT NOT NULL DEFAULT '[]', "
+        "head_expansion TEXT NOT NULL DEFAULT '')"
+    )
+    con.execute(
+        "CREATE TABLE form_of (form_exact TEXT NOT NULL, form_lower TEXT NOT NULL, lemma TEXT NOT NULL, "
+        "pos TEXT NOT NULL, tags TEXT NOT NULL, is_archaic_or_dialectal INTEGER NOT NULL DEFAULT 0)"
+    )
+    con.commit()
+    con.close()
+
+    # Pre-seed an existing human-edited card for Haus|noun|n
+    human_card = Card(
+        canonical_key="Haus|noun|n",
+        lemma="Haus",
+        pos="noun",
+        ipa="haʊ̯s",
+        morphology={"gender": "n", "article": "das"},
+        definition="home, cozy house (human edit)",
+        disambig_hint="human curated hint",
+        example=CardExample(de="Mein **Haus** ist warm.", en="My house is warm."),
+        mnemonic="Human curated mnemonic",
+    )
+    upsert_card(human_card, cards_dir)
+
+    # Plan has existing Haus|noun|n + missing reden|verb|insep + missing sprechen|verb|insep
+    plan = PlanBundle(
+        items=[
+            PlannedItem(
+                position=1,
+                canonical_key="Haus|noun|n",
+                lemma="Haus",
+                pos="noun",
+                disambiguator="n",
+                origin="core",
+                freq_rank=50,
+                zipf=5.8,
+                display_word="das Haus",
+                tts_word="das Haus",
+                word_sub="",
+                ipa="haʊ̯s",
+                glosses=["house"],
+                morph={"gender": "n", "article": "das"},
+                grammar_html="",
+                etymology_text="",
+                make_prod=True,
+                kind="simple",
+                template_name="",
+            ),
+            PlannedItem(
+                position=2,
+                canonical_key="reden|verb|insep",
+                lemma="reden",
+                pos="verb",
+                disambiguator="insep",
+                origin="core",
+                freq_rank=200,
+                zipf=5.2,
+                display_word="reden",
+                tts_word="reden",
+                word_sub="",
+                ipa="ˈʁeːdn̩",
+                glosses=["to talk", "to speak"],
+                morph={"separable": False, "present": {"wir": "reden"}},
+                grammar_html="",
+                etymology_text="",
+                make_prod=True,
+                kind="simple",
+                template_name="",
+            ),
+            PlannedItem(
+                position=3,
+                canonical_key="sprechen|verb|insep",
+                lemma="sprechen",
+                pos="verb",
+                disambiguator="insep",
+                origin="core",
+                freq_rank=210,
+                zipf=5.1,
+                display_word="sprechen",
+                tts_word="sprechen",
+                word_sub="",
+                ipa="ˈʃpʁɛçn̩",
+                glosses=["to speak", "to talk"],
+                morph={"separable": False, "present": {"wir": "sprechen"}},
+                grammar_html="",
+                etymology_text="",
+                make_prod=True,
+                kind="simple",
+                template_name="",
+            ),
+        ]
+    )
+    plan.save(plan_path)
+
+    llm_calls: list[str] = []
+
+    class _MockLLMRunner:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            user_prompt = messages[-1]["content"]
+            llm_calls.append(user_prompt)
+            if "Shared English gloss" in user_prompt:
+                return json.dumps(
+                    {
+                        "reden|verb|insep": "casual chat · not: sprechen",
+                        "sprechen|verb|insep": "formal speech · not: reden",
+                    }
+                )
+            if "lemma: reden" in user_prompt:
+                return json.dumps(
+                    {
+                        "definition": "to speak, to talk",
+                        "example_de": "Wir **reden** oft.",
+                        "example_en": "We talk often.",
+                        "word_sub_hint": "",
+                        "story": "",
+                        "mnemonic": "",
+                        "story_source": "",
+                    }
+                )
+            if "lemma: sprechen" in user_prompt:
+                return json.dumps(
+                    {
+                        "definition": "to speak, to talk",
+                        "example_de": "Wir **sprechen** klar.",
+                        "example_en": "We speak clearly.",
+                        "word_sub_hint": "",
+                        "story": "",
+                        "mnemonic": "",
+                        "story_source": "",
+                    }
+                )
+            raise AssertionError(f"Unexpected LLM prompt: {user_prompt}")
+
+    monkeypatch.setattr(cli_mod, "LLMRunner", _MockLLMRunner)
+
+    runner = CliRunner()
+    result = runner.invoke(
+        main,
+        [
+            "generate-content",
+            "--plan",
+            str(plan_path),
+            "--wiktionary-db",
+            str(wiki_path),
+            "--cards-dir",
+            str(cards_dir),
+            "--concurrency",
+            "1",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+
+    # Verify Haus|noun|n was NEVER sent to LLM and human edits survived intact
+    assert not any("lemma: Haus" in p for p in llm_calls)
+    loaded = load_cards(cards_dir)
+    assert loaded["Haus|noun|n"].definition == "home, cozy house (human edit)"
+    assert loaded["Haus|noun|n"].mnemonic == "Human curated mnemonic"
+    assert loaded["Haus|noun|n"].disambig_hint == "human curated hint"
+
+    # Verify missing cards were written to their alphabetical shards (r.yaml and s.yaml)
+    assert (cards_dir / "r.yaml").exists()
+    assert (cards_dir / "s.yaml").exists()
+    assert loaded["reden|verb|insep"].example.de == "Wir **reden** oft."
+    assert loaded["reden|verb|insep"].disambig_hint == "casual chat · not: sprechen"
+    assert loaded["sprechen|verb|insep"].disambig_hint == "formal speech · not: reden"
+
+
+# ---------------------------------------------------------------------------
+# Slice 6: Interactive Rich `anki-german regenerate <key>` (non-TTY/scripted)
+# ---------------------------------------------------------------------------
+
+
+def _seed_regenerate_card(tmp_path: Path) -> tuple[Path, Path, str]:
+    from anki_german.store import CardStory
+
+    cards_dir = tmp_path / "deck" / "cards"
+    order_path = tmp_path / "deck" / "order.yaml"
+    key = "notwendig|adj|"
+
+    card = Card(
+        canonical_key=key,
+        lemma="notwendig",
+        pos="adj",
+        ipa="ˈnoːtˌvɛndɪç",
+        parts=[
+            CardPart(text="Not", role="promotable", ref="Not|noun|f", gloss="need"),
+            CardPart(
+                text="wendig", role="excluded", reason="low_freq", gloss="turning away"
+            ),
+        ],
+        definition="necessary, essential",
+        disambig_hint="formal · not: nötig",
+        example=CardExample(
+            de="Ein Pass ist für die Reise **notwendig**.",
+            en="A passport is necessary for the trip.",
+        ),
+        story=CardStory(
+            text="Combines Not (need) and wendig (turning away), originally what averts a crisis.",
+            wiktionary_quote="necessary to avert the distress",
+        ),
+        mnemonic="Stay agile (wendig) in a time of need (Not).",
+    )
+    save_cards({key: card}, cards_dir, write_all_shards=False)
+
+    manifest = DeckOrder(
+        schema_version=ORDER_SCHEMA_VERSION,
+        policy=OrderPolicy(),
+        summary=OrderSummary(
+            total_count=1, core_count=1, pulled_forward_count=0, added_root_count=0
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[OrderEntry(key=key, origin="core", freq_rank=754)],
+    )
+    save_order(manifest, order_path)
+    return cards_dir, order_path, key
+
+
+def _make_fake_regen_runner(batches: list[list[dict[str, str]]]):
+    import json
+
+    flat_replies = [json.dumps(item) for batch in batches for item in batch]
+
+    calls_log: list[dict] = []
+
+    class _FakeRegenLLMRunner:
+        calls = calls_log
+
+        def __init__(self, **kwargs) -> None:
+            self.model = kwargs.get("model", "gemma-4-31b-it")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            _FakeRegenLLMRunner.calls.append(
+                {"messages": list(messages), "temperature": kwargs.get("temperature")}
+            )
+            return flat_replies.pop(0)
+
+    return _FakeRegenLLMRunner
+
+
+def test_cli_regenerate_responsive_layouts_and_keep_or_quit(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.store import load_cards
+
+    cards_dir, order_path, key = _seed_regenerate_card(tmp_path)
+    batch = [
+        {
+            "definition": "necessary, required",
+            "example_de": "Viel Erfahrung ist **notwendig**.",
+            "example_en": "A lot of experience is necessary.",
+            "word_sub_hint": "",
+            "story": "Combines Not (need) and wendig (turning away) to avert distress.",
+            "mnemonic": "Urgent need (Not).",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "essential, unavoidable",
+            "example_de": "Gute Planung ist **notwendig**.",
+            "example_en": "Good planning is essential.",
+            "word_sub_hint": "",
+            "story": "Built from Not (distress) and wendig (turning away) to avert trouble.",
+            "mnemonic": "",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "necessary, indispensable",
+            "example_de": "Eine Antwort ist jetzt **notwendig**.",
+            "example_en": "An answer is necessary now.",
+            "word_sub_hint": "",
+            "story": "From Not (need) and wendig (turning away) for urgent action.",
+            "mnemonic": "Turn away distress.",
+            "story_source": "necessary to avert the distress",
+        },
+    ]
+
+    # Wide terminal (>= 110 cols) -> grid-2x2, press 'k' to keep unchanged
+    monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
+    runner = CliRunner()
+    wide_res = runner.invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "130",
+        ],
+        input="k\n",
+    )
+    assert wide_res.exit_code == 0, wide_res.output
+    assert "layout=grid-2x2" in wide_res.output
+    assert load_cards(cards_dir)[key].definition == "necessary, essential"
+
+    # Narrow terminal (< 110 cols) -> top-banner, press 'q' to quit without saving
+    monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
+    narrow_res = runner.invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "90",
+        ],
+        input="q\n",
+    )
+    assert narrow_res.exit_code == 0, narrow_res.output
+    assert "layout=top-banner" in narrow_res.output
+    assert load_cards(cards_dir)[key].definition == "necessary, essential"
+
+
+def test_cli_regenerate_whole_card_pick_reject_then_more_and_approve(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.store import load_cards
+
+    cards_dir, order_path, key = _seed_regenerate_card(tmp_path)
+    batch1 = [
+        {
+            "definition": "necessary, required",
+            "example_de": "Viel Erfahrung ist **notwendig**.",
+            "example_en": "A lot of experience is necessary.",
+            "word_sub_hint": "",
+            "story": "Combines Not (need) and wendig (turning away) to avert distress.",
+            "mnemonic": "Urgent need (Not).",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "essential, unavoidable",
+            "example_de": "Gute Planung ist **notwendig**.",
+            "example_en": "Good planning is essential.",
+            "word_sub_hint": "",
+            "story": "Built from Not (distress) and wendig (turning away) to avert trouble.",
+            "mnemonic": "",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "necessary, indispensable",
+            "example_de": "Eine Antwort ist jetzt **notwendig**.",
+            "example_en": "An answer is necessary now.",
+            "word_sub_hint": "",
+            "story": "From Not (need) and wendig (turning away) for urgent action.",
+            "mnemonic": "Turn away distress.",
+            "story_source": "necessary to avert the distress",
+        },
+    ]
+    batch2 = [
+        {
+            "definition": "essential, vital",
+            "example_de": "Wasser ist für alle **notwendig**.",
+            "example_en": "Water is essential for everyone.",
+            "word_sub_hint": "",
+            "story": "Pairs Not (need) with wendig (turning away) to avert a crisis.",
+            "mnemonic": "Without water you face Not (distress).",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "necessary, needed",
+            "example_de": "Kleine Änderungen sind **notwendig**.",
+            "example_en": "Small changes are necessary.",
+            "word_sub_hint": "",
+            "story": "Built from Not (distress) and wendig (turning away) for urgent needs.",
+            "mnemonic": "",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "necessary, required",
+            "example_de": "Eine Karte ist **notwendig**.",
+            "example_en": "A ticket is necessary.",
+            "word_sub_hint": "",
+            "story": "Combines Not (need) and wendig (turning away) for essential action.",
+            "mnemonic": "",
+            "story_source": "necessary to avert the distress",
+        },
+    ]
+
+    fake_cls = _make_fake_regen_runner([batch1, batch2])
+    monkeypatch.setattr(cli_mod, "LLMRunner", fake_cls)
+
+    # Pick #1 -> decline preview ('n') -> press 'm' for Batch 2 -> pick #1 -> approve ('y')
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "120",
+        ],
+        input="1\nn\nm\n1\ny\n",
+    )
+    assert res.exit_code == 0, res.output
+    assert "Preview & Approve Before Writing" in res.output
+    assert "Batch 2" in res.output
+    assert "sentence MP3 hash invalidated" in res.output
+
+    updated = load_cards(cards_dir)[key]
+    assert updated.definition == "essential, vital"
+    assert updated.example.de == "Wasser ist für alle **notwendig**."
+    assert updated.example.en == "Water is essential for everyone."
+    assert updated.story is not None
+    assert "Pairs Not" in updated.story.text
+    # Batch 2 calls must have increased temperature vs Batch 1
+    assert fake_cls.calls[3]["temperature"] > fake_cls.calls[0]["temperature"]
+
+
+def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.store import load_cards
+
+    cards_dir, order_path, key = _seed_regenerate_card(tmp_path)
+    batch = [
+        {
+            "definition": "necessary, required",
+            "example_de": "Viel Erfahrung ist **notwendig**.",
+            "example_en": "A lot of experience is necessary.",
+            "word_sub_hint": "",
+            "story": "CAND1 STORY: Built from Not (need) and wendig (turning away) to avert distress.",
+            "mnemonic": "CAND1 HOOK",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "essential, unavoidable",
+            "example_de": "Gute Planung ist **notwendig**.",
+            "example_en": "Good planning is essential.",
+            "word_sub_hint": "",
+            "story": "CAND2 STORY: Combines Not (distress) and wendig (turning away) to avert trouble.",
+            "mnemonic": "CAND2 HOOK",
+            "story_source": "necessary to avert the distress",
+        },
+        {
+            "definition": "necessary, indispensable",
+            "example_de": "Eine Antwort ist jetzt **notwendig**.",
+            "example_en": "An answer is necessary now.",
+            "word_sub_hint": "",
+            "story": "CAND3 STORY: From Not (need) and wendig (turning away) to avert urgent distress.",
+            "mnemonic": "CAND3 HOOK",
+            "story_source": "necessary to avert the distress",
+        },
+    ]
+
+    monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
+    runner = CliRunner()
+    # Cherry-pick: definition=1, example(de+en)=0 (keeps current -> audio unchanged!),
+    # story(text+quote)=2, mnemonic=3, disambig_hint=0 -> approve 'y'
+    res = runner.invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "120",
+        ],
+        input="c\n1\n0\n2\n3\n0\ny\n",
+    )
+    assert res.exit_code == 0, res.output
+    assert "German text unchanged" in res.output
+
+    updated = load_cards(cards_dir)[key]
+    assert updated.definition == "necessary, required"
+    # Example stayed atomically coupled to Current (#0)
+    assert updated.example.de == "Ein Pass ist für die Reise **notwendig**."
+    assert updated.example.en == "A passport is necessary for the trip."
+    # Story moved atomically from Candidate #2
+    assert updated.story is not None
+    assert updated.story.text.startswith("CAND2 STORY")
+    assert updated.story.wiktionary_quote == "necessary to avert the distress"
+    assert updated.mnemonic == "CAND3 HOOK"
+    assert updated.disambig_hint == "formal · not: nötig"
+
+
+def test_cli_regenerate_missing_key_exits_nonzero(tmp_path: Path) -> None:
+    cards_dir, order_path, _ = _seed_regenerate_card(tmp_path)
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "regenerate",
+            "Missing|noun|m",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+        ],
+    )
+    assert res.exit_code == 1
+    assert "not found" in res.output.lower()
