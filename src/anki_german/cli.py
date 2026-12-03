@@ -56,6 +56,11 @@ from anki_german.store import (
     validate_card,
 )
 from anki_german.verify import verify_release
+from anki_german.verify_pr import (
+    DEFAULT_REPO,
+    UntrustedCodeChangesError,
+    run_verify_pr,
+)
 from anki_german.vocab import build_lexicon
 from anki_german.wiktionary import WiktionaryIndex, build_index
 
@@ -1033,6 +1038,120 @@ def regenerate_cmd(
     finally:
         if wiki is not None:
             wiki.close()
+
+
+@main.command("verify-pr")
+@click.argument("pr_number", type=int)
+@click.option(
+    "--repo",
+    default=DEFAULT_REPO,
+    help="GitHub owner/repo slug (default: wblakecaldwell/anki-german-roots-first).",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--audio-dir",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_AUDIO_DIR,
+    help="Directory for Qwen3-TTS MP3 cache.",
+)
+@click.option(
+    "--ref-audio",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_WAV,
+    help="Reference WAV for Qwen3-TTS.",
+)
+@click.option(
+    "--ref-text",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_TEXT,
+    help="Reference transcript for Qwen3-TTS.",
+)
+@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID)
+@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID)
+@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO)
+@click.option("--llm-base-url", default="http://127.0.0.1:1234/v1")
+@click.option("--llm-model", default="gemma-4-31b-it")
+@click.option(
+    "--allow-code-changes",
+    is_flag=True,
+    default=False,
+    help="Explicitly allow executing Tier 2 pipeline code edits (audio.py, asr.py, enrich.py, assets/voices/*).",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    help="Run classification and checks locally, printing comment & status payload without calling GitHub write APIs.",
+)
+@click.option(
+    "--require-sign-off",
+    is_flag=True,
+    default=False,
+    help="Require valid sign_off.order_sha256 on deck/order.yaml during deck validation.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def verify_pr_cmd(
+    pr_number: int,
+    repo: str,
+    cards_dir: Path,
+    order_path: Path,
+    audio_dir: Path,
+    ref_audio: Path,
+    ref_text: Path,
+    voice_id: str,
+    qwen3_model: str,
+    tempo: float,
+    llm_base_url: str,
+    llm_model: str,
+    allow_code_changes: bool,
+    dry_run: bool,
+    require_sign_off: bool,
+    width: int | None,
+) -> None:
+    """Verify a GitHub PR locally (Tier 0/1/2), post sticky findings comment, and set `local-hardware-verify` status."""
+    out_console = Console(width=width) if width is not None else console
+    try:
+        report = run_verify_pr(
+            pr_number,
+            repo=repo,
+            cards_dir=cards_dir,
+            order_path=order_path,
+            audio_dir=audio_dir,
+            ref_wav=ref_audio,
+            ref_text=ref_text,
+            voice_id=voice_id,
+            qwen3_model=qwen3_model,
+            tempo=tempo,
+            llm_base_url=llm_base_url,
+            llm_model=llm_model,
+            allow_code_changes=allow_code_changes,
+            dry_run=dry_run,
+            require_sign_off=require_sign_off,
+            console=out_console,
+        )
+    except UntrustedCodeChangesError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(2) from None
+    except RuntimeError as exc:
+        out_console.print(f"[red]verify-pr error: {exc}[/red]")
+        raise SystemExit(1) from None
+
+    if not report.passed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
