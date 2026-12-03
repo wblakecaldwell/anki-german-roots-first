@@ -6,7 +6,7 @@ This guide explains how to configure Anki so the deck's prerequisite ordering ac
 
 ## 1. Verify Anki's card-ordering settings
 
-Every card in this deck has an explicit sequential position (`due = 1..5157` in `01 Recognition` and `due = 1..5154` in `02 Production`) that places useful German roots ~80 cards ahead of the compounds built from them. To make sure Anki follows that sequence instead of shuffling new cards:
+Every card in this deck has an explicit sequential New card position (`#0001`–`#5141` in `01 Recognition` and `#0001`–`#5132` in `02 Production`) that places useful German roots at least 80 cards ahead of the compounds built from them. To make sure Anki follows that sequence instead of shuffling new cards:
 
 1. Open **Deck Options** on the parent deck (`German 5000: Roots First`).
 2. Under **Display Order**, verify:
@@ -31,7 +31,7 @@ The deck is split into two subdecks:
 
 ### Why clicking the parent deck alone only shows `01 Recognition` at first
 
-With Anki's default `Deck` gather order, clicking the parent deck pulls new cards alphabetically from `01 Recognition` until the parent deck's daily new-card cap is reached. If both subdecks have the default limit of 20/day and the parent deck is also capped at 20/day, Anki will serve **only** `01 Recognition` until you finish all 5,157 words.
+With Anki's default `Deck` gather order, clicking the parent deck pulls new cards alphabetically from `01 Recognition` until the parent deck's daily new-card cap is reached. If both subdecks have the default limit of 20/day and the parent deck is also capped at 20/day, Anki will serve **only** `01 Recognition` until you finish all 5,141 words.
 
 That is actually a useful starting point for week 1—and once you are ready to add Production, you can control both subdecks cleanly from the parent deck.
 
@@ -62,25 +62,25 @@ It also reflects how languages are naturally acquired: your reading and listenin
 ## 3. Reading the cards
 
 ### Recognition (`DE -> EN`)
-- **Top bar:** Queue position (`#0426`), original frequency rank (`(FREQ #403)`), part of speech (`NOUN · MASC/FEM/NEUT/PLURAL`, `VERB`, `VERB · SEP`, `ADJ`, `PREP+ART`, etc.), and Standard German IPA.
+- **Top bar:** Queue position (`#0298`), original frequency rank (`(FREQ #287)`), part of speech (`NOUN · MASC/FEM/NEUT/PLURAL`, `VERB`, `VERB · SEP`, `ADJ`, `PREP+ART`, etc.), and Standard German IPA.
 - **Color dot:** Nouns always show their grammatical gender color: Blue = `der` (masculine), red = `die` (feminine), green = `das` (neuter), purple = plural-only (`die Eltern`). Non-noun moved or added prerequisite roots show a red signal dot, and **all** moved or added prerequisite roots display a red **`● Root for ...`** note right below the top bar explaining which upcoming words use them.
 - **Back sections:**
-  - **`01 PARTS`** *(compounds and derivations)*: The building blocks and affixes.
+  - **`01 PARTS`** *(compounds and derivations)*: The building blocks and affixes (with prefixes always shown to the left of their root).
   - **`01`/`02 STORY & ETYMOLOGY`**: Concise plain-English explanation grounded directly in Wiktionary (no Proto-Germanic textbook jargon).
   - **`01`/`02`/`03 MEMORY HOOK`** *(red-bordered box, shown only when genuinely helpful)*: A concrete association for non-obvious words or opaque compounds.
   - **`EX EXAMPLE`**: Level-matched modern German sentence (A1–B2) with the target word bolded and sentence audio.
   - **`GR GRAMMAR`**: 6-form present conjugation table + Präteritum, Perfekt, auxiliary, and separability for verbs, or case tables for core pronouns and articles.
 
 ### Production (`EN -> DE`)
-- **Front (spoiler-free):** Neutral dot (no gender color), gender-free part of speech (`NOUN` instead of `NOUN · NEUT`), English definition, an optional **disambiguation hint pill** when multiple German words share that English meaning (e.g. `verb-final order · not: denn`), and the English example sentence as context.
-- **Back:** Reveals the colored gender dot, full gender/POS label, `● Root for ...` badge (if applicable), the German word with article/plural or usage hint, audio, and all back sections.
-- **Automatic gating:** Untestable discourse particles and interjections (such as `doch`, `na`, `oh`) generate Recognition cards only so you are never asked to guess a filler particle from English.
+- **Front (spoiler-free):** Neutral dot (no gender color), gender-free part of speech (`NOUN` instead of `NOUN · NEUT`), English definition, an optional **disambiguation hint pill** when multiple German words share that English meaning (e.g. `main clause order · not: weil` or `be acquainted with · not: wissen`), and the English example sentence as context.
+- **Back:** Reveals the colored gender dot (or red signal dot for non-noun prerequisite roots), full gender/POS label, `● Root for ...` badge (if applicable), the German word with article/plural or usage hint, audio, and all back sections.
+- **Automatic gating:** Untestable discourse particles and interjections (such as `doch`, `halt`, `oh`, `na`, `tja`) generate Recognition cards only so you are never asked to guess a filler particle from English.
 
 ---
 
-## 4. Making the 80-card root buffer work for you
+## 4. Making the 80-card lead time work for you
 
-Because useful roots arrive ~80 cards ahead of their compounds:
-- At **15–20 new Recognition cards/day**, you get **4–5 days** of normal Anki reviews on a root (like `scheiden` at `#0339`) before the derived word (`entscheiden` at `#0426`) enters your queue.
-- If you study **fewer** new cards/day (e.g. 10/day), you simply get ~8 days of consolidation—still plenty of time for the root to feel familiar before the compound appears.
+Because useful roots arrive at least 80 cards ahead of their compounds:
+- At **15–20 new Recognition cards/day**, you get **4–5 days** of normal Anki reviews on a root (like `regieren` at `#0203`) before the derived word (`die Regierung` at `#0298`) enters your queue.
+- If you study **fewer** new cards/day (e.g. 10/day), you simply get ~8+ days of consolidation—still plenty of time for the root to feel familiar before the compound appears.
 - Avoid suspending cards marked **`● Root for ...`** unless you already know them cold; those are the building blocks scheduled specifically for upcoming words.

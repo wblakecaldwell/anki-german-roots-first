@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import ast
 import importlib.metadata as importlib_metadata
 import re
 import subprocess
 import tomllib
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import yaml
 from click.testing import CliRunner
 
 from anki_german import audio, export_apkg
@@ -94,11 +97,70 @@ _AUDITED_LOCK_LICENSES: dict[str, str] = {
 }
 
 # Matches strong copyleft GPL / AGPL tokens while NOT matching LGPL (weak copyleft).
-_STRONG_COPYLEFT_RE = re.compile(r"(?<![A-Za-z])(?:A?GPL)(?:[-_\s]|\b)", re.IGNORECASE)
+_STRONG_COPYLEFT_RE = re.compile(
+    r"(?<![A-Za-z])(?:A?GPL)(?:v?\d|[-_\s]|\b)", re.IGNORECASE
+)
+_GNU_GPL_FULL_RE = re.compile(
+    r"GNU\s+(?:Affero\s+)?General\s+Public\s+License", re.IGNORECASE
+)
+_GCC_EXCEPTION_RE = re.compile(
+    r"GPL(?:[-_\s]*\d(?:\.\d)?)?[-_\s]*with[-_\s]*GCC[-_\s]*exception|"
+    r"GCC\s+Runtime\s+Library\s+Exception",
+    re.IGNORECASE,
+)
 
 
 def _normalize_pkg_name(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def _has_strong_copyleft_metadata(
+    *,
+    lic_expr: str,
+    lic_field: str,
+    classifiers: list[str],
+) -> bool:
+    """Return True if wheel metadata indicates a strong-copyleft (GPL/AGPL) license.
+
+    When PEP 639 ``License-Expression`` is present, it is the authoritative SPDX
+    expression; long multi-line ``License:`` payloads (e.g. SciPy's bundled
+    ``LICENSES_bundled.txt`` referencing LGPL-2.1 or GCC runtime exceptions) are
+    only scanned when ``License-Expression`` is absent and after removing
+    ``GPL-...-with-GCC-exception`` clauses.
+    """
+    authoritative = "\n".join([lic_expr, *classifiers])
+    if _STRONG_COPYLEFT_RE.search(authoritative) or _GNU_GPL_FULL_RE.search(
+        authoritative
+    ):
+        return True
+
+    if lic_expr.strip():
+        return False
+
+    # Legacy packages without PEP 639 License-Expression:
+    # If classifiers explicitly declare a non-copyleft OSI license AND License: is
+    # a multi-line full bundled license text (e.g. scipy's BSD-3-Clause + bundled
+    # LGPL/GCC-exception notices), inspect only the package's own top license header
+    # (before bundled third-party sections) plus sanitized text.
+    cleaned_field = _GCC_EXCEPTION_RE.sub("", lic_field)
+    if (
+        len(cleaned_field) > 400
+        and any("BSD License" in c or "MIT License" in c for c in classifiers)
+        and re.search(
+            r"\b(?:BSD-3-Clause|BSD License|MIT License)\b",
+            cleaned_field[:400],
+            re.IGNORECASE,
+        )
+    ):
+        return bool(
+            _STRONG_COPYLEFT_RE.search(cleaned_field[:400])
+            or _GNU_GPL_FULL_RE.search(cleaned_field[:400])
+        )
+
+    return bool(
+        _STRONG_COPYLEFT_RE.search(cleaned_field)
+        or _GNU_GPL_FULL_RE.search(cleaned_field)
+    )
 
 
 def test_pyproject_dependencies_and_extras() -> None:
@@ -184,10 +246,61 @@ def test_uv_lock_zero_gpl_agpl_and_locate_mit_wheel() -> None:
         classifiers = [
             c for c in dist.metadata.get_all("Classifier", []) if "License" in c
         ]
-        combined = "\n".join([lic_expr, lic_field, *classifiers])
-        assert not _STRONG_COPYLEFT_RE.search(combined), (
-            f"Installed distribution {name}=={dist.version} has strong-copyleft license metadata: {combined!r}"
+        assert not _has_strong_copyleft_metadata(
+            lic_expr=lic_expr,
+            lic_field=lic_field,
+            classifiers=classifiers,
+        ), (
+            f"Installed distribution {name}=={dist.version} has strong-copyleft "
+            f"license metadata: expr={lic_expr!r} classifiers={classifiers!r}"
         )
+
+
+def test_strong_copyleft_metadata_handles_lgpl_and_scipy_bundled_text() -> None:
+    """GPL/AGPL are rejected while LGPL and SciPy's BSD-3-Clause bundled notices pass."""
+    # Strong copyleft MUST fail
+    assert _has_strong_copyleft_metadata(
+        lic_expr="GPL-3.0-or-later", lic_field="", classifiers=[]
+    )
+    assert _has_strong_copyleft_metadata(
+        lic_expr="AGPL-3.0-only", lic_field="", classifiers=[]
+    )
+    assert _has_strong_copyleft_metadata(
+        lic_expr="",
+        lic_field="",
+        classifiers=[
+            "License :: OSI Approved :: GNU General Public License v3 (GPLv3)"
+        ],
+    )
+    assert _has_strong_copyleft_metadata(lic_expr="", lic_field="GPLv3", classifiers=[])
+    # Weak copyleft LGPL MUST pass
+    assert not _has_strong_copyleft_metadata(
+        lic_expr="LGPL-2.1-only", lic_field="", classifiers=[]
+    )
+    assert not _has_strong_copyleft_metadata(
+        lic_expr="LGPL-3.0-only",
+        lic_field="",
+        classifiers=[
+            "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)"
+        ],
+    )
+    # SciPy PEP 639 License-Expression: BSD-3-Clause with bundled LGPL/GCC-exception text
+    scipy_bundled = (
+        "Copyright (c) 2001-2002 Enthought, Inc. BSD-3-Clause License.\n"
+        + ("Permissive BSD license text. " * 20)
+        + "\nBundled third-party notices: LGPL-2.1 and GPL-3.0-with-GCC-exception."
+    )
+    assert not _has_strong_copyleft_metadata(
+        lic_expr="BSD-3-Clause",
+        lic_field=scipy_bundled,
+        classifiers=["License :: OSI Approved :: BSD License"],
+    )
+    # SciPy legacy METADATA without License-Expression (BSD header + long bundled text)
+    assert not _has_strong_copyleft_metadata(
+        lic_expr="",
+        lic_field=scipy_bundled,
+        classifiers=["License :: OSI Approved :: BSD License"],
+    )
 
 
 def _tracked_text_files() -> list[Path]:
@@ -488,3 +601,338 @@ def test_requirements_spec_v1_amendments() -> None:
     ):
         assert tok in lic05, f"REQ-LIC-05 missing {tok!r}"
     assert "and card footers" not in lic05
+
+
+def _split_gfm_table_row(line: str) -> list[str]:
+    """Split a GFM table row on unescaped pipes (even inside backticks, per GFM spec)."""
+    s = line.strip()
+    s = s.removeprefix("|")
+    if s.endswith("|") and not (
+        len(s) >= 2 and s[-2] == "\\" and (len(s) < 3 or s[-3] != "\\")
+    ):
+        s = s[:-1]
+    cells: list[str] = []
+    buf: list[str] = []
+    i = 0
+    while i < len(s):
+        if s[i] == "\\" and i + 1 < len(s) and s[i + 1] == "|":
+            buf.append("|")
+            i += 2
+        elif s[i] == "|":
+            cells.append("".join(buf))
+            buf = []
+            i += 1
+        else:
+            buf.append(s[i])
+            i += 1
+    cells.append("".join(buf))
+    return cells
+
+
+def test_markdown_tables_and_local_links_valid() -> None:
+    """All GFM Markdown tables have consistent column counts and all local image/doc links exist."""
+    doc_rels = [
+        "README.md",
+        "docs/STUDY_GUIDE.md",
+        "docs/TECHNICAL.md",
+        "docs/REQUIREMENTS.md",
+        "GLOSSARY.md",
+        "docs/adr/0001-yaml-source-of-truth.md",
+        "docs/adr/0002-strict-lead-time-and-a1-floor.md",
+    ]
+    link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+    broken_tables: list[str] = []
+    broken_links: list[str] = []
+
+    for rel in doc_rels:
+        path = REPO_ROOT / rel
+        assert path.is_file(), f"Missing doc: {rel}"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        in_fence = False
+        expected_cols: int | None = None
+        for idx, line in enumerate(lines, start=1):
+            if re.match(r"^\s*(?:```|~~~)", line):
+                in_fence = not in_fence
+                expected_cols = None
+                continue
+            if in_fence:
+                continue
+
+            stripped = line.strip()
+            if stripped.startswith("|") and "|" in stripped[1:]:
+                cols = len(_split_gfm_table_row(stripped))
+                if expected_cols is None:
+                    if (
+                        idx < len(lines)
+                        and re.match(r"^\s*\|[\s:\-|]+\|\s*$", lines[idx])
+                        and "-" in lines[idx]
+                    ):
+                        expected_cols = cols
+                elif cols != expected_cols:
+                    broken_tables.append(
+                        f"{rel}:{idx} expected {expected_cols} cols, got {cols}"
+                    )
+            else:
+                expected_cols = None
+
+            line_no_code = re.sub(r"``[^`]*``|`[^`]*`", "", line)
+            for lm in link_re.finditer(line_no_code):
+                target = lm.group(1)
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                path_part, _, _ = target.partition("#")
+                resolved = (path.parent / path_part).resolve()
+                if not resolved.exists():
+                    broken_links.append(f"{rel}:{idx} -> {target}")
+
+    assert not broken_tables, "Broken GFM tables:\n" + "\n".join(broken_tables)
+    assert not broken_links, "Broken local Markdown links:\n" + "\n".join(broken_links)
+
+
+def test_learner_docs_zero_internal_jargon_leaks() -> None:
+    """Learner docs (README.md, docs/STUDY_GUIDE.md) contain zero internal pipeline/DB/model jargon."""
+    leak_patterns: dict[str, re.Pattern[str]] = {
+        "wordfreq_pkg": re.compile(r"`?wordfreq`?"),
+        "zipf_threshold": re.compile(r"\bZipf\b", re.IGNORECASE),
+        "qa_gate_jargon": re.compile(
+            r"verbatim Wiktionary quote verification|Unverified etymology stories",
+            re.IGNORECASE,
+        ),
+        "tts_model_internals": re.compile(r"Qwen3-TTS(?:\s+1\.7B)?|0\.80x"),
+        "sqlite_due_column": re.compile(r"\bdue\s*=\s*1\.\.\d+"),
+        "internal_pipeline_jargon": re.compile(
+            r"\b(?:canonical_key|SQLite|YAML|Kaikki|MLX|Wiktionary DB)\b|"
+            r"\bDAG\b|\btopological\b",
+        ),
+    }
+    hits: list[str] = []
+    for rel in ("README.md", "docs/STUDY_GUIDE.md"):
+        for lineno, line in enumerate(
+            (REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            for cat, pat in leak_patterns.items():
+                if pat.search(line):
+                    hits.append(f"{rel}:{lineno} [{cat}]: {line.strip()}")
+    assert not hits, "Learner doc internal-jargon leaks found:\n" + "\n".join(hits)
+
+
+def test_compound_wall_svg_matches_deck_order_and_clearance() -> None:
+    """docs/compound_wall.svg plots all 5,141 cards (11 Panel 2 bars), exact counts, and >= 10 px clearance."""
+    svg_path = REPO_ROOT / "docs" / "compound_wall.svg"
+    svg_text = svg_path.read_text(encoding="utf-8")
+    root = ET.fromstring(svg_text)
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+
+    # Load ground truth from deck/order.yaml + deck/cards/*.yaml
+    order_doc = yaml.safe_load(
+        (REPO_ROOT / "deck" / "order.yaml").read_text(encoding="utf-8")
+    )
+    order_items = order_doc["order"]
+    cards: dict[str, dict] = {}
+    for p in sorted((REPO_ROOT / "deck" / "cards").glob("*.yaml")):
+        data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        cards.update(data.get("cards", data))
+
+    expected_after_total = sum(1 for c in cards.values() if c.get("parts"))
+    expected_after_amber = sum(
+        1
+        for c in cards.values()
+        if any(part.get("role") == "excluded" for part in (c.get("parts") or []))
+    )
+
+    # Verify wall highlight fixed off-by-one (#501–#1,500)
+    assert "THE WALL (#501–#1,500)" in svg_text, (
+        "Wall highlight must be labeled THE WALL (#501–#1,500)"
+    )
+    assert "THE WALL (#500" not in svg_text
+
+    # Verify exact v1.0 legend/callout counts
+    assert "257 roots moved up · 141 added" in svg_text
+    assert "403" in svg_text
+    assert str(expected_after_amber) in svg_text
+
+    # Verify Panel 2 includes 11 bars (no truncation of #5,001..#5,141)
+    p1_bars: set[float] = set()
+    p2_bars: set[float] = set()
+    callout_rect: tuple[float, float, float, float] | None = None
+    bar_rects: list[tuple[float, float, float]] = []
+
+    for rect in root.findall(".//svg:rect", ns):
+        fill = rect.attrib.get("fill", "")
+        x = float(rect.attrib.get("x", "0"))
+        y = float(rect.attrib.get("y", "0"))
+        w = float(rect.attrib.get("width", "0"))
+        h = float(rect.attrib.get("height", "0"))
+        if fill == "#ffffff" and x >= 500:
+            callout_rect = (x, y, x + w, y + h)
+        if fill in {"#059669", "#d97706", "#d92b1e"} and 15.0 <= w <= 35.0 and h > 0:
+            bar_rects.append((x, y, w))
+            if x < 500:
+                p1_bars.add(round(x, 1))
+            else:
+                p2_bars.add(round(x, 1))
+
+    assert len(p1_bars) == 10, f"Expected 10 Panel 1 bars, found {len(p1_bars)}"
+    assert len(p2_bars) == 11, (
+        f"Expected 11 Panel 2 bars (including #5,001..#{len(order_items)} tail), found {len(p2_bars)}"
+    )
+
+    # Verify Panel 2 callout vertical clearance >= 10 px over every bar under it
+    assert callout_rect is not None, "Missing Panel 2 callout box"
+    cx1, _, cx2, cy2 = callout_rect
+    clearances = [
+        y - cy2 for (bx, y, bw) in bar_rects if (bx + bw) >= cx1 and bx <= cx2
+    ]
+    assert clearances, "No bars found beneath Panel 2 callout box"
+    assert min(clearances) >= 10.0, (
+        f"Panel 2 callout clearance {min(clearances):.2f}px < 10.0px"
+    )
+
+    # Verify Panel 2 plotted count matches expected_after_total via data-count attributes
+    p2_data_counts = [
+        int(rect.attrib["data-count"])
+        for rect in root.findall(".//svg:rect", ns)
+        if "data-count" in rect.attrib and float(rect.attrib.get("x", "0")) >= 500
+    ]
+    assert sum(p2_data_counts) == expected_after_total, (
+        f"Panel 2 bar sum {sum(p2_data_counts)} != expected {expected_after_total}"
+    )
+
+
+def test_developer_docs_zero_glossary_avoid_drift() -> None:
+    """Developer & Auditor docs (docs/TECHNICAL.md, docs/adr/*.md) contain zero GLOSSARY.md _Avoid_ terms."""
+    glossary_text = (REPO_ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+    avoid_terms: list[str] = []
+    for line in glossary_text.splitlines():
+        m = re.match(r"^_Avoid_:\s*(.+)$", line.strip())
+        if m:
+            for term in m.group(1).split(","):
+                t = term.strip()
+                if t:
+                    avoid_terms.append(t)
+    assert avoid_terms, "GLOSSARY.md must define _Avoid_ terms"
+
+    compiled: list[tuple[str, re.Pattern[str]]] = []
+    for term in sorted(avoid_terms, key=len, reverse=True):
+        esc = re.escape(term).replace(r"\ ", r"[\s-]+")
+        suffix = "" if term.lower() in {"buffer", "spacing"} else "s?"
+        compiled.append((term, re.compile(rf"\b{esc}{suffix}\b", re.IGNORECASE)))
+
+    hits: list[str] = []
+    dev_docs = [
+        "docs/TECHNICAL.md",
+        "docs/adr/0001-yaml-source-of-truth.md",
+        "docs/adr/0002-strict-lead-time-and-a1-floor.md",
+    ]
+    for rel in dev_docs:
+        fence_lang: str | None = None
+        for lineno, line in enumerate(
+            (REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            fm = re.match(r"^\s*(?:```|~~~)\s*(\w*)", line)
+            if fm:
+                fence_lang = (
+                    None if fence_lang is not None else (fm.group(1).lower() or "plain")
+                )
+                continue
+            if fence_lang is not None and fence_lang != "mermaid":
+                continue
+            # Strip inline code spans (CLI flags like `--lead-gap` or historical file names)
+            scan_line = re.sub(r"`[^`]*`", "", line)
+            occupied: list[tuple[int, int]] = []
+            for term, pat in compiled:
+                for m in pat.finditer(scan_line):
+                    if (
+                        term.lower() in {"gap", "buffer"}
+                        and m.start() > 0
+                        and scan_line[m.start() - 1] in "-_"
+                    ):
+                        continue
+                    span = (m.start(), m.end())
+                    if any(not (span[1] <= a or span[0] >= b) for a, b in occupied):
+                        continue
+                    occupied.append(span)
+                    hits.append(
+                        f"{rel}:{lineno}: _Avoid_ term {term!r} matched {m.group(0)!r} in: {line.strip()[:120]}"
+                    )
+
+    assert not hits, (
+        "GLOSSARY.md _Avoid_ terminology drift in Developer & Auditor docs:\n"
+        + "\n".join(hits)
+    )
+
+
+def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
+    """Developer docs include hub links, ADR status headers, v1.0 parity, and valid code citations."""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    tech = (REPO_ROOT / "docs" / "TECHNICAL.md").read_text(encoding="utf-8")
+    adr1 = (REPO_ROOT / "docs" / "adr" / "0001-yaml-source-of-truth.md").read_text(
+        encoding="utf-8"
+    )
+    adr2 = (
+        REPO_ROOT / "docs" / "adr" / "0002-strict-lead-time-and-a1-floor.md"
+    ).read_text(encoding="utf-8")
+
+    # Hub links (F10)
+    for token in ("docs/REQUIREMENTS.md", "GLOSSARY.md", "docs/adr/"):
+        assert token in readme, f"README.md missing hub link {token!r}"
+    for token in ("REQUIREMENTS.md", "GLOSSARY.md", "adr/"):
+        assert token in tech, f"docs/TECHNICAL.md missing hub link {token!r}"
+
+    # ADR status headers
+    assert re.search(
+        r"^\*\*Status:\*\*|^Status:", adr1, re.IGNORECASE | re.MULTILINE
+    ), "ADR-0001 missing Status header"
+    assert re.search(
+        r"^\*\*Status:\*\*|^Status:", adr2, re.IGNORECASE | re.MULTILINE
+    ), "ADR-0002 missing Status header"
+
+    # Zero stale pre-v1.0 contradictions in TECHNICAL.md
+    assert "47–91" not in tech, "Stale pre-v1.0 47–91 lead-time range in TECHNICAL.md"
+    assert "min_example_rate >= 98%" not in tech, (
+        "Stale 98% verify-release slack in TECHNICAL.md"
+    )
+    assert "deck/cards/" in tech and "deck/order.yaml" in tech
+
+    # Verify all module.py:line and module.py::symbol citations in TECHNICAL.md exist
+    src_dir = REPO_ROOT / "src" / "anki_german"
+    py_files = {p.name: p for p in src_dir.glob("*.py")}
+    py_lines: dict[str, int] = {}
+    py_symbols: dict[str, set[str]] = {}
+    for name, p in py_files.items():
+        source = p.read_text(encoding="utf-8")
+        py_lines[name] = len(source.splitlines())
+        tree = ast.parse(source)
+        syms: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                syms.add(node.name)
+            elif isinstance(node, ast.Assign):
+                for t in node.targets:
+                    if isinstance(t, ast.Name):
+                        syms.add(t.id)
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                syms.add(node.target.id)
+        py_symbols[name] = syms
+
+    bad_cites: list[str] = []
+    line_cite_re = re.compile(r"\b([a-zA-Z0-9_]+\.py):(\d+)(?:[-–](\d+))?\b")
+    sym_cite_re = re.compile(r"\b([a-zA-Z0-9_]+\.py)::([a-zA-Z_][a-zA-Z0-9_]*)\b")
+    for lineno, line in enumerate(tech.splitlines(), start=1):
+        for m in line_cite_re.finditer(line):
+            fname, s, e = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
+            if fname in py_lines and (s < 1 or e > py_lines[fname] or s > e):
+                bad_cites.append(
+                    f"TECHNICAL.md:{lineno}: {m.group(0)} out of bounds (file has {py_lines[fname]} lines)"
+                )
+        for m in sym_cite_re.finditer(line):
+            fname, sym = m.group(1), m.group(2)
+            if fname not in py_symbols:
+                bad_cites.append(f"TECHNICAL.md:{lineno}: unknown module {fname}")
+            elif sym not in py_symbols[fname]:
+                bad_cites.append(
+                    f"TECHNICAL.md:{lineno}: symbol {sym!r} not found in {fname}"
+                )
+    assert not bad_cites, "Invalid code citations in docs/TECHNICAL.md:\n" + "\n".join(
+        bad_cites
+    )

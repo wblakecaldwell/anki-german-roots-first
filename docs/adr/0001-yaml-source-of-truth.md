@@ -1,5 +1,7 @@
 # YAML Source of Truth for Cards and Deck Order
 
+**Status:** Implemented (v1.0)
+
 We store all frozen card content in git-tracked, alphabetically sharded YAML files (`deck/cards/*.yaml`, the **Card Source**) and queue sequence in `deck/order.yaml` (**Deck Order**), retiring `data/clean_content_cache.db` as an intermediate content store. Community contributors edit cards directly via small GitHub PRs validated offline by CI, while `package-apkg`, `generate-audio`, and `verify-release` read straight from `deck/`.
 
 ## Considered Options
