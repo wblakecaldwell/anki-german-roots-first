@@ -426,9 +426,11 @@ def collect_audio_jobs_from_store(
 
         raw_sent = card.example.de
         if isinstance(card.tts_override, Mapping):
-            sent_ovr = card.tts_override.get("sent")
-            if isinstance(sent_ovr, str) and sent_ovr.strip():
-                raw_sent = sent_ovr
+            for ovr_key in ("sent", "sentence", "example"):
+                sent_ovr = card.tts_override.get(ovr_key)
+                if isinstance(sent_ovr, str) and sent_ovr.strip():
+                    raw_sent = sent_ovr.strip()
+                    break
         tts_sent = prepare_tts_text(raw_sent, ensure_period=True)
         if tts_sent:
             jobs.append(

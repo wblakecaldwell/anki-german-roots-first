@@ -807,3 +807,121 @@ def test_export_apkg_morphology_case_tables_overrides_and_cefr_bands(
     assert "linking element" in by_key["Arbeitsplatz|noun|m"]["fields"]["PartsHTML"]
     assert "work, job" in by_key["Arbeitsplatz|noun|m"]["fields"]["PartsHTML"]
     assert "kind-compound" in by_key["Arbeitsplatz|noun|m"]["tags"]
+
+
+def test_audio_and_export_apkg_filename_parity(tmp_path: Path) -> None:
+    """Audio generator and .apkg exporter must resolve identical 6-dim MP3 filenames."""
+    from anki_german.audio import collect_audio_jobs_from_store
+    from anki_german.store import save_cards, save_order
+
+    cards = {
+        "Deutsche|noun|m": Card(
+            canonical_key="Deutsche|noun|m",
+            lemma="Deutsche",
+            pos="noun",
+            ipa="/ˈdɔɪ̯tʃə/",
+            morphology={
+                "gender": "m",
+                "article": "der",
+                "adjectival": True,
+                "definite_nom": "der Deutsche",
+                "plural": "Deutschen",
+            },
+            definition="German person",
+            example=CardExample(
+                de="Der **Deutsche** spricht schnell.", en="The German speaks fast."
+            ),
+        ),
+        "Daten|noun|pl": Card(
+            canonical_key="Daten|noun|pl",
+            lemma="Daten",
+            pos="noun",
+            ipa="/ˈdaːtn̩/",
+            morphology={"gender": "pl", "article": "die", "pluralia_tantum": True},
+            definition="data",
+            example=CardExample(
+                de="Die **Daten** sind sicher.", en="The data are safe."
+            ),
+        ),
+        "Deutschland|noun|n": Card(
+            canonical_key="Deutschland|noun|n",
+            lemma="Deutschland",
+            pos="noun",
+            ipa="/ˈdɔɪ̯tʃlant/",
+            morphology={"gender": "n", "article": "das"},
+            definition="Germany",
+            example=CardExample(
+                de="**Deutschland** liegt in Europa.", en="Germany lies in Europe."
+            ),
+        ),
+        "umgehen|verb|sep": Card(
+            canonical_key="umgehen|verb|sep",
+            lemma="umgehen",
+            pos="verb",
+            ipa="/ˈʊmˌɡeːən/",
+            morphology={"separable": True},
+            definition="to deal with",
+            example=CardExample(
+                de="Sie **geht** gut damit **um**.", en="She handles it well."
+            ),
+            tts_override={"sent": "Sie geht gut damit um."},
+        ),
+        "umgehen|verb|insep": Card(
+            canonical_key="umgehen|verb|insep",
+            lemma="umgehen",
+            pos="verb",
+            ipa="/ʊmˈɡeːən/",
+            morphology={"separable": False},
+            definition="to bypass",
+            example=CardExample(
+                de="Wir **umgehen** das Problem.", en="We bypass the problem."
+            ),
+            tts_override={"sentence": "Wir umgehen das Problem."},
+        ),
+        "machen|verb|": Card(
+            canonical_key="machen|verb|",
+            lemma="machen",
+            pos="verb",
+            ipa="/ˈmaxn̩/",
+            morphology={},
+            definition="to make",
+            example=CardExample(de="Wir **machen** das.", en="We do that."),
+        ),
+    }
+    cards_dir = tmp_path / "cards"
+    order_path = tmp_path / "order.yaml"
+    save_cards(cards, cards_dir)
+    manifest = DeckOrder(
+        schema_version=ORDER_SCHEMA_VERSION,
+        policy=OrderPolicy(
+            a1_floor=2, min_lead_time=1, max_depth_early=2, max_depth_deck=3
+        ),
+        summary=OrderSummary(
+            total_count=len(cards),
+            core_count=len(cards),
+            pulled_forward_count=0,
+            added_root_count=0,
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[
+            OrderEntry(key=k, origin="core", freq_rank=i)
+            for i, k in enumerate(cards.keys(), start=1)
+        ],
+    )
+    save_order(manifest, order_path, allow_overwrite=True)
+
+    jobs = collect_audio_jobs_from_store(cards_dir, order_path)
+    assert len(jobs) == len(cards) * 2
+    for job in jobs:
+        card = cards[job.canonical_key]
+        resolved = export_apkg.resolve_card_audio_filename(card, job.kind)
+        assert resolved == job.filename, (
+            f"Mismatch for {job.canonical_key} ({job.kind})"
+        )
+    # Dual-separability verb pair MUST produce distinct word filenames
+    w_sep = export_apkg.resolve_card_audio_filename(cards["umgehen|verb|sep"], "word")
+    w_insep = export_apkg.resolve_card_audio_filename(
+        cards["umgehen|verb|insep"], "word"
+    )
+    assert w_sep != w_insep

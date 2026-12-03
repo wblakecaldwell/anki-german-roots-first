@@ -23,6 +23,8 @@ from anki_german.audio import (
     DEFAULT_QWEN3_AUDIO_DIR,
     DEFAULT_QWEN3_VOICE_ID,
     audio_filename,
+    card_tts_word,
+    extract_separability,
     prepare_tts_text,
 )
 from anki_german.store import (
@@ -584,15 +586,9 @@ def card_display_word(card: Card) -> str:
 def card_tts_text(card: Card, kind: str) -> str:
     """Return raw German text fed into `prepare_tts_text` for a card's word or sentence clip."""
     if kind == "word":
-        if isinstance(card.tts_override, str) and card.tts_override.strip():
-            return card.tts_override.strip()
-        if isinstance(card.tts_override, Mapping):
-            override_word = card.tts_override.get("word")
-            if isinstance(override_word, str) and override_word.strip():
-                return override_word.strip()
-        return f"{card_display_word(card)}."
+        return card_tts_word(card)
     if isinstance(card.tts_override, Mapping):
-        for k in ("sentence", "example"):
+        for k in ("sent", "sentence", "example"):
             val = card.tts_override.get(k)
             if isinstance(val, str) and val.strip():
                 return val.strip()
@@ -600,15 +596,8 @@ def card_tts_text(card: Card, kind: str) -> str:
 
 
 def card_verb_separability(card: Card) -> str:
-    """Return 'sep' or 'insep' for verbs (empty string for non-verbs)."""
-    if card.pos != "verb":
-        return ""
-    if "separable" in card.morphology:
-        return "sep" if bool(card.morphology.get("separable")) else "insep"
-    disamb = _key_disambiguator(card.canonical_key)
-    if disamb in {"sep", "insep"}:
-        return disamb
-    return "insep"
+    """Return `'sep'`, `'insep'`, or `''` matching `audio.extract_separability` (REQ-AUDI-06)."""
+    return extract_separability(card.canonical_key, card.pos, card.morphology)
 
 
 def resolve_card_audio_filename(
