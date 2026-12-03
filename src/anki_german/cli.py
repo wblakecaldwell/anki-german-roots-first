@@ -677,12 +677,18 @@ def verify_audio_cmd(
 
 @main.command("package-apkg")
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
 )
 @click.option(
-    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
-@click.option("--model", default="gemma-4-31b-it")
 @click.option(
     "--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_AUDIO_DIR
 )
@@ -699,80 +705,90 @@ def verify_audio_cmd(
 )
 @click.option("--deck-name", default="German 5000: Roots First")
 @click.option("--limit", type=int, default=0)
+@click.option(
+    "--require-sign-off",
+    is_flag=True,
+    default=False,
+    help="Require valid sign_off.order_sha256 on deck/order.yaml before packaging.",
+)
+@click.option(
+    "--no-require-audio",
+    is_flag=True,
+    default=False,
+    help="Allow packaging without bundled MP3 files (for offline layout checks).",
+)
 @click.option("--preview-html", type=click.Path(path_type=Path), default=None)
 @click.option("--preview-count", type=int, default=50)
 def package_apkg_cmd(
-    plan: Path,
-    cache_db: Path,
-    model: str,
+    cards_dir: Path,
+    order_path: Path,
     audio_dir: Path,
     voice_id: str,
     output: Path,
     deck_name: str,
     limit: int,
+    require_sign_off: bool,
+    no_require_audio: bool,
     preview_html: Path | None,
     preview_count: int,
 ) -> None:
-    """Stage 4a: Package verified notes + bundled German audio into a standalone .apkg and optional spot-check HTML."""
-    bundle = PlanBundle.load(plan)
-    items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
+    """Stage 4a: Package verified Card Source YAML + bundled German audio into a standalone .apkg."""
     resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
-
-    with ContentCache(cache_db) as cache:
-        contents = cache.get_all_for_ver(ver_key)
-        disambig_hints = cache.get_disambig_hints(ver_key)
 
     t0 = time.time()
     stats = package_clean_apkg(
-        items,
-        contents,
-        disambig_hints,
+        cards_dir,
+        order_path,
         output,
         deck_name=deck_name,
         audio_dir=audio_dir,
         voice_id=resolved_voice_id,
-        require_audio=True,
+        require_audio=not no_require_audio,
+        require_sign_off=require_sign_off,
+        limit=limit,
     )
     console.print(
         f"[green]Packaged {output} in {time.time() - t0:.1f}s:[/green] "
         f"notes={stats['notes']}, recog={stats['recog_cards']}, prod={stats['prod_cards']}, "
-        f"media={stats['media_files']}, size={stats['apkg_mb']} MB, "
-        f"quote_pass={stats['quote_pass']}, quote_fail={stats['quote_fail']}"
+        f"media={stats['media_files']}, size={stats['apkg_mib']} MiB, "
+        f"stories={stats['stories_included']}"
     )
 
     if preview_html is not None:
-        # Stratified sample across the entire range
-        n = len(items)
-        if n <= preview_count:
-            sample = items
-        else:
-            step = (n - 1) / max(1, preview_count - 1)
-            idxs = sorted({round(i * step) for i in range(preview_count)})
-            sample = [items[i] for i in idxs]
         render_preview_html(
-            sample,
-            contents,
-            disambig_hints,
+            cards_dir,
+            order_path,
             preview_html,
             title=f"{deck_name} — Spot Check",
             audio_dir=audio_dir,
             voice_id=resolved_voice_id,
+            limit=preview_count,
         )
         console.print(
-            f"[green]Rendered {len(sample)} stratified preview cards to {preview_html}[/green]"
+            f"[green]Rendered stratified preview cards to {preview_html}[/green]"
         )
 
 
 @main.command("verify-release")
 @click.argument("apkg", type=click.Path(exists=True, path_type=Path))
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
 @click.option(
     "--wiktionary-db",
     type=click.Path(exists=True, path_type=Path),
-    default=DEFAULT_WIKTIONARY_DB,
+    default=None,
+    help="Optional local wiktionary_v2.db for additional form_of and quote verification.",
 )
 @click.option(
     "--repo-root", type=click.Path(exists=True, path_type=Path), default=Path(".")
@@ -782,20 +798,38 @@ def package_apkg_cmd(
     multiple=True,
     help="Optional pattern(s) that must not appear in tracked repo files.",
 )
+@click.option(
+    "--allow-unsigned",
+    is_flag=True,
+    default=False,
+    help="Allow verifying an unsigned deck/order.yaml (release builds must be signed).",
+)
+@click.option(
+    "--no-require-audio",
+    is_flag=True,
+    default=False,
+    help="Skip bundled audio presence requirement.",
+)
 def verify_release_cmd(
     apkg: Path,
-    plan: Path,
-    wiktionary_db: Path,
+    cards_dir: Path,
+    order_path: Path,
+    wiktionary_db: Path | None,
     repo_root: Path,
     forbidden_pattern: tuple[str, ...],
+    allow_unsigned: bool,
+    no_require_audio: bool,
 ) -> None:
-    """Stage 4b: Verify all release invariants on a built .apkg and repository hygiene."""
+    """Stage 4b: Verify all release invariants on a built .apkg with 0.0% slack."""
     report = verify_release(
         apkg,
-        plan_path=plan,
+        cards_dir=cards_dir,
+        order_path=order_path,
         wiktionary_db=wiktionary_db,
         repo_root=repo_root,
         forbidden_patterns=forbidden_pattern,
+        require_audio=not no_require_audio,
+        require_sign_off=not allow_unsigned,
     )
     console.print(json.dumps(report.stats, indent=2))
     if report.warnings:
@@ -806,7 +840,7 @@ def verify_release_cmd(
         for f in report.failures:
             console.print(f"  - {f}")
         raise SystemExit(1)
-    console.print("[green]RELEASE VERIFICATION PASSED (0 critical failures)[/green]")
+    console.print("[green]RELEASE VERIFICATION PASSED (0 failures)[/green]")
 
 
 @main.command("inspect-order")
