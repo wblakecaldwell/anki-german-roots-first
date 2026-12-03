@@ -16,6 +16,14 @@ from typing import Any
 
 import yaml
 
+_YAML_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def _yaml_safe_load(text: str) -> Any:
+    """Parse YAML safely using libyaml CSafeLoader when available."""
+    return yaml.load(text, Loader=_YAML_SAFE_LOADER)
+
+
 CARD_SCHEMA_VERSION = 1
 ORDER_SCHEMA_VERSION = 1
 
@@ -370,7 +378,7 @@ def _dump_shard_yaml(cards: Mapping[str, Card]) -> str:
 
 def load_shard(path: Path) -> dict[str, Card]:
     """Load all cards from a single alphabetical shard YAML file."""
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    raw = _yaml_safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, Mapping):
         raise StoreValidationError(
             [f"{path}: top-level YAML document must be a mapping"]
@@ -1115,7 +1123,7 @@ def _dump_order_yaml(manifest: DeckOrder) -> str:
 
 def load_order(path: Path = DEFAULT_ORDER_PATH) -> DeckOrder:
     """Load the Deck Order manifest from `deck/order.yaml`."""
-    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    raw = _yaml_safe_load(Path(path).read_text(encoding="utf-8"))
     return DeckOrder.from_dict(raw)
 
 
@@ -1458,7 +1466,7 @@ def validate_cards_dir(cards_dir: Path = DEFAULT_CARDS_DIR) -> ValidationResult:
                 f"{path.name}: unexpected shard filename (expected a.yaml-z.yaml)"
             )
             continue
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = _yaml_safe_load(path.read_text(encoding="utf-8"))
         if not isinstance(raw, Mapping):
             errors.append(f"{path.name}: top-level YAML document must be a mapping")
             continue

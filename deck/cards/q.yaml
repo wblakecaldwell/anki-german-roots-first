@@ -1,0 +1,200 @@
+schema_version: 1
+cards:
+  Quadratmeter|noun|m:
+    lemma: Quadratmeter
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Quadratmeters
+      plural: Quadratmeter
+    definition: square meter
+    example:
+      de: Die Wohnung hat einen **Quadratmeter** mehr als gedacht.
+      en: The apartment has one more square meter than expected.
+  Qualifikation|noun|f:
+    lemma: Qualifikation
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Qualifikation
+      plural: Qualifikationen
+    definition: qualification
+    example:
+      de: Sie hat die richtige **Qualifikation** für diesen Job.
+      en: She has the right qualification for this job.
+  Qualität|noun|f:
+    lemma: Qualität
+    pos: noun
+    ipa: /ˌkvaliˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Qualität
+      plural: Qualitäten
+    definition: quality, level of excellence
+    example:
+      de: Dieses Handy hat eine sehr gute **Qualität**.
+      en: This phone has very good quality.
+  Quartal|noun|n:
+    lemma: Quartal
+    pos: noun
+    ipa: /kvarˈtaːl/
+    morphology:
+      gender: n
+      genitive: Quartales
+      plural: Quartale
+    definition: a quarter year
+    example:
+      de: Wir müssen den Bericht bis zum Ende des **Quartals** fertigstellen.
+      en: We must finish the report by the end of the quarter.
+    story:
+      text: Borrowed from Latin, it literally means "one fourth," referring to a three-month period of
+        the year.
+      wiktionary_quote: literally "one fourth"
+  Quartier|noun|n:
+    lemma: Quartier
+    pos: noun
+    ipa: /kvaʁˈtiːɐ̯/
+    morphology:
+      gender: n
+      genitive: Quartiers
+      plural: Quartiere
+    definition: neighborhood, district
+    disambig_hint: district or residential area
+    example:
+      de: Ich wohne in einem sehr ruhigen **Quartier**.
+      en: I live in a very quiet neighborhood.
+    story:
+      text: Borrowed from French, this word refers to a specific section or district of a city.
+      wiktionary_quote: Borrowed from French quartier
+  Quatsch|noun|m:
+    lemma: Quatsch
+    pos: noun
+    ipa: /kvatʃ/
+    morphology:
+      gender: m
+      genitive: Quatsches
+      uncountable: true
+    definition: nonsense
+    disambig_hint: 'colloquial/informal · not: Unsinn'
+    example:
+      de: Hör auf mit dem **Quatsch**!
+      en: Stop with the nonsense!
+    story:
+      text: This noun comes from the verb quatschen, which means to chat or babble.
+      wiktionary_quote: Deverbal from quatschen
+    mnemonic: Think of someone chatting away with a lot of Quatsch (nonsense).
+  Queen|noun|f:
+    lemma: Queen
+    pos: noun
+    ipa: /kviːn/
+    morphology:
+      gender: f
+      genitive: Queen
+      plural: Queens
+    definition: queen
+    disambig_hint: English loanword (e.g., music/pop culture)
+    example:
+      de: Die **Queen** regierte das Land viele Jahre lang.
+      en: The Queen ruled the country for many years.
+  Quelle|noun|f:
+    lemma: Quelle
+    pos: noun
+    ipa: /ˈkvɛlə/
+    morphology:
+      gender: f
+      genitive: Quelle
+      plural: Quellen
+    definition: spring, source
+    disambig_hint: water source
+    example:
+      de: Wo ist die **Quelle** dieses Flusses?
+      en: Where is the source of this river?
+  Quiz|noun|n:
+    lemma: Quiz
+    pos: noun
+    ipa: /kvɪs/
+    morphology:
+      gender: n
+      genitive: Quiz
+      plural: Quiz
+    definition: quiz, trivia
+    example:
+      de: Wir machen heute ein **Quiz** in der Schule.
+      en: We are doing a quiz in school today.
+  Quote|noun|f:
+    lemma: Quote
+    pos: noun
+    ipa: '[ˈkʰʋ̥oː.tʰə]'
+    morphology:
+      gender: f
+      genitive: Quote
+      plural: Quoten
+    definition: quota, share, proportion
+    example:
+      de: Die **Quote** der Arbeitslosen ist leider gestiegen.
+      en: The unemployment rate has unfortunately risen.
+    story:
+      text: Derived from the Latin word for "how many?", focusing on a specific numerical amount.
+      wiktionary_quote: Borrowed from Latin quotus ("how many?")
+  qualifizieren|verb|insep:
+    lemma: qualifizieren
+    pos: verb
+    ipa: /kvalifiˈtsiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: qualifiziert
+        wir: qualifizieren
+        du: qualifizierst
+        ihr: qualifiziert
+        sie: qualifizieren
+        ich: qualifiziere
+      preterite: qualifizierte
+      participle: qualifiziert
+      auxiliaries:
+      - haben
+    word_sub_hint: sich + für
+    definition: to qualify
+    example:
+      de: Sie muss sich erst für das Finale **qualifizieren**.
+      en: She first has to qualify for the final.
+    story:
+      text: This word is based on the Latin root for quality, sharing a direct lineage with English qualify.
+      wiktionary_quote: Medieval Latin qualificare
+  qualitativ|adj|:
+    lemma: qualitativ
+    pos: adj
+    ipa: ''
+    definition: qualitative
+    example:
+      de: Wir brauchen mehr **qualitative** Daten für diese Studie.
+      en: We need more qualitative data for this study.
+    story:
+      text: Borrowed from French, this word describes the quality or nature of something rather than its
+        quantity.
+      wiktionary_quote: Borrowed from French qualitatif
+  quasi|adv|:
+    lemma: quasi
+    pos: adv
+    ipa: /ˈkvaːzi/
+    definition: so to speak, virtually
+    disambig_hint: 'virtually · not: sozusagen'
+    example:
+      de: Das ist **quasi** schon erledigt.
+      en: That is virtually finished already.
+    story:
+      text: A learned borrowing from Latin, it started as formal officialese before becoming a common
+        colloquial term.
+      wiktionary_quote: Learned borrowing from Latin quasi
+  quer|adj|:
+    lemma: quer
+    pos: adj
+    ipa: /kveːɐ̯/
+    definition: crosswise, across
+    example:
+      de: Er legte den Stock **quer** über den Weg.
+      en: He laid the stick across the path.
+    mnemonic: Think of a 'cross-cut' or something lying 'quer' (across) the road.

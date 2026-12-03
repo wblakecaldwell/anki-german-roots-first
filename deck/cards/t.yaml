@@ -1,0 +1,2886 @@
+schema_version: 1
+cards:
+  T-Shirt|noun|n:
+    lemma: T-Shirt
+    pos: noun
+    ipa: /ˈtiːˌʃøːɐ̯t/
+    morphology:
+      gender: n
+      genitive: T-Shirts
+      plural: T-Shirts
+    definition: T-shirt
+    example:
+      de: Ich trage heute ein weißes **T-Shirt**.
+      en: I am wearing a white T-shirt today.
+  Tabelle|noun|f:
+    lemma: Tabelle
+    pos: noun
+    ipa: /taˈbɛlə/
+    morphology:
+      gender: f
+      genitive: Tabelle
+      plural: Tabellen
+    definition: table, data grid
+    disambig_hint: data grid
+    example:
+      de: Die **Tabelle** zeigt die aktuellen Verkaufszahlen.
+      en: The table shows the current sales figures.
+    story:
+      text: Derived from Late Latin tabella, meaning "small table."
+      wiktionary_quote: Late Latin tabella ("small table")
+  Tablet|noun|n:
+    lemma: Tablet
+    pos: noun
+    ipa: /ˈtɛblət/
+    morphology:
+      gender: n
+      genitive: Tablets
+      plural: Tablets
+    definition: tablet
+    example:
+      de: Ich lese mein E-Book auf dem **Tablet**.
+      en: I read my e-book on the tablet.
+  Tafel|noun|f:
+    lemma: Tafel
+    pos: noun
+    ipa: /ˈtaːfl̩/
+    morphology:
+      gender: f
+      genitive: Tafel
+      plural: Tafeln
+    definition: blackboard, chalkboard
+    example:
+      de: Der Lehrer schreibt die Hausaufgaben an die **Tafel**.
+      en: The teacher writes the homework on the blackboard.
+  Tagebuch|noun|n:
+    lemma: Tagebuch
+    pos: noun
+    ipa: '[ˈtaːɡəˌbuːχ]'
+    morphology:
+      gender: n
+      genitive: Tagebuches
+      plural: Tagebücher
+    parts:
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    - text: Buch
+      role: promotable
+      ref: Buch|noun|n
+      gloss: book (collection of sheets of paper bound together to hinge at one edge; long work fit for
+        publication)
+    definition: diary, journal
+    example:
+      de: Ich schreibe jeden Abend meine Gedanken in mein **Tagebuch**.
+      en: I write my thoughts in my diary every evening.
+    story:
+      text: A compound of Tag (day) and Buch (book), literally a "day-book" for recording daily events.
+      wiktionary_quote: Tag ("day") + -e- + Buch ("book")
+  Tagesordnung|noun|f:
+    lemma: Tagesordnung
+    pos: noun
+    ipa: /ˈtaːɡəsˌɔʁtnʊŋ/
+    morphology:
+      gender: f
+      genitive: Tagesordnung
+      plural: Tagesordnungen
+    word_sub_hint: auf + Dat
+    parts:
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    - text: Ordnung
+      role: promotable
+      ref: Ordnung|noun|f
+      gloss: arrangement, regulation
+    definition: agenda, order of the day
+    disambig_hint: 'meeting agenda · not: Agenda'
+    example:
+      de: Was steht heute auf der **Tagesordnung**?
+      en: What is on the agenda today?
+    story:
+      text: A compound of Tag (day) and Ordnung (order/arrangement), meaning the planned order of business
+        for a specific day.
+      wiktionary_quote: from Tag ("day") + -es- + Ordnung ("order")
+  Tageszeitung|noun|f:
+    lemma: Tageszeitung
+    pos: noun
+    ipa: /ˈtaːɡəsˌt͡saɪ̯tʊŋ/
+    morphology:
+      gender: f
+      genitive: Tageszeitung
+      plural: Tageszeitungen
+    parts:
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    - text: Zeitung
+      role: promotable
+      ref: Zeitung|noun|f
+      gloss: newspaper
+    definition: daily newspaper
+    example:
+      de: Ich lese jeden Morgen die **Tageszeitung**.
+      en: I read the daily newspaper every morning.
+    story:
+      text: A compound of Tag (day) and Zeitung (newspaper), referring to a paper published daily.
+      wiktionary_quote: Tag + -es- + Zeitung
+  Tagung|noun|f:
+    lemma: Tagung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Tagung
+      plural: Tagungen
+    parts:
+    - text: tagen
+      role: promotable
+      ref: tagen|verb|insep
+      gloss: to meet
+    - text: -ung
+      role: affix
+    definition: conference, convention
+    disambig_hint: professional convention / symposium
+    example:
+      de: Die internationale **Tagung** findet dieses Jahr in Berlin statt.
+      en: The international conference is taking place in Berlin this year.
+    story:
+      text: Formed from the verb tagen (to meet) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: tagen (to meet; to dawn)
+  Tag|noun|m:
+    lemma: Tag
+    pos: noun
+    ipa: /taːk/
+    morphology:
+      gender: m
+      genitive: Tages
+      plural: Tage
+    definition: day
+    example:
+      de: Ich wünsche dir einen schönen **Tag**!
+      en: I wish you a nice day!
+    story:
+      text: The word is linked to terms for formal meetings, such as Reichstag or Landtag.
+      wiktionary_quote: fixed day for meeting, debate, or appointment
+  Taktik|noun|f:
+    lemma: Taktik
+    pos: noun
+    ipa: /ˈtaktɪk/
+    morphology:
+      gender: f
+      genitive: Taktik
+      plural: Taktiken
+    definition: strategy, tactic
+    disambig_hint: 'short-term maneuver · not: Strategie'
+    example:
+      de: Seine **Taktik** beim Schachspiel war sehr clever.
+      en: His strategy in the chess game was very clever.
+  Takt|noun|m:
+    lemma: Takt
+    pos: noun
+    ipa: /takt/
+    morphology:
+      gender: m
+      genitive: Taktes
+      plural: Takte
+    definition: tact, beat, measure
+    example:
+      de: Der Dirigent gibt den **Takt** für das Orchester vor.
+      en: The conductor sets the beat for the orchestra.
+    story:
+      text: Originally from the Latin word for "touch," it evolved to mean both a musical beat and social
+        tact (the 'feel' for a situation).
+      wiktionary_quote: Borrowed from Latin tactus
+    mnemonic: Think of a conductor touching the air to keep the beat.
+  Talent|noun|n:
+    lemma: Talent
+    pos: noun
+    ipa: /taˈlɛnt/
+    morphology:
+      gender: n
+      genitive: Talentes
+      plural: Talente
+    definition: natural ability, talent
+    example:
+      de: Sie hat ein großes **Talent** für Musik.
+      en: She has a great talent for music.
+  Tal|noun|n:
+    lemma: Tal
+    pos: noun
+    ipa: /taːl/
+    morphology:
+      gender: n
+      genitive: Tales
+      plural: Täler
+    definition: valley
+    example:
+      de: Wir wandern heute durch das grüne **Tal**.
+      en: We are hiking through the green valley today.
+    story:
+      text: This word is a cognate with the English word dale.
+      wiktionary_quote: English dale
+  Tankstelle|noun|f:
+    lemma: Tankstelle
+    pos: noun
+    ipa: '[ˈtaŋkˌʃtɛlə]'
+    morphology:
+      gender: f
+      genitive: Tankstelle
+      plural: Tankstellen
+    parts:
+    - text: Tank
+      role: promotable
+      ref: Tank|noun|m
+      gloss: tank (container for liquids or gases)
+    - text: Stelle
+      role: promotable
+      ref: Stelle|noun|f
+      gloss: location, spot (specific location in space, relevant in context but typically otherwise unmarked)
+    definition: gas station
+    example:
+      de: Ich muss an der **Tankstelle** kurz halten.
+      en: I have to stop briefly at the gas station.
+    story:
+      text: A compound of tanken (to refuel) and Stelle (place), literally meaning the place where you
+        fuel up.
+      wiktionary_quote: tanken ("tank up, (re)fuel") + Stelle ("place")
+  Tank|noun|m:
+    lemma: Tank
+    pos: noun
+    ipa: /taŋk/
+    morphology:
+      gender: m
+      genitive: Tanks
+      plural: Tanks
+    definition: tank, fuel container
+    disambig_hint: fuel container
+    example:
+      de: Ich muss den **Tank** meines Autos auffüllen.
+      en: I need to fill up my car's tank.
+    story:
+      text: This word was borrowed directly from English to describe a container for liquids.
+      wiktionary_quote: Borrowed from English tank
+  Tante|noun|f:
+    lemma: Tante
+    pos: noun
+    ipa: /ˈtantə/
+    morphology:
+      gender: f
+      genitive: Tante
+      plural: Tanten
+    definition: aunt
+    example:
+      de: Meine **Tante** kommt uns am Wochenende besuchen.
+      en: My aunt is coming to visit us this weekend.
+    story:
+      text: This word was borrowed from the French word tante.
+      wiktionary_quote: Borrowed from French tante
+  Tanz|noun|m:
+    lemma: Tanz
+    pos: noun
+    ipa: /tan(t)s/
+    morphology:
+      gender: m
+      genitive: Tanzes
+      plural: Tänze
+    definition: dance
+    example:
+      de: Der **Tanz** war sehr elegant.
+      en: The dance was very elegant.
+    story:
+      text: This noun is derived from the verb tanzen, meaning to dance.
+      wiktionary_quote: deverbal from tanzen
+  Tarif|noun|m:
+    lemma: Tarif
+    pos: noun
+    ipa: /taˈʁiːf/
+    morphology:
+      gender: m
+      genitive: Tarifes
+      plural: Tarife
+    definition: fee, price, rate
+    disambig_hint: 'fixed rate or price list · not: Gebühr'
+    example:
+      de: Welchen **Tarif** nutzt du für dein Handy?
+      en: Which plan do you use for your phone?
+    story:
+      text: This word comes from the Arabic word for fees to be paid.
+      wiktionary_quote: Arabic (taarif, "fees to be paid")
+  Taschengeld|noun|n:
+    lemma: Taschengeld
+    pos: noun
+    ipa: /ˈtaʃn̩ˌɡɛlt/
+    morphology:
+      gender: n
+      genitive: Taschengeldes
+      plural: Taschengelder
+    parts:
+    - text: Tasche
+      role: promotable
+      ref: Tasche|noun|f
+      gloss: bag
+    - text: Geld
+      role: promotable
+      ref: Geld|noun|n
+      gloss: money
+    definition: pocket money
+    example:
+      de: Meine Eltern geben mir jeden Monat etwas **Taschengeld**.
+      en: My parents give me some pocket money every month.
+    story:
+      text: A compound of Tasche (pocket) and Geld (money), referring to money kept in a pocket for small
+        expenses.
+      wiktionary_quote: Tasche ("pocket") + -n- + Geld ("money")
+  Tasche|noun|f:
+    lemma: Tasche
+    pos: noun
+    ipa: /ˈtaʃə/
+    morphology:
+      gender: f
+      genitive: Tasche
+      plural: Taschen
+    definition: bag; pocket
+    example:
+      de: Ich habe mein Handy in der **Tasche**.
+      en: I have my phone in my pocket.
+  Tasse|noun|f:
+    lemma: Tasse
+    pos: noun
+    ipa: /ˈtasə/
+    morphology:
+      gender: f
+      genitive: Tasse
+      plural: Tassen
+    definition: cup, mug
+    example:
+      de: Ich trinke meinen Kaffee aus einer großen **Tasse**.
+      en: I drink my coffee from a large cup.
+    story:
+      text: The word entered German via Middle French, which originally borrowed it from Arabic.
+      wiktionary_quote: Middle French tasse
+  Tastatur|noun|f:
+    lemma: Tastatur
+    pos: noun
+    ipa: /tas.taˈtuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Tastatur
+      plural: Tastaturen
+    parts:
+    - text: Taste
+      role: promotable
+      ref: Taste|noun|f
+      gloss: key, button (on a piano, keyboard, etc.)
+    - text: -tur
+      role: affix
+    definition: keyboard
+    example:
+      de: Ich muss eine neue **Tastatur** für meinen Computer kaufen.
+      en: I need to buy a new keyboard for my computer.
+    story:
+      text: Built from Taste (key/button) and the suffix -tur, referring to the layout of keys.
+      wiktionary_quote: Taste ("key, button") + -tur
+  Taste|noun|f:
+    lemma: Taste
+    pos: noun
+    ipa: /ˈtastə/
+    morphology:
+      gender: f
+      genitive: Taste
+      plural: Tasten
+    definition: key, button
+    disambig_hint: on a keyboard
+    example:
+      de: Drücke bitte die **Taste** an der Maus.
+      en: Please press the button on the mouse.
+    story:
+      text: Derived from Latin roots meaning 'to touch,' this word describes anything you press or feel.
+        It is related to the German verb tasten (to touch/feel).
+      wiktionary_quote: from Latin taxare ("to touch sharply")
+    mnemonic: Think of 'tasting' something with your fingertips to find the right key.
+  Tatort|noun|m:
+    lemma: Tatort
+    pos: noun
+    ipa: /ˈtaːtˌʔɔʁt/
+    morphology:
+      gender: m
+      genitive: Tatortes
+      plural: Tatorte
+    parts:
+    - text: Tat
+      role: promotable
+      ref: Tat|noun|f
+      gloss: deed
+    - text: Ort
+      role: promotable
+      ref: Ort|noun|m
+      gloss: place, location, point, position
+    definition: crime scene
+    example:
+      de: Die Polizei sichert den **Tatort**.
+      en: The police are securing the crime scene.
+    story:
+      text: A compound of Tat (deed/crime) and Ort (place), literally meaning the place where a deed occurred.
+      wiktionary_quote: Tat ("crime") + Ort ("location, place")
+  Tatsache|noun|f:
+    lemma: Tatsache
+    pos: noun
+    ipa: /ˈtaːtˌzaxə/
+    morphology:
+      gender: f
+      genitive: Tatsache
+      plural: Tatsachen
+    parts:
+    - text: Tat
+      role: promotable
+      ref: Tat|noun|f
+      gloss: deed
+    - text: Sache
+      role: promotable
+      ref: Sache|noun|f
+      gloss: matter, affair, case, question, issue
+    definition: fact
+    disambig_hint: 'reality/occurrence · not: Fakt'
+    example:
+      de: Das ist eine bekannte **Tatsache**.
+      en: That is a known fact.
+    story:
+      text: A compound of Tat (deed) and Sache (matter), this word was created as a direct translation
+        of the English phrase 'matter of fact'.
+      wiktionary_quote: calque of English matter of fact
+  Tat|noun|f:
+    lemma: Tat
+    pos: noun
+    ipa: /taːt/
+    morphology:
+      gender: f
+      genitive: Tat
+      plural: Taten
+    definition: deed; act, action
+    example:
+      de: Seine gute **Tat** hat allen geholfen.
+      en: His good deed helped everyone.
+    story:
+      text: This word is related to the English word deed.
+      wiktionary_quote: English deed
+  Taxi|noun|n:
+    lemma: Taxi
+    pos: noun
+    ipa: /ˈtaksi/
+    morphology:
+      gender: n
+      genitive: Taxis
+      plural: Taxis
+    definition: taxi, cab
+    example:
+      de: Ich rufe mir ein **Taxi** nach Hause.
+      en: I am calling a taxi to my house.
+    story:
+      text: The word comes from French taxi, which is a shortened version of taximeter.
+      wiktionary_quote: from French taxi
+  Team|noun|n:
+    lemma: Team
+    pos: noun
+    ipa: /tiːm/
+    morphology:
+      gender: n
+      genitive: Teams
+      plural: Teams
+    definition: team, group of people
+    disambig_hint: 'general/work context · not: Mannschaft'
+    example:
+      de: Unser **Team** arbeitet sehr gut.
+      en: Our team works very well.
+    story:
+      text: This word was borrowed directly from English around 1900.
+      wiktionary_quote: from English team
+  Techniker|noun|m:
+    lemma: Techniker
+    pos: noun
+    ipa: /ˈtɛçnikɐ/
+    morphology:
+      gender: m
+      genitive: Technikers
+      plural: Techniker
+    parts:
+    - text: Technik
+      role: promotable
+      ref: Technik|noun|f
+      gloss: technique
+    - text: -er
+      role: affix
+    definition: technician, engineer
+    example:
+      de: Der **Techniker** repariert den defekten Drucker im Büro.
+      en: The technician is repairing the broken printer in the office.
+    story:
+      text: This word is formed from Technik (technology/technique) and the suffix -er, which denotes
+        a person who performs a specific action or job.
+      wiktionary_quote: Technik + -er
+  Technik|noun|f:
+    lemma: Technik
+    pos: noun
+    ipa: /ˈtɛçnɪk/
+    morphology:
+      gender: f
+      genitive: Technik
+      plural: Techniken
+    definition: technology, technique
+    disambig_hint: 'technical skill/machinery · not: Technologie'
+    example:
+      de: Die moderne **Technik** ist sehr hilfreich.
+      en: Modern technology is very helpful.
+    story:
+      text: A learned borrowing from Latin, based on the Greek word for art or craft.
+      wiktionary_quote: Learned borrowing from Latin technica
+  Technologie|noun|f:
+    lemma: Technologie
+    pos: noun
+    ipa: /tɛç.no.loˈɡiː/
+    morphology:
+      gender: f
+      genitive: Technologie
+      plural: Technologien
+    definition: technology
+    disambig_hint: 'scientific study/industry · not: Technik'
+    example:
+      de: Die moderne **Technologie** verändert unseren Alltag.
+      en: Modern technology is changing our everyday lives.
+  Teenager|noun|m:
+    lemma: Teenager
+    pos: noun
+    ipa: /ˈtiːnˌɛɪ̯.d͡ʒɐ/
+    morphology:
+      gender: m
+      genitive: Teenagers
+      plural: Teenager
+    definition: teenager
+    disambig_hint: Anglicism
+    example:
+      de: Mein Bruder ist ein **Teenager** und liebt Videospiele.
+      en: My brother is a teenager and loves video games.
+  Tee|noun|m:
+    lemma: Tee
+    pos: noun
+    ipa: /teː/
+    morphology:
+      gender: m
+      genitive: Tees
+      plural: Tees
+    definition: tea
+    example:
+      de: Ich trinke morgens gerne eine Tasse **Tee**.
+      en: I like to drink a cup of tea in the morning.
+    story:
+      text: The word entered German via Dutch, which originally borrowed it from the Hokkien language.
+      wiktionary_quote: probably through Dutch thee
+  Teilnahme|noun|f:
+    lemma: Teilnahme
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Teilnahme
+      plural: Teilnahmen
+    word_sub_hint: an + Dat
+    definition: participation
+    disambig_hint: presence at an event
+    example:
+      de: Vielen Dank für Ihre **Teilnahme** am Kurs.
+      en: Thank you very much for your participation in the course.
+    story:
+      text: Derived from the verb teilnehmen, combining 'Teil' (part) and 'nehmen' (to take), literally
+        meaning to take a part in something.
+      wiktionary_quote: From teilnehmen
+  Teilnehmer|noun|m:
+    lemma: Teilnehmer
+    pos: noun
+    ipa: /ˈtaɪ̯lˌneːmɐ/
+    morphology:
+      gender: m
+      genitive: Teilnehmers
+      plural: Teilnehmer
+    parts:
+    - text: teilnehmen
+      role: promotable
+      ref: teilnehmen|verb|sep
+      gloss: to participate (in)
+    - text: -er
+      role: affix
+    definition: participant
+    example:
+      de: Wie viele **Teilnehmer** gibt es bei dem Kurs?
+      en: How many participants are there in the course?
+    story:
+      text: Built from teilnehmen (to participate), which literally means to 'take a part'. It is related
+        to the word Teil (part).
+      wiktionary_quote: From Teil ("part") + nehmen ("take")
+  Teil|noun|m:
+    lemma: Teil
+    pos: noun
+    ipa: /taɪ̯l/
+    morphology:
+      gender: m
+      genitive: Teiles
+      plural: Teile
+    definition: part, piece
+    disambig_hint: piece, component
+    example:
+      de: Das ist ein **Teil** vom Kuchen.
+      en: That is a piece of the cake.
+    story:
+      text: This word is a cognate with the English word deal, as in dealing cards or dividing something
+        up.
+      wiktionary_quote: cognate with English deal
+  Telefonnummer|noun|f:
+    lemma: Telefonnummer
+    pos: noun
+    ipa: /teleˈfoːnnʊmɐ/
+    morphology:
+      gender: f
+      genitive: Telefonnummer
+      plural: Telefonnummern
+    parts:
+    - text: Telefon
+      role: promotable
+      ref: Telefon|noun|n
+      gloss: telephone
+    - text: Nummer
+      role: promotable
+      ref: Nummer|noun|f
+      gloss: number; see usage notes below
+    definition: telephone number
+    example:
+      de: Kannst du mir bitte deine **Telefonnummer** geben?
+      en: Can you please give me your telephone number?
+    story:
+      text: A transparent compound of Telefon (telephone) and Nummer (number).
+      wiktionary_quote: Telefon + Nummer
+  Telefon|noun|n:
+    lemma: Telefon
+    pos: noun
+    ipa: /ˌteːləˈfoːn/
+    morphology:
+      gender: n
+      genitive: Telefons
+      plural: Telefone
+    definition: telephone
+    example:
+      de: Ich schreibe eine Nummer in mein **Telefon**.
+      en: I am writing a number into my phone.
+  Teller|noun|m:
+    lemma: Teller
+    pos: noun
+    ipa: /ˈtɛ.lɐ/
+    morphology:
+      gender: m
+      genitive: Tellers
+      plural: Teller
+    definition: plate, dish
+    example:
+      de: Kannst du bitte den **Teller** in die Spülmaschine stellen?
+      en: Can you please put the plate in the dishwasher?
+    story:
+      text: The word comes from a French term for a cutting board, reflecting how these items were originally
+        used for preparing food.
+      wiktionary_quote: Middle French tailloir ("plate, cutting board")
+  Tempel|noun|m:
+    lemma: Tempel
+    pos: noun
+    ipa: /ˈtɛmpl̩/
+    morphology:
+      gender: m
+      genitive: Tempels
+      plural: Tempel
+    definition: temple
+    example:
+      de: Die Touristen besuchen den alten **Tempel** in Griechenland.
+      en: The tourists are visiting the old temple in Greece.
+  Temperatur|noun|f:
+    lemma: Temperatur
+    pos: noun
+    ipa: /ˌtɛm.pə.ʁaˈtuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Temperatur
+      plural: Temperaturen
+    definition: temperature
+    example:
+      de: Die **Temperatur** ist heute sehr niedrig.
+      en: The temperature is very low today.
+    story:
+      text: Borrowed from Latin temperatura.
+      wiktionary_quote: Borrowed from Latin temperatura.
+  Tempo|noun|n:
+    lemma: Tempo
+    pos: noun
+    ipa: /ˈtɛmpo/
+    morphology:
+      gender: n
+      genitive: Tempos
+      plural: Tempi
+    definition: speed, pace
+    disambig_hint: 'pace · not: Geschwindigkeit'
+    example:
+      de: Das Auto fährt mit einem sehr hohen **Tempo**.
+      en: The car is driving at a very high speed.
+    story:
+      text: Borrowed from Italian, this word refers to the speed or pace of an action.
+      wiktionary_quote: Borrowed from Italian tempo
+  Tendenz|noun|f:
+    lemma: Tendenz
+    pos: noun
+    ipa: /tɛnˈdɛnts/
+    morphology:
+      gender: f
+      genitive: Tendenz
+      plural: Tendenzen
+    definition: tendency, trend
+    example:
+      de: Es gibt eine **Tendenz** zu mehr Homeoffice.
+      en: There is a tendency toward more remote work.
+  Tennis|noun|n:
+    lemma: Tennis
+    pos: noun
+    ipa: /ˈtɛnɪs/
+    morphology:
+      gender: n
+      genitive: Tennis
+      uncountable: true
+    definition: tennis
+    example:
+      de: Ich spiele am Wochenende gerne **Tennis**.
+      en: I like playing tennis on the weekend.
+  Teppich|noun|m:
+    lemma: Teppich
+    pos: noun
+    ipa: /ˈtɛpɪç/
+    morphology:
+      gender: m
+      genitive: Teppiches
+      plural: Teppiche
+    definition: carpet, rug
+    example:
+      de: Wir müssen den **Teppich** im Wohnzimmer gründlich reinigen.
+      en: We need to thoroughly clean the carpet in the living room.
+  Termin|noun|m:
+    lemma: Termin
+    pos: noun
+    ipa: /tɛʁˈmiːn/
+    morphology:
+      gender: m
+      genitive: Termines
+      plural: Termine
+    definition: appointment, date, deadline
+    example:
+      de: Ich habe morgen einen **Termin** beim Arzt.
+      en: I have a doctor's appointment tomorrow.
+    story:
+      text: Derived from the Latin word for boundary or limit, referring to a fixed point in time.
+      wiktionary_quote: boundary, limit, end
+    mnemonic: Think of a 'terminal' as the end point; a Termin is the fixed time point for a meeting.
+  Terrasse|noun|f:
+    lemma: Terrasse
+    pos: noun
+    ipa: /tɛˈʁasə/
+    morphology:
+      gender: f
+      genitive: Terrasse
+      plural: Terrassen
+    word_sub_hint: auf + Dat
+    definition: terrace, patio
+    example:
+      de: Wir frühstücken im Sommer am liebsten auf der **Terrasse**.
+      en: In summer, we prefer to have breakfast on the terrace.
+    story:
+      text: Borrowed from French, this word describes both the outdoor living space of a house and raised
+        earth banks.
+      wiktionary_quote: Borrowed from French terrasse
+  Terror|noun|m:
+    lemma: Terror
+    pos: noun
+    ipa: /ˈtɛʁoːɐ̯/
+    morphology:
+      gender: m
+      genitive: Terrors
+      uncountable: true
+    definition: terror
+    example:
+      de: Die Menschen haben große Angst vor dem **Terror**.
+      en: The people are very afraid of the terror.
+  Testament|noun|n:
+    lemma: Testament
+    pos: noun
+    ipa: /tɛstaˈmɛnt/
+    morphology:
+      gender: n
+      genitive: Testamentes
+      plural: Testamente
+    definition: will, last will
+    disambig_hint: 'not: Wille'
+    example:
+      de: Mein Großvater hat sein **Testament** bereits geschrieben.
+      en: My grandfather has already written his will.
+    story:
+      text: Borrowed from Latin testamentum, referring to a witness or a covenant.
+      wiktionary_quote: Borrowed from Latin testamentum
+  Test|noun|m:
+    lemma: Test
+    pos: noun
+    ipa: /tɛst/
+    morphology:
+      gender: m
+      genitive: Tests
+      plural: Tests
+    definition: test, exam
+    disambig_hint: 'exam · not: Probe'
+    example:
+      de: Ich habe morgen einen schweren **Test** in Mathe.
+      en: I have a difficult math test tomorrow.
+    story:
+      text: Borrowed from English, which originally took it from a French word for a melting pot used
+        to try metals.
+      wiktionary_quote: Borrowed from English test
+  Teufel|noun|m:
+    lemma: Teufel
+    pos: noun
+    ipa: /ˈtɔɪ̯fəl/
+    morphology:
+      gender: m
+      genitive: Teufels
+      plural: Teufel
+    definition: the Devil, a demon
+    example:
+      de: Er glaubt nicht an den **Teufel**.
+      en: He does not believe in the Devil.
+    story:
+      text: The word comes from Latin and Ancient Greek, meaning a 'false accuser' or 'slanderer'. It
+        is a cognate to the English word devil.
+      wiktionary_quote: English devil
+  Text|noun|m:
+    lemma: Text
+    pos: noun
+    ipa: /tɛkst/
+    morphology:
+      gender: m
+      genitive: Textes
+      plural: Texte
+    definition: text, lyrics
+    example:
+      de: Ich lese den **Text** im Buch.
+      en: I am reading the text in the book.
+    story:
+      text: Derived from Latin textus, referring to a woven fabric, which metaphorically became the 'weaving'
+        of words.
+      wiktionary_quote: from Latin textus
+  Theater|noun|n:
+    lemma: Theater
+    pos: noun
+    ipa: /teˈaːtɐ/
+    morphology:
+      gender: n
+      genitive: Theaters
+      plural: Theater
+    definition: theater, playhouse
+    example:
+      de: Wir gehen heute Abend ins **Theater**.
+      en: We are going to the theater tonight.
+    story:
+      text: Derived from Ancient Greek, it literally means "a place for viewing," coming from the root
+        meaning "to see or watch."
+      wiktionary_quote: a place for viewing
+  Thema|noun|n:
+    lemma: Thema
+    pos: noun
+    ipa: /ˈteːma/
+    morphology:
+      gender: n
+      genitive: Themas
+      plural: Themen
+    definition: topic, subject
+    example:
+      de: Das **Thema** ist sehr interessant.
+      en: The topic is very interesting.
+  Theologie|noun|f:
+    lemma: Theologie
+    pos: noun
+    ipa: '[teoloˈɡiː]'
+    morphology:
+      gender: f
+      genitive: Theologie
+      plural: Theologien
+    definition: theology
+    example:
+      de: Sie studiert **Theologie** an der Universität.
+      en: She is studying theology at the university.
+    story:
+      text: Built from theo- (god) and -logie (study/science), referring to the study of God.
+      wiktionary_quote: theo- + -logie
+  Theorie|noun|f:
+    lemma: Theorie
+    pos: noun
+    ipa: /te.oˈʁiː/
+    morphology:
+      gender: f
+      genitive: Theorie
+      plural: Theorien
+    definition: theory
+    example:
+      de: Seine **Theorie** ist sehr interessant.
+      en: His theory is very interesting.
+  Therapie|noun|f:
+    lemma: Therapie
+    pos: noun
+    ipa: /te.ʁaˈpiː/
+    morphology:
+      gender: f
+      genitive: Therapie
+      plural: Therapien
+    definition: therapy, treatment
+    example:
+      de: Die **Therapie** hilft ihm sehr.
+      en: The therapy is helping him a lot.
+  These|noun|f:
+    lemma: These
+    pos: noun
+    ipa: /ˈteːzə/
+    morphology:
+      gender: f
+      genitive: These
+      plural: Thesen
+    definition: thesis, theory
+    example:
+      de: Seine **These** ist sehr interessant.
+      en: His thesis is very interesting.
+    story:
+      text: Borrowed from Latin, this word refers to a proposition or theory put forward for discussion.
+      wiktionary_quote: From Latin thesis
+  Ticket|noun|n:
+    lemma: Ticket
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Tickets
+      plural: Tickets
+    definition: ticket
+    example:
+      de: Ich kaufe ein **Ticket** für den Zug.
+      en: I am buying a ticket for the train.
+  Tiefe|noun|f:
+    lemma: Tiefe
+    pos: noun
+    ipa: /ˈtiːfə/
+    morphology:
+      gender: f
+      genitive: Tiefe
+      plural: Tiefen
+    parts:
+    - text: tief
+      role: promotable
+      ref: tief|adj|
+      gloss: deep (having a long distance to the bottom; of bodies of water, wells, etc.)
+    - text: -e
+      role: affix
+    definition: depth
+    example:
+      de: Das Wasser hat hier eine große **Tiefe**.
+      en: The water has a great depth here.
+    story:
+      text: This noun is formed by adding the suffix -e to the adjective tief (deep) to create a word
+        meaning 'deepness'.
+      wiktionary_quote: tief ("deep") + -e ("-ness")
+  Tier|noun|n:
+    lemma: Tier
+    pos: noun
+    ipa: /tiːr/
+    morphology:
+      gender: n
+      genitive: Tieres
+      plural: Tiere
+    definition: animal
+    example:
+      de: Mein Hund ist ein sehr liebenswertes **Tier**.
+      en: My dog is a very lovable animal.
+    story:
+      text: This word is a cognate to the English word deer.
+      wiktionary_quote: Cognate to English deer
+  Tiger|noun|m:
+    lemma: Tiger
+    pos: noun
+    ipa: /ˈtiːɡɐ/
+    morphology:
+      gender: m
+      genitive: Tigers
+      plural: Tiger
+    definition: tiger
+    example:
+      de: Der **Tiger** jagt im hohen Gras.
+      en: The tiger hunts in the tall grass.
+    story:
+      text: Originally a compound of Tiger and Tier (animal), it was eventually shortened to just Tiger.
+      wiktionary_quote: earlier Tigertier
+  Tipp|noun|m:
+    lemma: Tipp
+    pos: noun
+    ipa: /tɪp/
+    morphology:
+      gender: m
+      genitive: Tipps
+      plural: Tipps
+    definition: tip, hint
+    disambig_hint: hint, piece of advice
+    example:
+      de: Hast du einen **Tipp** für mich?
+      en: Do you have a tip for me?
+    story:
+      text: This word is borrowed directly from English.
+      wiktionary_quote: Borrowed from English tip
+  Tisch|noun|m:
+    lemma: Tisch
+    pos: noun
+    ipa: /tɪʃ/
+    morphology:
+      gender: m
+      genitive: Tisches
+      plural: Tische
+    definition: table, desk
+    disambig_hint: furniture
+    example:
+      de: Das Buch liegt auf dem **Tisch**.
+      en: The book is on the table.
+    story:
+      text: This word comes from a root meaning dish, referring to the surface where food is served.
+      wiktionary_quote: Proto-West Germanic *disk ("dish")
+    mnemonic: Think of a 'dish' sitting on a 'Tisch'.
+  Titel|noun|m:
+    lemma: Titel
+    pos: noun
+    ipa: /ˈtiːtl/
+    morphology:
+      gender: m
+      genitive: Titels
+      plural: Titel
+    definition: title
+    example:
+      de: Wie heißt der **Titel** des Buches?
+      en: What is the title of the book?
+  Tochter|noun|f:
+    lemma: Tochter
+    pos: noun
+    ipa: /ˈtɔx.tɐ/
+    morphology:
+      gender: f
+      genitive: Tochter
+      plural: Töchter
+    definition: daughter
+    example:
+      de: Meine **Tochter** geht in die Schule.
+      en: My daughter goes to school.
+    story:
+      text: This word is a cognate of the English word daughter.
+      wiktionary_quote: English daughter
+  Tod|noun|m:
+    lemma: Tod
+    pos: noun
+    ipa: /toːt/
+    morphology:
+      gender: m
+      genitive: Todes
+      plural: Tode
+    definition: death
+    example:
+      de: Der **Tod** ist Teil des Lebens.
+      en: Death is part of life.
+    story:
+      text: This word is a cognate of the English word death.
+      wiktionary_quote: English death
+  Toilette|noun|f:
+    lemma: Toilette
+    pos: noun
+    ipa: /to̯aˈlɛtə/
+    morphology:
+      gender: f
+      genitive: Toilette
+      plural: Toiletten
+    definition: toilet
+    example:
+      de: Wo ist bitte die **Toilette**?
+      en: Where is the restroom, please?
+    story:
+      text: Borrowed from French toilette.
+      wiktionary_quote: Borrowed from French toilette
+  Toleranz|noun|f:
+    lemma: Toleranz
+    pos: noun
+    ipa: '[toləˈʁant͡s]'
+    morphology:
+      gender: f
+      genitive: Toleranz
+      plural: Toleranzen
+    parts:
+    - text: tolerieren
+      role: promotable
+      ref: tolerieren|verb|insep
+      gloss: to tolerate
+    - text: -anz
+      role: affix
+    definition: tolerance, allowance
+    example:
+      de: Wir müssen mehr **Toleranz** gegenüber anderen Kulturen zeigen.
+      en: We must show more tolerance towards other cultures.
+    story:
+      text: Derived from the verb tolerieren (to tolerate), this noun describes the quality of being tolerant.
+      wiktionary_quote: tolerieren + -anz
+  Tomate|noun|f:
+    lemma: Tomate
+    pos: noun
+    ipa: /toˈmaːtə/
+    morphology:
+      gender: f
+      genitive: Tomate
+      plural: Tomaten
+    definition: tomato
+    example:
+      de: Ich schneide eine frische **Tomate** für den Salat.
+      en: I am cutting a fresh tomato for the salad.
+    story:
+      text: The word comes from the Nahuatl root tomatl, which refers to a small tomato.
+      wiktionary_quote: Classical Nahuatl tomatl
+  Tonne|noun|f:
+    lemma: Tonne
+    pos: noun
+    ipa: /ˈtɔnə/
+    morphology:
+      gender: f
+      genitive: Tonne
+      plural: Tonnen
+    definition: garbage can, dumpster, ton
+    example:
+      de: Bitte wirf den Müll in die **Tonne**.
+      en: Please throw the trash in the garbage can.
+    story:
+      text: The word comes from the Latin tunna, which referred to a large cask or barrel.
+      wiktionary_quote: from Latin tunna
+    mnemonic: Think of a ton of trash in one big bin.
+  Ton|noun|m:
+    lemma: Ton
+    pos: noun
+    ipa: /toːn/
+    morphology:
+      gender: m
+      genitive: Tones
+      plural: Töne
+    definition: tone, musical note
+    example:
+      de: Die Musik hat einen sehr schönen **Ton**.
+      en: The music has a very beautiful tone.
+    story:
+      text: This word comes from the Latin tonus, which describes a sound or pitch.
+      wiktionary_quote: from Latin tonus
+  Tool|noun|n:
+    lemma: Tool
+    pos: noun
+    ipa: /tuːl/
+    morphology:
+      gender: n
+      genitive: Tools
+      plural: Tools
+    definition: tool, utensil
+    disambig_hint: 'not: Werkzeug'
+    example:
+      de: Dieses **Tool** hilft mir, meine Arbeit schneller zu erledigen.
+      en: This tool helps me get my work done faster.
+  Topf|noun|m:
+    lemma: Topf
+    pos: noun
+    ipa: /tɔpf/
+    morphology:
+      gender: m
+      genitive: Topfes
+      plural: Töpfe
+    definition: pot, cooking pot
+    example:
+      de: Ich koche die Suppe in einem großen **Topf**.
+      en: I am cooking the soup in a large pot.
+    story:
+      text: The word comes from an ancient root meaning "deep" or "hollow," describing the shape of a
+        vessel.
+      wiktionary_quote: deep, hollow
+  Top|noun|n:
+    lemma: Top
+    pos: noun
+    ipa: /tɔp/
+    morphology:
+      gender: n
+      genitive: Tops
+      plural: Tops
+    definition: a casual women's shirt
+    example:
+      de: Sie trägt heute ein weißes **Top**.
+      en: She is wearing a white top today.
+    story:
+      text: Borrowed from English, this word refers to the upper part of a woman's outfit.
+      wiktionary_quote: Borrowed from English top
+  Torte|noun|f:
+    lemma: Torte
+    pos: noun
+    ipa: /ˈtɔrtə/
+    morphology:
+      gender: f
+      genitive: Torte
+      plural: Torten
+    definition: layered cake
+    example:
+      de: Zum Geburtstag backt meine Mutter eine große **Torte**.
+      en: My mother is baking a large cake for the birthday.
+    story:
+      text: The word comes from the Late Latin torta, meaning cake or round loaf.
+      wiktionary_quote: Late Latin torta ("cake, round loaf")
+  Tor|noun|n:
+    lemma: Tor
+    pos: noun
+    ipa: /toːr/
+    morphology:
+      gender: n
+      genitive: Tores
+      plural: Tore
+    definition: gate, goal
+    example:
+      de: Der Spieler schießt den Ball ins **Tor**.
+      en: The player shoots the ball into the goal.
+  Toter|noun|m:
+    lemma: Toter
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Toten
+      plural: Toten
+      definite_pl: die Toten
+      adjectival: true
+      definite_nom: der Tote
+    definition: corpse, dead body
+    example:
+      de: Die Polizei untersuchte den **Toten** im Garten.
+      en: The police examined the dead body in the garden.
+    story:
+      text: This is a noun formed from the adjective 'tot' (dead), essentially meaning 'the dead one'.
+      wiktionary_quote: Substantivation of tot
+  Tourismus|noun|m:
+    lemma: Tourismus
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Tourismus
+      uncountable: true
+    definition: tourism
+    example:
+      de: Der **Tourismus** ist wichtig für die Wirtschaft dieser Region.
+      en: Tourism is important for the economy of this region.
+  Tour|noun|f:
+    lemma: Tour
+    pos: noun
+    ipa: /tuːr/
+    morphology:
+      gender: f
+      genitive: Tour
+      plural: Touren
+    definition: a trip or tour
+    example:
+      de: Die **Tour** durch Berlin war sehr schön.
+      en: The tour through Berlin was very beautiful.
+  Tradition|noun|f:
+    lemma: Tradition
+    pos: noun
+    ipa: /tʁadiˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Tradition
+      plural: Traditionen
+    definition: tradition
+    example:
+      de: Das ist eine alte **Tradition** in meiner Familie.
+      en: That is an old tradition in my family.
+    story:
+      text: Derived from the Latin word traditio, referring to something handed down.
+      wiktionary_quote: from Latin traditio
+  Trage|noun|f:
+    lemma: Trage
+    pos: noun
+    ipa: /ˈtʁaːɡə/
+    morphology:
+      gender: f
+      genitive: Trage
+      plural: Tragen
+    definition: stretcher, back carrier
+    example:
+      de: Die Sanitäter bringen den Verletzten auf einer **Trage** ins Krankenhaus.
+      en: The paramedics are bringing the injured person to the hospital on a stretcher.
+  Tragödie|noun|f:
+    lemma: Tragödie
+    pos: noun
+    ipa: /tʁaˈɡøːdi̯ə/
+    morphology:
+      gender: f
+      genitive: Tragödie
+      plural: Tragödien
+    definition: tragedy
+    example:
+      de: Das Ende des Films ist eine echte **Tragödie**.
+      en: The end of the movie is a real tragedy.
+    story:
+      text: The word comes from the Greek roots tragos, meaning male goat, and ode, meaning song, referring
+        to goat-satyrs in early theatrical plays.
+      wiktionary_quote: tragos (tragos, "male goat") + ode (oide, "song")
+    mnemonic: Think of a tragic song sung by a goat-man to remember the root tragos.
+  Trailer|noun|m:
+    lemma: Trailer
+    pos: noun
+    ipa: /ˈtʁeːlɐ/
+    morphology:
+      gender: m
+      genitive: Trailers
+      plural: Trailer
+    definition: movie preview
+    example:
+      de: Hast du den neuen **Trailer** zum Film schon gesehen?
+      en: Have you already seen the new trailer for the movie?
+  Trainer|noun|m:
+    lemma: Trainer
+    pos: noun
+    ipa: /ˈtʁɛːnɐ/
+    morphology:
+      gender: m
+      genitive: Trainers
+      plural: Trainer
+    definition: coach, trainer
+    disambig_hint: general sports term
+    example:
+      de: Unser **Trainer** ist sehr streng.
+      en: Our coach is very strict.
+    story:
+      text: Borrowed from English trainer.
+      wiktionary_quote: Borrowed from English trainer.
+  Training|noun|n:
+    lemma: Training
+    pos: noun
+    ipa: /ˈtrɛːnɪŋ/
+    morphology:
+      gender: n
+      genitive: Trainings
+      plural: Trainings
+    definition: training, exercise
+    example:
+      de: Das **Training** beginnt um acht Uhr.
+      en: The training starts at eight o'clock.
+    story:
+      text: This word was borrowed directly from English in the early 19th century.
+      wiktionary_quote: from English training
+  Transfer|noun|m:
+    lemma: Transfer
+    pos: noun
+    ipa: /transˈfeːr/
+    morphology:
+      gender: m
+      genitive: Transfers
+      plural: Transfers
+    definition: transfer, movement
+    example:
+      de: Der **Transfer** des Spielers kostete den Verein Millionen.
+      en: The player's transfer cost the club millions.
+    story:
+      text: Borrowed from English, which in turn comes from Latin. It is closely related to the German
+        verb transferieren.
+      wiktionary_quote: Borrowed from English transfer
+  Transparenz|noun|f:
+    lemma: Transparenz
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Transparenz
+      plural: Transparenzen
+    definition: transparency
+    example:
+      de: Die Regierung fordert mehr **Transparenz** bei der Vergabe von Geldern.
+      en: The government is calling for more transparency in the allocation of funds.
+  Transport|noun|m:
+    lemma: Transport
+    pos: noun
+    ipa: '[tʁansˈpɔʁt]'
+    morphology:
+      gender: m
+      genitive: Transportes
+      plural: Transporte
+    definition: transport, transportation
+    example:
+      de: Der **Transport** der Möbel dauert zwei Tage.
+      en: The transport of the furniture takes two days.
+  Trauer|noun|f:
+    lemma: Trauer
+    pos: noun
+    ipa: /ˈtʁaʊ̯ɐ/
+    morphology:
+      gender: f
+      genitive: Trauer
+      uncountable: true
+    definition: grief, sorrow
+    example:
+      de: Nach dem Tod seines Hundes war er in tiefer **Trauer**.
+      en: After the death of his dog, he was in deep grief.
+    story:
+      text: The word comes from an ancient root meaning 'to break apart,' reflecting the feeling of being
+        broken by loss.
+      wiktionary_quote: to break apart
+    mnemonic: Think of 'trauma'—both describe a deep emotional break or wound.
+  Traum|noun|m:
+    lemma: Traum
+    pos: noun
+    ipa: /tʁaʊ̯m/
+    morphology:
+      gender: m
+      genitive: Traumes
+      plural: Träume
+    definition: dream
+    example:
+      de: Ich hatte gestern einen sehr schönen **Traum**.
+      en: I had a very beautiful dream yesterday.
+    story:
+      text: This word is a cognate of the English word dream.
+      wiktionary_quote: English dream
+  Treffen|noun|n:
+    lemma: Treffen
+    pos: noun
+    ipa: /ˈtʁɛfn̩/
+    morphology:
+      gender: n
+      genitive: Treffens
+      plural: Treffen
+    definition: meeting, appointment
+    disambig_hint: casual or planned encounter
+    example:
+      de: Unser **Treffen** ist heute um acht Uhr.
+      en: Our meeting is today at eight o'clock.
+  Treffer|noun|m:
+    lemma: Treffer
+    pos: noun
+    ipa: /ˈtʁɛˑfɐ/
+    morphology:
+      gender: m
+      genitive: Treffers
+      plural: Treffer
+    parts:
+    - text: treffen
+      role: promotable
+      ref: treffen|verb|insep
+      gloss: to meet; to encounter
+    - text: -er
+      role: affix
+    definition: hit, search result
+    example:
+      de: Das Google-Suchergebnis war ein direkter **Treffer**.
+      en: The Google search result was a direct hit.
+    story:
+      text: Derived from the verb treffen (to hit/meet), this noun describes the result of hitting a target.
+      wiktionary_quote: equivalent to treffen ("to hit") + -er
+  Treffpunkt|noun|m:
+    lemma: Treffpunkt
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Treffpunktes
+      plural: Treffpunkte
+    definition: meeting place
+    example:
+      de: Unser **Treffpunkt** ist direkt vor dem Bahnhof.
+      en: Our meeting point is right in front of the station.
+  Trend|noun|m:
+    lemma: Trend
+    pos: noun
+    ipa: /trɛnt/
+    morphology:
+      gender: m
+      genitive: Trends
+      plural: Trends
+    definition: trend, fashion
+    example:
+      de: Dieser neue Modetrend ist sehr **Trend**.
+      en: This new fashion trend is very trendy.
+  Trennung|noun|f:
+    lemma: Trennung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Trennung
+      plural: Trennungen
+    parts:
+    - text: trennen
+      role: promotable
+      ref: trennen|verb|insep
+      gloss: to separate, sever, part, disunite, uncouple, segregate, unjoin, disjoin
+    - text: -ung
+      role: affix
+    definition: separation, breakup
+    example:
+      de: Die **Trennung** von seinen Eltern war sehr schwierig für ihn.
+      en: The separation from his parents was very difficult for him.
+    story:
+      text: Formed from the verb trennen (to separate) and the suffix -ung, which turns verbs into nouns
+        describing a process or result.
+      wiktionary_quote: trennen + -ung
+  Treppe|noun|f:
+    lemma: Treppe
+    pos: noun
+    ipa: /ˈtʁɛpə/
+    morphology:
+      gender: f
+      genitive: Treppe
+      plural: Treppen
+    definition: stairs
+    example:
+      de: Ich steige die **Treppe** schnell hinauf.
+      en: I am climbing the stairs quickly.
+  Treue|noun|f:
+    lemma: Treue
+    pos: noun
+    ipa: /ˈtʁɔɪ̯ə/
+    morphology:
+      gender: f
+      genitive: Treue
+      uncountable: true
+    definition: faithfulness, loyalty
+    example:
+      de: Hunde sind für ihre **Treue** bekannt.
+      en: Dogs are known for their loyalty.
+  Trick|noun|m:
+    lemma: Trick
+    pos: noun
+    ipa: /tʁɪk/
+    morphology:
+      gender: m
+      genitive: Tricks
+      plural: Tricks
+    definition: trick, ruse
+    example:
+      de: Das ist ein toller **Trick**!
+      en: That is a great trick!
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: From English trick
+  Trikot|noun|n:
+    lemma: Trikot
+    pos: noun
+    ipa: /tʁiˈkoː/
+    morphology:
+      gender: n
+      genitive: Trikots
+      plural: Trikots
+    definition: jersey, sport shirt
+    example:
+      de: Der Spieler trägt sein neues **Trikot**.
+      en: The player is wearing his new jersey.
+    story:
+      text: Borrowed from the French word for knitting, referring to the knitted fabric of the shirt.
+      wiktionary_quote: Borrowed from French tricot
+  Trinken|noun|n:
+    lemma: Trinken
+    pos: noun
+    ipa: /ˈtʁɪŋkən/
+    morphology:
+      gender: n
+      genitive: Trinkens
+      plural: Trinken
+    definition: drinking, a beverage
+    example:
+      de: Möchten Sie ein **Trinken** bestellen?
+      en: Would you like to order a drink?
+    story:
+      text: This is the nominalized version of the verb trinken, turning the action into a noun.
+      wiktionary_quote: Nominalised infinitive of trinken
+  Trio|noun|n:
+    lemma: Trio
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Trios
+      plural: Trios
+    definition: trio, group of three
+    example:
+      de: Das **Trio** spielt heute Abend im Konzertsaal.
+      en: The trio is playing in the concert hall tonight.
+  Tritt|noun|m:
+    lemma: Tritt
+    pos: noun
+    ipa: /tʁɪt/
+    morphology:
+      gender: m
+      genitive: Trittes
+      plural: Tritte
+    definition: step, footstep; kick
+    disambig_hint: a kick / a foot-step
+    example:
+      de: Ein falscher **Tritt** auf der Treppe ist gefährlich.
+      en: One wrong step on the stairs is dangerous.
+  Triumph|noun|m:
+    lemma: Triumph
+    pos: noun
+    ipa: /triˈum(p)f/
+    morphology:
+      gender: m
+      genitive: Triumphes
+      plural: Triumphe
+    definition: a great victory
+    example:
+      de: Der Sieg über die Mannschaft war ein echter **Triumph**.
+      en: The victory over the team was a real triumph.
+    story:
+      text: This word comes from the Latin 'triumphus'. It is a doublet of the German word Trumpf.
+      wiktionary_quote: from Latin triumphus
+  Tropfen|noun|m:
+    lemma: Tropfen
+    pos: noun
+    ipa: /ˈtʁɔpfən/
+    morphology:
+      gender: m
+      genitive: Tropfens
+      plural: Tropfen
+    definition: drop
+    example:
+      de: Ein einziger **Tropfen** Wasser fiel auf den Tisch.
+      en: A single drop of water fell on the table.
+    story:
+      text: This word is akin to English drop.
+      wiktionary_quote: Akin to English drop
+  Truppe|noun|f:
+    lemma: Truppe
+    pos: noun
+    ipa: /ˈtʁʊpə/
+    morphology:
+      gender: f
+      genitive: Truppe
+      plural: Truppen
+    definition: troop, team, company
+    example:
+      de: Die **Truppe** hat das Spiel gewonnen.
+      en: The team won the game.
+    story:
+      text: Borrowed from French, this word originally referred to a group or crowd. It is related to
+        the German word Dorf (village).
+      wiktionary_quote: Cognate with German Dorf
+    mnemonic: Think of a 'troupe' of actors or soldiers moving as one group.
+  Träger|noun|m:
+    lemma: Träger
+    pos: noun
+    ipa: /ˈtʁɛːɡɐ/
+    morphology:
+      gender: m
+      genitive: Trägers
+      plural: Träger
+    parts:
+    - text: tragen
+      role: promotable
+      ref: tragen|verb|insep
+      gloss: to carry, to bear (something on one's person)
+    - text: -er
+      role: affix
+    definition: carrier, support, or beam
+    example:
+      de: Der **Träger** stützt das gesamte Dach des Hauses.
+      en: The beam supports the entire roof of the house.
+    story:
+      text: Formed from tragen (to carry) and the suffix -er, referring to something that carries a load.
+        It is related to English words like draw and drag.
+      wiktionary_quote: From tragen + -er
+  Tuch|noun|n:
+    lemma: Tuch
+    pos: noun
+    ipa: /tuːx/
+    morphology:
+      gender: n
+      genitive: Tuches
+      plural: Tücher
+    definition: cloth, piece of fabric
+    example:
+      de: Sie wickelt sich ein weiches **Tuch** um den Hals.
+      en: She wraps a soft cloth around her neck.
+  Tunnel|noun|m:
+    lemma: Tunnel
+    pos: noun
+    ipa: /ˈtʊnəl/
+    morphology:
+      gender: m
+      genitive: Tunnels
+      plural: Tunnel
+    definition: tunnel
+    example:
+      de: Das Auto fährt durch den **Tunnel**.
+      en: The car is driving through the tunnel.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: Borrowed from English tunnel.
+  Turm|noun|m:
+    lemma: Turm
+    pos: noun
+    ipa: /tʊʁm/
+    morphology:
+      gender: m
+      genitive: Turmes
+      plural: Türme
+    definition: tower, steeple
+    example:
+      de: Die Kirche hat einen sehr hohen **Turm**.
+      en: The church has a very tall tower.
+    story:
+      text: This word comes from the Latin turris, which refers to a tower.
+      wiktionary_quote: from Latin turris
+  Turnier|noun|n:
+    lemma: Turnier
+    pos: noun
+    ipa: /tʊrˈniːr/
+    morphology:
+      gender: n
+      genitive: Turniers
+      plural: Turniere
+    definition: tournament
+    example:
+      de: Unser Team hat das **Turnier** gewonnen.
+      en: Our team won the tournament.
+    story:
+      text: The word comes from the French 'tornoi', based on the idea of turning or rotating, reflecting
+        how knights once circled each other in combat. It is related to the verb turnieren.
+      wiktionary_quote: from Old French tornoi
+  Typ|noun|m:
+    lemma: Typ
+    pos: noun
+    ipa: '[tyːp]'
+    morphology:
+      gender: m
+      genitive: Typs
+      plural: Typen
+    definition: guy
+    disambig_hint: 'common/casual · not: Kerl'
+    example:
+      de: Wer ist dieser **Typ** dort?
+      en: Who is that guy over there?
+    story:
+      text: The word comes from the Latin typus, meaning figure or pattern. It evolved from describing
+        a general type of person to referring to a specific guy.
+      wiktionary_quote: Borrowed from Latin typus ("figure, pattern")
+    mnemonic: Think of a stereotypical type of person when you see a certain guy.
+  Täter|noun|m:
+    lemma: Täter
+    pos: noun
+    ipa: /ˈtɛːtər/
+    morphology:
+      gender: m
+      genitive: Täters
+      plural: Täter
+    parts:
+    - text: Tat
+      role: promotable
+      ref: Tat|noun|f
+      gloss: deed
+    - text: -er
+      role: affix
+    definition: perpetrator, criminal
+    example:
+      de: Die Polizei sucht den **Täter**.
+      en: The police are looking for the perpetrator.
+    story:
+      text: Built from Tat (deed) and the agent suffix -er, it literally means 'the one who does a deed,'
+        though today it almost always refers to someone committing a crime.
+      wiktionary_quote: Equivalent to Tat ("deed") + -er ("-er", agent suffix)
+  Tätigkeit|noun|f:
+    lemma: Tätigkeit
+    pos: noun
+    ipa: /ˈtɛːtɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Tätigkeit
+      plural: Tätigkeiten
+    parts:
+    - text: tätig
+      role: promotable
+      ref: tätig|adj|
+      gloss: active (given to action)
+    - text: -keit
+      role: affix
+    definition: activity, job
+    disambig_hint: occupation or professional work
+    example:
+      de: Was ist deine aktuelle **Tätigkeit**?
+      en: What is your current activity?
+    story:
+      text: Built from tätig (active), which comes from Tat (deed/action). It describes the state of being
+        active or a specific professional activity.
+      wiktionary_quote: From tätig + -keit
+  Türke|noun|m:
+    lemma: Türke
+    pos: noun
+    ipa: /ˈtʏrkə/
+    morphology:
+      gender: m
+      genitive: Türken
+      plural: Türken
+      weak_masc: true
+    definition: a Turk
+    example:
+      de: Mein bester Freund ist ein **Türke**.
+      en: My best friend is a Turk.
+  Tür|noun|f:
+    lemma: Tür
+    pos: noun
+    ipa: /tyːr/
+    morphology:
+      gender: f
+      genitive: Tür
+      plural: Türen
+    definition: door, doorway
+    example:
+      de: Bitte schließ die **Tür**.
+      en: Please close the door.
+    story:
+      text: This word is a cognate of the English word door.
+      wiktionary_quote: Compare English door
+  tagen|verb|insep:
+    lemma: tagen
+    pos: verb
+    ipa: /ˈtaːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: tagt
+        wir: tagen
+        du: tagst
+        ihr: tagt
+        sie: tagen
+        ich: tage
+      preterite: tagte
+      participle: getagt
+      auxiliaries:
+      - haben
+    definition: to meet, to hold a session
+    disambig_hint: to hold a formal session/meeting
+    example:
+      de: Der Stadtrat **tagt** heute im Rathaus.
+      en: The city council is meeting today at city hall.
+    story:
+      text: This verb is derived from the word for 'day' (Tag), referring to a formal meeting held during
+        the day.
+      wiktionary_quote: Middle High German tagen
+    mnemonic: Think of a 'day' (Tag) spent in a formal meeting.
+  tagsüber|adv|:
+    lemma: tagsüber
+    pos: adv
+    ipa: /ˈtaːksˌʔyːbɐ/
+    definition: during the day
+    example:
+      de: Ich arbeite meistens **tagsüber** im Büro.
+      en: I usually work in the office during the day.
+    story:
+      text: A combination of Tag (day) and über (over/across), describing something that happens throughout
+        the daylight hours.
+      wiktionary_quote: Tag + -s- + über
+  tanzen|verb|insep:
+    lemma: tanzen
+    pos: verb
+    ipa: /ˈtan(t)sən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: tanzt
+        wir: tanzen
+        du: tanzt
+        ihr: tanzt
+        sie: tanzen
+        ich: tanze
+      preterite: tanzte
+      participle: getanzt
+      auxiliaries:
+      - haben
+      - sein
+    definition: to dance
+    example:
+      de: Wir **tanzen** heute Abend auf der Party.
+      en: We are dancing at the party tonight.
+    story:
+      text: This word comes from the Old French dancer, but it entered German through regional dialects
+        that changed the starting sound to a t.
+      wiktionary_quote: from Old French dancer
+  tatsächlich|adj|:
+    lemma: tatsächlich
+    pos: adj
+    ipa: /taːtˈzɛçlɪç/
+    parts:
+    - text: Tatsache
+      role: promotable
+      ref: Tatsache|noun|f
+      gloss: fact (a true observation)
+    - text: -lich
+      role: affix
+    definition: actual, real
+    example:
+      de: Ist das **tatsächlich** wahr?
+      en: Is that actually true?
+    story:
+      text: Built from Tatsache (fact), which combines Tat (deed/act) and Sache (thing). It literally
+        describes something that is 'fact-like'.
+      wiktionary_quote: calque of English matter of fact
+  tauchen|verb|insep:
+    lemma: tauchen
+    pos: verb
+    ipa: /ˈtaʊ̯xən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: taucht
+        wir: tauchen
+        du: tauchst
+        ihr: taucht
+        sie: tauchen
+        ich: tauche
+      preterite: tauchte
+      participle: getaucht
+      auxiliaries:
+      - haben
+      - sein
+    definition: to dive, to submerge
+    example:
+      de: Die Kinder **tauchen** im Sommer gerne im See.
+      en: The children like to dive in the lake in summer.
+    story:
+      text: This word is related to the English word duck, as in moving your head underwater.
+      wiktionary_quote: synonymous with English duck
+  tauschen|verb|insep:
+    lemma: tauschen
+    pos: verb
+    ipa: /ˈtaʊ̯ʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: tauscht
+        wir: tauschen
+        du: tauschst
+        ihr: tauscht
+        sie: tauschen
+        ich: tausche
+      preterite: tauschte
+      participle: getauscht
+      auxiliaries:
+      - haben
+    word_sub_hint: gegen + Akk
+    definition: to trade, to exchange
+    example:
+      de: Möchtest du deine Karte gegen meine **tauschen**?
+      en: Would you like to swap your card for mine?
+    story:
+      text: This word is related to täuschen (to deceive), as swapping things often involves a trick or
+        a shift in perception.
+      wiktionary_quote: related to täuschen ("to deceive")
+    mnemonic: Think of 'tossing' something back and forth during a trade.
+  tausend|num|:
+    lemma: tausend
+    pos: num
+    ipa: /ˈtaʊ̯zənt/
+    definition: thousand
+    example:
+      de: Das Ticket kostet genau **tausend** Euro.
+      en: The ticket costs exactly one thousand euros.
+    story:
+      text: This word is a cognate of the English word thousand.
+      wiktionary_quote: English thousand
+  technisch|adj|:
+    lemma: technisch
+    pos: adj
+    ipa: '[ˈtɛçnɪʃ]'
+    definition: technical, technological
+    example:
+      de: Das ist ein **technisches** Problem.
+      en: That is a technical problem.
+  teilen|verb|insep:
+    lemma: teilen
+    pos: verb
+    ipa: /ˈtaɪ̯lən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: teilt
+        wir: teilen
+        du: teilst
+        ihr: teilt
+        sie: teilen
+        ich: teile
+      preterite: teilte
+      participle: geteilt
+      auxiliaries:
+      - haben
+    definition: to share, to divide
+    example:
+      de: Wir **teilen** uns die Pizza.
+      en: We are sharing the pizza.
+    story:
+      text: This word is a cognate with the English word deal, referring to splitting something into parts.
+      wiktionary_quote: Cognate with English deal
+  teilnehmen|verb|sep:
+    lemma: teilnehmen
+    pos: verb
+    ipa: '[ˈtaɪ̯lneːmən]'
+    morphology:
+      separable: true
+      sep_prefix: teil
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt teil
+        wir: nehmen teil
+        du: nimmst teil
+        ihr: nehmt teil
+        sie: nehmen teil
+        ich: nehme teil
+      preterite: nahm teil
+      participle: teilgenommen
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Dat
+    parts:
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to participate
+    disambig_hint: 'to attend/take part in · not: mitmachen'
+    example:
+      de: Ich **nehme** an dem Kurs **teil**.
+      en: I am participating in the course.
+    story:
+      text: A compound of Teil (part) and nehmen (take), literally meaning to 'take a part' in something.
+        It is a direct translation of the Latin word for participate.
+      wiktionary_quote: From Teil ("part") + nehmen ("take")
+  teils|adv|:
+    lemma: teils
+    pos: adv
+    ipa: ''
+    definition: partly, partially
+    example:
+      de: Das Projekt ist **teils** erfolgreich, aber es gibt Probleme.
+      en: The project is partly successful, but there are problems.
+    story:
+      text: This word comes from Teil (part) with a genitive suffix, acting as an adverbial expression
+        of quantity.
+      wiktionary_quote: From Teil ("part") + -s (genitive suffix)
+  teilweise|adj|:
+    lemma: teilweise
+    pos: adj
+    ipa: /ˈtaɪ̯lˌvaɪ̯zə/
+    parts:
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    - text: -weise
+      role: affix
+    definition: partial, in part
+    example:
+      de: Das Projekt ist **teilweise** fertig.
+      en: The project is partially finished.
+    story:
+      text: Built from Teil (part) and the suffix -weise, which turns a noun into an adverb or adjective
+        meaning 'in a certain manner'.
+      wiktionary_quote: From Teil + -weise
+  telefonieren|verb|insep:
+    lemma: telefonieren
+    pos: verb
+    ipa: /telefoˈniːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: telefoniert
+        wir: telefonieren
+        du: telefonierst
+        ihr: telefoniert
+        sie: telefonieren
+        ich: telefoniere
+      preterite: telefonierte
+      participle: telefoniert
+      auxiliaries:
+      - haben
+    word_sub_hint: mit + Dat
+    parts:
+    - text: Telefon
+      role: promotable
+      ref: Telefon|noun|n
+      gloss: telephone
+    - text: -ieren
+      role: affix
+    definition: to talk on the phone
+    example:
+      de: Ich **telefoniere** gerade mit meiner Mutter.
+      en: I am talking on the phone with my mother right now.
+    story:
+      text: A combination of Telefon (telephone) and the verb-forming suffix -ieren.
+      wiktionary_quote: Telefon + -ieren
+  telefonisch|adj|:
+    lemma: telefonisch
+    pos: adj
+    ipa: /teləˈfoːnɪʃ/
+    parts:
+    - text: Telefon
+      role: promotable
+      ref: Telefon|noun|n
+      gloss: telephone
+    - text: -isch
+      role: affix
+    definition: by telephone
+    example:
+      de: Wir haben die Details **telefonisch** besprochen.
+      en: We discussed the details by telephone.
+    story:
+      text: A combination of Telefon (telephone) and the adjective-forming suffix -isch.
+      wiktionary_quote: Telefon + -isch
+  testen|verb|insep:
+    lemma: testen
+    pos: verb
+    ipa: /ˈtɛstən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: testet
+        wir: testen
+        du: testest
+        ihr: testet
+        sie: testen
+        ich: teste
+      preterite: testete
+      participle: getestet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Test
+      role: promotable
+      ref: Test|noun|m
+      gloss: test
+    - text: -en
+      role: affix
+    definition: to test
+    example:
+      de: Wir müssen die neue Software gründlich **testen**.
+      en: We need to test the new software thoroughly.
+    story:
+      text: This verb is formed by adding the ending -en to the noun Test, which was borrowed from English.
+      wiktionary_quote: from English test + -en
+  teuer|adj|:
+    lemma: teuer
+    pos: adj
+    ipa: /tɔʏ̯ɐ/
+    morphology:
+      comparative: teurer
+      superlative: am teuersten
+    definition: expensive, dear
+    example:
+      de: Das neue Auto ist viel zu **teuer**.
+      en: The new car is much too expensive.
+    story:
+      text: This word shares a root with the English word dear, which can mean both expensive and beloved.
+      wiktionary_quote: English dear
+  theoretisch|adj|:
+    lemma: theoretisch
+    pos: adj
+    ipa: /teoˈʁeːtɪʃ/
+    definition: theoretical
+    example:
+      de: Das ist **theoretisch** möglich, aber sehr schwierig.
+      en: That is theoretically possible, but very difficult.
+  tief|adj|:
+    lemma: tief
+    pos: adj
+    ipa: /tiːf/
+    morphology:
+      comparative: tiefer
+      superlative: am tiefsten
+    definition: deep, low
+    example:
+      de: Das Wasser im See ist sehr **tief**.
+      en: The water in the lake is very deep.
+    story:
+      text: This word shares the same root as the English word deep.
+      wiktionary_quote: English deep
+  tja|intj|:
+    lemma: tja
+    pos: intj
+    ipa: /tja/
+    definition: oh well, welp
+    example:
+      de: '**Tja**, jetzt ist es eben so.'
+      en: Oh well, that is just how it is now.
+    story:
+      text: This word likely comes from the sound of clicking one's tongue, combined with a variant of
+        ja meaning yes.
+      wiktionary_quote: onomatopoeia for clicking one's tongue
+    mnemonic: Think of it as a sigh that sounds like 't-ya' when you give up.
+    make_prod: false
+  tolerieren|verb|insep:
+    lemma: tolerieren
+    pos: verb
+    ipa: /toləˈʁiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: toleriert
+        wir: tolerieren
+        du: tolerierst
+        ihr: toleriert
+        sie: tolerieren
+        ich: toleriere
+      preterite: tolerierte
+      participle: toleriert
+      auxiliaries:
+      - haben
+    definition: to tolerate
+    example:
+      de: Ich kann dieses Lärmniveau nicht länger **tolerieren**.
+      en: I can no longer tolerate this noise level.
+    story:
+      text: Derived from the Latin word for bearing or enduring.
+      wiktionary_quote: From Latin tolero.
+  toll|adj|:
+    lemma: toll
+    pos: adj
+    ipa: /tɔl/
+    morphology:
+      comparative: toller
+      superlative: am tollsten
+    definition: great, wonderful
+    disambig_hint: 'wonderful · not: super, klasse'
+    example:
+      de: Das Konzert war einfach **toll**!
+      en: The concert was simply great!
+    story:
+      text: Originally, this word meant 'crazy' or 'foolish'. Over time, it shifted from meaning 'insane'
+        to describing something so intense that it is wonderful.
+      wiktionary_quote: dazed, foolish, crazy, stupid
+    mnemonic: Think of someone being 'crazy' excited about something great.
+  top|adj|:
+    lemma: top
+    pos: adj
+    ipa: /tɔp/
+    definition: top-quality, first-rate
+    example:
+      de: Das Hotel bietet einen **top** Service.
+      en: The hotel offers top-quality service.
+    story:
+      text: Borrowed from English top, used in German to describe something of the highest quality.
+      wiktionary_quote: Borrowed from English top
+  total|adj|:
+    lemma: total
+    pos: adj
+    ipa: /toˈtaːl/
+    definition: complete, absolute
+    disambig_hint: 'absolute (colloquial) · not: vollständig'
+    example:
+      de: Das ist ein **totaler** Quatsch!
+      en: That is complete nonsense!
+    story:
+      text: The word comes from the Medieval Latin totalis, which means whole or complete.
+      wiktionary_quote: Medieval Latin totalis
+  tot|adj|:
+    lemma: tot
+    pos: adj
+    ipa: /toːt/
+    definition: dead, deceased
+    example:
+      de: Die Blume ist leider **tot**.
+      en: Unfortunately, the flower is dead.
+    story:
+      text: This word is a cognate of the English word dead.
+      wiktionary_quote: English dead
+  traditionell|adj|:
+    lemma: traditionell
+    pos: adj
+    ipa: '[tʁaditsi̯oˈnɛl]'
+    morphology:
+      comparative: traditioneller
+      superlative: am traditionellsten
+    parts:
+    - text: Tradition
+      role: promotable
+      ref: Tradition|noun|f
+      gloss: tradition
+    - text: -ell
+      role: affix
+    definition: traditional
+    example:
+      de: Wir essen an Weihnachten **traditionell** Gänsebraten.
+      en: We traditionally eat roast goose at Christmas.
+    story:
+      text: Formed from Tradition plus the suffix -ell, borrowed from French.
+      wiktionary_quote: Tradition + -ell
+  tragen|verb|insep:
+    lemma: tragen
+    pos: verb
+    ipa: /ˈtʁaːɡn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: trägt
+        wir: tragen
+        du: trägst
+        ihr: tragt
+        sie: tragen
+        ich: trage
+      preterite: trug
+      participle: getragen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to carry or wear
+    example:
+      de: Ich **trage** heute eine blaue Jacke.
+      en: I am wearing a blue jacket today.
+    story:
+      text: Originally meaning to drag or draw something, it evolved into the general sense of carrying
+        and wearing. It is related to the English words draw and drag.
+      wiktionary_quote: to draw, drag
+  trainieren|verb|insep:
+    lemma: trainieren
+    pos: verb
+    ipa: /tʁɛˈniːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: trainiert
+        wir: trainieren
+        du: trainierst
+        ihr: trainiert
+        sie: trainieren
+        ich: trainiere
+      preterite: trainierte
+      participle: trainiert
+      auxiliaries:
+      - haben
+    definition: to work out, to train
+    disambig_hint: physical exercise
+    example:
+      de: Ich **trainiere** jeden Morgen im Fitnessstudio.
+      en: I work out at the gym every morning.
+    story:
+      text: This word is taken directly from English 'train' and given a typical German verb ending.
+      wiktionary_quote: From English train + -ieren
+  transparent|adj|:
+    lemma: transparent
+    pos: adj
+    ipa: /ˌtʁanspaˈʁɛnt/
+    morphology:
+      comparative: transparenter
+      superlative: am transparentesten
+    definition: see-through, translucent
+    example:
+      de: Die Fenster sind aus **transparentem** Glas.
+      en: The windows are made of transparent glass.
+  transportieren|verb|insep:
+    lemma: transportieren
+    pos: verb
+    ipa: '[ˌtʁanspɔʁˈtiːʁən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: transportiert
+        wir: transportieren
+        du: transportierst
+        ihr: transportiert
+        sie: transportieren
+        ich: transportiere
+      preterite: transportierte
+      participle: transportiert
+      auxiliaries:
+      - haben
+    definition: to transport
+    example:
+      de: Die Firma **transportiert** die Waren mit einem großen LKW.
+      en: The company transports the goods with a large truck.
+    story:
+      text: Derived from Latin transportare, combining the prefix for 'across' and the root for 'carry'.
+      wiktionary_quote: Latin transportare
+  trauen|verb|insep:
+    lemma: trauen
+    pos: verb
+    ipa: /ˈtʁaʊ̯ən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: traut
+        wir: trauen
+        du: traust
+        ihr: traut
+        sie: trauen
+        ich: traue
+      preterite: traute
+      participle: getraut
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to trust
+    disambig_hint: usually with 'auf' or 'an'
+    example:
+      de: Ich **traue** ihm leider nicht mehr.
+      en: Unfortunately, I don't trust him anymore.
+  traurig|adj|:
+    lemma: traurig
+    pos: adj
+    ipa: /ˈtʁaʊ̯.ʁɪç/
+    morphology:
+      comparative: trauriger
+      superlative: am traurigsten
+    parts:
+    - text: Trauer
+      role: promotable
+      ref: Trauer|noun|f
+      gloss: grief, sorrow
+    - text: -ig
+      role: affix
+    definition: sad
+    example:
+      de: Ich bin heute sehr **traurig**.
+      en: I am very sad today.
+    story:
+      text: Originally meaning 'bloody,' the word evolved to describe the feeling of grief. It is related
+        to the English word dreary.
+      wiktionary_quote: English dreary
+  treffen|verb|insep:
+    lemma: treffen
+    pos: verb
+    ipa: /ˈtʁɛfən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: trifft
+        wir: treffen
+        du: triffst
+        ihr: trefft
+        sie: treffen
+        ich: treffe
+      preterite: traf
+      participle: getroffen
+      auxiliaries:
+      - haben
+    definition: to meet, to encounter
+    disambig_hint: to meet by appointment or chance
+    example:
+      de: Wir **treffen** uns morgen.
+      en: We are meeting tomorrow.
+    story:
+      text: This word shares a root with the English word drub, which means to beat or strike.
+      wiktionary_quote: English drub
+  treiben|verb|insep:
+    lemma: treiben
+    pos: verb
+    ipa: /ˈtʁaɪ̯bm̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: treibt
+        wir: treiben
+        du: treibst
+        ihr: treibt
+        sie: treiben
+        ich: treibe
+      preterite: trieb
+      participle: getrieben
+      auxiliaries:
+      - haben
+      - sein
+    definition: to drive, to propel
+    disambig_hint: to propel or urge forward
+    example:
+      de: Der Wind **treibt** die Wolken über den Himmel.
+      en: The wind drives the clouds across the sky.
+    story:
+      text: This word is a cognate with the English word drive.
+      wiktionary_quote: English drive
+  trennen|verb|insep:
+    lemma: trennen
+    pos: verb
+    ipa: /ˈtʁɛnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: trennt
+        wir: trennen
+        du: trennst
+        ihr: trennt
+        sie: trennen
+        ich: trenne
+      preterite: trennte
+      participle: getrennt
+      auxiliaries:
+      - haben
+    definition: to separate, disconnect
+    example:
+      de: Wir müssen die beiden Gruppen **trennen**.
+      en: We have to separate the two groups.
+  treten|verb|insep:
+    lemma: treten
+    pos: verb
+    ipa: /ˈtʁeːtɛn/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: tritt
+        wir: treten
+        du: trittst
+        ihr: tretet
+        sie: treten
+        ich: trete
+      preterite: trat
+      participle: getreten
+      auxiliaries:
+      - sein
+      - haben
+    definition: to step, to kick
+    example:
+      de: Bitte **treten** Sie nicht auf den Rasen!
+      en: Please do not step on the grass!
+    story:
+      text: This word is a cognate with the English word tread.
+      wiktionary_quote: Cognate with English tread
+  treu|adj|:
+    lemma: treu
+    pos: adj
+    ipa: /tʁɔɪ̯/
+    morphology:
+      comparative: treuer
+      superlative: am treuesten
+    definition: loyal, faithful
+    example:
+      de: Ein **treuer** Hund verlässt seinen Besitzer niemals.
+      en: A loyal dog never leaves its owner.
+    story:
+      text: This word is related to the English word true.
+      wiktionary_quote: See English true for more.
+  trinken|verb|insep:
+    lemma: trinken
+    pos: verb
+    ipa: /ˈtʁɪŋkən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: trinkt
+        wir: trinken
+        du: trinkst
+        ihr: trinkt
+        sie: trinken
+        ich: trinke
+      preterite: trank
+      participle: getrunken
+      auxiliaries:
+      - haben
+    definition: to drink
+    example:
+      de: Ich **trinke** gerne einen kalten Tee.
+      en: I like to drink a cold tea.
+    story:
+      text: This word is an English cognate, sharing the same root as drink.
+      wiktionary_quote: Modern English drink
+  trocken|adj|:
+    lemma: trocken
+    pos: adj
+    ipa: /ˈtʁɔkən/
+    morphology:
+      comparative: trockener
+      superlative: am trockensten
+    definition: dry
+    example:
+      de: Die Wäsche ist endlich **trocken**.
+      en: The laundry is finally dry.
+  trotzdem|adv|:
+    lemma: trotzdem
+    pos: adv
+    ipa: /ˈtʁɔtsdeːm/
+    definition: nevertheless, anyhow
+    disambig_hint: common/colloquial
+    example:
+      de: Es regnet, **trotzdem** gehe ich raus.
+      en: It's raining, nevertheless I'm going out.
+    story:
+      text: This word is a combination of 'trotz' (despite) and 'dem' (that), literally meaning 'despite
+        that'.
+      wiktionary_quote: Univerbation of trotz + dem
+  trotz|prep|:
+    lemma: trotz
+    pos: prep
+    ipa: /trɔts/
+    word_sub_hint: + Gen
+    definition: despite, in spite of
+    example:
+      de: Ich gehe **trotz** des Regens spazieren.
+      en: I am going for a walk despite the rain.
+    story:
+      text: This preposition is related to the verb trotzen (to defy). It's also the root of the common
+        adverb trotzdem (nevertheless).
+      wiktionary_quote: constructions with the dative verb trotzen
+  träumen|verb|insep:
+    lemma: träumen
+    pos: verb
+    ipa: /ˈtʁɔɪ̯mən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: träumt
+        wir: träumen
+        du: träumst
+        ihr: träumt
+        sie: träumen
+        ich: träume
+      preterite: träumte
+      participle: geträumt
+      auxiliaries:
+      - haben
+    word_sub_hint: von + Dat
+    definition: to dream
+    example:
+      de: Ich **träume** oft von einem Haus am Meer.
+      en: I often dream of a house by the sea.
+    story:
+      text: This word is a cognate of the English word dream.
+      wiktionary_quote: English dream
+  tschüss|intj|:
+    lemma: tschüss
+    pos: intj
+    ipa: /t͡ʃʏs/
+    definition: bye
+    example:
+      de: '**Tschüss**, wir sehen uns morgen!'
+      en: Bye, we will see each other tomorrow!
+    story:
+      text: This word comes from the Dutch adjuus, which was borrowed from Spanish adios or French adieu,
+        meaning to God.
+      wiktionary_quote: from Dutch adjuus, from Spanish adios or French adieu
+  tun|verb|insep:
+    lemma: tun
+    pos: verb
+    ipa: /tuːn/
+    morphology:
+      separable: false
+      verb_class: irregular
+      present:
+        er: tut
+        wir: tun
+        du: tust
+        ihr: tut
+        sie: tun
+        ich: tue
+      preterite: tat
+      participle: getan
+      auxiliaries:
+      - haben
+    definition: to do, to perform
+    disambig_hint: 'to perform an action · not: machen'
+    example:
+      de: Was **tust** du gerade?
+      en: What are you doing right now?
+    story:
+      text: This word is a cognate with English do.
+      wiktionary_quote: Cognate with English do
+  typisch|adj|:
+    lemma: typisch
+    pos: adj
+    ipa: /ˈtyːpɪʃ/
+    morphology:
+      comparative: typischer
+      superlative: am typischsten
+    definition: typical
+    example:
+      de: Das ist ein **typisch** deutscher Herbsttag.
+      en: That is a typical German autumn day.
+  täglich|adj|:
+    lemma: täglich
+    pos: adj
+    ipa: /ˈtɛːklɪç/
+    parts:
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    - text: -lich
+      role: affix
+    definition: daily
+    example:
+      de: Ich trinke **täglich** einen Kaffee.
+      en: I drink a coffee daily.
+    story:
+      text: Formed from Tag (day) and the suffix -lich, which turns nouns into adjectives.
+      wiktionary_quote: Equivalent to Tag + -lich
+  tätigen|verb|insep:
+    lemma: tätigen
+    pos: verb
+    ipa: /ˈtɛːtɪɡn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: tätigt
+        wir: tätigen
+        du: tätigst
+        ihr: tätigt
+        sie: tätigen
+        ich: tätige
+      preterite: tätigte
+      participle: getätigt
+      auxiliaries:
+      - haben
+    definition: to carry out, to effect
+    disambig_hint: to make/effect (e.g., a payment)
+    example:
+      de: Wir müssen heute noch eine Überweisung **tätigen**.
+      en: We still have to make a transfer today.
+    mnemonic: Think of 'activity' (Aktivität); to tätigen is to put a plan into activity.
+  tätig|adj|:
+    lemma: tätig
+    pos: adj
+    ipa: /ˈtɛːtɪç/
+    parts:
+    - text: Tat
+      role: promotable
+      ref: Tat|noun|f
+      gloss: deed
+    - text: -ig
+      role: affix
+    definition: active, working
+    disambig_hint: 'employed/working · not: aktiv'
+    example:
+      de: Er ist als Lehrer **tätig**.
+      en: He works as a teacher.
+    story:
+      text: Derived from Tat (deed), this word literally describes someone who is 'full of deeds' or active.
+      wiktionary_quote: Base word Tat (deed; act, action)
+  täuschen|verb|insep:
+    lemma: täuschen
+    pos: verb
+    ipa: /ˈtɔɪ̯ʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: täuscht
+        wir: täuschen
+        du: täuschst
+        ihr: täuscht
+        sie: täuschen
+        ich: täusche
+      preterite: täuschte
+      participle: getäuscht
+      auxiliaries:
+      - haben
+    definition: to deceive, to mislead
+    example:
+      de: Lass dich von seinem freundlichen Lächeln nicht **täuschen**.
+      en: Don't let his friendly smile deceive you.
+    story:
+      text: This word is related to tauschen (to trade/exchange), suggesting a sense of swapping the truth
+        for a lie.
+      wiktionary_quote: cognate with tauschen ("to trade")
+    mnemonic: Think of 'täuschen' as 'trading' the truth for a trick.
+  tödlich|adj|:
+    lemma: tödlich
+    pos: adj
+    ipa: /ˈtøːtlɪç/
+    morphology:
+      comparative: tödlicher
+      superlative: am tödlichsten
+    parts:
+    - text: Tod
+      role: promotable
+      ref: Tod|noun|m
+      gloss: death
+    - text: -lich
+      role: affix
+    definition: deadly, fatal
+    example:
+      de: Der Unfall war leider **tödlich**.
+      en: The accident was unfortunately fatal.
+    story:
+      text: Formed from Tod (death) and the suffix -lich, meaning 'characterized by death'. It is related
+        to the English word death.
+      wiktionary_quote: English death
+  töten|verb|insep:
+    lemma: töten
+    pos: verb
+    ipa: /ˈtøːtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: tötet
+        wir: töten
+        du: tötest
+        ihr: tötet
+        sie: töten
+        ich: töte
+      preterite: tötete
+      participle: getötet
+      auxiliaries:
+      - haben
+    parts:
+    - text: tot
+      role: promotable
+      ref: tot|adj|
+      gloss: dead, deceased
+    - text: -en
+      role: affix
+    definition: to kill
+    disambig_hint: 'general/biological · not: umbringen'
+    example:
+      de: Der Jäger will das Tier nicht **töten**.
+      en: The hunter does not want to kill the animal.
+    story:
+      text: This verb is built from 'tot' (dead) and the suffix '-en', essentially meaning to make something
+        dead. It is related to the English word 'deaden'.
+      wiktionary_quote: tot ("dead") + -en
+  türkisch|adj|:
+    lemma: türkisch
+    pos: adj
+    ipa: /ˈtyːʁkɪʃ/
+    parts:
+    - text: Türke
+      role: promotable
+      ref: Türke|noun|m
+      gloss: a Turk (native or inhabitant of Turkey, person of Turkish descent)
+    - text: -isch
+      role: affix
+    definition: Turkish
+    example:
+      de: Ich liebe die **türkische** Küche.
+      en: I love Turkish cuisine.
+    story:
+      text: Formed from Türke (a Turk) and the suffix -isch, which is used to create adjectives of nationality.
+      wiktionary_quote: Equivalent to Türke + -isch

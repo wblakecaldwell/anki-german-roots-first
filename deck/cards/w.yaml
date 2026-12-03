@@ -1,0 +1,4273 @@
+schema_version: 1
+cards:
+  WLAN|noun|n:
+    lemma: WLAN
+    pos: noun
+    ipa: /ˈveːlaːn/
+    morphology:
+      gender: n
+      genitive: WLANs
+      plural: WLANs
+    definition: Wi-Fi, wireless network
+    example:
+      de: Hast du das Passwort für das **WLAN**?
+      en: Do you have the password for the Wi-Fi?
+    story:
+      text: This is a direct loan from the English initialism for 'wireless local area network'.
+      wiktionary_quote: initialism of wireless local area network
+  Wache|noun|f:
+    lemma: Wache
+    pos: noun
+    ipa: /ˈvaxə/
+    morphology:
+      gender: f
+      genitive: Wache
+      plural: Wachen
+    definition: guard, sentry, police station
+    example:
+      de: Die **Wache** bewacht den Eingang zum Gebäude.
+      en: The guard is watching the entrance to the building.
+    story:
+      text: This word is a cognate with the English word wake, referring to the state of being awake and
+        alert.
+      wiktionary_quote: Cognate with Middle Dutch and Middle Low German wake, English wake
+  Wachstum|noun|n:
+    lemma: Wachstum
+    pos: noun
+    ipa: /ˈvakstuːm/
+    morphology:
+      gender: n
+      genitive: Wachstumes
+      uncountable: true
+    parts:
+    - text: wachsen
+      role: promotable
+      ref: wachsen|verb|insep
+      gloss: to grow
+    - text: -tum
+      role: affix
+    definition: growth
+    disambig_hint: general process of growing
+    example:
+      de: Das **Wachstum** der Stadt ist sehr schnell.
+      en: The growth of the city is very fast.
+    story:
+      text: This word combines wachsen (to grow) with the suffix -tum, which turns verbs or adjectives
+        into abstract nouns.
+      wiktionary_quote: wachsen + -tum
+  Waffe|noun|f:
+    lemma: Waffe
+    pos: noun
+    ipa: /ˈvafə/
+    morphology:
+      gender: f
+      genitive: Waffe
+      plural: Waffen
+    definition: weapon
+    example:
+      de: Die Polizei hat eine **Waffe**.
+      en: The police have a weapon.
+    story:
+      text: This word is the root for both weapons and heraldic coats of arms (Wappen).
+      wiktionary_quote: Cognate with Dutch wapen, English weapon
+  Wagen|noun|m:
+    lemma: Wagen
+    pos: noun
+    ipa: /ˈvaːɡən/
+    morphology:
+      gender: m
+      genitive: Wagens
+      plural: Wagen
+    definition: car, vehicle
+    disambig_hint: 'vehicle/carriage · not: Auto'
+    example:
+      de: Mein **Wagen** steht in der Garage.
+      en: My car is in the garage.
+    story:
+      text: This word refers to any wheeled vehicle, from a horse-drawn cart to a modern automobile. It
+        is related to the English word wagon.
+      wiktionary_quote: English wain (and wagon, borrowed from Dutch)
+  Wahlbeteiligung|noun|f:
+    lemma: Wahlbeteiligung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Wahlbeteiligung
+      plural: Wahlbeteiligungen
+    definition: voter turnout
+    example:
+      de: Die **Wahlbeteiligung** war bei der letzten Wahl sehr niedrig.
+      en: The voter turnout was very low in the last election.
+  Wahlkampf|noun|m:
+    lemma: Wahlkampf
+    pos: noun
+    ipa: /ˈvaːlˌkamp͡f/
+    morphology:
+      gender: m
+      genitive: Wahlkampfs
+      plural: Wahlkämpfe
+    parts:
+    - text: Wahl
+      role: promotable
+      ref: Wahl|noun|f
+      gloss: choice, selection
+    - text: Kampf
+      role: promotable
+      ref: Kampf|noun|m
+      gloss: struggle, battle, campaign, fight
+    definition: election campaign
+    example:
+      de: Der **Wahlkampf** beginnt nächsten Monat.
+      en: The election campaign begins next month.
+    story:
+      text: A compound of Wahl (election) and Kampf (fight), describing the political struggle to win
+        votes.
+      wiktionary_quote: Wahl ("election") + Kampf ("fight")
+  Wahl|noun|f:
+    lemma: Wahl
+    pos: noun
+    ipa: /vaːl/
+    morphology:
+      gender: f
+      genitive: Wahl
+      plural: Wahlen
+    definition: choice, election
+    example:
+      de: Die **Wahl** ist heute.
+      en: The election is today.
+  Wahnsinn|noun|m:
+    lemma: Wahnsinn
+    pos: noun
+    ipa: /ˈvaːnzɪn/
+    morphology:
+      gender: m
+      genitive: Wahnsinnes
+      uncountable: true
+    definition: insanity, madness
+    example:
+      de: Es ist der reine **Wahnsinn**, bei diesem Wetter zu wandern.
+      en: It is pure madness to go hiking in this weather.
+    story:
+      text: This word is a back-formation from the adjective wahnsinnig (insane).
+      wiktionary_quote: Back-formation from wahnsinnig
+  Wahrheit|noun|f:
+    lemma: Wahrheit
+    pos: noun
+    ipa: /ˈvaːɐ̯.haɪ̯t/
+    morphology:
+      gender: f
+      genitive: Wahrheit
+      plural: Wahrheiten
+    parts:
+    - text: wahr
+      role: promotable
+      ref: wahr|adj|
+      gloss: true, real
+    - text: -heit
+      role: affix
+    definition: truth
+    example:
+      de: Bitte sag mir die **Wahrheit**.
+      en: Please tell me the truth.
+    story:
+      text: Formed from wahr (true) and the suffix -heit, which functions like the English '-ness' to
+        turn an adjective into a noun.
+      wiktionary_quote: wahr ("true") + -heit ("-ness")
+  Wahrnehmung|noun|f:
+    lemma: Wahrnehmung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Wahrnehmung
+      plural: Wahrnehmungen
+    parts:
+    - text: wahr
+      role: promotable
+      ref: wahr|adj|
+      gloss: true, real
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: perception
+    example:
+      de: Seine **Wahrnehmung** von Farben ist sehr genau.
+      en: His perception of colors is very precise.
+    story:
+      text: Built from 'wahr' (true) and 'nehmen' (to take), it literally means taking something as true
+        or real. It is related to the verb 'wahrnehmen'.
+      wiktionary_quote: from wahr + nehmen
+  Wahrscheinlichkeit|noun|f:
+    lemma: Wahrscheinlichkeit
+    pos: noun
+    ipa: /vaːɐ̯ˈʃaɪ̯nlɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Wahrscheinlichkeit
+      plural: Wahrscheinlichkeiten
+    parts:
+    - text: wahrscheinlich
+      role: promotable
+      ref: wahrscheinlich|adj|
+      gloss: likely, probable, plausible
+    - text: -keit
+      role: affix
+    definition: probability, likelihood
+    example:
+      de: Die **Wahrscheinlichkeit** für Regen ist heute sehr hoch.
+      en: The probability of rain is very high today.
+    story:
+      text: Formed from 'wahrscheinlich' (likely) and the suffix '-keit', which turns adjectives into
+        abstract nouns.
+      wiktionary_quote: wahrscheinlich + -keit
+  Wald|noun|m:
+    lemma: Wald
+    pos: noun
+    ipa: /valt/
+    morphology:
+      gender: m
+      genitive: Waldes
+      plural: Wälder
+    definition: forest, woods
+    example:
+      de: Wir gehen heute im **Wald** spazieren.
+      en: We are going for a walk in the forest today.
+    story:
+      text: This word is a cognate with the English words weald and wold.
+      wiktionary_quote: English weald, wold
+  Wall|noun|m:
+    lemma: Wall
+    pos: noun
+    ipa: /val/
+    morphology:
+      gender: m
+      genitive: Walles
+      plural: Wälle
+    definition: rampart, embankment
+    example:
+      de: Die Stadt war früher durch einen hohen **Wall** geschützt.
+      en: The city was once protected by a high rampart.
+    story:
+      text: Derived from the Latin word for wall, it specifically refers to earthworks or embankments.
+        It is a cognate with the English word wall.
+      wiktionary_quote: Cognate with English wall
+  Wandel|noun|m:
+    lemma: Wandel
+    pos: noun
+    ipa: /ˈvandl̩/
+    morphology:
+      gender: m
+      genitive: Wandels
+      plural: Wandel
+    definition: transformation, change
+    example:
+      de: Der digitale **Wandel** verändert unsere Arbeitswelt.
+      en: Digital transformation is changing our working world.
+    story:
+      text: This noun is derived from the verb wandeln, meaning to change or alter.
+      wiktionary_quote: deverbal of wandeln
+  Wanderung|noun|f:
+    lemma: Wanderung
+    pos: noun
+    ipa: /ˈvandəʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Wanderung
+      plural: Wanderungen
+    parts:
+    - text: wandern
+      role: promotable
+      ref: wandern|verb|insep
+      gloss: to hike, to go trekking
+    - text: -ung
+      role: affix
+    definition: hike, walk
+    example:
+      de: Die **Wanderung** durch die Alpen war sehr anstrengend.
+      en: The hike through the Alps was very exhausting.
+    story:
+      text: This word is formed from the verb wandern (to hike) and the suffix -ung, which turns verbs
+        into nouns describing a process or result.
+      wiktionary_quote: From wander(n) + -ung
+  Wand|noun|f:
+    lemma: Wand
+    pos: noun
+    ipa: /vant/
+    morphology:
+      gender: f
+      genitive: Wand
+      plural: Wände
+    definition: wall, partition
+    disambig_hint: interior room partition
+    example:
+      de: Das Bild hängt an der **Wand**.
+      en: The picture is hanging on the wall.
+    story:
+      text: Originally referring to a woven fence, the word comes from a root meaning 'to wind' or 'twist'.
+        It is cognate with English wand.
+      wiktionary_quote: Cognate with English wand
+  Wappen|noun|n:
+    lemma: Wappen
+    pos: noun
+    ipa: /ˈvapən/
+    morphology:
+      gender: n
+      genitive: Wappens
+      plural: Wappen
+    definition: coat of arms
+    example:
+      de: Das **Wappen** der Stadt ist sehr alt.
+      en: The city's coat of arms is very old.
+    story:
+      text: Originally, this word meant 'weapon', making it a sibling to the modern German word Waffe.
+        Over time, its meaning shifted specifically to the heraldic symbols displayed on armor or shields.
+      wiktionary_quote: Doublet of Waffe ("weapon")
+    mnemonic: Think of a 'weapon' (Waffe) being decorated to create a Wappen.
+  Ware|noun|f:
+    lemma: Ware
+    pos: noun
+    ipa: /ˈvaːʁə/
+    morphology:
+      gender: f
+      genitive: Ware
+      plural: Waren
+    definition: goods, merchandise
+    example:
+      de: Die **Ware** wird morgen per Post geliefert.
+      en: The goods will be delivered by mail tomorrow.
+    story:
+      text: Originally derived from a word meaning "true," it evolved to describe authentic, reliable
+        merchandise.
+      wiktionary_quote: from Old Saxon war ("true")
+    mnemonic: Think of 'hardware' or 'software'—both are types of Waren (wares).
+  Warnung|noun|f:
+    lemma: Warnung
+    pos: noun
+    ipa: '[ˈvaʁnʊŋ(k)]'
+    morphology:
+      gender: f
+      genitive: Warnung
+      plural: Warnungen
+    parts:
+    - text: warnen
+      role: promotable
+      ref: warnen|verb|insep
+      gloss: to warn, to caution, to admonish
+    - text: -ung
+      role: affix
+    definition: warning
+    example:
+      de: Die **Warnung** vor dem Sturm war sehr wichtig.
+      en: The warning about the storm was very important.
+    story:
+      text: This noun is formed from the verb warnen (to warn) and the suffix -ung, which turns verbs
+        into nouns of action or result.
+      wiktionary_quote: warnen ("to warn") + -ung ("-ing")
+  Wasser|noun|n:
+    lemma: Wasser
+    pos: noun
+    ipa: /ˈvasər/
+    morphology:
+      gender: n
+      genitive: Wassers
+      plural: Wasser
+    definition: water
+    example:
+      de: Ich trinke ein Glas **Wasser**.
+      en: I am drinking a glass of water.
+    story:
+      text: This word is an English cognate, sharing the same root as water.
+      wiktionary_quote: English water
+  Weber|noun|m:
+    lemma: Weber
+    pos: noun
+    ipa: /ˈveːbɐ/
+    morphology:
+      gender: m
+      genitive: Webers
+      plural: Weber
+    parts:
+    - text: weben
+      role: excluded
+      reason: low_freq
+      gloss: to weave
+    - text: -er
+      role: affix
+    definition: weaver
+    example:
+      de: Der **Weber** stellt schöne Stoffe her.
+      en: The weaver produces beautiful fabrics.
+    story:
+      text: This word is formed from the verb weben (to weave) and the suffix -er, which denotes a person
+        who performs an action.
+      wiktionary_quote: equivalent to weben ("to weave") + -er
+  Webseite|noun|f:
+    lemma: Webseite
+    pos: noun
+    ipa: /ˈvɛpˌzaɪ̯tə/
+    morphology:
+      gender: f
+      genitive: Webseite
+      plural: Webseiten
+    parts:
+    - text: Web
+      role: excluded
+      reason: low_freq
+      gloss: the Web; the World Wide Web
+    - text: Seite
+      role: promotable
+      ref: Seite|noun|f
+      gloss: side (a bounding straight edge of a two-dimensional shape)
+    definition: web page, website
+    example:
+      de: Ich besuche jeden Tag diese **Webseite**.
+      en: I visit this website every day.
+    story:
+      text: A compound of Web and Seite (page), created as a direct translation of the English term.
+      wiktionary_quote: calque of English web page
+  Website|noun|f:
+    lemma: Website
+    pos: noun
+    ipa: /ˈvɛpˌzaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Website
+      plural: Websites
+    definition: website
+    disambig_hint: anglicism
+    example:
+      de: Diese **Website** ist sehr übersichtlich.
+      en: This website is very clear.
+  Wechsel|noun|m:
+    lemma: Wechsel
+    pos: noun
+    ipa: /ˈvɛksl̩/
+    morphology:
+      gender: m
+      genitive: Wechsels
+      plural: Wechsel
+    definition: change, exchange
+    disambig_hint: an exchange/swap
+    example:
+      de: Ich brauche einen **Wechsel** für diesen Schein.
+      en: I need change for this bill.
+    mnemonic: Think of 'exchange'—you swap or change one thing for another.
+  Weg|noun|m:
+    lemma: Weg
+    pos: noun
+    ipa: '[veːk]'
+    morphology:
+      gender: m
+      genitive: Weges
+      plural: Wege
+    definition: path, route, way
+    example:
+      de: Welchen **Weg** nehmen wir?
+      en: Which way are we taking?
+    story:
+      text: This word is a cognate with the English word way.
+      wiktionary_quote: Cognate with Dutch weg, Afrikaans weg, English way
+  Weibchen|noun|n:
+    lemma: Weibchen
+    pos: noun
+    ipa: /ˈvaɪ̯pçən/
+    morphology:
+      gender: n
+      genitive: Weibchens
+      plural: Weibchen
+    parts:
+    - text: Weib
+      role: excluded
+      reason: archaic
+      gloss: woman, broad
+    - text: -chen
+      role: affix
+    definition: female (of an animal)
+    example:
+      de: Das **Weibchen** legt die Eier im Nest ab.
+      en: The female lays the eggs in the nest.
+    story:
+      text: This word is formed from Weib (woman) and the diminutive suffix -chen. While 'Weib' can be
+        derogatory for humans, adding -chen makes it the standard biological term for female animals.
+      wiktionary_quote: Cognate with Dutch wijf, English wife
+    mnemonic: Think of 'wife' (the cognate) but shrunk down with -chen for a little animal.
+  Weihnachten|noun|n:
+    lemma: Weihnachten
+    pos: noun
+    ipa: /ˈvaɪ̯ˌnaxtən/
+    morphology:
+      gender: n
+      genitive: Weihnachten
+      plural: Weihnachten
+    definition: Christmas
+    example:
+      de: Wir feiern **Weihnachten** mit der ganzen Familie.
+      en: We celebrate Christmas with the whole family.
+    story:
+      text: It comes from the words for 'holy' (weihen) and 'nights' (Nacht), referring to the holy nights
+        of the season.
+      wiktionary_quote: in the holy nights
+  Weile|noun|f:
+    lemma: Weile
+    pos: noun
+    ipa: /ˈvaɪ̯lə/
+    morphology:
+      gender: f
+      genitive: Weile
+      plural: Weilen
+    definition: a short period of time
+    example:
+      de: Ich bleibe noch eine **Weile** hier.
+      en: I'll stay here for a while longer.
+    story:
+      text: This word is a cognate with the English word while.
+      wiktionary_quote: English while
+  Wein|noun|m:
+    lemma: Wein
+    pos: noun
+    ipa: /vaɪ̯n/
+    morphology:
+      gender: m
+      genitive: Weines
+      plural: Weine
+    definition: wine
+    example:
+      de: Ich trinke ein Glas **Wein**.
+      en: I am drinking a glass of wine.
+  Weise|noun|f:
+    lemma: Weise
+    pos: noun
+    ipa: /ˈvaɪ̯zə/
+    morphology:
+      gender: f
+      genitive: Weise
+      plural: Weisen
+    definition: way, manner
+    example:
+      de: Ich mag deine **Weise** zu sprechen.
+      en: I like your way of speaking.
+    story:
+      text: The root wisaz meant wise, referring to a specific knowledgeable way of doing something.
+      wiktionary_quote: Proto-Germanic *wisaz ("wise")
+    mnemonic: Think of a wise person having their own unique way of doing things.
+  Weisheit|noun|f:
+    lemma: Weisheit
+    pos: noun
+    ipa: /ˈvaɪ̯shaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Weisheit
+      plural: Weisheiten
+    parts:
+    - text: weisen
+      role: promotable
+      ref: weisen|verb|insep
+      gloss: to indicate; to show
+    - text: -heit
+      role: affix
+    definition: wisdom, insight
+    example:
+      de: Mit viel **Weisheit** hat sie das Problem gelöst.
+      en: She solved the problem with great wisdom.
+    story:
+      text: Formed from 'weis' (wise) and the suffix '-heit', which turns adjectives into abstract nouns,
+        similar to the English '-hood' or '-ness'.
+      wiktionary_quote: weis + -heit
+  Weiterbildung|noun|f:
+    lemma: Weiterbildung
+    pos: noun
+    ipa: /ˈvaɪ̯tɐˌbɪldʊŋ/
+    morphology:
+      gender: f
+      genitive: Weiterbildung
+      plural: Weiterbildungen
+    parts:
+    - text: weiterbilden
+      role: excluded
+      reason: low_freq
+      gloss: gerund of weiterbilden
+    - text: -ung
+      role: affix
+    definition: further education
+    example:
+      de: Meine Firma bezahlt mir eine **Weiterbildung** im Bereich Marketing.
+      en: My company is paying for my continuing education in the field of marketing.
+    story:
+      text: The root weiterbilden means to educate further, and the suffix -ung turns this action into
+        a noun.
+      wiktionary_quote: From weiterbilden + -ung
+  Weiterentwicklung|noun|f:
+    lemma: Weiterentwicklung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Weiterentwicklung
+      plural: Weiterentwicklungen
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: Entwicklung
+      role: promotable
+      ref: Entwicklung|noun|f
+      gloss: evolution
+    definition: further development, advancement
+    example:
+      de: Die **Weiterentwicklung** der Technik erfolgt sehr schnell.
+      en: The further development of technology is happening very quickly.
+    story:
+      text: A compound of 'weiter' (further/onward) and 'Entwicklung' (development), describing the process
+        of evolving something further.
+      wiktionary_quote: weiter + Entwicklung
+  Weißer|noun|m:
+    lemma: Weißer
+    pos: noun
+    ipa: /ˈvaɪ̯sɐ/
+    morphology:
+      gender: m
+      genitive: Weißen
+      plural: Weißen
+      definite_pl: die Weißen
+      adjectival: true
+      definite_nom: der Weiße
+    definition: white person
+    example:
+      de: Der **Weiße** arbeitet in einer großen Firma.
+      en: The white man works at a large company.
+    story:
+      text: This word is a nominalization of weiß, which means white.
+      wiktionary_quote: Nominalisation of wei
+  Welle|noun|f:
+    lemma: Welle
+    pos: noun
+    ipa: /ˈvɛlə/
+    morphology:
+      gender: f
+      genitive: Welle
+      plural: Wellen
+    definition: wave, curve
+    example:
+      de: Die **Welle** im Meer ist sehr hoch.
+      en: The wave in the sea is very high.
+  Weltkrieg|noun|m:
+    lemma: Weltkrieg
+    pos: noun
+    ipa: /ˈvɛltˌkʁiːk/
+    morphology:
+      gender: m
+      genitive: Weltkrieges
+      plural: Weltkriege
+    parts:
+    - text: Welt
+      role: promotable
+      ref: Welt|noun|f
+      gloss: world
+    - text: Krieg
+      role: promotable
+      ref: Krieg|noun|m
+      gloss: war, warfare
+    definition: world war
+    example:
+      de: Der Zweite **Weltkrieg** endete im Jahr 1945.
+      en: The Second World War ended in 1945.
+    story:
+      text: A compound of Welt (world) and Krieg (war).
+      wiktionary_quote: From Welt + Krieg
+  Weltmeisterschaft|noun|f:
+    lemma: Weltmeisterschaft
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Weltmeisterschaft
+      plural: Weltmeisterschaften
+    parts:
+    - text: Welt
+      role: promotable
+      ref: Welt|noun|f
+      gloss: world
+    - text: Meisterschaft
+      role: promotable
+      ref: Meisterschaft|noun|f
+      gloss: mastery
+    definition: world championship, World Cup
+    example:
+      de: Deutschland hat die **Weltmeisterschaft** im Fußball gewonnen.
+      en: Germany won the World Cup in soccer.
+    story:
+      text: This is a compound of Welt, meaning world, and Meisterschaft, which refers to mastery or championship.
+      wiktionary_quote: Welt + Meisterschaft
+  Weltmeister|noun|m:
+    lemma: Weltmeister
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Weltmeisters
+      plural: Weltmeister
+    parts:
+    - text: Welt
+      role: promotable
+      ref: Welt|noun|f
+      gloss: world
+    - text: Meister
+      role: promotable
+      ref: Meister|noun|m
+      gloss: master
+    definition: world champion
+    example:
+      de: Er ist der neue **Weltmeister** im Tennis.
+      en: He is the new world champion in tennis.
+    story:
+      text: A compound of Welt (world) and Meister (master), describing someone who has mastered their
+        craft on a global scale.
+      wiktionary_quote: Welt ("world") + Meister ("master")
+  Welt|noun|f:
+    lemma: Welt
+    pos: noun
+    ipa: /vɛlt/
+    morphology:
+      gender: f
+      genitive: Welt
+      plural: Welten
+    definition: world
+    example:
+      de: Die **Welt** ist sehr groß.
+      en: The world is very large.
+    story:
+      text: This word is a cognate to the English word world.
+      wiktionary_quote: Cognate to English world
+  Wende|noun|f:
+    lemma: Wende
+    pos: noun
+    ipa: /ˈvɛndə/
+    morphology:
+      gender: f
+      genitive: Wende
+      plural: Wenden
+    definition: a turn, a change
+    disambig_hint: a change in direction/situation
+    example:
+      de: Nach der **Wende** änderte sich das Leben in Deutschland sehr.
+      en: After the reunification, life in Germany changed a lot.
+    story:
+      text: Derived from the verb wenden (to turn). In modern German, it often refers specifically to
+        the historic turning point of 1989.
+      wiktionary_quote: see wenden
+    mnemonic: Think of a 'winding' road that takes a sharp turn.
+  Werbung|noun|f:
+    lemma: Werbung
+    pos: noun
+    ipa: /ˈvɛrbʊŋ/
+    morphology:
+      gender: f
+      genitive: Werbung
+      plural: Werbungen
+    parts:
+    - text: werben
+      role: promotable
+      ref: werben|verb|insep
+      gloss: to recruit; to enlist
+    - text: -ung
+      role: affix
+    definition: advertising, commercial
+    example:
+      de: Ich sehe zu viel **Werbung** im Fernsehen.
+      en: I see too many commercials on TV.
+    story:
+      text: Based on the verb werben (to recruit or enlist), this word describes the act of 'recruiting'
+        customers for a product. It is related to the English word wharving.
+      wiktionary_quote: Cognate with English wharving
+  Werkstatt|noun|f:
+    lemma: Werkstatt
+    pos: noun
+    ipa: /ˈvɛrkˌʃtat/
+    morphology:
+      gender: f
+      genitive: Werkstatt
+      plural: Werkstätten
+    parts:
+    - text: werken
+      role: excluded
+      reason: low_freq
+      gloss: to do handicraft, especially woodwork
+    - text: Statt
+      role: excluded
+      reason: opaque
+      gloss: place
+    definition: workshop, repair shop
+    example:
+      de: Mein Auto ist gerade in der **Werkstatt**.
+      en: My car is currently in the repair shop.
+    story:
+      text: A compound of werken (to work) and Statt (place), literally meaning the place where work is
+        done.
+      wiktionary_quote: werken ("to work") + Statt ("place")
+  Werktag|noun|m:
+    lemma: Werktag
+    pos: noun
+    ipa: /ˈvɛrkˌtaːk/
+    morphology:
+      gender: m
+      genitive: Werktags
+      plural: Werktage
+    parts:
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: working day
+    example:
+      de: Ein **Werktag** ist normalerweise jeder Tag außer Sonntag und Feiertagen.
+      en: A working day is usually any day except Sunday and public holidays.
+    story:
+      text: This is a compound of Werk, meaning work or achievement, and Tag, meaning day.
+      wiktionary_quote: From Werk ("work") + Tag ("day")
+  Werkzeug|noun|n:
+    lemma: Werkzeug
+    pos: noun
+    ipa: /ˈvɛʁkˌtsɔʏ̯k/
+    morphology:
+      gender: n
+      genitive: Werkzeuges
+      plural: Werkzeuge
+    parts:
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    - text: Zeug
+      role: promotable
+      ref: Zeug|noun|n
+      gloss: stuff, gear, equipment
+    definition: tool
+    disambig_hint: traditional/physical tool
+    example:
+      de: Ich brauche das richtige **Werkzeug**, um den Schrank zu reparieren.
+      en: I need the right tool to repair the cabinet.
+    story:
+      text: A compound of Werk (work) and Zeug (stuff/gear), literally meaning the gear used for work.
+      wiktionary_quote: Werk ("work") + Zeug ("gear, equipment")
+  Werk|noun|n:
+    lemma: Werk
+    pos: noun
+    ipa: /vɛʁk/
+    morphology:
+      gender: n
+      genitive: Werkes
+      plural: Werke
+    definition: work, piece of art, factory
+    disambig_hint: piece of art, factory
+    example:
+      de: Dieses **Werk** ist sehr berühmt.
+      en: This work is very famous.
+  Wertung|noun|f:
+    lemma: Wertung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Wertung
+      plural: Wertungen
+    parts:
+    - text: werten
+      role: promotable
+      ref: werten|verb|insep
+      gloss: to rate
+    - text: -ung
+      role: affix
+    definition: rating, evaluation
+    disambig_hint: score in a competition
+    example:
+      de: Die **Wertung** der Jury war sehr streng.
+      en: The jury's evaluation was very strict.
+    story:
+      text: Formed from werten (to rate) and the suffix -ung, which turns verbs into nouns describing
+        a process or result.
+      wiktionary_quote: werten + -ung
+  Wert|noun|m:
+    lemma: Wert
+    pos: noun
+    ipa: /veːrt/
+    morphology:
+      gender: m
+      genitive: Wertes
+      plural: Werte
+    definition: value, worth
+    example:
+      de: Das Auto hat einen hohen **Wert**.
+      en: The car has a high value.
+    story:
+      text: This word is related to the English word worth and forms the basis for words like Würde (dignity)
+        and würdig (worthy).
+      wiktionary_quote: English worth
+  Wesen|noun|n:
+    lemma: Wesen
+    pos: noun
+    ipa: /ˈveːzən/
+    morphology:
+      gender: n
+      genitive: Wesens
+      plural: Wesen
+    definition: creature, being; essence, character
+    example:
+      de: Sie hat ein sehr freundliches **Wesen**.
+      en: She has a very friendly character.
+    story:
+      text: Derived from the verb wesen (to be), referring to the core nature of a being.
+      wiktionary_quote: from Old High German wesan (verb)
+  Westen|noun|m:
+    lemma: Westen
+    pos: noun
+    ipa: /ˈvɛstən/
+    morphology:
+      gender: m
+      genitive: Westens
+      uncountable: true
+    definition: the west
+    disambig_hint: general direction/region
+    example:
+      de: Die Sonne geht im **Westen** unter.
+      en: The sun sets in the west.
+    story:
+      text: Derived from the word West.
+      wiktionary_quote: From West.
+  West|noun|m:
+    lemma: West
+    pos: noun
+    ipa: /ˈvɛst/
+    morphology:
+      gender: m
+      genitive: Wests
+      uncountable: true
+    definition: the west
+    disambig_hint: compass point
+    example:
+      de: Der Wind weht heute aus **West**.
+      en: The wind is blowing from the west today.
+  Wettbewerb|noun|m:
+    lemma: Wettbewerb
+    pos: noun
+    ipa: /ˈvɛtbəˌvɛʁp/
+    morphology:
+      gender: m
+      genitive: Wettbewerbes
+      plural: Wettbewerbe
+    definition: competition, contest
+    disambig_hint: 'contest/race · not: Konkurrenz'
+    example:
+      de: Er hat den **Wettbewerb** gewonnen.
+      en: He won the competition.
+    story:
+      text: A combination of Wette (bet) and bewerben (to apply/compete), describing a situation where
+        people strive against each other for a prize.
+      wiktionary_quote: See Wette and bewerben
+  Wetter|noun|n:
+    lemma: Wetter
+    pos: noun
+    ipa: /ˈvɛtər/
+    morphology:
+      gender: n
+      genitive: Wetters
+      plural: Wetter
+    definition: weather
+    example:
+      de: Das **Wetter** ist heute sehr schön.
+      en: The weather is very beautiful today.
+    story:
+      text: Derived from a root meaning 'to blow' or 'wind', referring to the atmospheric conditions.
+      wiktionary_quote: English weather
+  Wette|noun|f:
+    lemma: Wette
+    pos: noun
+    ipa: /ˈvɛtə/
+    morphology:
+      gender: f
+      genitive: Wette
+      plural: Wetten
+    definition: a bet
+    example:
+      de: Ich habe eine **Wette** mit meinem Bruder verloren.
+      en: I lost a bet with my brother.
+    story:
+      text: This word is related to the English word wage, reflecting an old sense of a pledge or security
+        given for a promise.
+      wiktionary_quote: Compare English wage
+  Wettkampf|noun|m:
+    lemma: Wettkampf
+    pos: noun
+    ipa: /ˈvɛtˌkam(p)f/
+    morphology:
+      gender: m
+      genitive: Wettkampfes
+      plural: Wettkämpfe
+    parts:
+    - text: Wette
+      role: promotable
+      ref: Wette|noun|f
+      gloss: bet
+    - text: Kampf
+      role: promotable
+      ref: Kampf|noun|m
+      gloss: struggle, battle, campaign, fight
+    definition: contest, competition
+    example:
+      de: Er hat den **Wettkampf** gewonnen.
+      en: He won the competition.
+    story:
+      text: A combination of Wette (bet) and Kampf (struggle/fight), describing a competitive struggle
+        where something is at stake.
+      wiktionary_quote: Wette + Kampf
+  WhatsApp|noun|f:
+    lemma: WhatsApp
+    pos: noun
+    ipa: /ˈvɔt͡s.ʔɛp/
+    morphology:
+      gender: f
+      genitive: WhatsApp
+      plural: WhatsApps
+    definition: a WhatsApp message
+    example:
+      de: Ich schicke dir schnell eine **WhatsApp**.
+      en: I will send you a quick WhatsApp message.
+  Widerspruch|noun|m:
+    lemma: Widerspruch
+    pos: noun
+    ipa: /ˈviːdɐˌʃpʁʊx/
+    morphology:
+      gender: m
+      genitive: Widerspruches
+      plural: Widersprüche
+    parts:
+    - text: wider
+      role: promotable
+      ref: wider|prep|
+      gloss: against
+    - text: Spruch
+      role: promotable
+      ref: Spruch|noun|m
+      gloss: stock phrase
+    definition: objection, contradiction
+    example:
+      de: Sein Argument ist ein klarer **Widerspruch**.
+      en: His argument is a clear contradiction.
+    story:
+      text: Formed from 'wider' (against) and 'Spruch' (saying/judgment). It literally means speaking
+        against something, leading to the modern sense of a contradiction or objection.
+      wiktionary_quote: From wider- + Spruch
+    mnemonic: Think of 'speaking against' (wider + spruch) to create a contradiction.
+  Widerstand|noun|m:
+    lemma: Widerstand
+    pos: noun
+    ipa: /ˈviːdɐˌʃtant/
+    morphology:
+      gender: m
+      genitive: Widerstandes
+      plural: Widerstände
+    parts:
+    - text: wider
+      role: promotable
+      ref: wider|prep|
+      gloss: against
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: resistance, resistor
+    example:
+      de: Der **Widerstand** ist zu hoch.
+      en: The resistance is too high.
+    story:
+      text: A compound of wider (against) and Stand (standing), literally meaning 'standing against' something.
+        It is related to the verb widerstehen.
+      wiktionary_quote: Derived from widerstehen
+  Wiederholung|noun|f:
+    lemma: Wiederholung
+    pos: noun
+    ipa: /ˌviːdəʁˈhoːlʊŋ/
+    morphology:
+      gender: f
+      genitive: Wiederholung
+      plural: Wiederholungen
+    parts:
+    - text: wiederholen
+      role: promotable
+      ref: wiederholen|verb|insep
+      gloss: to repeat (to do or say again)
+    - text: -ung
+      role: affix
+    definition: repetition, reiteration
+    example:
+      de: Die **Wiederholung** der Vokabeln hilft beim Lernen.
+      en: The repetition of the vocabulary helps with learning.
+    story:
+      text: Formed from wiederholen (to repeat) and the suffix -ung, which turns verbs into nouns describing
+        a process.
+      wiktionary_quote: wiederholen ("to repeat") + -ung ("-ing")
+  Wiederhören|noun|n:
+    lemma: Wiederhören
+    pos: noun
+    ipa: /ˈviːdɐˌhøːʁən/
+    morphology:
+      gender: n
+      genitive: Wiederhörens
+      uncountable: true
+    parts:
+    - text: wieder
+      role: promotable
+      ref: wieder|adv|
+      gloss: again; indicates that the action taking place has happened before
+    - text: hören
+      role: promotable
+      ref: hören|verb|insep
+      gloss: to hear (to perceive sounds (or a sound) through the ear)
+    definition: hearing someone again
+    example:
+      de: Ich freue mich schon auf das **Wiederhören** am Telefon.
+      en: I am already looking forward to hearing you again on the phone.
+    story:
+      text: This is a compound of wieder, meaning again, and hören, meaning to hear.
+      wiktionary_quote: wieder ("again") + hören ("to hear")
+  Wiedersehen|noun|n:
+    lemma: Wiedersehen
+    pos: noun
+    ipa: /ˈviːdɐˌzeː(ə)n/
+    morphology:
+      gender: n
+      genitive: Wiedersehens
+      plural: Wiedersehen
+    parts:
+    - text: wieder
+      role: promotable
+      ref: wieder|adv|
+      gloss: again; indicates that the action taking place has happened before
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: reunion, seeing someone again
+    example:
+      de: Ich freue mich sehr auf unser **Wiedersehen** im nächsten Jahr.
+      en: I am really looking forward to our reunion next year.
+    story:
+      text: A compound of wieder (again) and sehen (to see), literally meaning the act of seeing someone
+        again.
+      wiktionary_quote: wieder ("again") + sehen ("to see")
+  Wiese|noun|f:
+    lemma: Wiese
+    pos: noun
+    ipa: /ˈviːzə/
+    morphology:
+      gender: f
+      genitive: Wiese
+      plural: Wiesen
+    definition: meadow, lawn
+    example:
+      de: Die Kinder spielen auf der grünen **Wiese**.
+      en: The children are playing on the green meadow.
+    story:
+      text: This word is a doublet of Wiesn, the term used for the Oktoberfest grounds in Bavaria.
+      wiktionary_quote: Doublet of Wiesn ("Oktoberfest")
+  Wild|noun|n:
+    lemma: Wild
+    pos: noun
+    ipa: /vɪlt/
+    morphology:
+      gender: n
+      genitive: Wildes
+      uncountable: true
+    definition: game, game meat
+    disambig_hint: hunted animals/meat
+    example:
+      de: Der Jäger beobachtet das **Wild** im Wald.
+      en: The hunter observes the game in the forest.
+    story:
+      text: The word comes from the root wilthijaz, meaning wild. It refers to animals that live in a
+        wild state and are hunted for sport or food.
+      wiktionary_quote: from the root of *wilthijaz ("wild")
+  Wille|noun|m:
+    lemma: Wille
+    pos: noun
+    ipa: /ˈvɪlə/
+    morphology:
+      gender: m
+      genitive: Willens
+      plural: Willen
+      weak_masc: true
+    definition: will, determination
+    disambig_hint: determination
+    example:
+      de: Er hat einen sehr starken **Willen**.
+      en: He has a very strong will.
+  Willkommen|noun|n:
+    lemma: Willkommen
+    pos: noun
+    ipa: /vɪlˈkɔmən/
+    morphology:
+      gender: n
+      genitive: Willkommens
+      plural: Willkommen
+    definition: welcome
+    example:
+      de: Vielen Dank für das herzliche **Willkommen**!
+      en: Thank you very much for the warm welcome!
+  Wind|noun|m:
+    lemma: Wind
+    pos: noun
+    ipa: /vɪnt/
+    morphology:
+      gender: m
+      genitive: Windes
+      plural: Winde
+    definition: wind
+    example:
+      de: Der **Wind** weht heute sehr stark.
+      en: The wind is blowing very strongly today.
+  Winkel|noun|m:
+    lemma: Winkel
+    pos: noun
+    ipa: /ˈvɪŋkəl/
+    morphology:
+      gender: m
+      genitive: Winkels
+      plural: Winkel
+    definition: angle, corner
+    example:
+      de: Das Regal passt perfekt in diesen kleinen **Winkel**.
+      en: The shelf fits perfectly into this small corner.
+    story:
+      text: Derived from a root meaning 'to bend' or 'curve', referring to the point where two lines meet.
+      wiktionary_quote: to bend, bow, arch, curve
+  Winter|noun|m:
+    lemma: Winter
+    pos: noun
+    ipa: /ˈvɪntɐ/
+    morphology:
+      gender: m
+      genitive: Winters
+      plural: Winter
+    definition: winter
+    example:
+      de: Im **Winter** ist es sehr kalt.
+      en: It is very cold in winter.
+  Wirklichkeit|noun|f:
+    lemma: Wirklichkeit
+    pos: noun
+    ipa: /ˈvɪʁklɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Wirklichkeit
+      plural: Wirklichkeiten
+    parts:
+    - text: wirklich
+      role: promotable
+      ref: wirklich|adj|
+      gloss: real
+    - text: -keit
+      role: affix
+    definition: reality
+    disambig_hint: 'actual existence · not: Realität'
+    example:
+      de: Das ist leider die harte **Wirklichkeit**.
+      en: Unfortunately, that is the harsh reality.
+    story:
+      text: Formed from wirklich (real) and the suffix -keit, which turns adjectives into abstract nouns.
+      wiktionary_quote: wirklich + -keit
+  Wirksamkeit|noun|f:
+    lemma: Wirksamkeit
+    pos: noun
+    ipa: /ˈvɪʁkzaːmkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Wirksamkeit
+      plural: Wirksamkeiten
+    parts:
+    - text: wirksam
+      role: promotable
+      ref: wirksam|adj|
+      gloss: effective (well-suited for achieving the intended purpose)
+    - text: -keit
+      role: affix
+    definition: effectiveness, efficacy
+    example:
+      de: Die **Wirksamkeit** des neuen Medikaments ist wissenschaftlich bewiesen.
+      en: The effectiveness of the new medication is scientifically proven.
+    story:
+      text: Built from wirksam (effective) and the suffix -keit, which turns adjectives into abstract
+        nouns. It is related to wirken (to work/have an effect).
+      wiktionary_quote: wirksam + -keit
+  Wirkung|noun|f:
+    lemma: Wirkung
+    pos: noun
+    ipa: '[ˈvɪʁkʊŋ]'
+    morphology:
+      gender: f
+      genitive: Wirkung
+      plural: Wirkungen
+    parts:
+    - text: wirken
+      role: promotable
+      ref: wirken|verb|insep
+      gloss: to function, to be effective, to work
+    - text: -ung
+      role: affix
+    definition: effect, impact
+    disambig_hint: impact or efficacy
+    example:
+      de: Das Medikament hat eine starke **Wirkung**.
+      en: The medication has a strong effect.
+    story:
+      text: Derived from wirken (to work/function) and the suffix -ung, which turns verbs into nouns.
+        It describes the result of something working or functioning.
+      wiktionary_quote: wirken + -ung
+  Wirtschaft|noun|f:
+    lemma: Wirtschaft
+    pos: noun
+    ipa: /ˈvɪʁtʃaft/
+    morphology:
+      gender: f
+      genitive: Wirtschaft
+      plural: Wirtschaften
+    parts:
+    - text: Wirt
+      role: excluded
+      reason: opaque
+      gloss: pubkeeper; innkeeper
+    - text: -schaft
+      role: affix
+    definition: economy; inn, pub
+    example:
+      de: Die deutsche **Wirtschaft** wächst dieses Jahr.
+      en: The German economy is growing this year.
+    story:
+      text: Built from Wirt (innkeeper) and the suffix -schaft, it originally referred to the management
+        of a household or inn before evolving into the broader concept of the national economy.
+      wiktionary_quote: From Wirt + -schaft
+    mnemonic: Think of a 'Wirt' (innkeeper) managing his business to remember it means economy.
+  Wirt|noun|m:
+    lemma: Wirt
+    pos: noun
+    ipa: /vɪʁt/
+    morphology:
+      gender: m
+      genitive: Wirtes
+      plural: Wirte
+    definition: innkeeper; host
+    example:
+      de: Der **Wirt** serviert uns ein kühles Bier.
+      en: The innkeeper serves us a cold beer.
+    story:
+      text: Originally meaning 'host,' the word expanded to include anyone responsible for others, leading
+        to modern terms like Wirtschaft (economy) and Betriebswirt (business economist).
+      wiktionary_quote: Cognate with English ward
+    mnemonic: Think of a 'warden' or someone who 'wards' (guards) the house; the Wirt is the ward of the
+      inn.
+  Wissenschaftler|noun|m:
+    lemma: Wissenschaftler
+    pos: noun
+    ipa: /ˈvɪsn̩ʃaftlɐ/
+    morphology:
+      gender: m
+      genitive: Wissenschaftlers
+      plural: Wissenschaftler
+    parts:
+    - text: Wissenschaft
+      role: promotable
+      ref: Wissenschaft|noun|f
+      gloss: science (a branch of knowledge or academic discipline dealing with a systematic body of facts
+        or truths)
+    - text: -ler
+      role: affix
+    definition: scientist, researcher
+    example:
+      de: Der **Wissenschaftler** arbeitet in einem modernen Labor.
+      en: The scientist works in a modern laboratory.
+    story:
+      text: A combination of Wissenschaft (science) and the suffix -ler, used to describe a person who
+        practices or specializes in that field.
+      wiktionary_quote: Wissenschaft ("science") + -ler ("-er")
+  Wissenschaft|noun|f:
+    lemma: Wissenschaft
+    pos: noun
+    ipa: /ˈvɪsənʃaft/
+    morphology:
+      gender: f
+      genitive: Wissenschaft
+      plural: Wissenschaften
+    parts:
+    - text: Wissen
+      role: promotable
+      ref: Wissen|noun|n
+      gloss: knowledge
+    - text: -schaft
+      role: affix
+    definition: science, academia
+    example:
+      de: Sie studiert **Wissenschaft** an der Universität.
+      en: She studies science at the university.
+    story:
+      text: A combination of Wissen (knowledge) and -schaft (a suffix denoting a state or collective),
+        literally meaning the 'state of knowing'.
+      wiktionary_quote: Wissen ("knowledge") + -schaft ("-ship; making")
+  Wissen|noun|n:
+    lemma: Wissen
+    pos: noun
+    ipa: /ˈvɪsən/
+    morphology:
+      gender: n
+      genitive: Wissens
+      uncountable: true
+    definition: knowledge
+    disambig_hint: 'general facts/theory · not: Kenntnis'
+    example:
+      de: Sein **Wissen** über Geschichte ist beeindruckend.
+      en: His knowledge of history is impressive.
+    story:
+      text: This noun is derived from the verb wissen (to know).
+      wiktionary_quote: From wissen.
+  Witz|noun|m:
+    lemma: Witz
+    pos: noun
+    ipa: /vɪt͡s/
+    morphology:
+      gender: m
+      genitive: Witzes
+      plural: Witze
+    definition: joke, wit
+    disambig_hint: 'a funny story/pun · not: Scherz'
+    example:
+      de: Der **Witz** war wirklich sehr lustig.
+      en: The joke was really very funny.
+    story:
+      text: Originally based on the idea of 'knowing' or 'seeing', it evolved from mental sharpness (wit)
+        to something funny (a joke). It is a cognate to the English word wit.
+      wiktionary_quote: Cognate to English wit
+  Wochenende|noun|n:
+    lemma: Wochenende
+    pos: noun
+    ipa: /ˈvɔxənˌɛndə/
+    morphology:
+      gender: n
+      genitive: Wochenendes
+      plural: Wochenenden
+    parts:
+    - text: Woche
+      role: promotable
+      ref: Woche|noun|f
+      gloss: week (period of seven days counting from Monday to Sunday, or from Sunday to Saturday)
+    - text: Ende
+      role: promotable
+      ref: Ende|noun|n
+      gloss: end, finish
+    definition: weekend
+    example:
+      de: Was machst du am **Wochenende**?
+      en: What are you doing on the weekend?
+    story:
+      text: A compound of Woche (week) and Ende (end). While it literally means the end of the week, its
+        modern usage was influenced by the English word weekend.
+      wiktionary_quote: Compound of Woche (“week”) + -n- + Ende (“end”)
+  Wochentag|noun|m:
+    lemma: Wochentag
+    pos: noun
+    ipa: /ˈvɔχn̩ˌtaːk/
+    morphology:
+      gender: m
+      genitive: Wochentages
+      plural: Wochentage
+    parts:
+    - text: Woche
+      role: promotable
+      ref: Woche|noun|f
+      gloss: week (period of seven days counting from Monday to Sunday, or from Sunday to Saturday)
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: weekday
+    example:
+      de: Welcher **Wochentag** ist heute?
+      en: Which day of the week is it today?
+  Woche|noun|f:
+    lemma: Woche
+    pos: noun
+    ipa: /ˈvɔxə/
+    morphology:
+      gender: f
+      genitive: Woche
+      plural: Wochen
+    definition: week
+    example:
+      de: Die **Woche** hat sieben Tage.
+      en: The week has seven days.
+    story:
+      text: It comes from a root meaning 'to turn,' referring to the cycle of days. It is related to the
+        English word week.
+      wiktionary_quote: English week
+  Wohlstand|noun|m:
+    lemma: Wohlstand
+    pos: noun
+    ipa: /ˈvoːlˌʃtant/
+    morphology:
+      gender: m
+      genitive: Wohlstandes
+      uncountable: true
+    parts:
+    - text: wohl
+      role: promotable
+      ref: wohl|adv|
+      gloss: possibly, probably; as I was told (modal particle expressing an assumption, often like English
+        must + infinitive, or (US) guess + clause)
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: prosperity, wealth
+    example:
+      de: Die Familie lebt in großem **Wohlstand**.
+      en: The family lives in great prosperity.
+    story:
+      text: A compound of 'wohl' (well) and 'Stand' (state/status), literally meaning a state of being
+        well.
+      wiktionary_quote: wohl + Stand
+  Wohnen|noun|n:
+    lemma: Wohnen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Wohnens
+      uncountable: true
+    definition: living, dwelling
+    example:
+      de: Das **Wohnen** in der Stadt ist sehr teuer.
+      en: Living in the city is very expensive.
+  Wohnhaus|noun|n:
+    lemma: Wohnhaus
+    pos: noun
+    ipa: '[ˈvoːnˌhaʊ̯s]'
+    morphology:
+      gender: n
+      genitive: Wohnhauses
+      plural: Wohnhäuser
+    parts:
+    - text: wohnen
+      role: promotable
+      ref: wohnen|verb|insep
+      gloss: to live, reside, dwell (to remain or be settled permanently, or for a considerable time)
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    definition: residential building, residence
+    example:
+      de: Das alte **Wohnhaus** in der Stadtmitte wurde komplett renoviert.
+      en: The old residential building in the city center was completely renovated.
+    story:
+      text: A compound of wohnen (to live/reside) and Haus (house), literally a 'living-house'.
+      wiktionary_quote: From wohnen + Haus
+  Wohnraum|noun|m:
+    lemma: Wohnraum
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Wohnraumes
+      plural: Wohnräume
+    parts:
+    - text: wohnen
+      role: promotable
+      ref: wohnen|verb|insep
+      gloss: to live, reside, dwell (to remain or be settled permanently, or for a considerable time)
+    - text: Raum
+      role: promotable
+      ref: Raum|noun|m
+      gloss: space
+    definition: living space, housing
+    disambig_hint: residential area/housing
+    example:
+      de: In dieser Stadt ist der **Wohnraum** sehr teuer.
+      en: Living space is very expensive in this city.
+    story:
+      text: A compound of wohnen (to live/reside) and Raum (space), literally meaning the space where
+        one lives.
+      wiktionary_quote: wohnen + Raum
+  Wohnung|noun|f:
+    lemma: Wohnung
+    pos: noun
+    ipa: /ˈvoːnʊŋ/
+    morphology:
+      gender: f
+      genitive: Wohnung
+      plural: Wohnungen
+    parts:
+    - text: wohnen
+      role: promotable
+      ref: wohnen|verb|insep
+      gloss: to live, reside, dwell (to remain or be settled permanently, or for a considerable time)
+    - text: -ung
+      role: affix
+    definition: apartment, dwelling
+    disambig_hint: general term for a home
+    example:
+      de: Meine **Wohnung** ist sehr hell.
+      en: My apartment is very bright.
+    story:
+      text: The word combines wohnen, meaning to live or dwell, with the suffix -ung, which turns the
+        action into a noun representing the place where that action happens.
+      wiktionary_quote: equivalent to wohnen + -ung
+  Wohnzimmer|noun|n:
+    lemma: Wohnzimmer
+    pos: noun
+    ipa: /ˈvoːnˌt͡sɪmɐ/
+    morphology:
+      gender: n
+      genitive: Wohnzimmers
+      plural: Wohnzimmer
+    parts:
+    - text: wohnen
+      role: promotable
+      ref: wohnen|verb|insep
+      gloss: to live, reside, dwell (to remain or be settled permanently, or for a considerable time)
+    - text: Zimmer
+      role: promotable
+      ref: Zimmer|noun|n
+      gloss: room (separate part of a building, enclosed by walls, a floor and a ceiling)
+    definition: living room
+    example:
+      de: Wir treffen uns heute Abend im **Wohnzimmer**.
+      en: We are meeting in the living room tonight.
+    story:
+      text: A compound of wohnen (to live/reside) and Zimmer (room), literally the room where one lives.
+      wiktionary_quote: wohnen ("live, reside") + Zimmer ("room")
+  Wolf|noun|m:
+    lemma: Wolf
+    pos: noun
+    ipa: /vɔlf/
+    morphology:
+      gender: m
+      genitive: Wolfes
+      plural: Wölfe
+    definition: wolf
+    example:
+      de: Der **Wolf** lebt tief im Wald.
+      en: The wolf lives deep in the forest.
+    story:
+      text: This word is a direct cognate of the English wolf.
+      wiktionary_quote: English wolf
+  Wolke|noun|f:
+    lemma: Wolke
+    pos: noun
+    ipa: /ˈvɔlkə/
+    morphology:
+      gender: f
+      genitive: Wolke
+      plural: Wolken
+    definition: cloud
+    disambig_hint: meteorological
+    example:
+      de: Eine große, weiße **Wolke** zieht über den Himmel.
+      en: A large, white cloud is moving across the sky.
+    story:
+      text: This word is related to the English word welkin, which refers to the sky or heavens.
+      wiktionary_quote: English welkin
+  Workshop|noun|m:
+    lemma: Workshop
+    pos: noun
+    ipa: '[ˈvœɐ̯kʃɔp]'
+    morphology:
+      gender: m
+      genitive: Workshops
+      plural: Workshops
+    definition: educational course, academic conference
+    example:
+      de: Ich nehme nächsten Monat an einem **Workshop** über Zeitmanagement teil.
+      en: I am attending a workshop on time management next month.
+  Wort|noun|n:
+    lemma: Wort
+    pos: noun
+    ipa: /vɔrt/
+    morphology:
+      gender: n
+      genitive: Wortes
+      plural: Wörter
+    definition: word, speech
+    example:
+      de: Ich verstehe dieses **Wort** nicht.
+      en: I don't understand this word.
+    story:
+      text: A direct cognate of the English word 'word'.
+      wiktionary_quote: English word
+  Wunder|noun|n:
+    lemma: Wunder
+    pos: noun
+    ipa: /ˈvʊndəʁ/
+    morphology:
+      gender: n
+      genitive: Wunders
+      plural: Wunder
+    definition: miracle; wonder
+    example:
+      de: Das ist ein echtes **Wunder**!
+      en: That is a real miracle!
+    story:
+      text: This word comes from an ancient root meaning to wish for or desire, which is why it relates
+        to things that are wondrous. It is a cognate of the English word wonder.
+      wiktionary_quote: English wonder
+  Wunde|noun|f:
+    lemma: Wunde
+    pos: noun
+    ipa: /ˈvʊn.də/
+    morphology:
+      gender: f
+      genitive: Wunde
+      plural: Wunden
+    definition: sore, wound
+    example:
+      de: Die **Wunde** an seinem Arm heilt langsam.
+      en: The wound on his arm is healing slowly.
+    story:
+      text: This word is a direct cognate of the English word wound.
+      wiktionary_quote: English wound
+  Wunsch|noun|m:
+    lemma: Wunsch
+    pos: noun
+    ipa: /vʊnʃ/
+    morphology:
+      gender: m
+      genitive: Wunsches
+      plural: Wünsche
+    definition: wish, desire
+    example:
+      de: Mein größter **Wunsch** ist eine Weltreise.
+      en: My greatest wish is a trip around the world.
+    story:
+      text: This word is a cognate of the English word wish.
+      wiktionary_quote: English wish
+  Wurst|noun|f:
+    lemma: Wurst
+    pos: noun
+    ipa: /vʊɐ̯st/
+    morphology:
+      gender: f
+      genitive: Wurst
+      plural: Würste
+    definition: sausage
+    example:
+      de: Ich esse gerne eine **Wurst** mit Senf.
+      en: I like eating a sausage with mustard.
+  Wurzel|noun|f:
+    lemma: Wurzel
+    pos: noun
+    ipa: /ˈvʊrt͡səl/
+    morphology:
+      gender: f
+      genitive: Wurzel
+      plural: Wurzeln
+    definition: root, origin
+    example:
+      de: Die **Wurzel** des Problems liegt in der schlechten Kommunikation.
+      en: The root of the problem lies in poor communication.
+  Wut|noun|f:
+    lemma: Wut
+    pos: noun
+    ipa: /vuːt/
+    morphology:
+      gender: f
+      genitive: Wut
+      uncountable: true
+    definition: rage, strong anger
+    example:
+      de: Er konnte seine **Wut** kaum beherrschen.
+      en: He could hardly control his rage.
+    story:
+      text: This word is related to the English day 'Wednesday'.
+      wiktionary_quote: English Wednesday
+  Wähler|noun|m:
+    lemma: Wähler
+    pos: noun
+    ipa: /ˈvɛːlɐ/
+    morphology:
+      gender: m
+      genitive: Wählers
+      plural: Wähler
+    parts:
+    - text: wählen
+      role: promotable
+      ref: wählen|verb|insep
+      gloss: to choose, to select
+    - text: -er
+      role: affix
+    definition: voter
+    example:
+      de: Jeder **Wähler** muss seinen Ausweis zeigen.
+      en: Every voter must show their ID.
+    story:
+      text: Formed from wählen (to choose) and the suffix -er, describing a person who performs that action.
+      wiktionary_quote: wählen + -er
+  Währung|noun|f:
+    lemma: Währung
+    pos: noun
+    ipa: /ˈvɛːʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Währung
+      plural: Währungen
+    parts:
+    - text: währen
+      role: excluded
+      reason: opaque
+      gloss: to last, persist
+    - text: -ung
+      role: affix
+    definition: currency
+    example:
+      de: Der Euro ist die gemeinsame **Währung** in vielen europäischen Ländern.
+      en: The euro is the common currency in many European countries.
+    story:
+      text: Derived from währen (to last, persist) and the suffix -ung. It refers to a medium of exchange
+        that maintains or preserves value over time.
+      wiktionary_quote: From währen + -ung
+  Wärme|noun|f:
+    lemma: Wärme
+    pos: noun
+    ipa: /ˈvɛʁmə/
+    morphology:
+      gender: f
+      genitive: Wärme
+      uncountable: true
+    parts:
+    - text: warm
+      role: promotable
+      ref: warm|adj|
+      gloss: warm; mildly hot
+    - text: -e
+      role: affix
+    definition: warmth, heat
+    example:
+      de: Ich genieße die **Wärme** der Sonne.
+      en: I enjoy the warmth of the sun.
+    story:
+      text: This noun is formed by adding the suffix -e to the adjective warm.
+      wiktionary_quote: analysable as warm + -e
+  Wäsche|noun|f:
+    lemma: Wäsche
+    pos: noun
+    ipa: /ˈvɛʃə/
+    morphology:
+      gender: f
+      genitive: Wäsche
+      plural: Wäschen
+    parts:
+    - text: waschen
+      role: promotable
+      ref: waschen|verb|insep
+      gloss: to wash
+    - text: -e
+      role: affix
+    definition: laundry, washing
+    example:
+      de: Ich muss heute noch die **Wäsche** waschen.
+      en: I still have to do the laundry today.
+    story:
+      text: This noun is formed from the verb waschen (to wash) by adding a suffix to describe the result
+        or act of washing.
+      wiktionary_quote: waschen ("to wash") + -e
+  Wörterbuch|noun|n:
+    lemma: Wörterbuch
+    pos: noun
+    ipa: /ˈvœʁtɐˌbuːx/
+    morphology:
+      gender: n
+      genitive: Wörterbuches
+      plural: Wörterbücher
+    parts:
+    - text: Wort
+      role: promotable
+      ref: Wort|noun|n
+      gloss: word as an isolated unit
+    - text: Buch
+      role: promotable
+      ref: Buch|noun|n
+      gloss: book (collection of sheets of paper bound together to hinge at one edge; long work fit for
+        publication)
+    definition: dictionary
+    example:
+      de: Ich schlage das Wort im **Wörterbuch** nach.
+      en: I am looking up the word in the dictionary.
+  Würde|noun|f:
+    lemma: Würde
+    pos: noun
+    ipa: /ˈvʏrdə/
+    morphology:
+      gender: f
+      genitive: Würde
+      plural: Würden
+    definition: dignity
+    example:
+      de: Jeder Mensch hat ein Recht auf seine **Würde**.
+      en: Every person has a right to their dignity.
+    story:
+      text: The word comes from the root werthaz, meaning valuable. It describes the inherent value and
+        respect a person possesses.
+      wiktionary_quote: related to Proto-Germanic *werthaz ("valuable")
+    mnemonic: Think of someone with dignity as having great worth.
+  Wüste|noun|f:
+    lemma: Wüste
+    pos: noun
+    ipa: /ˈvyːstə/
+    morphology:
+      gender: f
+      genitive: Wüste
+      plural: Wüsten
+    parts:
+    - text: wüst
+      role: excluded
+      reason: opaque
+      gloss: desert, desolate
+    - text: -e
+      role: affix
+    definition: desert, wilderness
+    example:
+      de: Die Sahara ist die größte heiße **Wüste** der Welt.
+      en: The Sahara is the largest hot desert in the world.
+    story:
+      text: Derived from wüst (desolate), describing a place that is waste or uninhabited.
+      wiktionary_quote: Equivalent to wüst + -e
+  wachen|verb|insep:
+    lemma: wachen
+    pos: verb
+    ipa: /ˈvaχən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wacht
+        wir: wachen
+        du: wachst
+        ihr: wacht
+        sie: wachen
+        ich: wache
+      preterite: wachte
+      participle: gewacht
+      auxiliaries:
+      - sein
+    definition: to be awake; to guard
+    example:
+      de: Die Soldaten **wachen** die ganze Nacht über den Palast.
+      en: The soldiers guard the palace all night.
+    story:
+      text: This word is a cognate to the English word wake.
+      wiktionary_quote: Cognate to English wake
+  wachsen|verb|insep:
+    lemma: wachsen
+    pos: verb
+    ipa: /ˈvaksn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: wächst
+        wir: wachsen
+        du: wächst
+        ihr: wachst
+        sie: wachsen
+        ich: wachse
+      preterite: wuchs
+      participle: gewachsen
+      auxiliaries:
+      - sein
+    definition: to grow, to increase
+    example:
+      de: Die Kinder **wachsen** sehr schnell.
+      en: The children grow very quickly.
+    story:
+      text: This word is a cognate with the English word wax, as in a waxing moon.
+      wiktionary_quote: English wax
+  wach|adj|:
+    lemma: wach
+    pos: adj
+    ipa: /vax/
+    morphology:
+      comparative: wacher
+      superlative: am wachsten
+    definition: awake
+    example:
+      de: Bist du schon **wach**?
+      en: Are you awake already?
+    story:
+      text: Derived from the noun Wache (guard/watch), referring to the state of being alert.
+      wiktionary_quote: From the noun Wache
+  wagen|verb|insep:
+    lemma: wagen
+    pos: verb
+    ipa: /ˈvaːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wagt
+        wir: wagen
+        du: wagst
+        ihr: wagt
+        sie: wagen
+        ich: wage
+      preterite: wagte
+      participle: gewagt
+      auxiliaries:
+      - haben
+    definition: to dare, to venture
+    example:
+      de: Ich **wage** es nicht, ihn zu fragen.
+      en: I don't dare to ask him.
+    story:
+      text: Originally, this word comes from the idea of putting something on a scale (Waage) to see if
+        it balances, reflecting the risk of an uncertain outcome.
+      wiktionary_quote: putting something on the scales
+    mnemonic: Think of 'weighing' the risks before you dare to do something.
+  wahnsinnig|adj|:
+    lemma: wahnsinnig
+    pos: adj
+    ipa: /ˈvaːnˌzɪnɪç/
+    morphology:
+      comparative: wahnsinniger
+      superlative: am wahnsinnigsten
+    definition: insane, incredible
+    example:
+      de: Das ist eine **wahnsinnig** gute Idee!
+      en: That is an incredibly good idea!
+    story:
+      text: Built from 'Wahn' (delusion) and 'Sinn' (sense), it literally describes a loss of sense. It
+        is related to the English word wane.
+      wiktionary_quote: Cognate with English wane
+  wahren|verb|insep:
+    lemma: wahren
+    pos: verb
+    ipa: /vaːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wahrt
+        wir: wahren
+        du: wahrst
+        ihr: wahrt
+        sie: wahren
+        ich: wahre
+      preterite: wahrte
+      participle: gewahrt
+      auxiliaries:
+      - haben
+    definition: to preserve, to safeguard
+    example:
+      de: Wir müssen die Traditionen unserer Familie **wahren**.
+      en: We must preserve our family traditions.
+    story:
+      text: This word is related to the modern German verb bewahren, which also means to preserve or keep
+        something safe.
+      wiktionary_quote: Compare German bewahren
+  wahrlich|adv|:
+    lemma: wahrlich
+    pos: adv
+    ipa: ''
+    definition: truly, really
+    example:
+      de: Das ist **wahrlich** eine große Ehre für mich.
+      en: This is truly a great honor for me.
+    story:
+      text: Formed from 'wahr' (true) and the suffix '-lich', creating an adverb that emphasizes truth.
+      wiktionary_quote: wahr + -lich
+  wahrnehmen|verb|sep:
+    lemma: wahrnehmen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: wahr
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt wahr
+        wir: nehmen wahr
+        du: nimmst wahr
+        ihr: nehmt wahr
+        sie: nehmen wahr
+        ich: nehme wahr
+      preterite: nahm wahr
+      participle: wahrgenommen
+      auxiliaries:
+      - haben
+    definition: to perceive, to notice
+    example:
+      de: Ich konnte den Geruch von frischem Kaffee sofort **wahrnehmen**.
+      en: I could perceive the smell of fresh coffee immediately.
+    story:
+      text: This verb combines 'wahr' (true/real) and 'nehmen' (to take). Literally, it means to 'take
+        something as true,' which evolved into the sense of perceiving or noticing a stimulus.
+      wiktionary_quote: literally "to take attention"
+  wahrscheinlich|adj|:
+    lemma: wahrscheinlich
+    pos: adj
+    ipa: /vaː(ɐ̯)ˈʃaɪ̯nlɪç/
+    morphology:
+      comparative: wahrscheinlicher
+      superlative: am wahrscheinlichsten
+    parts:
+    - text: wahr
+      role: promotable
+      ref: wahr|adj|
+      gloss: true, real
+    - text: scheinen
+      role: promotable
+      ref: scheinen|verb|insep
+      gloss: to shine; to gleam
+    - text: -lich
+      role: affix
+    definition: likely, probable
+    example:
+      de: Es wird **wahrscheinlich** morgen regnen.
+      en: It will probably rain tomorrow.
+    story:
+      text: A compound of wahr (true) and scheinen (to seem), meaning something that 'seems true'.
+      wiktionary_quote: wahr ("true") + scheinen ("to seem") + -lich ("-ly")
+  wahr|adj|:
+    lemma: wahr
+    pos: adj
+    ipa: /vaːr/
+    morphology:
+      comparative: wahrer
+      superlative: am wahrsten
+    definition: true, real
+    example:
+      de: Ist diese Geschichte wirklich **wahr**?
+      en: Is this story really true?
+  wandeln|verb|insep:
+    lemma: wandeln
+    pos: verb
+    ipa: /ˈvandl̩n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wandelt
+        wir: wandeln
+        du: wandelst
+        ihr: wandelt
+        sie: wandeln
+        ich: wandle
+      preterite: wandelte
+      participle: gewandelt
+      auxiliaries:
+      - haben
+    definition: to change, transform
+    disambig_hint: to evolve/transform (formal)
+    example:
+      de: Die Zeiten **wandeln** sich ständig.
+      en: The times are constantly changing.
+  wandern|verb|insep:
+    lemma: wandern
+    pos: verb
+    ipa: /ˈvandɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wandert
+        wir: wandern
+        du: wanderst
+        ihr: wandert
+        sie: wandern
+        ich: wandere
+      preterite: wanderte
+      participle: gewandert
+      auxiliaries:
+      - sein
+    definition: to hike, to wander
+    example:
+      de: Wir **wandern** am Wochenende durch die Alpen.
+      en: We are hiking through the Alps this weekend.
+  wann|adv|:
+    lemma: wann
+    pos: adv
+    ipa: /van/
+    definition: when
+    example:
+      de: '**Wann** kommst du nach Hause?'
+      en: When are you coming home?
+    story:
+      text: This word is a cognate with the English word when.
+      wiktionary_quote: Cognate with English when
+  warm|adj|:
+    lemma: warm
+    pos: adj
+    ipa: /varm/
+    morphology:
+      comparative: wärmer
+      superlative: am wärmsten
+    definition: warm; mildly hot
+    disambig_hint: temperature
+    example:
+      de: Heute ist das Wetter sehr **warm**.
+      en: The weather is very warm today.
+  warnen|verb|insep:
+    lemma: warnen
+    pos: verb
+    ipa: /ˈvaʁnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: warnt
+        wir: warnen
+        du: warnst
+        ihr: warnt
+        sie: warnen
+        ich: warne
+      preterite: warnte
+      participle: gewarnt
+      auxiliaries:
+      - haben
+    word_sub_hint: vor + Dat
+    definition: to warn, to caution
+    example:
+      de: Ich **warne** dich vor dem Hund.
+      en: I warn you about the dog.
+    story:
+      text: Originally meaning to protect or watch over, it evolved into the modern sense of alerting
+        someone to danger. It is a cognate with English warn.
+      wiktionary_quote: Cognate with Old Norse varna ("to refuse"), Old Saxon wernian ("to decline, withhold"),
+        Old English wyrnan, English warn.
+  warten|verb|insep:
+    lemma: warten
+    pos: verb
+    ipa: /ˈvartən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wartet
+        wir: warten
+        du: wartest
+        ihr: wartet
+        sie: warten
+        ich: warte
+      preterite: wartete
+      participle: gewartet
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    definition: to wait
+    example:
+      de: Ich **warte** auf den Bus.
+      en: I am waiting for the bus.
+    story:
+      text: This word is a cognate with the English word ward.
+      wiktionary_quote: English ward
+  warum|adv|:
+    lemma: warum
+    pos: adv
+    ipa: /vaˈʁʊm/
+    definition: why
+    disambig_hint: general/most common
+    example:
+      de: '**Warum** bist du traurig?'
+      en: Why are you sad?
+    story:
+      text: The word comes from wo, meaning where, and um, meaning for the purpose of, literally asking
+        for what purpose something happened.
+      wiktionary_quote: wo ("where") + um ("in order to, for the purpose of")
+  waschen|verb|insep:
+    lemma: waschen
+    pos: verb
+    ipa: /ˈvaʃən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: wäscht
+        wir: waschen
+        du: wäschst
+        ihr: wascht
+        sie: waschen
+        ich: wasche
+      preterite: wusch
+      participle: gewaschen
+      auxiliaries:
+      - haben
+    definition: to wash oneself
+    example:
+      de: Ich **wasche mich** jeden Morgen mit kaltem Wasser.
+      en: I wash myself every morning with cold water.
+    story:
+      text: This word is a cognate with the English word wash.
+      wiktionary_quote: English wash
+  was|pron|:
+    lemma: was
+    pos: pron
+    ipa: /vas/
+    definition: what
+    example:
+      de: '**Was** ist das?'
+      en: What is that?
+    story:
+      text: This word is a cognate with the English word what.
+      wiktionary_quote: English what
+  wechseln|verb|insep:
+    lemma: wechseln
+    pos: verb
+    ipa: '[ˈvɛksl̩n]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wechselt
+        wir: wechseln
+        du: wechselst
+        ihr: wechselt
+        sie: wechseln
+        ich: wechsle
+      preterite: wechselte
+      participle: gewechselt
+      auxiliaries:
+      - haben
+    definition: to change or exchange
+    example:
+      de: Ich möchte meine alten Schuhe **wechseln**.
+      en: I would like to change my old shoes.
+    story:
+      text: This word is related to the German word Woche (week), reflecting a cycle of changing days.
+      wiktionary_quote: German Woche
+  wecken|verb|insep:
+    lemma: wecken
+    pos: verb
+    ipa: /ˈvɛkŋ̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: weckt
+        wir: wecken
+        du: weckst
+        ihr: weckt
+        sie: wecken
+        ich: wecke
+      preterite: weckte
+      participle: geweckt
+      auxiliaries:
+      - haben
+    definition: to wake someone up
+    example:
+      de: Kannst du mich bitte morgen um sechs Uhr **wecken**?
+      en: Can you please wake me up at six o'clock tomorrow?
+  weder|conj|:
+    lemma: weder
+    pos: conj
+    ipa: /ˈveːdər/
+    definition: neither
+    example:
+      de: Ich möchte **weder** Tee **noch** Kaffee.
+      en: I want neither tea nor coffee.
+    story:
+      text: This word is a cognate with the English words whether and either.
+      wiktionary_quote: cognate with English whether and either
+  wegen|prep|:
+    lemma: wegen
+    pos: prep
+    ipa: /ˈveːɡən/
+    word_sub_hint: + Gen
+    definition: because of
+    disambig_hint: 'common/colloquial · not: aufgrund, infolge'
+    example:
+      de: Ich bin **wegen** dir hier.
+      en: I am here because of you.
+    story:
+      text: Originally, this word comes from the same root as Weg (way/path), meaning 'from the side of'
+        or 'regarding a certain point'.
+      wiktionary_quote: modern-day Weg
+    mnemonic: Think of it as being 'on the way' to explaining a reason.
+  wegnehmen|verb|sep:
+    lemma: wegnehmen
+    pos: verb
+    ipa: /ˈvɛkˌneːmən/
+    morphology:
+      separable: true
+      sep_prefix: weg
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt weg
+        wir: nehmen weg
+        du: nimmst weg
+        ihr: nehmt weg
+        sie: nehmen weg
+        ich: nehme weg
+      preterite: nahm weg
+      participle: weggenommen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: weg
+      role: promotable
+      ref: weg|adv|
+      gloss: away
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to take away, remove
+    example:
+      de: Bitte **nehmen** Sie mir nicht mein Handy **weg**!
+      en: Please do not take my cell phone away from me!
+    story:
+      text: This is a compound of weg, meaning away, and nehmen, meaning to take.
+      wiktionary_quote: weg- + nehmen
+  weg|adv|:
+    lemma: weg
+    pos: adv
+    ipa: /vɛk/
+    definition: away; gone
+    disambig_hint: gone; no longer here
+    example:
+      de: Bitte geh jetzt **weg**!
+      en: Please go away now!
+    story:
+      text: The word comes from the root weg, meaning way or path. It describes moving along a path to
+        get away.
+      wiktionary_quote: English away
+    mnemonic: Think of someone walking their way out the door.
+  wehren|verb|insep:
+    lemma: wehren
+    pos: verb
+    ipa: /ˈveːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wehrt
+        wir: wehren
+        du: wehrst
+        ihr: wehrt
+        sie: wehren
+        ich: wehre
+      preterite: wehrte
+      participle: gewehrt
+      auxiliaries:
+      - haben
+      reflexive: true
+      reflexive_case: acc
+    word_sub_hint: gegen + Akk
+    definition: to defend oneself
+    example:
+      de: Du musst **dich** gegen diese Lügen **wehren**.
+      en: You have to defend yourself against these lies.
+  wehtun|verb|sep:
+    lemma: wehtun
+    pos: verb
+    ipa: '[ˈveːtuːn]'
+    morphology:
+      separable: true
+      sep_prefix: weh
+      sep_stem: tun
+      verb_class: irregular
+      present:
+        er: tut weh
+        wir: tun weh
+        du: tust weh
+        ihr: tut weh
+        sie: tun weh
+        ich: tue weh
+      preterite: tat weh
+      participle: wehgetan
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: weh
+      role: promotable
+      ref: weh|adj|
+      gloss: sore, painful
+    - text: tun
+      role: promotable
+      ref: tun|verb|insep
+      gloss: to do (to perform or execute an action)
+    definition: to hurt
+    disambig_hint: cause pain · separable
+    example:
+      de: Mein Kopf **tut** mir heute sehr **weh**.
+      en: My head hurts a lot today.
+    story:
+      text: The word combines weh, meaning sore or painful, with tun, meaning to do. Literally, it describes
+        pain doing something to a person.
+      wiktionary_quote: From weh + tun
+  weh|adj|:
+    lemma: weh
+    pos: adj
+    ipa: /veː/
+    morphology:
+      comparative: weher
+      superlative: am wehsten
+    definition: sore, painful
+    example:
+      de: Mein Knie ist noch immer **weh**.
+      en: My knee is still sore.
+    story:
+      text: This word shares a root with the English word woe.
+      wiktionary_quote: English woe
+  weiblich|adj|:
+    lemma: weiblich
+    pos: adj
+    ipa: /ˈvaɪ̯plɪç/
+    parts:
+    - text: Weib
+      role: excluded
+      reason: archaic
+      gloss: woman, broad
+    - text: -lich
+      role: affix
+    definition: feminine, womanly
+    example:
+      de: Sie hat eine sehr **weibliche** Stimme.
+      en: She has a very feminine voice.
+    story:
+      text: Derived from Weib (woman) and the suffix -lich, meaning 'like a woman'. It is cognate with
+        English wifely.
+      wiktionary_quote: equivalent to Weib + -lich
+  weichen|verb|insep:
+    lemma: weichen
+    pos: verb
+    ipa: /ˈvaɪ̯çn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: weicht
+        wir: weichen
+        du: weichst
+        ihr: weicht
+        sie: weichen
+        ich: weiche
+      preterite: wich
+      participle: gewichen
+      auxiliaries:
+      - sein
+    definition: to yield, make room
+    example:
+      de: Bitte **weichen** Sie den anderen Passagieren.
+      en: Please make room for the other passengers.
+    mnemonic: Think of 'weich' (soft); when you yield, you are being soft or flexible.
+  weich|adj|:
+    lemma: weich
+    pos: adj
+    ipa: /vaɪ̯ç/
+    morphology:
+      comparative: weicher
+      superlative: am weichsten
+    definition: soft
+    example:
+      de: Das Kissen ist sehr **weich**.
+      en: The pillow is very soft.
+    story:
+      text: This word is a cognate with the English word weak, which originally shared the sense of being
+        soft or tender.
+      wiktionary_quote: English weak
+  weigern|verb|insep:
+    lemma: weigern
+    pos: verb
+    ipa: '[ˈvaiɡɐn]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: weigert
+        wir: weigern
+        du: weigerst
+        ihr: weigert
+        sie: weigern
+        ich: weigere
+      preterite: weigerte
+      participle: geweigert
+      auxiliaries:
+      - haben
+      reflexive: true
+      reflexive_case: acc
+    definition: to refuse
+    disambig_hint: reflexive; to decline to do something
+    example:
+      de: Er **weigert sich**, die Hausaufgaben zu machen.
+      en: He refuses to do the homework.
+    story:
+      text: This word comes from a root meaning "to be stubborn," which is why it describes the act of
+        refusing to do something.
+      wiktionary_quote: to be stubborn
+    mnemonic: Think of someone being 'way-gone' in their stubbornness when they refuse.
+  weil|conj|:
+    lemma: weil
+    pos: conj
+    ipa: /vaɪ̯l/
+    definition: because
+    disambig_hint: subordinating conjunction
+    example:
+      de: Ich bleibe zu Hause, **weil** es regnet.
+      en: I am staying home because it is raining.
+    story:
+      text: This word evolved from a term meaning 'a while' or 'a period of time,' shifting from a temporal
+        expression to a causal one.
+      wiktionary_quote: modern Weile
+  weinen|verb|insep:
+    lemma: weinen
+    pos: verb
+    ipa: /ˈvaɪ̯nən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: weint
+        wir: weinen
+        du: weinst
+        ihr: weint
+        sie: weinen
+        ich: weine
+      preterite: weinte
+      participle: geweint
+      auxiliaries:
+      - haben
+    definition: to cry, weep
+    example:
+      de: Das kleine Kind **weint**, weil es sein Spielzeug verloren hat.
+      en: The little child is crying because it lost its toy.
+    story:
+      text: This word is related to the German word Weh (woe) and the English word woe.
+      wiktionary_quote: Related with Weh, English woe
+  weisen|verb|insep:
+    lemma: weisen
+    pos: verb
+    ipa: /ˈvaɪ̯zn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: weist
+        wir: weisen
+        du: weist
+        ihr: weist
+        sie: weisen
+        ich: weise
+      preterite: wies
+      participle: gewiesen
+      auxiliaries:
+      - haben
+    definition: to point, to show
+    example:
+      de: Können Sie mir den Weg **weisen**?
+      en: Can you show me the way?
+  weitaus|adv|:
+    lemma: weitaus
+    pos: adv
+    ipa: /ˈvaɪ̯tʔaʊ̯s/
+    definition: by far
+    example:
+      de: Dieses Auto ist **weitaus** teurer als das andere.
+      en: This car is by far more expensive than the other one.
+    story:
+      text: A combination of weit (wide) and aus (out), literally suggesting a wide distance away from
+        others.
+      wiktionary_quote: weit ("wide") + aus ("out")
+  weiten|verb|insep:
+    lemma: weiten
+    pos: verb
+    ipa: /ˈvaɪ̯tn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: weitet
+        wir: weiten
+        du: weitest
+        ihr: weitet
+        sie: weiten
+        ich: weite
+      preterite: weitete
+      participle: geweitet
+      auxiliaries:
+      - haben
+      reflexive: true
+      reflexive_case: acc
+    definition: to widen, to expand
+    example:
+      de: Die Pupillen **weiten sich** im Dunkeln.
+      en: The pupils dilate in the dark.
+  weiterentwickeln|verb|sep:
+    lemma: weiterentwickeln
+    pos: verb
+    ipa: /ˈvaɪ̯tɐʔɛntˌvɪkl̩n/
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: entwickeln
+      verb_class: weak
+      present:
+        er: entwickelt weiter
+        wir: entwickeln weiter
+        du: entwickelst weiter
+        ihr: entwickelt weiter
+        sie: entwickeln weiter
+        ich: entwickle weiter
+      preterite: entwickelte weiter
+      participle: weiterentwickelt
+      auxiliaries:
+      - haben
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: entwickeln
+      role: promotable
+      ref: entwickeln|verb|insep
+      gloss: to develop, to gain (strength, a skill, a talent, an ability, etc.; slowly, often by natural
+        growth or practice)
+    definition: to develop further
+    example:
+      de: Wir müssen unsere Strategie ständig **weiterentwickeln**, um wettbewerbsfähig zu bleiben.
+      en: We must constantly develop our strategy further to remain competitive.
+    story:
+      text: The word combines weiter, meaning further, with entwickeln. The latter comes from ent- (un-)
+        and wickeln (to wrap), literally meaning to unwrap something as it develops.
+      wiktionary_quote: ent- ("un-") + wickeln ("to wrap")
+  weitergeben|verb|sep:
+    lemma: weitergeben
+    pos: verb
+    ipa: /ˈvaɪ̯tɐˌɡeːbən/
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: geben
+      verb_class: strong
+      present:
+        er: gibt weiter
+        wir: geben weiter
+        du: gibst weiter
+        ihr: gebt weiter
+        sie: geben weiter
+        ich: gebe weiter
+      preterite: gab weiter
+      participle: weitergegeben
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to pass on, to share
+    disambig_hint: 'knowledge, items · not: ausrichten'
+    example:
+      de: Bitte **geben** Sie diese Information an Ihre Kollegen **weiter**.
+      en: Please pass this information on to your colleagues.
+    story:
+      text: A compound of 'weiter' (further/on) and 'geben' (to give), literally meaning to keep giving
+        something along.
+      wiktionary_quote: weiter + geben
+  weitergehen|verb|sep:
+    lemma: weitergehen
+    pos: verb
+    ipa: '[ˈvaɪ̯tɐˌɡeːən]'
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht weiter
+        wir: gehen weiter
+        du: gehst weiter
+        ihr: geht weiter
+        sie: gehen weiter
+        ich: gehe weiter
+      preterite: ging weiter
+      participle: weitergegangen
+      auxiliaries:
+      - sein
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to continue, keep moving
+    disambig_hint: keep moving / proceed
+    example:
+      de: Wir müssen jetzt einfach **weitergehen**.
+      en: We just have to keep going now.
+    story:
+      text: A compound of 'weiter' (further) and 'gehen' (to go), meaning to move forward or proceed.
+      wiktionary_quote: weiter- + gehen
+  weiterhelfen|verb|sep:
+    lemma: weiterhelfen
+    pos: verb
+    ipa: /ˈvaɪ̯tɐˌhɛlfən/
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: helfen
+      verb_class: strong
+      present:
+        er: hilft weiter
+        wir: helfen weiter
+        du: hilfst weiter
+        ihr: helft weiter
+        sie: helfen weiter
+        ich: helfe weiter
+      preterite: half weiter
+      participle: weitergeholfen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: helfen
+      role: promotable
+      ref: helfen|verb|insep
+      gloss: to help (someone); to assist; to aid
+    definition: to help along
+    example:
+      de: Können Sie mir bitte mit dem Formular **weiterhelfen**?
+      en: Can you please help me along with the form?
+    story:
+      text: This is a compound of weiter, meaning further, and helfen, meaning to help. It describes providing
+        the specific assistance needed to move a process forward.
+      wiktionary_quote: weiter- + helfen
+  weiterhin|adv|:
+    lemma: weiterhin
+    pos: adv
+    ipa: '[ˈvaɪ̯tɐhɪn]'
+    definition: still, further
+    disambig_hint: continuously / in the future
+    example:
+      de: Ich arbeite **weiterhin** an dem Projekt.
+      en: I am still working on the project.
+    story:
+      text: A compound of 'weiter' (further) and 'hin' (away/there), describing an action that continues
+        in the same direction or state.
+      wiktionary_quote: weiter + hin
+  weiterleiten|verb|sep:
+    lemma: weiterleiten
+    pos: verb
+    ipa: '[ˈvaɪ̯tɐˌlaɪ̯tn̩]'
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: leiten
+      verb_class: weak
+      present:
+        er: leitet weiter
+        wir: leiten weiter
+        du: leitest weiter
+        ihr: leitet weiter
+        sie: leiten weiter
+        ich: leite weiter
+      preterite: leitete weiter
+      participle: weitergeleitet
+      auxiliaries:
+      - haben
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: leiten
+      role: promotable
+      ref: leiten|verb|insep
+      gloss: to lead
+    definition: to forward, to redirect
+    example:
+      de: Ich **leite** die E-Mail an meinen Chef **weiter**.
+      en: I am forwarding the email to my boss.
+    story:
+      text: The word combines weiter, meaning further, and leiten, meaning to lead. Together, they describe
+        leading something further along its path.
+      wiktionary_quote: From weiter- + leiten
+  weitermachen|verb|sep:
+    lemma: weitermachen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: weiter
+      sep_stem: machen
+      verb_class: weak
+      present:
+        er: macht weiter
+        wir: machen weiter
+        du: machst weiter
+        ihr: macht weiter
+        sie: machen weiter
+        ich: mache weiter
+      preterite: machte weiter
+      participle: weitergemacht
+      auxiliaries:
+      - haben
+    parts:
+    - text: weiter
+      role: promotable
+      ref: weiter|adv|
+      gloss: further, farther, more
+    - text: machen
+      role: promotable
+      ref: machen|verb|insep
+      gloss: to make, to produce, to create (an object, arrangement, situation, etc.)
+    definition: to continue, keep going
+    disambig_hint: resume an activity / keep working
+    example:
+      de: Wir müssen jetzt einfach **weitermachen**.
+      en: We just have to keep going now.
+    story:
+      text: A compound of 'weiter' (further/on) and 'machen' (to do/make), literally meaning to keep doing
+        something.
+      wiktionary_quote: weiter- + machen
+  weiter|adv|:
+    lemma: weiter
+    pos: adv
+    ipa: '[ˈvaɪ̯tɐ]'
+    definition: further, on
+    example:
+      de: Bitte lesen Sie **weiter**.
+      en: Please keep reading.
+    story:
+      text: It is the comparative form of weit, meaning wide or far, used here to describe continuing
+        a distance or action.
+      wiktionary_quote: Equivalent to weit + -er
+  weitgehend|adj|:
+    lemma: weitgehend
+    pos: adj
+    ipa: '[ˈvaɪ̯tˌɡeːənt]'
+    morphology:
+      comparative: weitgehender
+      superlative: am weitgehendsten
+    parts:
+    - text: weit
+      role: promotable
+      ref: weit|adj|
+      gloss: wide
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: extensive, largely
+    disambig_hint: largely, to a great extent
+    example:
+      de: Das Projekt ist **weitgehend** abgeschlossen.
+      en: The project is largely completed.
+    story:
+      text: Combines weit (wide/far) and gehend (going). It describes something that 'goes far' in its
+        reach or extent.
+      wiktionary_quote: From weit ("far") + gehend ("going")
+  weit|adj|:
+    lemma: weit
+    pos: adj
+    ipa: /vaɪ̯t/
+    morphology:
+      comparative: weiter
+      superlative: am weitesten
+    definition: wide; far
+    disambig_hint: 'distant / expansive · not: breit'
+    example:
+      de: Der Weg ist sehr **weit**.
+      en: The way is very far.
+    story:
+      text: This word shares a root with the English word wide.
+      wiktionary_quote: English wide
+  weiß|adj|:
+    lemma: weiß
+    pos: adj
+    ipa: /vaɪ̯s/
+    morphology:
+      comparative: weißer
+      superlative: am weißesten
+    definition: white
+    example:
+      de: Das Haus ist **weiß**.
+      en: The house is white.
+    story:
+      text: The root kweytos meant bright or shine, which evolved into the color white.
+      wiktionary_quote: bright; shine
+  welcher|pron|:
+    lemma: welcher
+    pos: pron
+    ipa: /ˈvɛlçər/
+    definition: which (one)
+    example:
+      de: '**Welcher** Bus fährt zum Bahnhof?'
+      en: Which bus goes to the station?
+    story:
+      text: This word is a cognate of the English word which.
+      wiktionary_quote: Compare English which
+  welch|det|:
+    lemma: welch
+    pos: det
+    ipa: /vɛlç/
+    definition: what, which
+    example:
+      de: '**Welches** Buch möchtest du lesen?'
+      en: Which book would you like to read?
+  weltweit|adj|:
+    lemma: weltweit
+    pos: adj
+    ipa: /ˈvɛltvaɪ̯t/
+    parts:
+    - text: Welt
+      role: promotable
+      ref: Welt|noun|f
+      gloss: world
+    - text: weit
+      role: promotable
+      ref: weit|adj|
+      gloss: wide
+    definition: worldwide
+    disambig_hint: 'general/universal · not: global'
+    example:
+      de: Das Internet ist **weltweit** bekannt.
+      en: The internet is known worldwide.
+    story:
+      text: A compound of Welt (world) and weit (wide), literally meaning 'world-wide'.
+      wiktionary_quote: Welt + weit
+  wenden|verb|insep:
+    lemma: wenden
+    pos: verb
+    ipa: /ˈvɛndən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wendet
+        wir: wenden
+        du: wendest
+        ihr: wendet
+        sie: wenden
+        ich: wende
+      preterite: wendete
+      participle: gewendet
+      auxiliaries:
+      - haben
+    definition: to turn, to reverse
+    disambig_hint: 'to reverse or flip · not: drehen'
+    example:
+      de: Ich muss das Auto jetzt **wenden**.
+      en: I have to turn the car around now.
+  weniger|adv|:
+    lemma: weniger
+    pos: adv
+    ipa: '[ˈveːnɪɡɐ]'
+    definition: less
+    example:
+      de: Ich esse **weniger** Zucker.
+      en: I eat less sugar.
+    story:
+      text: This is the comparative form of 'wenig' (little, few).
+      wiktionary_quote: See wenig ("little, few")
+  wenigstens|adv|:
+    lemma: wenigstens
+    pos: adv
+    ipa: '[ˈveːnɪçstn̩s]'
+    definition: at least
+    disambig_hint: minimum required (often emotional)
+    example:
+      de: Ich möchte **wenigstens** einen Apfel essen.
+      en: I want to eat at least one apple.
+  wenig|adj|:
+    lemma: wenig
+    pos: adj
+    ipa: /ˈveːnɪç/
+    morphology:
+      comparative: weniger
+      superlative: am wenigsten
+    definition: little, few
+    example:
+      de: Ich habe **wenig** Zeit.
+      en: I have little time.
+    story:
+      text: Originally meaning 'marginal' or 'miserable', the word evolved to describe a small amount.
+        It is related to the German word min (less).
+      wiktionary_quote: marginal
+  wenn|conj|:
+    lemma: wenn
+    pos: conj
+    ipa: /vɛn/
+    definition: when, if
+    disambig_hint: conditional / repeated event
+    example:
+      de: '**Wenn** es regnet, bleibe ich hier.'
+      en: If it rains, I stay here.
+    story:
+      text: This conjunction is closely related to the question word 'wann' (when).
+      wiktionary_quote: similar to the adverb wann
+  werben|verb|insep:
+    lemma: werben
+    pos: verb
+    ipa: /ˈvɛʁbən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: wirbt
+        wir: werben
+        du: wirbst
+        ihr: werbt
+        sie: werben
+        ich: werbe
+      preterite: warb
+      participle: geworben
+      auxiliaries:
+      - haben
+    word_sub_hint: für + Akk
+    definition: to advertise, recruit
+    example:
+      de: Die Firma möchte neue Mitarbeiter **werben**.
+      en: The company wants to recruit new employees.
+    story:
+      text: Originally meaning 'to turn' or 'to wind,' the word evolved into recruiting people (turning
+        them toward a cause) and later advertising products.
+      wiktionary_quote: English wharve
+    mnemonic: Think of 'werben' as trying to 'win over' or turn someone toward a product.
+  werden|verb|insep:
+    lemma: werden
+    pos: verb
+    ipa: /ˈveːʁdən/
+    morphology:
+      separable: false
+      verb_class: irregular
+      present:
+        er: wird
+        wir: werden
+        du: wirst
+        ihr: werdet
+        sie: werden
+        ich: werde
+      preterite: wurde
+      participle: geworden
+      auxiliaries:
+      - sein
+    definition: to become, to get
+    example:
+      de: Ich **werde** bald müde.
+      en: I am becoming tired soon.
+    story:
+      text: This word is related to the Latin 'vertō', meaning 'to turn', reflecting a change in state.
+      wiktionary_quote: Latin vertō (“to turn”)
+  werfen|verb|insep:
+    lemma: werfen
+    pos: verb
+    ipa: /ˈvɛrfən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: wirft
+        wir: werfen
+        du: wirfst
+        ihr: werft
+        sie: werfen
+        ich: werfe
+      preterite: warf
+      participle: geworfen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to throw
+    example:
+      de: Er **wirft** den Ball zu mir.
+      en: He throws the ball to me.
+  werten|verb|insep:
+    lemma: werten
+    pos: verb
+    ipa: /ˈveːrtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wertet
+        wir: werten
+        du: wertest
+        ihr: wertet
+        sie: werten
+        ich: werte
+      preterite: wertete
+      participle: gewertet
+      auxiliaries:
+      - haben
+    definition: to rate; to grade
+    example:
+      de: Die Kunden **werten** das Hotel sehr positiv.
+      en: The customers rate the hotel very positively.
+  wertvoll|adj|:
+    lemma: wertvoll
+    pos: adj
+    ipa: '[ˈvɛɐ̯tfɔl]'
+    morphology:
+      comparative: wertvoller
+      superlative: am wertvollsten
+    parts:
+    - text: Wert
+      role: promotable
+      ref: Wert|noun|m
+      gloss: value (determinable numerical quantity)
+    - text: voll
+      role: promotable
+      ref: voll|adj|
+      gloss: full; filled
+    definition: valuable
+    example:
+      de: Diese Uhr ist sehr **wertvoll**.
+      en: This watch is very valuable.
+    story:
+      text: A compound of Wert (value) and voll (full), literally meaning 'full of value'.
+      wiktionary_quote: Wert ("value") + voll ("full")
+  wert|adj|:
+    lemma: wert
+    pos: adj
+    ipa: /veːrt/
+    morphology:
+      comparative: werter
+      superlative: am wertesten
+    definition: worth, worthy of
+    example:
+      de: Das alte Auto ist kaum noch **wert**.
+      en: The old car is hardly worth anything anymore.
+    story:
+      text: This word shares a root with the English word worth.
+      wiktionary_quote: English cognate worth
+  wer|pron|:
+    lemma: wer
+    pos: pron
+    ipa: /veːr/
+    definition: who
+    example:
+      de: '**Wer** ist das?'
+      en: Who is that?
+  wesentlich|adj|:
+    lemma: wesentlich
+    pos: adj
+    ipa: /ˈveːzəntlɪç/
+    morphology:
+      comparative: wesentlicher
+      superlative: am wesentlichsten
+    parts:
+    - text: Wesen
+      role: excluded
+      reason: opaque
+      gloss: creature, being
+    - text: -lich
+      role: affix
+    definition: essential, crucial
+    example:
+      de: Das ist ein **wesentlicher** Teil des Plans.
+      en: That is an essential part of the plan.
+    story:
+      text: Built from Wesen (essence/nature) and -lich (suffix making it an adjective), meaning something
+        that relates to the core nature of a thing.
+      wiktionary_quote: Wesen + -t- + -lich
+  weshalb|adv|:
+    lemma: weshalb
+    pos: adv
+    ipa: /vɛsˈhalp/
+    definition: why; for what reason
+    disambig_hint: formal/for what reason
+    example:
+      de: Ich weiß nicht, **weshalb** er heute so spät kommt.
+      en: I don't know why he is coming so late today.
+  westlich|adj|:
+    lemma: westlich
+    pos: adj
+    ipa: /ˈvɛstlɪç/
+    morphology:
+      comparative: westlicher
+      superlative: am westlichsten
+    parts:
+    - text: West
+      role: promotable
+      ref: West|noun|m
+      gloss: the west (used without article; a short form of Westen)
+    - text: -lich
+      role: affix
+    definition: western
+    example:
+      de: Die **westliche** Küste ist sehr schön.
+      en: The western coast is very beautiful.
+    story:
+      text: Formed from West (the west) and the suffix -lich, which turns nouns into adjectives.
+      wiktionary_quote: West + -lich
+  wichtig|adj|:
+    lemma: wichtig
+    pos: adj
+    ipa: /ˈvɪçtɪç/
+    morphology:
+      comparative: wichtiger
+      superlative: am wichtigsten
+    definition: important, significant
+    example:
+      de: Das ist ein **wichtiger** Termin.
+      en: That is an important appointment.
+    story:
+      text: Derived from the root for weight (Gewicht), reflecting the idea that something important carries
+        more 'weight'.
+      wiktionary_quote: same root as Gewicht
+  wickeln|verb|insep:
+    lemma: wickeln
+    pos: verb
+    ipa: /ˈvɪkəln/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wickelt
+        wir: wickeln
+        du: wickelst
+        ihr: wickelt
+        sie: wickeln
+        ich: wickle
+      preterite: wickelte
+      participle: gewickelt
+      auxiliaries:
+      - haben
+    definition: to wrap, wind around
+    example:
+      de: Sie **wickelt** den Schal um den Hals.
+      en: She wraps the scarf around her neck.
+    story:
+      text: The word comes from the root wikana, meaning to bend, which describes the action of winding
+        or wrapping something around an object.
+      wiktionary_quote: to wind, wrap around
+  widersprechen|verb|insep:
+    lemma: widersprechen
+    pos: verb
+    ipa: /ˌviːdɐˈʃpʁɛçn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: widerspricht
+        wir: widersprechen
+        du: widersprichst
+        ihr: widersprecht
+        sie: widersprechen
+        ich: widerspreche
+      preterite: widersprach
+      participle: widersprochen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: wider
+      role: promotable
+      ref: wider|prep|
+      gloss: against
+    - text: sprechen
+      role: promotable
+      ref: sprechen|verb|insep
+      gloss: to speak (some language, the truth, etc.)
+    definition: to disagree, to contradict
+    example:
+      de: Ich muss dir leider **widersprechen**.
+      en: Unfortunately, I have to disagree with you.
+    story:
+      text: A combination of wider (against) and sprechen (to speak), literally meaning to speak against
+        someone. It is related to the English word withspeak.
+      wiktionary_quote: wider- + sprechen
+  wider|prep|:
+    lemma: wider
+    pos: prep
+    ipa: /ˈviːdər/
+    word_sub_hint: + Akk
+    definition: against
+    disambig_hint: formal / archaic
+    example:
+      de: Er argumentierte **wider** die Meinung der Mehrheit.
+      en: He argued against the opinion of the majority.
+    story:
+      text: This word is closely related to 'wieder' (again), as both originally shared the same root
+        meaning movement in a contrary direction.
+      wiktionary_quote: same word as wieder
+    mnemonic: Think of 'withering' away as something fighting against life to help you remember the sound.
+  widmen|verb|insep:
+    lemma: widmen
+    pos: verb
+    ipa: /ˈvɪtmən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: widmet
+        wir: widmen
+        du: widmest
+        ihr: widmet
+        sie: widmen
+        ich: widme
+      preterite: widmete
+      participle: gewidmet
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to dedicate, to devote
+    example:
+      de: Ich **widme** meine ganze Zeit dem Studium.
+      en: I devote all my time to my studies.
+    story:
+      text: Originally based on the word for 'dowry' (Wittum), it evolved from giving a gift to dedicating
+        one's time or effort.
+      wiktionary_quote: gift, give as a gift
+    mnemonic: Think of 'widow'—someone who might receive a dowry (Wittum)—to remember the root of giving
+      or dedicating.
+  wiederholen|verb|insep:
+    lemma: wiederholen
+    pos: verb
+    ipa: /ˌviːdɐˈhoːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wiederholt
+        wir: wiederholen
+        du: wiederholst
+        ihr: wiederholt
+        sie: wiederholen
+        ich: wiederhole
+      preterite: wiederholte
+      participle: wiederholt
+      auxiliaries:
+      - haben
+    parts:
+    - text: wieder
+      role: promotable
+      ref: wieder|adv|
+      gloss: again; indicates that the action taking place has happened before
+    - text: holen
+      role: promotable
+      ref: holen|verb|insep
+      gloss: to (go) get, to fetch (to go somewhere and take something to bring back)
+    definition: to repeat, review
+    example:
+      de: Kannst du den Satz bitte **wiederholen**?
+      en: Can you repeat the sentence, please?
+    story:
+      text: A compound of 'wieder' (again) and 'holen' (to fetch). Literally, it means to 'fetch something
+        again,' which evolved into the sense of repeating a word or reviewing a lesson.
+      wiktionary_quote: wieder- + holen
+  wiederholen|verb|sep:
+    lemma: wiederholen
+    pos: verb
+    ipa: /ˈviːdɐˌhoːlən/
+    morphology:
+      separable: true
+      sep_prefix: wieder
+      sep_stem: holen
+      verb_class: weak
+      present:
+        er: holt wieder
+        wir: holen wieder
+        du: holst wieder
+        ihr: holt wieder
+        sie: holen wieder
+        ich: hole wieder
+      preterite: holte wieder
+      participle: wiedergeholt
+      auxiliaries:
+      - haben
+    parts:
+    - text: wieder
+      role: promotable
+      ref: wieder|adv|
+      gloss: again; indicates that the action taking place has happened before
+    - text: holen
+      role: promotable
+      ref: holen|verb|insep
+      gloss: to (go) get, to fetch (to go somewhere and take something to bring back)
+    definition: to bring back, take back
+    example:
+      de: Ich **hole** mir mein Geld vom Amt **wieder**.
+      en: I am getting my money back from the office.
+    story:
+      text: A compound of wieder (again) and holen (to fetch), literally meaning to go get something again
+        to bring it back.
+      wiktionary_quote: wieder- + holen
+  wiedersehen|verb|sep:
+    lemma: wiedersehen
+    pos: verb
+    ipa: /ˈviːdəʁˌzeːn/
+    morphology:
+      separable: true
+      sep_prefix: wieder
+      sep_stem: sehen
+      verb_class: strong
+      present:
+        er: sieht wieder
+        wir: sehen wieder
+        du: siehst wieder
+        ihr: seht wieder
+        sie: sehen wieder
+        ich: sehe wieder
+      preterite: sah wieder
+      participle: wiedergesehen
+      auxiliaries:
+      - haben
+    parts:
+    - text: wieder
+      role: promotable
+      ref: wieder|adv|
+      gloss: again; indicates that the action taking place has happened before
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: to see or meet again
+    example:
+      de: Ich **sehe** dich bald **wieder**.
+      en: I will see you again soon.
+    story:
+      text: This is a compound of wieder, meaning again, and sehen, meaning to see.
+      wiktionary_quote: wieder- + sehen
+  wiederum|adv|:
+    lemma: wiederum
+    pos: adv
+    ipa: /ˈviːdəʁʊm/
+    definition: in turn, on the other hand
+    example:
+      de: Er ist jung, sie **wiederum** ist schon alt.
+      en: He is young, she on the other hand is already old.
+    story:
+      text: A combination of wieder (again) and um (around), suggesting a cycle or a reversal of perspective.
+      wiktionary_quote: wieder ("again") + um ("around")
+  wieder|adv|:
+    lemma: wieder
+    pos: adv
+    ipa: /ˈviːdɐ/
+    definition: again, back
+    disambig_hint: 'repetitive action/return · not: nochmals'
+    example:
+      de: Ich komme **wieder**.
+      en: I will come back.
+    story:
+      text: Originally meaning 'against' or 'toward', it evolved to describe returning to a previous state
+        or repeating an action. It is related to the English word wither.
+      wiktionary_quote: Cognate with English wither
+  wieso|adv|:
+    lemma: wieso
+    pos: adv
+    ipa: /viˈzoː/
+    definition: why
+    disambig_hint: colloquial/how so?
+    example:
+      de: '**Wieso** hast du das gemacht?'
+      en: Why did you do that?
+    story:
+      text: A combination of wie (how) and so (so), mirroring the English phrase 'how so'.
+      wiktionary_quote: wie ("how") + so ("so, that")
+  wie|conj|:
+    lemma: wie
+    pos: conj
+    ipa: /viː/
+    definition: like; as
+    example:
+      de: Er ist so groß **wie** ich.
+      en: He is as tall as I am.
+    story:
+      text: This word is related to the English word why.
+      wiktionary_quote: English why
+  wild|adj|:
+    lemma: wild
+    pos: adj
+    ipa: /vɪlt/
+    morphology:
+      comparative: wilder
+      superlative: am wildesten
+    definition: wild, unrestrained
+    example:
+      de: Die **wilden** Tiere leben im Wald.
+      en: The wild animals live in the forest.
+  willkommen|adj|:
+    lemma: willkommen
+    pos: adj
+    ipa: /vɪlˈkɔmən/
+    definition: welcome
+    example:
+      de: Herzlich **willkommen** in Berlin!
+      en: Welcome to Berlin!
+    story:
+      text: This word is a cognate to the English welcome.
+      wiktionary_quote: English welcome
+  windig|adj|:
+    lemma: windig
+    pos: adj
+    ipa: /ˈvɪndɪç/
+    morphology:
+      comparative: windiger
+      superlative: am windigsten
+    parts:
+    - text: Wind
+      role: promotable
+      ref: Wind|noun|m
+      gloss: wind; the movement of air usually caused by convection or differences of air pressure
+    - text: -ig
+      role: affix
+    definition: windy; dodgy, dubious
+    example:
+      de: Der Verkäufer wirkt etwas **windig**, also kaufe ich das Auto nicht.
+      en: The salesman seems a bit dodgy, so I am not buying the car.
+    mnemonic: 'Think of a dodgy person as being like the wind: they are hard to pin down and always shifting.'
+  wirken|verb|insep:
+    lemma: wirken
+    pos: verb
+    ipa: /ˈvɪrkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wirkt
+        wir: wirken
+        du: wirkst
+        ihr: wirkt
+        sie: wirken
+        ich: wirke
+      preterite: wirkte
+      participle: gewirkt
+      auxiliaries:
+      - haben
+    definition: to seem, to have an effect
+    example:
+      de: Das Kleid **wirkt** sehr elegant.
+      en: The dress looks very elegant.
+  wirklich|adj|:
+    lemma: wirklich
+    pos: adj
+    ipa: /ˈvɪʁklɪç/
+    morphology:
+      comparative: wirklicher
+      superlative: am wirklichsten
+    parts:
+    - text: wirken
+      role: promotable
+      ref: wirken|verb|insep
+      gloss: to function, to be effective, to work
+    - text: -lich
+      role: affix
+    definition: real, actual
+    disambig_hint: actual / in reality
+    example:
+      de: Ist das **wirklich** wahr?
+      en: Is that really true?
+    story:
+      text: Derived from wirken (to work/be effective) and the suffix -lich, it describes something that
+        has a real effect.
+      wiktionary_quote: From wirk(en) + -lich
+  wirksam|adj|:
+    lemma: wirksam
+    pos: adj
+    ipa: /ˈvɪʁkˌzaːm/
+    morphology:
+      comparative: wirksamer
+      superlative: am wirksamsten
+    parts:
+    - text: wirken
+      role: promotable
+      ref: wirken|verb|insep
+      gloss: to function, to be effective, to work
+    - text: -sam
+      role: affix
+    definition: effective
+    disambig_hint: 'producing a result · not: effektiv'
+    example:
+      de: Das neue Medikament ist sehr **wirksam** gegen Kopfschmerzen.
+      en: The new medication is very effective against headaches.
+    story:
+      text: Built from wirken (to work/function) and the suffix -sam, which turns verbs into adjectives
+        describing a quality.
+      wiktionary_quote: From wirken + -sam
+  wirtschaftlich|adj|:
+    lemma: wirtschaftlich
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: wirtschaftlicher
+      superlative: am wirtschaftlichsten
+    parts:
+    - text: Wirtschaft
+      role: promotable
+      ref: Wirtschaft|noun|f
+      gloss: economy
+    - text: -lich
+      role: affix
+    definition: economical; efficient
+    example:
+      de: Dieses Auto ist sehr **wirtschaftlich** im Verbrauch.
+      en: This car is very economical in its consumption.
+    story:
+      text: Derived from Wirtschaft (economy), which comes from Wirt (host/innkeeper). It describes things
+        managed efficiently, like a well-run household or business.
+      wiktionary_quote: Wirtschaft ("economy") + -lich
+  wir|pron|:
+    lemma: wir
+    pos: pron
+    ipa: /viːɐ̯/
+    definition: we
+    example:
+      de: '**Wir** gehen jetzt nach Hause.'
+      en: We are going home now.
+    story:
+      text: This word is a cognate of the English word we.
+      wiktionary_quote: English we
+  wissenschaftlich|adj|:
+    lemma: wissenschaftlich
+    pos: adj
+    ipa: /ˈvɪsn̩ʃaftlɪç/
+    morphology:
+      comparative: wissenschaftlicher
+      superlative: am wissenschaftlichsten
+    parts:
+    - text: Wissenschaft
+      role: promotable
+      ref: Wissenschaft|noun|f
+      gloss: science (a branch of knowledge or academic discipline dealing with a systematic body of facts
+        or truths)
+    - text: -lich
+      role: affix
+    definition: scientific, academic
+    example:
+      de: Das ist eine **wissenschaftliche** Studie über den Klimawandel.
+      en: This is a scientific study about climate change.
+    story:
+      text: Combining Wissen (knowledge) and -schaft (a suffix denoting a state or collective, like -ship),
+        this word describes something based on systematic knowledge.
+      wiktionary_quote: Wissen ("knowledge") + -schaft ("-ship; making")
+  wissen|verb|insep:
+    lemma: wissen
+    pos: verb
+    ipa: /ˈvɪsn̩/
+    morphology:
+      separable: false
+      present:
+        er: weiß
+        wir: wissen
+        du: weißt
+        ihr: wisst
+        sie: wissen
+        ich: weiß
+      preterite: wusste
+      participle: gewusst
+      auxiliaries:
+      - haben
+    definition: to know (a fact)
+    disambig_hint: 'a fact · not: kennen'
+    example:
+      de: Ich **weiß** es nicht.
+      en: I don't know.
+    story:
+      text: This word is related to the English word wit, referring to mental sharpness or knowledge.
+      wiktionary_quote: English wit
+  witzig|adj|:
+    lemma: witzig
+    pos: adj
+    ipa: /ˈvɪtsɪç/
+    morphology:
+      comparative: witziger
+      superlative: am witzigsten
+    parts:
+    - text: Witz
+      role: promotable
+      ref: Witz|noun|m
+      gloss: joke
+    - text: -ig
+      role: affix
+    definition: funny, witty
+    disambig_hint: witty, clever
+    example:
+      de: Dein neuer Hund ist wirklich sehr **witzig**.
+      en: Your new dog is really very funny.
+    story:
+      text: Originally meaning 'wise' or 'sensible', the word shifted in the 18th century to mean funny,
+        linking it to the noun Witz (joke). It is related to the English word witty.
+      wiktionary_quote: Related to English witty
+  woanders|adv|:
+    lemma: woanders
+    pos: adv
+    ipa: /voˈʔandɐs/
+    definition: elsewhere, somewhere else
+    example:
+      de: Wenn es hier zu laut ist, gehen wir **woanders** hin.
+      en: If it's too loud here, we'll go somewhere else.
+    story:
+      text: A combination of 'wo' (where) and 'anders' (different/other), literally meaning 'where otherwise'.
+      wiktionary_quote: wo + anders
+  wobei|adv|:
+    lemma: wobei
+    pos: adv
+    ipa: /voˈbaɪ̯/
+    definition: while, in which case
+    example:
+      de: Er lacht, **wobei** er seine Augen schließt.
+      en: He laughs, while closing his eyes.
+  wodurch|adv|:
+    lemma: wodurch
+    pos: adv
+    ipa: ''
+    definition: through what, whereby
+    example:
+      de: '**Wodurch** ist dieser Schaden entstanden?'
+      en: Through what was this damage caused?
+    mnemonic: Think of 'wo' (where/what) + 'durch' (through).
+  wofür|adv|:
+    lemma: wofür
+    pos: adv
+    ipa: /voˈfyːɐ̯/
+    definition: for what, why
+    example:
+      de: '**Wofür** ist dieses Werkzeug eigentlich gut?'
+      en: What is this tool actually for?
+    story:
+      text: This word combines the interrogative 'wo' (where/what) with the preposition 'für' (for). It
+        is closely related to the English word wherefore.
+      wiktionary_quote: English wherefore
+  woher|adv|:
+    lemma: woher
+    pos: adv
+    ipa: /voˈheːɐ̯/
+    definition: where from
+    example:
+      de: '**Woher** kommst du eigentlich?'
+      en: Where are you actually from?
+    story:
+      text: A combination of 'wo' (where) and 'her' (towards the speaker), literally asking where something
+        is coming from.
+      wiktionary_quote: wo + her
+  wohin|adv|:
+    lemma: wohin
+    pos: adv
+    ipa: /voˈhɪn/
+    definition: where to
+    example:
+      de: '**Wohin** gehst du heute Abend?'
+      en: Where are you going tonight?
+    story:
+      text: A combination of 'wo' (where) and 'hin' (indicating movement away from the speaker).
+      wiktionary_quote: wo + hin
+  wohl|adv|:
+    lemma: wohl
+    pos: adv
+    ipa: /voːl/
+    definition: probably, possibly
+    example:
+      de: Das ist **wohl** wahr.
+      en: That is probably true.
+    story:
+      text: This word shares a root with the English word well.
+      wiktionary_quote: English well
+  wohnen|verb|insep:
+    lemma: wohnen
+    pos: verb
+    ipa: /ˈvoːnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wohnt
+        wir: wohnen
+        du: wohnst
+        ihr: wohnt
+        sie: wohnen
+        ich: wohne
+      preterite: wohnte
+      participle: gewohnt
+      auxiliaries:
+      - haben
+    definition: to live, reside
+    disambig_hint: to reside / dwell
+    example:
+      de: Ich **wohne** in einer kleinen Wohnung.
+      en: I live in a small apartment.
+  wollen|verb|insep:
+    lemma: wollen
+    pos: verb
+    ipa: /ˈvɔlən/
+    morphology:
+      separable: false
+      present:
+        er: will
+        wir: wollen
+        du: willst
+        ihr: wollt
+        sie: wollen
+        ich: will
+      preterite: wollte
+      participle: gewollt
+      auxiliaries:
+      - haben
+    definition: to want, to wish
+    example:
+      de: Ich **will** ein Eis essen.
+      en: I want to eat an ice cream.
+    story:
+      text: This word is related to the English word will and the German verb wählen (to choose).
+      wiktionary_quote: English will
+  womit|adv|:
+    lemma: womit
+    pos: adv
+    ipa: /voˈmɪt/
+    definition: with what, with which
+    example:
+      de: Ich weiß nicht, **womit** ich das reparieren soll.
+      en: I don't know what to repair this with.
+    story:
+      text: This word is formed from wo ("where") and mit ("with"). It functions as a relative or interrogative
+        adverb to ask about the means or tool used for an action.
+      wiktionary_quote: wo ("where") + mit ("with")
+  womöglich|adv|:
+    lemma: womöglich
+    pos: adv
+    ipa: /voːˈmøːklɪç/
+    definition: possibly, perhaps
+    disambig_hint: implies a slight hope or fear
+    example:
+      de: Wir kommen **womöglich** etwas später zum Abendessen.
+      en: We might possibly arrive a bit later for dinner.
+    story:
+      text: A combination of 'wo' (where/in which case) and 'möglich' (possible).
+      wiktionary_quote: wo + möglich
+  wonach|adv|:
+    lemma: wonach
+    pos: adv
+    ipa: '[voːnaːx]'
+    definition: after what; whereupon
+    example:
+      de: Ich weiß nicht, **wonach** du genau suchst.
+      en: I don't know exactly what you are looking for.
+  woran|adv|:
+    lemma: woran
+    pos: adv
+    ipa: ''
+    definition: on what, at what
+    example:
+      de: '**Woran** denkst du gerade?'
+      en: What are you thinking about right now?
+  worauf|adv|:
+    lemma: worauf
+    pos: adv
+    ipa: ''
+    definition: on which, to which
+    example:
+      de: '**Worauf** wartest du eigentlich?'
+      en: What are you actually waiting for?
+    story:
+      text: A combination of 'wo' (where) and 'auf' (on/upon), used as a relative or interrogative adverb.
+      wiktionary_quote: Univerbation of wo + auf
+  worum|adv|:
+    lemma: worum
+    pos: adv
+    ipa: /voˈʁʊm/
+    definition: about what; around what
+    example:
+      de: Ich verstehe nicht, **worum** es in diesem Film geht.
+      en: I do not understand what this movie is about.
+  wovon|pron|:
+    lemma: wovon
+    pos: pron
+    ipa: /voˈfɔn/
+    definition: of which
+    example:
+      de: Das ist das Thema, **wovon** wir gestern gesprochen haben.
+      en: That is the topic we were talking about yesterday.
+  wow|intj|:
+    lemma: wow
+    pos: intj
+    ipa: ''
+    definition: wow
+    example:
+      de: '**Wow**, das ist ja ein tolles Auto!'
+      en: Wow, that is a great car!
+    make_prod: false
+  wozu|adv|:
+    lemma: wozu
+    pos: adv
+    ipa: /voːˈt͡suː/
+    definition: for what purpose, why
+    example:
+      de: '**Wozu** brauchst du so viel Geld?'
+      en: What do you need so much money for?
+  wo|conj|:
+    lemma: wo
+    pos: conj
+    ipa: /voː/
+    definition: when
+    disambig_hint: relative; referring to a place
+    example:
+      de: Ich weiß nicht, **wo** er ist.
+      en: I do not know where he is.
+  wunderbar|adj|:
+    lemma: wunderbar
+    pos: adj
+    ipa: /ˈvʊndəʁˌbaːʁ/
+    morphology:
+      comparative: wunderbarer
+      superlative: am wunderbarsten
+    parts:
+    - text: Wunder
+      role: promotable
+      ref: Wunder|noun|n
+      gloss: miracle
+    - text: -bar
+      role: affix
+    definition: wonderful
+    disambig_hint: 'general/amazing · not: herrlich'
+    example:
+      de: Das Wetter heute ist einfach **wunderbar**!
+      en: The weather today is simply wonderful!
+    story:
+      text: Combines Wunder (miracle) with the suffix -bar (capable of), literally meaning 'capable of
+        causing a miracle'.
+      wiktionary_quote: Wunder + -bar
+  wundern|verb|insep:
+    lemma: wundern
+    pos: verb
+    ipa: /ˈvʊndɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wundert
+        wir: wundern
+        du: wunderst
+        ihr: wundert
+        sie: wundern
+        ich: wundere
+      preterite: wunderte
+      participle: gewundert
+      auxiliaries:
+      - haben
+    definition: to surprise, to wonder
+    disambig_hint: 'to be amazed/perplexed · not: überraschen'
+    example:
+      de: Es **wundert** mich sehr, dass er heute nicht kommt.
+      en: It surprises me very much that he is not coming today.
+    story:
+      text: This verb comes from the German word Wunder, meaning miracle; to wonder is essentially to
+        experience a miracle or something miraculous.
+      wiktionary_quote: derived from *wundra ("miracle") (German Wunder)
+  wunderschön|adj|:
+    lemma: wunderschön
+    pos: adj
+    ipa: '[ˌvʊndɐˈʃøːn]'
+    morphology:
+      comparative: wunderschöner
+      superlative: am wunderschönsten
+    parts:
+    - text: Wunder
+      role: promotable
+      ref: Wunder|noun|n
+      gloss: miracle
+    - text: schön
+      role: promotable
+      ref: schön|adj|
+      gloss: beautiful, lovely, pretty, handsome
+    definition: gorgeous, very beautiful
+    example:
+      de: Das Wetter in den Bergen ist **wunderschön**.
+      en: The weather in the mountains is gorgeous.
+    story:
+      text: A compound of Wunder (miracle) and schön (beautiful), literally meaning 'miraculously beautiful'.
+      wiktionary_quote: Wunder ("wonder") + schön ("beautiful")
+  wählen|verb|insep:
+    lemma: wählen
+    pos: verb
+    ipa: /ˈvɛːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wählt
+        wir: wählen
+        du: wählst
+        ihr: wählt
+        sie: wählen
+        ich: wähle
+      preterite: wählte
+      participle: gewählt
+      auxiliaries:
+      - haben
+    definition: to choose, select, or vote
+    disambig_hint: to vote or select from options
+    example:
+      de: Welche Farbe **wählst** du?
+      en: Which color do you choose?
+  während|prep|:
+    lemma: während
+    pos: prep
+    ipa: /ˈvɛːʁənt/
+    word_sub_hint: + Gen
+    definition: during, at the time of
+    disambig_hint: simultaneous with
+    example:
+      de: Ich schlafe **während** des Films.
+      en: I sleep during the movie.
+    story:
+      text: It comes from the verb währen, meaning to last or persist. It describes something happening
+        while another event lasts.
+      wiktionary_quote: present participle of währen
+  wöchentlich|adj|:
+    lemma: wöchentlich
+    pos: adj
+    ipa: /ˈvœçn̩tlɪç/
+    definition: weekly
+    example:
+      de: Wir haben **wöchentlich** eine Besprechung im Büro.
+      en: We have a weekly meeting in the office.
+    story:
+      text: Formed from 'Woche' (week) and the suffix '-lich', which turns nouns into adjectives meaning
+        'every' or 'characteristic of'.
+      wiktionary_quote: From Woche and -lich
+  wünschen|verb|insep:
+    lemma: wünschen
+    pos: verb
+    ipa: /ˈvʏnʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wünscht
+        wir: wünschen
+        du: wünschst
+        ihr: wünscht
+        sie: wünschen
+        ich: wünsche
+      preterite: wünschte
+      participle: gewünscht
+      auxiliaries:
+      - haben
+    definition: to wish for
+    example:
+      de: Ich **wünsche** dir alles Gute zum Geburtstag!
+      en: I wish you all the best for your birthday!
+    story:
+      text: This word is related to the German noun Wonne, meaning lust or desire.
+      wiktionary_quote: Cognate with Dutch wensen ("to wish"), English wish
+  würdigen|verb|insep:
+    lemma: würdigen
+    pos: verb
+    ipa: /ˈvʏʁdɪɡn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: würdigt
+        wir: würdigen
+        du: würdigst
+        ihr: würdigt
+        sie: würdigen
+        ich: würdige
+      preterite: würdigte
+      participle: gewürdigt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: würdig
+      role: promotable
+      ref: würdig|adj|
+      gloss: worthy
+    - text: -en
+      role: affix
+    definition: to appreciate, recognize and praise
+    example:
+      de: Der Preis **würdigt** seine jahrelange harte Arbeit.
+      en: The award recognizes his years of hard work.
+    story:
+      text: This verb is formed from the adjective würdig (worthy). To würdigen someone is literally to
+        treat them as worthy of praise.
+      wiktionary_quote: würdig ("worthy") + -en
+  würdig|adj|:
+    lemma: würdig
+    pos: adj
+    ipa: /ˈvʏrdɪç/
+    morphology:
+      comparative: würdiger
+      superlative: am würdigsten
+    word_sub_hint: + Gen
+    parts:
+    - text: Würde
+      role: promotable
+      ref: Würde|noun|f
+      gloss: dignity
+    - text: -ig
+      role: affix
+    definition: worthy, dignified
+    example:
+      de: Er ist eines Preises **würdig**.
+      en: He is worthy of an award.
+    story:
+      text: The word comes from the root werthaz, meaning valuable. It describes someone who possesses
+        a value or dignity that earns them respect.
+      wiktionary_quote: ultimately related to Proto-Germanic *werthaz ("valuable")
+  wütend|adj|:
+    lemma: wütend
+    pos: adj
+    ipa: /ˈvyːtənt/
+    morphology:
+      comparative: wütender
+      superlative: am wütendsten
+    word_sub_hint: auf + Akk
+    parts:
+    - text: wüten
+      role: promotable
+      ref: wüten|verb|insep
+      gloss: to rage, to rampage, to riot, to run amok
+    - text: -end
+      role: affix
+    definition: furious, angry
+    example:
+      de: Mein Chef ist heute sehr **wütend** auf mich.
+      en: My boss is very angry with me today.
+    story:
+      text: The word comes from wüten, meaning to rage or rampage, combined with an adjective ending.
+      wiktionary_quote: to rage, to rampage, to riot, to run amok
+  wüten|verb|insep:
+    lemma: wüten
+    pos: verb
+    ipa: /ˈvyːtn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: wütet
+        wir: wüten
+        du: wütest
+        ihr: wütet
+        sie: wüten
+        ich: wüte
+      preterite: wütete
+      participle: gewütet
+      auxiliaries:
+      - haben
+    definition: to rage, to rampage
+    example:
+      de: Der Sturm **wütete** die ganze Nacht über das kleine Dorf.
+      en: The storm raged over the small village all night long.
+    story:
+      text: The word comes from Wut, meaning rage or anger. To wüten is to act out that intense emotion
+        or violence.
+      wiktionary_quote: Verbal form of Wut

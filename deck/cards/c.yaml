@@ -1,0 +1,652 @@
+schema_version: 1
+cards:
+  CD|noun|f:
+    lemma: CD
+    pos: noun
+    ipa: /tseˈdeː/
+    morphology:
+      gender: f
+      genitive: CD
+      plural: CDs
+    definition: compact disc
+    example:
+      de: Ich höre gerne Musik auf einer **CD**.
+      en: I like listening to music on a CD.
+    story:
+      text: This word is borrowed directly from English.
+      wiktionary_quote: From English CD
+  Cafeteria|noun|f:
+    lemma: Cafeteria
+    pos: noun
+    ipa: '[kafeteˈʀiːa]'
+    morphology:
+      gender: f
+      genitive: Cafeteria
+      plural: Cafeterien
+    definition: cafeteria
+    example:
+      de: Wir treffen uns mittags in der **Cafeteria**.
+      en: We are meeting at noon in the cafeteria.
+  Café|noun|n:
+    lemma: Café
+    pos: noun
+    ipa: /kaˈfeː/
+    morphology:
+      gender: n
+      genitive: Cafés
+      plural: Cafés
+    definition: coffee shop
+    example:
+      de: Wir treffen uns morgen in einem kleinen **Café**.
+      en: We are meeting tomorrow in a small coffee shop.
+    story:
+      text: This word was borrowed from the French word cafe, which refers to the establishment where
+        coffee is served.
+      wiktionary_quote: Borrowed from French cafe
+  Campus|noun|m:
+    lemma: Campus
+    pos: noun
+    ipa: /ˈkampʊs/
+    morphology:
+      gender: m
+      genitive: Campus
+      plural: Campusse
+    word_sub_hint: auf + Dat
+    definition: university grounds
+    example:
+      de: Wir treffen uns morgen auf dem **Campus**.
+      en: We are meeting on campus tomorrow.
+    story:
+      text: Borrowed from English, which took it from Latin. It is a doublet of the German words Camp
+        and Kampf.
+      wiktionary_quote: Borrowed from English campus
+  Camp|noun|n:
+    lemma: Camp
+    pos: noun
+    ipa: /kɛmp/
+    morphology:
+      gender: n
+      genitive: Camps
+      plural: Camps
+    definition: camp, tent accommodation
+    example:
+      de: Wir haben unser **Camp** direkt am See aufgeschlagen.
+      en: We set up our camp right by the lake.
+    story:
+      text: This word is taken directly from English. It is a doublet of the German words Kamp and Kampf.
+      wiktionary_quote: From English camp
+  Cannabis|noun|n:
+    lemma: Cannabis
+    pos: noun
+    ipa: /ˈkanabɪs/
+    morphology:
+      gender: n
+      genitive: Cannabis
+      uncountable: true
+    definition: cannabis, marijuana
+    example:
+      de: Der Anbau von **Cannabis** ist in vielen Ländern legal.
+      en: The cultivation of cannabis is legal in many countries.
+    story:
+      text: This word comes from Latin and is a doublet of the German word Hanf.
+      wiktionary_quote: From Latin cannabis
+  Center|noun|n:
+    lemma: Center
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Centers
+      plural: Center
+    definition: shopping mall, center
+    disambig_hint: Anglicism
+    example:
+      de: Wir treffen uns morgen im **Center**.
+      en: We are meeting at the mall tomorrow.
+  Cent|noun|m:
+    lemma: Cent
+    pos: noun
+    ipa: /(t)sɛnt/
+    morphology:
+      gender: m
+      genitive: Cents
+      plural: Cents
+    definition: cent, small currency unit
+    example:
+      de: Ich habe nur einen **Cent** in meiner Tasche.
+      en: I only have one cent in my pocket.
+    story:
+      text: The German word for cent was borrowed from English, specifically inspired by the US dollar.
+      wiktionary_quote: From English cent
+  Champion|noun|m:
+    lemma: Champion
+    pos: noun
+    ipa: /ˈt͡ʃɛmpi̯ən/
+    morphology:
+      gender: m
+      genitive: Champions
+      plural: Champions
+    definition: champion
+    example:
+      de: Der junge Tennisspieler wurde endlich der **Champion** des Turniers.
+      en: The young tennis player finally became the champion of the tournament.
+  Chance|noun|f:
+    lemma: Chance
+    pos: noun
+    ipa: /ˈʃãːs(ə)/
+    morphology:
+      gender: f
+      genitive: Chance
+      plural: Chancen
+    definition: chance, opportunity
+    disambig_hint: 'opportunity · not: Zufall'
+    example:
+      de: Das ist eine große **Chance**.
+      en: That is a great opportunity.
+    story:
+      text: Borrowed from French chance.
+      wiktionary_quote: Borrowed from French chance.
+  Chaos|noun|n:
+    lemma: Chaos
+    pos: noun
+    ipa: '[ˈkaːɔs]'
+    morphology:
+      gender: n
+      genitive: Chaos
+      uncountable: true
+    definition: chaos, total disorder
+    example:
+      de: In meinem Zimmer herrscht das absolute **Chaos**.
+      en: My room is in absolute chaos.
+    story:
+      text: This word is a cognate with English chaos.
+      wiktionary_quote: Cognate with English chaos
+  Charakter|noun|m:
+    lemma: Charakter
+    pos: noun
+    ipa: /kaˈraktər/
+    morphology:
+      gender: m
+      genitive: Charakters
+      plural: Charaktere
+    definition: personality; character
+    disambig_hint: inner nature/moral fiber
+    example:
+      de: Er hat einen sehr starken **Charakter**.
+      en: He has a very strong character.
+    story:
+      text: Derived from the Greek word for 'engraving,' it describes the permanent, carved-in nature
+        of a person's personality.
+      wiktionary_quote: to engrave
+  Charme|noun|m:
+    lemma: Charme
+    pos: noun
+    ipa: /ʃarm/
+    morphology:
+      gender: m
+      genitive: Charmes
+      uncountable: true
+    definition: charm, charisma
+    example:
+      de: Sein **Charme** hat alle Gäste sofort beeindruckt.
+      en: His charm immediately impressed all the guests.
+    story:
+      text: Borrowed from French, this word refers to a person's magnetic personality.
+      wiktionary_quote: Borrowed from French charme
+  Chat|noun|m:
+    lemma: Chat
+    pos: noun
+    ipa: /tʃɛt/
+    morphology:
+      gender: m
+      genitive: Chats
+      plural: Chats
+    definition: online chat, instant messaging
+    example:
+      de: Ich schreibe dir einen **Chat**.
+      en: I'll send you a chat message.
+  Chefin|noun|f:
+    lemma: Chefin
+    pos: noun
+    ipa: /ˈʃɛfɪn/
+    morphology:
+      gender: f
+      genitive: Chefin
+      plural: Chefinnen
+    parts:
+    - text: Chef
+      role: promotable
+      ref: Chef|noun|m
+      gloss: boss, chief
+    - text: -in
+      role: affix
+    definition: female boss
+    example:
+      de: Unsere **Chefin** ist sehr freundlich zu allen Mitarbeitern.
+      en: Our boss is very friendly to all employees.
+    story:
+      text: This word is formed by adding the feminine suffix -in to Chef, which was borrowed from French
+        for "head" or "boss".
+      wiktionary_quote: borrowing from French chef
+  Chef|noun|m:
+    lemma: Chef
+    pos: noun
+    ipa: '[ʃɛf]'
+    morphology:
+      gender: m
+      genitive: Chefs
+      plural: Chefs
+    definition: boss, chief
+    disambig_hint: 'standard term · not: Boss'
+    example:
+      de: Mein **Chef** ist sehr nett.
+      en: My boss is very nice.
+    story:
+      text: Borrowed from the French word for "head" or "boss". It is related to the English word chief.
+      wiktionary_quote: borrowing from French chef
+  Chemie|noun|f:
+    lemma: Chemie
+    pos: noun
+    ipa: /çeˈmiː/
+    morphology:
+      gender: f
+      genitive: Chemie
+      plural: Chemien
+    definition: chemistry
+    example:
+      de: Ich finde **Chemie** in der Schule sehr interessant.
+      en: I find chemistry very interesting in school.
+    story:
+      text: This word comes from Alchemie (alchemy), the ancient precursor to modern chemistry.
+      wiktionary_quote: From Alchemie
+  Chinese|noun|m:
+    lemma: Chinese
+    pos: noun
+    ipa: /çiˈneːzə/
+    morphology:
+      gender: m
+      genitive: Chinesen
+      plural: Chinesen
+      weak_masc: true
+    parts:
+    - text: China
+      role: excluded
+      reason: low_freq
+      gloss: China (a country in East Asia)
+    - text: -ese
+      role: affix
+    definition: a Chinese person
+    example:
+      de: Mein bester Freund ist ein **Chinese**.
+      en: My best friend is Chinese.
+    story:
+      text: The root China refers to the country in East Asia. Adding the suffix -ese creates a word for
+        a person from that region.
+      wiktionary_quote: China (a country in East Asia)
+  Chip|noun|m:
+    lemma: Chip
+    pos: noun
+    ipa: /tʃɪp/
+    morphology:
+      gender: m
+      genitive: Chips
+      plural: Chips
+    definition: chip, crisp
+    example:
+      de: Ich esse gerne eine Packung **Chips**.
+      en: I like eating a bag of chips.
+    story:
+      text: This word is borrowed directly from English and refers to both potato chips (crisps) and electronic
+        or gaming chips.
+      wiktionary_quote: Borrowed from English chip
+  Chor|noun|m:
+    lemma: Chor
+    pos: noun
+    ipa: /koːr/
+    morphology:
+      gender: m
+      genitive: Chores
+      plural: Chöre
+    definition: choir, chorus
+    example:
+      de: Der **Chor** singt ein schönes Lied.
+      en: The choir is singing a beautiful song.
+    story:
+      text: This word comes from the Latin chorus, referring to a group of singers.
+      wiktionary_quote: from Latin chorus
+  Christentum|noun|n:
+    lemma: Christentum
+    pos: noun
+    ipa: /ˈkʁɪstn̩tuːm/
+    morphology:
+      gender: n
+      genitive: Christentumes
+      plural: Christentümer
+    parts:
+    - text: Christ
+      role: promotable
+      ref: Christ|noun|m
+      gloss: a Christian
+    - text: -tum
+      role: affix
+    definition: Christianity
+    example:
+      de: Das **Christentum** ist eine der größten Religionen der Welt.
+      en: Christianity is one of the largest religions in the world.
+    story:
+      text: This word combines 'Christ' with the suffix '-tum', which is used to describe a state, quality,
+        or collective system (similar to the English '-dom' in 'kingdom').
+      wiktionary_quote: Christ + -en- + -tum
+  Christ|noun|m:
+    lemma: Christ
+    pos: noun
+    ipa: /kʁɪst/
+    morphology:
+      gender: m
+      genitive: Christen
+      plural: Christen
+      weak_masc: true
+    definition: a Christian
+    example:
+      de: Mein Onkel ist ein gläubiger **Christ**.
+      en: My uncle is a devout Christian.
+    story:
+      text: Derived from the Latin word Christianus.
+      wiktionary_quote: from Latin Christianus
+  City|noun|f:
+    lemma: City
+    pos: noun
+    ipa: /ˈsɪti/
+    morphology:
+      gender: f
+      genitive: City
+      plural: Citys
+    definition: city center, downtown
+    disambig_hint: Anglicism · often refers to business district
+    example:
+      de: Wir treffen uns morgen in der **City**.
+      en: We are meeting downtown tomorrow.
+    story:
+      text: This is a pseudo-anglicism borrowed from English, but it takes the feminine gender to match
+        the German word for city, Stadt.
+      wiktionary_quote: analogy to Stadt
+  Cloud|noun|f:
+    lemma: Cloud
+    pos: noun
+    ipa: '[klaʊ̯d]'
+    morphology:
+      gender: f
+      genitive: Cloud
+      plural: Clouds
+    definition: cloud, online data storage
+    disambig_hint: online data storage
+    example:
+      de: Ich speichere meine Fotos direkt in der **Cloud**.
+      en: I save my photos directly in the cloud.
+    story:
+      text: This word is borrowed from English to describe both weather and internet storage.
+      wiktionary_quote: Borrowed from English cloud
+  Club|noun|m:
+    lemma: Club
+    pos: noun
+    ipa: /klʊp/
+    morphology:
+      gender: m
+      genitive: Clubs
+      plural: Clubs
+    definition: club, association
+    disambig_hint: exclusive or social group
+    example:
+      de: Ich gehe heute Abend in den **Club**.
+      en: I am going to the club tonight.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: Borrowed from English club.
+  Coach|noun|m:
+    lemma: Coach
+    pos: noun
+    ipa: /koːtʃ/
+    morphology:
+      gender: m
+      genitive: Coaches
+      plural: Coaches
+    definition: coach, trainer
+    disambig_hint: modern/professional usage
+    example:
+      de: Mein **Coach** hilft mir beim Training.
+      en: My coach helps me with training.
+    story:
+      text: This word was borrowed from English, which originally took it from the German word Kutsche
+        (carriage).
+      wiktionary_quote: Borrowed from English coach
+  Code|noun|m:
+    lemma: Code
+    pos: noun
+    ipa: '[koːt]'
+    morphology:
+      gender: m
+      genitive: Codes
+      plural: Codes
+    definition: code
+    example:
+      de: Ich habe den **Code** für das WLAN vergessen.
+      en: I forgot the code for the Wi-Fi.
+    story:
+      text: Borrowed from English, this word originally comes from the Latin word for a wooden tablet
+        or book. It is a doublet of the German word Kodex.
+      wiktionary_quote: Borrowed from English code
+  College|noun|n:
+    lemma: College
+    pos: noun
+    ipa: /ˈkɔlɪtʃ/
+    morphology:
+      gender: n
+      genitive: Colleges
+      plural: Colleges
+    definition: a college
+    example:
+      de: Sie möchte an einem **College** in den USA studieren.
+      en: She wants to study at a college in the USA.
+    story:
+      text: Borrowed from English, this word refers specifically to institutions in Anglophone countries.
+        It is a doublet of the German words Kolleg and Kollegium.
+      wiktionary_quote: Borrowed from English college
+  Comeback|noun|n:
+    lemma: Comeback
+    pos: noun
+    ipa: /ˈkambɛk/
+    morphology:
+      gender: n
+      genitive: Comebacks
+      plural: Comebacks
+    definition: return to success or popularity
+    example:
+      de: Die Band plant ein großes **Comeback**.
+      en: The band is planning a big comeback.
+  Comic|noun|m:
+    lemma: Comic
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Comic
+      plural: Comics
+    definition: comic book, comic strip
+    example:
+      de: Mein Bruder liest jeden Samstag einen neuen **Comic**.
+      en: My brother reads a new comic every Saturday.
+  Community|noun|f:
+    lemma: Community
+    pos: noun
+    ipa: /kɔˈmjuːnɪti/
+    morphology:
+      gender: f
+      genitive: Community
+      plural: Communitys
+    definition: community
+    disambig_hint: online or interest-based group
+    example:
+      de: Unsere **Community** wächst jeden Tag.
+      en: Our community is growing every day.
+  Computer|noun|m:
+    lemma: Computer
+    pos: noun
+    ipa: /kɔmˈpjuːtɐ/
+    morphology:
+      gender: m
+      genitive: Computers
+      plural: Computer
+    definition: computer
+    disambig_hint: 'modern PC · not: Rechner'
+    example:
+      de: Mein **Computer** ist sehr schnell.
+      en: My computer is very fast.
+  Container|noun|m:
+    lemma: Container
+    pos: noun
+    ipa: /kɔnˈtɛːnɐ/
+    morphology:
+      gender: m
+      genitive: Containers
+      plural: Container
+    definition: shipping container
+    example:
+      de: Der **Container** steht schon am Hafen.
+      en: The container is already at the harbor.
+  Content|noun|m:
+    lemma: Content
+    pos: noun
+    ipa: /ˈkɔntɛnt/
+    morphology:
+      gender: m
+      genitive: Contents
+      plural: Contents
+    definition: digital content
+    example:
+      de: Wir müssen neuen **Content** für unsere Webseite erstellen.
+      en: We need to create new content for our website.
+  Cover|noun|n:
+    lemma: Cover
+    pos: noun
+    ipa: '[ˈkavɐ]'
+    morphology:
+      gender: n
+      genitive: Covers
+      plural: Covers
+    definition: cover song; magazine/CD cover
+    example:
+      de: Das **Cover** des neuen Albums sieht toll aus.
+      en: The cover of the new album looks great.
+  Creme|noun|f:
+    lemma: Creme
+    pos: noun
+    ipa: /krɛːm(ə)/
+    morphology:
+      gender: f
+      genitive: Creme
+      plural: Cremes
+    definition: cream, frosting, lotion
+    example:
+      de: Ich trage jeden Abend eine feuchtigkeitsspendende **Creme** auf mein Gesicht auf.
+      en: I apply a moisturizing cream to my face every evening.
+    story:
+      text: This word was borrowed from the French word creme.
+      wiktionary_quote: Borrowed from French creme
+  Cup|noun|m:
+    lemma: Cup
+    pos: noun
+    ipa: /kap/
+    morphology:
+      gender: m
+      genitive: Cups
+      plural: Cups
+    definition: trophy cup
+    example:
+      de: Die Mannschaft hat den **Cup** gewonnen.
+      en: The team won the cup.
+    story:
+      text: Borrowed from English, this word specifically refers to a trophy or a bra size in modern German.
+        It is a doublet of the word Kopf.
+      wiktionary_quote: Borrowed from English cup
+  chatten|verb|insep:
+    lemma: chatten
+    pos: verb
+    ipa: /ˈtʃɛtn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: chattet
+        wir: chatten
+        du: chattest
+        ihr: chattet
+        sie: chatten
+        ich: chatte
+      preterite: chattete
+      participle: gechattet
+      auxiliaries:
+      - haben
+    definition: to chat
+    example:
+      de: Wir **chatten** jeden Abend über unsere Handys.
+      en: We chat every evening on our cell phones.
+  chinesisch|adj|:
+    lemma: chinesisch
+    pos: adj
+    ipa: /çi.ˈneː.zɪʃ/
+    parts:
+    - text: Chinese
+      role: promotable
+      ref: Chinese|noun|m
+      gloss: A Chinese person, particularly a Han Chinese person
+    - text: -isch
+      role: affix
+    definition: Chinese
+    example:
+      de: Ich lese ein **chinesisches** Buch.
+      en: I am reading a Chinese book.
+  christlich|adj|:
+    lemma: christlich
+    pos: adj
+    ipa: '[ˈkʁɪstlɪç]'
+    morphology:
+      comparative: christlicher
+      superlative: am christlichsten
+    parts:
+    - text: Christ
+      role: promotable
+      ref: Christ|noun|m
+      gloss: a Christian
+    - text: -lich
+      role: affix
+    definition: Christian
+    example:
+      de: Sie besucht eine **christliche** Kirche in der Stadt.
+      en: She visits a Christian church in the city.
+    story:
+      text: Formed from Christ and the suffix -lich, which turns nouns into adjectives.
+      wiktionary_quote: Christ + -lich
+  circa|adv|:
+    lemma: circa
+    pos: adv
+    ipa: '[ˈt͡sɪʁka]'
+    definition: approximately, about
+    disambig_hint: often used with numbers/dates
+    example:
+      de: Die Fahrt dauert **circa** zwei Stunden.
+      en: The trip takes approximately two hours.
+  cool|adj|:
+    lemma: cool
+    pos: adj
+    ipa: /kuːl/
+    morphology:
+      comparative: cooler
+      superlative: am coolsten
+    definition: cool, calm, easy-going
+    disambig_hint: calm, easy-going
+    example:
+      de: Deine neue Sonnenbrille ist echt **cool**!
+      en: Your new sunglasses are really cool!
+    story:
+      text: This word is borrowed directly from English. It is a doublet of the German word kühl.
+      wiktionary_quote: Borrowed from English cool

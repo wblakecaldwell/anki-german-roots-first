@@ -1,0 +1,1132 @@
+schema_version: 1
+cards:
+  Oberbürgermeister|noun|m:
+    lemma: Oberbürgermeister
+    pos: noun
+    ipa: /ˈoːbɐˌbʏʁɡɐmaɪ̯stɐ/
+    morphology:
+      gender: m
+      genitive: Oberbürgermeisters
+      plural: Oberbürgermeister
+    parts:
+    - text: ober-
+      role: affix
+    - text: Bürgermeister
+      role: promotable
+      ref: Bürgermeister|noun|m
+      gloss: mayor (leader of a city, male or unspecified sex)
+    definition: lord mayor
+    example:
+      de: Der **Oberbürgermeister** hält eine Rede vor den Bürgern.
+      en: The lord mayor is giving a speech to the citizens.
+    story:
+      text: A compound of 'Ober' (upper/top) and 'Bürgermeister' (mayor), denoting the head of a large
+        city.
+      wiktionary_quote: ober- + Bürgermeister
+  Oberfläche|noun|f:
+    lemma: Oberfläche
+    pos: noun
+    ipa: /ˈoːbərˌflɛçə/
+    morphology:
+      gender: f
+      genitive: Oberfläche
+      plural: Oberflächen
+    parts:
+    - text: ober-
+      role: affix
+    - text: Fläche
+      role: promotable
+      ref: Fläche|noun|f
+      gloss: surface
+    definition: surface
+    disambig_hint: outer layer, exterior
+    example:
+      de: Die **Oberfläche** des Tisches ist sehr glatt.
+      en: The surface of the table is very smooth.
+    story:
+      text: A compound of ober- ("upper") and Fläche ("flat area"), literally describing the top layer
+        of an object.
+      wiktionary_quote: ober- ("upper") + Fläche ("flat area, surface")
+  Oberst|noun|m:
+    lemma: Oberst
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Obersts
+      plural: Oberste
+    definition: colonel
+    example:
+      de: Der **Oberst** gibt den Soldaten einen neuen Befehl.
+      en: The colonel gives the soldiers a new order.
+    story:
+      text: The word is the superlative form of 'oben' (above), literally meaning the 'uppermost' or highest
+        ranking officer in a specific context.
+      wiktionary_quote: superlative of Old High German obaro
+  Objekt|noun|n:
+    lemma: Objekt
+    pos: noun
+    ipa: /ɔpˈjɛkt/
+    morphology:
+      gender: n
+      genitive: Objekts
+      plural: Objekte
+    definition: object, thing
+    disambig_hint: 'abstract/physical entity · not: Gegenstand'
+    example:
+      de: Das **Objekt** auf dem Tisch ist sehr alt.
+      en: The object on the table is very old.
+    story:
+      text: Borrowed from Latin, this word refers to something placed in front of one's vision or attention.
+      wiktionary_quote: from Latin obiectum
+  Obst|noun|n:
+    lemma: Obst
+    pos: noun
+    ipa: /oːpst/
+    morphology:
+      gender: n
+      genitive: Obstes
+      uncountable: true
+    definition: fruit (food)
+    disambig_hint: collective term for food
+    example:
+      de: Ich esse jeden Morgen frisches **Obst**.
+      en: I eat fresh fruit every morning.
+  Ofen|noun|m:
+    lemma: Ofen
+    pos: noun
+    ipa: /ˈoːfən/
+    morphology:
+      gender: m
+      genitive: Ofens
+      plural: Öfen
+    definition: stove, furnace
+    disambig_hint: furnace, oven
+    example:
+      de: Die Pizza backt im **Ofen**.
+      en: The pizza is baking in the oven.
+    story:
+      text: This word is a cognate of the English oven.
+      wiktionary_quote: English oven
+  Offensive|noun|f:
+    lemma: Offensive
+    pos: noun
+    ipa: /ˌɔfn̩ˈziːvə/
+    morphology:
+      gender: f
+      genitive: Offensive
+      plural: Offensiven
+    definition: military attack, offensive
+    example:
+      de: Die Armee startete eine große **Offensive**.
+      en: The army launched a major offensive.
+    story:
+      text: Borrowed from French, this word describes an aggressive posture or a coordinated attack.
+      wiktionary_quote: Borrowed from French offensive
+  Office|noun|n:
+    lemma: Office
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Offices
+      plural: Offices
+    definition: office, workplace
+    disambig_hint: modern/startup context
+    example:
+      de: Ich arbeite heute im **Office**.
+      en: I am working in the office today.
+  Offizier|noun|m:
+    lemma: Offizier
+    pos: noun
+    ipa: /ɔfiˈtsiːr/
+    morphology:
+      gender: m
+      genitive: Offiziers
+      plural: Offiziere
+    definition: commissioned officer
+    example:
+      de: Der **Offizier** gibt seinen Soldaten einen klaren Befehl.
+      en: The officer gives his soldiers a clear order.
+    story:
+      text: Borrowed from French, this word refers to someone holding an 'office' or official position
+        of authority.
+      wiktionary_quote: Borrowed from Middle French officier
+  Ohr|noun|n:
+    lemma: Ohr
+    pos: noun
+    ipa: /oːr/
+    morphology:
+      gender: n
+      genitive: Ohres
+      plural: Ohren
+    definition: ear
+    example:
+      de: Ich habe ein **Ohr** für gute Musik.
+      en: I have an ear for good music.
+    story:
+      text: A direct cognate of the English word ear.
+      wiktionary_quote: English ear
+  Oktober|noun|m:
+    lemma: Oktober
+    pos: noun
+    ipa: /ɔkˈtoːbɐ/
+    morphology:
+      gender: m
+      genitive: Oktobers
+      plural: Oktober
+    definition: October
+    example:
+      de: Im **Oktober** ist es oft kühl.
+      en: In October it is often cool.
+    story:
+      text: Derived from the Latin word for "eight," as October was originally the eighth month of the
+        Roman calendar.
+      wiktionary_quote: from Latin Octōber, from octō (“eight”)
+  Oma|noun|f:
+    lemma: Oma
+    pos: noun
+    ipa: /ˈoːma/
+    morphology:
+      gender: f
+      genitive: Oma
+      plural: Omas
+    definition: grandma, granny
+    example:
+      de: Meine **Oma** backt den besten Kuchen.
+      en: My grandma bakes the best cake.
+  Onkel|noun|m:
+    lemma: Onkel
+    pos: noun
+    ipa: /ˈɔŋkəl/
+    morphology:
+      gender: m
+      genitive: Onkels
+      plural: Onkel
+    definition: uncle
+    example:
+      de: Mein **Onkel** kommt uns am Wochenende besuchen.
+      en: My uncle is coming to visit us this weekend.
+    story:
+      text: This word was borrowed from the French word oncle.
+      wiktionary_quote: Borrowed from French oncle
+  Opa|noun|m:
+    lemma: Opa
+    pos: noun
+    ipa: /ˈoːpʰa/
+    morphology:
+      gender: m
+      genitive: Opas
+      plural: Opas
+    definition: grandpa, elderly man
+    example:
+      de: Mein **Opa** erzählt uns oft Geschichten von früher.
+      en: My grandpa often tells us stories from the past.
+  Operation|noun|f:
+    lemma: Operation
+    pos: noun
+    ipa: /ɔˌpəʁaˈt͡sioːn/
+    morphology:
+      gender: f
+      genitive: Operation
+      plural: Operationen
+    definition: surgery, medical operation
+    example:
+      de: Die **Operation** am Knie war erfolgreich.
+      en: The knee surgery was successful.
+  Oper|noun|f:
+    lemma: Oper
+    pos: noun
+    ipa: /ˈoːpəʁ/
+    morphology:
+      gender: f
+      genitive: Oper
+      plural: Opern
+    definition: opera, opera house
+    example:
+      de: Wir gehen heute Abend in die **Oper**.
+      en: We are going to the opera tonight.
+    story:
+      text: Borrowed from Italian, where 'opera' refers to a work or production.
+      wiktionary_quote: Borrowed from Italian opera
+  Opfer|noun|n:
+    lemma: Opfer
+    pos: noun
+    ipa: /ˈɔpfər/
+    morphology:
+      gender: n
+      genitive: Opfers
+      plural: Opfer
+    definition: victim, sacrifice
+    example:
+      de: Er ist ein **Opfer**.
+      en: He is a victim.
+  Opposition|noun|f:
+    lemma: Opposition
+    pos: noun
+    ipa: /ˌɔpoziˈtsjoːn/
+    morphology:
+      gender: f
+      genitive: Opposition
+      plural: Oppositionen
+    definition: political opposition
+    example:
+      de: Die **Opposition** kritisiert die neuen Gesetze der Regierung.
+      en: The opposition is criticizing the government's new laws.
+    story:
+      text: Borrowed from Latin oppositio, referring to the act of placing something against another.
+      wiktionary_quote: Borrowed from Latin oppositio
+  Optik|noun|f:
+    lemma: Optik
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Optik
+      plural: Optiken
+    definition: optics, look, perspective
+    example:
+      de: Die **Optik** des neuen Autos ist sehr modern.
+      en: The look of the new car is very modern.
+  Optimist|noun|m:
+    lemma: Optimist
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Optimisten
+      plural: Optimisten
+      weak_masc: true
+    definition: optimist
+    example:
+      de: Mein Bruder ist ein echter **Optimist** und glaubt immer an das Beste.
+      en: My brother is a true optimist and always believes in the best.
+  Option|noun|f:
+    lemma: Option
+    pos: noun
+    ipa: /ɔp.tsi̯ˈoːn/
+    morphology:
+      gender: f
+      genitive: Option
+      plural: Optionen
+    definition: option, choice
+    example:
+      de: Wir haben leider keine andere **Option**.
+      en: Unfortunately, we have no other option.
+  Orange|noun|f:
+    lemma: Orange
+    pos: noun
+    ipa: /oˈrɔŋʒə/
+    morphology:
+      gender: f
+      genitive: Orange
+      plural: Orangen
+    definition: orange (fruit)
+    example:
+      de: Ich esse eine saftige **Orange** zum Frühstück.
+      en: I am eating a juicy orange for breakfast.
+    story:
+      text: The word comes from the Sanskrit naranga, meaning orange tree, which traveled through Persian
+        and Arabic before entering French and German.
+      wiktionary_quote: Sanskrit (naranga, "orange tree")
+  Orchester|noun|n:
+    lemma: Orchester
+    pos: noun
+    ipa: /ɔrˈkɛstər/
+    morphology:
+      gender: n
+      genitive: Orchesters
+      plural: Orchester
+    definition: orchestra
+    example:
+      de: Das **Orchester** spielt ein wunderschönes Stück.
+      en: The orchestra is playing a beautiful piece.
+  Orden|noun|m:
+    lemma: Orden
+    pos: noun
+    ipa: /ˈɔʁdn̩/
+    morphology:
+      gender: m
+      genitive: Ordens
+      plural: Orden
+    definition: medal, religious order
+    disambig_hint: 'military/honorary award · not: Medaille'
+    example:
+      de: Der Soldat erhielt einen **Orden** für seinen Mut.
+      en: The soldier received a medal for his courage.
+    story:
+      text: Borrowed from the Latin word for order, referring to a structured group or rank.
+      wiktionary_quote: Borrowed from Latin ordo
+  Ordnung|noun|f:
+    lemma: Ordnung
+    pos: noun
+    ipa: /ˈɔrdnʊŋ/
+    morphology:
+      gender: f
+      genitive: Ordnung
+      plural: Ordnungen
+    parts:
+    - text: ordnen
+      role: promotable
+      ref: ordnen|verb|insep
+      gloss: to put in order, to order, to arrange
+    - text: -ung
+      role: affix
+    definition: tidiness, order
+    example:
+      de: Ich mag **Ordnung** in meinem Zimmer.
+      en: I like order in my room.
+    story:
+      text: This word is formed from the verb ordnen (to arrange) and the suffix -ung, which turns verbs
+        into nouns.
+      wiktionary_quote: from the verb ordinon ("to put in order")
+  Organisation|noun|f:
+    lemma: Organisation
+    pos: noun
+    ipa: '[ʔɔɐ̯ɡanizaˈtsi̯oːn]'
+    morphology:
+      gender: f
+      genitive: Organisation
+      plural: Organisationen
+    definition: organization
+    example:
+      de: Die **Organisation** plant ein großes Event.
+      en: The organization is planning a big event.
+    story:
+      text: Borrowed from French organisation.
+      wiktionary_quote: Borrowed from French organisation.
+  Organ|noun|n:
+    lemma: Organ
+    pos: noun
+    ipa: /ɔʁˈɡaːn/
+    morphology:
+      gender: n
+      genitive: Organes
+      plural: Organe
+    definition: organ, body part
+    disambig_hint: body part
+    example:
+      de: Das Herz ist ein lebenswichtiges **Organ**.
+      en: The heart is a vital organ.
+  Orgel|noun|f:
+    lemma: Orgel
+    pos: noun
+    ipa: /ˈɔʁɡl̩/
+    morphology:
+      gender: f
+      genitive: Orgel
+      plural: Orgeln
+    definition: organ (musical instrument)
+    disambig_hint: musical instrument
+    example:
+      de: In der Kirche spielt sie eine riesige **Orgel**.
+      en: She plays a huge organ in the church.
+  Orientierung|noun|f:
+    lemma: Orientierung
+    pos: noun
+    ipa: /oʁiɛnˈtiːʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Orientierung
+      plural: Orientierungen
+    parts:
+    - text: orientieren
+      role: promotable
+      ref: orientieren|verb|insep
+      gloss: to orient oneself; to orientate oneself (UK)
+    - text: -ung
+      role: affix
+    definition: orientation, sense of direction
+    example:
+      de: Ich habe in der fremden Stadt völlig die **Orientierung** verloren.
+      en: I completely lost my sense of direction in the strange city.
+    story:
+      text: Formed from orientieren (to orient oneself) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: orientieren + -ung
+  Original|noun|n:
+    lemma: Original
+    pos: noun
+    ipa: /oʁiɡiˈnaːl/
+    morphology:
+      gender: n
+      genitive: Originals
+      plural: Originale
+    definition: original; eccentric person
+    example:
+      de: Mein Onkel ist ein echtes **Original**.
+      en: My uncle is a real character.
+  Ortsteil|noun|m:
+    lemma: Ortsteil
+    pos: noun
+    ipa: /ˈɔʁt͡sˌtaɪ̯l/
+    morphology:
+      gender: m
+      genitive: Ortsteiles
+      plural: Ortsteile
+    parts:
+    - text: Ort
+      role: promotable
+      ref: Ort|noun|m
+      gloss: place, location, point, position
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    definition: district, locality
+    disambig_hint: local subdivision/village part
+    example:
+      de: Mein **Ortsteil** ist sehr ruhig und grün.
+      en: My district is very quiet and green.
+    story:
+      text: A compound of Ort (place) and Teil (part), literally meaning a 'part of a place'.
+      wiktionary_quote: Ort ("town") + -s- + Teil ("part")
+  Ort|noun|m:
+    lemma: Ort
+    pos: noun
+    ipa: /ɔʁt/
+    morphology:
+      gender: m
+      genitive: Ortes
+      plural: Orte
+    definition: place, location
+    disambig_hint: 'location, town · not: Platz, Stelle'
+    example:
+      de: Das ist ein schöner **Ort**.
+      en: This is a beautiful place.
+    story:
+      text: Originally meaning the 'point' or 'tip' of a tool, it evolved to describe a specific point
+        on a map or a settled location.
+      wiktionary_quote: point (of a tool or weapon)
+  Osten|noun|m:
+    lemma: Osten
+    pos: noun
+    ipa: /ˈɔstən/
+    morphology:
+      gender: m
+      genitive: Ostens
+      uncountable: true
+    definition: the east
+    disambig_hint: the cardinal direction
+    example:
+      de: Die Sonne geht im **Osten** auf.
+      en: The sun rises in the east.
+    story:
+      text: This word is related to the concept of dawn, as the sun rises in the east.
+      wiktionary_quote: related to *ausos ("dawn")
+  Ostern|noun|n:
+    lemma: Ostern
+    pos: noun
+    ipa: /ˈoːstɐn/
+    morphology:
+      gender: n
+      genitive: Ostern
+      plural: Ostern
+    definition: Easter
+    example:
+      de: Wir besuchen unsere Familie an **Ostern**.
+      en: We visit our family at Easter.
+    story:
+      text: The word is related to the English word Easter.
+      wiktionary_quote: Compare English Easter
+  Ost|noun|m:
+    lemma: Ost
+    pos: noun
+    ipa: /ɔst/
+    morphology:
+      gender: m
+      genitive: Osts
+      uncountable: true
+    definition: the east
+    disambig_hint: short form / compass point
+    example:
+      de: Der **Ost** bringt oft kalte Luft.
+      en: The east wind often brings cold air.
+    story:
+      text: This word is a cognate of the English word east.
+      wiktionary_quote: English east
+  oben|adv|:
+    lemma: oben
+    pos: adv
+    ipa: /ˈʔoːbən/
+    definition: above, upstairs
+    example:
+      de: Mein Zimmer ist **oben**.
+      en: My room is upstairs.
+    story:
+      text: The word comes from the root obana, meaning above. It is closely linked to words like uber
+        and ober.
+      wiktionary_quote: Related to über and ober-
+  oberhalb|prep|:
+    lemma: oberhalb
+    pos: prep
+    ipa: /ˈoːbɐhalp/
+    word_sub_hint: + Gen
+    definition: above
+    disambig_hint: 'higher than (fixed point) · not: über'
+    example:
+      de: Das Dorf liegt **oberhalb** des Sees.
+      en: The village is located above the lake.
+    story:
+      text: A compound of 'ober' (upper/above) and 'halb' (side), literally meaning on the upper side
+        of something.
+      wiktionary_quote: ober- + halb
+  obwohl|conj|:
+    lemma: obwohl
+    pos: conj
+    ipa: /ɔpˈvoːl/
+    definition: although, though
+    example:
+      de: Ich gehe spazieren, **obwohl** es regnet.
+      en: I am going for a walk, although it is raining.
+    story:
+      text: This word formed from the combination of 'ob' (used for conditions) and 'wohl' (well/indeed).
+        It is part of a family of concessive words including obgleich and obschon.
+      wiktionary_quote: Univerbation of ob + wohl
+  ob|conj|:
+    lemma: ob
+    pos: conj
+    ipa: /ɔp/
+    definition: if, whether
+    disambig_hint: 'whether · not: falls'
+    example:
+      de: Ich weiß nicht, **ob** er kommt.
+      en: I don't know if he is coming.
+    story:
+      text: This word functions as a conjunction to introduce indirect questions or doubts, similar to
+        the English word if.
+      wiktionary_quote: Compare English if
+  oder|conj|:
+    lemma: oder
+    pos: conj
+    ipa: /ˈoːdər/
+    definition: or
+    example:
+      de: Kaffee **oder** Tee?
+      en: Coffee or tea?
+  offenbar|adj|:
+    lemma: offenbar
+    pos: adj
+    ipa: /ˈɔfn̩baːɐ̯/
+    morphology:
+      comparative: offenbarer
+      superlative: am offenbarsten
+    parts:
+    - text: offen
+      role: promotable
+      ref: offen|adj|
+      gloss: open
+    - text: -bar
+      role: affix
+    definition: apparent, obvious
+    disambig_hint: obvious / clearly true
+    example:
+      de: Das ist **offenbar** ein Fehler.
+      en: That is obviously a mistake.
+    story:
+      text: Combines offen (open) with the suffix -bar (able), literally meaning something that is 'open-able'
+        or laid bare to the eye.
+      wiktionary_quote: offen + -bar
+  offensichtlich|adj|:
+    lemma: offensichtlich
+    pos: adj
+    ipa: /ˈʔɔfənzɪçtlɪç/
+    morphology:
+      comparative: offensichtlicher
+      superlative: am offensichtlichsten
+    parts:
+    - text: offen
+      role: promotable
+      ref: offen|adj|
+      gloss: open
+    - text: sichtlich
+      role: promotable
+      ref: sichtlich|adj|
+      gloss: obvious
+    definition: obvious, evident
+    disambig_hint: evident from the facts
+    example:
+      de: Das ist **offensichtlich** ein Fehler.
+      en: That is obviously a mistake.
+    story:
+      text: A combination of offen (open) and sichtlich (visible), describing something so 'openly visible'
+        that it cannot be missed.
+      wiktionary_quote: Compound of offen + sichtlich
+  offen|adj|:
+    lemma: offen
+    pos: adj
+    ipa: /ˈɔfən/
+    morphology:
+      comparative: offener
+      superlative: am offensten
+    definition: open; frank, candid
+    disambig_hint: not closed; candid
+    example:
+      de: Das Fenster ist **offen**.
+      en: The window is open.
+    story:
+      text: This word is a cognate with the English word open.
+      wiktionary_quote: English open
+  offiziell|adj|:
+    lemma: offiziell
+    pos: adj
+    ipa: /ˌɔfiˈtsjɛl/
+    morphology:
+      comparative: offizieller
+      superlative: am offiziellsten
+    definition: official
+    example:
+      de: Das ist eine **offizielle** Nachricht.
+      en: That is an official message.
+    story:
+      text: Borrowed from French officiel.
+      wiktionary_quote: From French officiel.
+  oftmals|adv|:
+    lemma: oftmals
+    pos: adv
+    ipa: ''
+    definition: often, frequently
+    disambig_hint: more formal/frequent
+    example:
+      de: Ich gehe **oftmals** am Abend im Park spazieren.
+      en: I often go for a walk in the park in the evening.
+    story:
+      text: This word is built from 'oft' (often) and 'Mal' (time/occurrence), with an added suffix to
+        turn it into an adverb.
+      wiktionary_quote: oft + Mal + -s
+  oft|adv|:
+    lemma: oft
+    pos: adv
+    ipa: /ɔft/
+    morphology:
+      comparative: öfter
+      superlative: am öftesten
+    definition: often
+    disambig_hint: common/standard
+    example:
+      de: Ich gehe **oft** ins Kino.
+      en: I often go to the cinema.
+    story:
+      text: This word is a cognate with the English word often.
+      wiktionary_quote: Cognate with Dutch oft, English oft and often.
+  ohnehin|adv|:
+    lemma: ohnehin
+    pos: adv
+    ipa: /oːnəˈhɪn/
+    definition: anyway, in any case
+    disambig_hint: more formal
+    example:
+      de: Ich gehe **ohnehin** ins Kino.
+      en: I'm going to the cinema anyway.
+    story:
+      text: A combination of ohne (without) and hin (there), originally meaning 'without even going there'.
+      wiktionary_quote: ohne ("without") + hin ("thither, there")
+  ohne|prep|:
+    lemma: ohne
+    pos: prep
+    ipa: /ˈoːnə/
+    word_sub_hint: + Akk
+    definition: without
+    example:
+      de: Ich trinke Kaffee **ohne** Zucker.
+      en: I drink coffee without sugar.
+  oh|intj|:
+    lemma: oh
+    pos: intj
+    ipa: /oː/
+    definition: oh
+    example:
+      de: '**Oh**, das habe ich ganz vergessen!'
+      en: Oh, I completely forgot that!
+    make_prod: false
+  okay|adj|:
+    lemma: okay
+    pos: adj
+    ipa: /oˈkeː/
+    morphology:
+      comparative: okayer
+      superlative: am okaysten
+    definition: okay, all right
+    example:
+      de: Das Wetter ist heute wirklich **okay**.
+      en: The weather is really okay today.
+  online|adj|:
+    lemma: online
+    pos: adj
+    ipa: /ˈɔnlaɪ̯n/
+    definition: online
+    example:
+      de: Bist du gerade **online**?
+      en: Are you online right now?
+  optimal|adj|:
+    lemma: optimal
+    pos: adj
+    ipa: /ɔptiˈmaːl/
+    definition: best, as good as possible
+    example:
+      de: Das ist die **optimale** Lösung für unser Problem.
+      en: That is the optimal solution for our problem.
+  optimistisch|adj|:
+    lemma: optimistisch
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: optimistischer
+      superlative: am optimistischsten
+    parts:
+    - text: Optimist
+      role: promotable
+      ref: Optimist|noun|m
+      gloss: optimist
+    - text: -isch
+      role: affix
+    definition: optimistic
+    example:
+      de: Ich bin **optimistisch**, dass wir das Projekt rechtzeitig beenden.
+      en: I am optimistic that we will finish the project on time.
+    story:
+      text: This word is formed by taking the noun Optimist and adding the adjective-forming suffix -isch.
+      wiktionary_quote: Optimist + -isch
+  optisch|adj|:
+    lemma: optisch
+    pos: adj
+    ipa: /ˈɔptɪʃ/
+    parts:
+    - text: Optik
+      role: promotable
+      ref: Optik|noun|f
+      gloss: optics (physics of light and vision)
+    - text: -isch
+      role: affix
+    definition: optical, visual
+    example:
+      de: Das neue Design ist **optisch** sehr ansprechend.
+      en: The new design is visually very appealing.
+    story:
+      text: Derived from Optik (optics), referring to anything related to light and vision.
+      wiktionary_quote: From Optik + -isch
+  orange|adj|:
+    lemma: orange
+    pos: adj
+    ipa: /oˈʁãːʃ/
+    definition: orange
+    example:
+      de: Sie trägt heute ein **oranges** Kleid.
+      en: She is wearing an orange dress today.
+    story:
+      text: The word comes from the French term for the orange fruit, which gives the color its name.
+      wiktionary_quote: from French orange
+  ordentlich|adj|:
+    lemma: ordentlich
+    pos: adj
+    ipa: /ˈɔʁdəntlɪç/
+    morphology:
+      comparative: ordentlicher
+      superlative: am ordentlichsten
+    parts:
+    - text: ordnen
+      role: promotable
+      ref: ordnen|verb|insep
+      gloss: to put in order, to order, to arrange
+    - text: -lich
+      role: affix
+    definition: tidy, orderly
+    example:
+      de: Dein Zimmer ist heute wirklich **ordentlich**.
+      en: Your room is really tidy today.
+    story:
+      text: Derived from ordnen (to put in order), this word describes something that has been properly
+        arranged.
+      wiktionary_quote: ordnen ("to put in order") + -lich
+  ordnen|verb|insep:
+    lemma: ordnen
+    pos: verb
+    ipa: /ˈɔʁdnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: ordnet
+        wir: ordnen
+        du: ordnest
+        ihr: ordnet
+        sie: ordnen
+        ich: ordne
+      preterite: ordnete
+      participle: geordnet
+      auxiliaries:
+      - haben
+    definition: to arrange, put in order
+    example:
+      de: Ich muss meine Unterlagen endlich **ordnen**.
+      en: I finally need to organize my documents.
+    story:
+      text: This word is a doublet of ordinieren, sharing the same root meaning to put things in order.
+      wiktionary_quote: Doublet of ordinieren
+  organisieren|verb|insep:
+    lemma: organisieren
+    pos: verb
+    ipa: /ɔʁɡaniˈziːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: organisiert
+        wir: organisieren
+        du: organisierst
+        ihr: organisiert
+        sie: organisieren
+        ich: organisiere
+      preterite: organisierte
+      participle: organisiert
+      auxiliaries:
+      - haben
+    definition: to organize
+    disambig_hint: 'to arrange/structure · not: veranstalten'
+    example:
+      de: Wir müssen die Party für Samstag **organisieren**.
+      en: We need to organize the party for Saturday.
+    story:
+      text: This word is a derivation from the French 'organiser', using the common '-ieren' suffix used
+        for many German verbs borrowed from Romance languages.
+      wiktionary_quote: French organiser + -ieren
+  orientieren|verb|insep:
+    lemma: orientieren
+    pos: verb
+    ipa: /oʁiɛnˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: orientiert
+        wir: orientieren
+        du: orientierst
+        ihr: orientiert
+        sie: orientieren
+        ich: orientiere
+      preterite: orientierte
+      participle: orientiert
+      auxiliaries:
+      - haben
+      reflexive: true
+      reflexive_case: acc
+    definition: to orient oneself
+    example:
+      de: Ich kann **mich** in dieser Stadt kaum **orientieren**.
+      en: I can hardly find my way around in this city.
+    story:
+      text: Borrowed from French orienter.
+      wiktionary_quote: Borrowed from French orienter
+  Öffentlichkeit|noun|f:
+    lemma: Öffentlichkeit
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Öffentlichkeit
+      uncountable: true
+    parts:
+    - text: öffentlich
+      role: promotable
+      ref: öffentlich|adj|
+      gloss: public
+    - text: -keit
+      role: affix
+    definition: the public
+    example:
+      de: Das Thema ist nun in der **Öffentlichkeit**.
+      en: The topic is now in the public eye.
+    story:
+      text: Built from öffentlich (public) and the suffix -keit, which turns adjectives into abstract
+        nouns. It is related to offen (open).
+      wiktionary_quote: offen + -lich
+  Öffnung|noun|f:
+    lemma: Öffnung
+    pos: noun
+    ipa: /ˈœfnʊŋ/
+    morphology:
+      gender: f
+      genitive: Öffnung
+      plural: Öffnungen
+    definition: opening, hole
+    disambig_hint: aperture or gap
+    example:
+      de: Die **Öffnung** in der Wand ist zu klein.
+      en: The opening in the wall is too small.
+  Öl|noun|n:
+    lemma: Öl
+    pos: noun
+    ipa: /øːl/
+    morphology:
+      gender: n
+      genitive: Öles
+      plural: Öle
+    definition: oil
+    example:
+      de: Ich brauche etwas **Öl** zum Braten.
+      en: I need some oil for frying.
+    story:
+      text: The word originally referred specifically to olive oil.
+      wiktionary_quote: olive oil
+  Österreicher|noun|m:
+    lemma: Österreicher
+    pos: noun
+    ipa: /ˈøːstəʁaɪçɐ/
+    morphology:
+      gender: m
+      genitive: Österreichers
+      plural: Österreicher
+    parts:
+    - text: Österreich
+      role: promotable
+      ref: Österreich|noun|n
+      gloss: Austria (a country in Central Europe)
+    - text: -er
+      role: affix
+    definition: Austrian person
+    example:
+      de: Mein bester Freund ist ein **Österreicher**.
+      en: My best friend is an Austrian.
+    story:
+      text: Formed from Österreich (Austria) and the suffix -er. The country name itself comes from Ost
+        (east) and Reich (realm), meaning the 'eastern realm'.
+      wiktionary_quote: compound of an element meaning "east" (cognate to modern German Ost ("east"))
+        and rihhi ("realm")
+  Österreich|noun|n:
+    lemma: Österreich
+    pos: noun
+    ipa: /ˈøːstəˌʁaɪç/
+    morphology:
+      gender: n
+      uncountable: true
+    definition: Austria
+    example:
+      de: Ich wohne in **Österreich**.
+      en: I live in Austria.
+    story:
+      text: A compound of Ost (east) and Reich (realm), literally meaning the 'eastern realm'.
+      wiktionary_quote: compound of an element meaning "east"
+  öffentlich-rechtlich|adj|:
+    lemma: öffentlich-rechtlich
+    pos: adj
+    ipa: ''
+    parts:
+    - text: öffentlich
+      role: promotable
+      ref: öffentlich|adj|
+      gloss: public
+    - text: rechtlich
+      role: promotable
+      ref: rechtlich|adj|
+      gloss: legal
+    definition: public service
+    example:
+      de: Das ist ein **öffentlich-rechtlicher** Rundfunksender.
+      en: That is a public service broadcaster.
+    story:
+      text: This compound combines public and legal to describe organizations governed by public law rather
+        than private contracts.
+      wiktionary_quote: öffentlich ("public") + rechtlich ("lawful, legal")
+  öffentlich|adj|:
+    lemma: öffentlich
+    pos: adj
+    ipa: /ˈœfəntlɪç/
+    morphology:
+      comparative: öffentlicher
+      superlative: am öffentlichsten
+    parts:
+    - text: offen
+      role: promotable
+      ref: offen|adj|
+      gloss: open
+    - text: -lich
+      role: affix
+    definition: public
+    example:
+      de: Das ist ein **öffentlicher** Park.
+      en: This is a public park.
+    story:
+      text: Built from 'offen' (open) and the suffix '-lich', it literally describes something that is
+        open to everyone.
+      wiktionary_quote: offen + -lich
+  öffnen|verb|insep:
+    lemma: öffnen
+    pos: verb
+    ipa: /ˈœfnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: öffnet
+        wir: öffnen
+        du: öffnest
+        ihr: öffnet
+        sie: öffnen
+        ich: öffne
+      preterite: öffnete
+      participle: geöffnet
+      auxiliaries:
+      - haben
+    definition: to open
+    disambig_hint: to move a lid/door
+    example:
+      de: Kannst du bitte die Tür **öffnen**?
+      en: Can you please open the door?
+    story:
+      text: This word is a direct cognate of the English word open.
+      wiktionary_quote: English open
+  öfters|adv|:
+    lemma: öfters
+    pos: adv
+    ipa: /ˈʔœftɐs/
+    definition: quite often
+    example:
+      de: Ich gehe **öfters** im Park spazieren.
+      en: I go for walks in the park quite often.
+    story:
+      text: This adverb is formed by adding the suffix -s to öfter (the comparative of oft, meaning 'more
+        often').
+      wiktionary_quote: From öfter + -s
+  österreichisch|adj|:
+    lemma: österreichisch
+    pos: adj
+    ipa: /ˈøːstəʁaɪçɪʃ/
+    morphology:
+      comparative: österreichischer
+      superlative: am österreichischsten
+    parts:
+    - text: Österreich
+      role: promotable
+      ref: Österreich|noun|n
+      gloss: Austria (a country in Central Europe)
+    - text: -isch
+      role: affix
+    definition: Austrian
+    example:
+      de: Ich liebe die **österreichische** Küche.
+      en: I love Austrian cuisine.
+    story:
+      text: Formed from Österreich (Austria) and the suffix -isch. The name of the country itself comes
+        from Ost (east) and Reich (realm), meaning 'Eastern Realm'.
+      wiktionary_quote: compound of an element meaning "east" (cognate to modern German Ost ("east"))
+        and rihhi ("realm")
+  östlich|adj|:
+    lemma: östlich
+    pos: adj
+    ipa: /ˈœstlɪç/
+    morphology:
+      comparative: östlicher
+      superlative: am östlichsten
+    parts:
+    - text: Ost
+      role: promotable
+      ref: Ost|noun|m
+      gloss: the east
+    - text: -lich
+      role: affix
+    definition: eastern
+    example:
+      de: Die Stadt liegt im **östlichen** Teil des Landes.
+      en: The city is located in the eastern part of the country.
+    story:
+      text: The word is formed by combining Ost, meaning the east, with the adjective-forming suffix -lich.
+      wiktionary_quote: Ost + -lich

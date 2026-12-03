@@ -1,0 +1,1423 @@
+schema_version: 1
+cards:
+  Ideal|noun|n:
+    lemma: Ideal
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Ideals
+      plural: Ideale
+    definition: perfect standard, ideal
+    example:
+      de: Das ist mein **Ideal** von einem perfekten Urlaub.
+      en: That is my ideal of a perfect vacation.
+  Idee|noun|f:
+    lemma: Idee
+    pos: noun
+    ipa: /iˈdeː/
+    morphology:
+      gender: f
+      genitive: Idee
+      plural: Ideen
+    definition: idea
+    disambig_hint: creative thought / concept
+    example:
+      de: Das ist eine **Idee**!
+      en: That is an idea!
+    story:
+      text: Borrowed from French, which took it from Latin and Greek roots meaning "to see" or a "pattern."
+      wiktionary_quote: Borrowed from French idee
+  Identität|noun|f:
+    lemma: Identität
+    pos: noun
+    ipa: /iˌdɛntiˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Identität
+      plural: Identitäten
+    definition: identity, sameness
+    example:
+      de: Die **Identität** des Mannes ist noch unbekannt.
+      en: The man's identity is still unknown.
+    story:
+      text: Derived from the Latin word for "the same," referring to the quality of being identical.
+      wiktionary_quote: Latin idem ("the same")
+  Ideologie|noun|f:
+    lemma: Ideologie
+    pos: noun
+    ipa: /ideoloˈɡiː/
+    morphology:
+      gender: f
+      genitive: Ideologie
+      plural: Ideologien
+    definition: ideology
+    example:
+      de: Seine politische **Ideologie** ist sehr streng.
+      en: His political ideology is very strict.
+  Ihr|det|:
+    lemma: Ihr
+    pos: det
+    ipa: /ʔiːɐ̯/
+    definition: your (formal)
+    disambig_hint: formal
+    example:
+      de: Wo ist **Ihr** Auto?
+      en: Where is your car?
+  Illusion|noun|f:
+    lemma: Illusion
+    pos: noun
+    ipa: /ɪluˈzi̯oːn/
+    morphology:
+      gender: f
+      genitive: Illusion
+      plural: Illusionen
+    definition: illusion
+    example:
+      de: Seine Hoffnung auf einen schnellen Sieg war eine reine **Illusion**.
+      en: His hope for a quick victory was a pure illusion.
+  Image|noun|n:
+    lemma: Image
+    pos: noun
+    ipa: /ˈɪmɪt͡ʃ/
+    morphology:
+      gender: n
+      genitive: Images
+      plural: Images
+    definition: public image, reputation
+    example:
+      de: Die Firma möchte ihr **Image** verbessern.
+      en: The company wants to improve its image.
+  Immobilie|noun|f:
+    lemma: Immobilie
+    pos: noun
+    ipa: /ɪmoˈbiːli̯ə/
+    morphology:
+      gender: f
+      genitive: Immobilie
+      plural: Immobilien
+    definition: real estate, property
+    example:
+      de: Er möchte eine **Immobilie** in Berlin kaufen.
+      en: He wants to buy a property in Berlin.
+  Impfung|noun|f:
+    lemma: Impfung
+    pos: noun
+    ipa: /ˈɪmp͡fʊŋ/
+    morphology:
+      gender: f
+      genitive: Impfung
+      plural: Impfungen
+    parts:
+    - text: impfen
+      role: promotable
+      ref: impfen|verb|insep
+      gloss: to inoculate, to vaccinate
+    - text: -ung
+      role: affix
+    definition: vaccination, inoculation
+    example:
+      de: Die **Impfung** schützt uns vor vielen gefährlichen Krankheiten.
+      en: The vaccination protects us from many dangerous diseases.
+    story:
+      text: This word is formed from the verb impfen (to vaccinate) and the suffix -ung, which turns verbs
+        into nouns describing a process.
+      wiktionary_quote: impfen + -ung
+  Impuls|noun|m:
+    lemma: Impuls
+    pos: noun
+    ipa: /ɪmˈpʊls/
+    morphology:
+      gender: m
+      genitive: Impulses
+      plural: Impulse
+    definition: impulse, stimulus
+    example:
+      de: Ein kleiner **Impuls** kann eine große Veränderung bewirken.
+      en: A small impulse can cause a great change.
+  Index|noun|m:
+    lemma: Index
+    pos: noun
+    ipa: /ˈɪndɛks/
+    morphology:
+      gender: m
+      genitive: Index
+      plural: Indizes
+    definition: index
+    disambig_hint: alphabetical list at end of book
+    example:
+      de: Das Buch hat einen **Index** am Ende.
+      en: The book has an index at the end.
+  Industrie|noun|f:
+    lemma: Industrie
+    pos: noun
+    ipa: /ɪndʊsˈtʁiː/
+    morphology:
+      gender: f
+      genitive: Industrie
+      plural: Industrien
+    definition: industry
+    disambig_hint: manufacturing/industrial sector
+    example:
+      de: Die **Industrie** in dieser Stadt wächst schnell.
+      en: Industry in this city is growing quickly.
+    story:
+      text: Borrowed from French and Latin, referring to the organized production of goods.
+      wiktionary_quote: Borrowed from French industrie
+  Infektion|noun|f:
+    lemma: Infektion
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Infektion
+      plural: Infektionen
+    definition: infection
+    example:
+      de: Die **Infektion** hat sich schnell im ganzen Körper ausgebreitet.
+      en: The infection spread quickly throughout the entire body.
+  Inflation|noun|f:
+    lemma: Inflation
+    pos: noun
+    ipa: '[ɪnflaˈt͡si̯oːn]'
+    morphology:
+      gender: f
+      genitive: Inflation
+      plural: Inflationen
+    definition: inflation
+    example:
+      de: Die hohe **Inflation** macht die Lebensmittel immer teurer.
+      en: High inflation is making groceries more and more expensive.
+  Informatik|noun|f:
+    lemma: Informatik
+    pos: noun
+    ipa: /ɪnfɔɐ̯ˈmaːtɪk/
+    morphology:
+      gender: f
+      genitive: Informatik
+      uncountable: true
+    parts:
+    - text: Information
+      role: promotable
+      ref: Information|noun|f
+      gloss: a piece of information; (in the plural) information, intelligence (things to be known about
+        a topic)
+    - text: -ik
+      role: affix
+    definition: computer science, IT
+    example:
+      de: Sie studiert **Informatik** an der Universität.
+      en: She is studying computer science at the university.
+    story:
+      text: A combination of 'Information' and the suffix '-ik', used to denote a field of study or science.
+      wiktionary_quote: Borrowed from Latin informatio
+  Information|noun|f:
+    lemma: Information
+    pos: noun
+    ipa: /ˌɪnfɔʁmaˈtsjoːn/
+    morphology:
+      gender: f
+      genitive: Information
+      plural: Informationen
+    definition: information, piece of information
+    disambig_hint: general data/knowledge
+    example:
+      de: Ich brauche mehr **Informationen** über den Kurs.
+      en: I need more information about the course.
+    story:
+      text: Borrowed from Latin informatio.
+      wiktionary_quote: Borrowed from Latin informatio
+  Infrastruktur|noun|f:
+    lemma: Infrastruktur
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Infrastruktur
+      plural: Infrastrukturen
+    definition: infrastructure
+    example:
+      de: Die Stadt investiert viel Geld in die **Infrastruktur**.
+      en: The city is investing a lot of money in the infrastructure.
+  Ingenieur|noun|m:
+    lemma: Ingenieur
+    pos: noun
+    ipa: /ˌɪnʒeˈnjøːɐ̯/
+    morphology:
+      gender: m
+      genitive: Ingenieurs
+      plural: Ingenieure
+    definition: engineer
+    example:
+      de: Mein Bruder arbeitet als **Ingenieur** bei einer großen Autofirma.
+      en: My brother works as an engineer at a large car company.
+    story:
+      text: Borrowed from French ingenieur.
+      wiktionary_quote: Borrowed from French ingenieur
+  Inhaber|noun|m:
+    lemma: Inhaber
+    pos: noun
+    ipa: /ˈɪnˌhaːbɐ/
+    morphology:
+      gender: m
+      genitive: Inhabers
+      plural: Inhaber
+    parts:
+    - text: innehaben
+      role: excluded
+      reason: low_freq
+      gloss: to hold (e.g. a post or office)
+    - text: -er
+      role: affix
+    definition: owner, proprietor
+    disambig_hint: business owner / holder of a position
+    example:
+      de: Wer ist der **Inhaber** dieses kleinen Cafés?
+      en: Who is the owner of this small café?
+    story:
+      text: Formed from innehaben (to hold/possess) and the suffix -er. It describes someone who 'holds'
+        a position, property, or account.
+      wiktionary_quote: innehaben + -er
+  Inhalt|noun|m:
+    lemma: Inhalt
+    pos: noun
+    ipa: /ˈɪnˌhalt/
+    morphology:
+      gender: m
+      genitive: Inhaltes
+      plural: Inhalte
+    definition: content
+    disambig_hint: subject matter / table of contents
+    example:
+      de: Das Buch hat einen spannenden **Inhalt**.
+      en: The book has an exciting content.
+    story:
+      text: Formed from 'in' (in) and 'halten' (to hold); literally, it is what a container holds inside.
+      wiktionary_quote: in+halten
+  Initiative|noun|f:
+    lemma: Initiative
+    pos: noun
+    ipa: /init͡si̯aˈtiːvə/
+    morphology:
+      gender: f
+      genitive: Initiative
+      plural: Initiativen
+    definition: initiative
+    example:
+      de: Sie ergreift die **Initiative**.
+      en: She is taking the initiative.
+    story:
+      text: Borrowed from French, this word describes the act of starting something new.
+      wiktionary_quote: Borrowed from French initiative
+  Innenministerium|noun|n:
+    lemma: Innenministerium
+    pos: noun
+    ipa: /ˈʔɪnənminɪsˌteːʁiʊm/
+    morphology:
+      gender: n
+      genitive: Innenministeriums
+      plural: Innenministerien
+    definition: interior ministry
+    example:
+      de: Das **Innenministerium** ist für die innere Sicherheit zuständig.
+      en: The Ministry of the Interior is responsible for internal security.
+  Innenminister|noun|m:
+    lemma: Innenminister
+    pos: noun
+    ipa: /ˈʔɪnənmiˌnɪstɐ/
+    morphology:
+      gender: m
+      genitive: Innenministers
+      plural: Innenminister
+    parts:
+    - text: innen
+      role: promotable
+      ref: innen|adv|
+      gloss: within
+    - text: Minister
+      role: promotable
+      ref: Minister|noun|m
+      gloss: minister (a person who is commissioned by the government for public service)
+    definition: interior minister
+    example:
+      de: Der **Innenminister** spricht über die neue Sicherheitsstrategie.
+      en: The interior minister is speaking about the new security strategy.
+    story:
+      text: A compound of 'innen' (inside/within) and 'Minister', referring to the government official
+        responsible for internal affairs.
+      wiktionary_quote: innen- + Minister
+  Innenstadt|noun|f:
+    lemma: Innenstadt
+    pos: noun
+    ipa: /ˈɪnənˌʃtat/
+    morphology:
+      gender: f
+      genitive: Innenstadt
+      plural: Innenstädte
+    parts:
+    - text: innen
+      role: promotable
+      ref: innen|adv|
+      gloss: within
+    - text: Stadt
+      role: promotable
+      ref: Stadt|noun|f
+      gloss: city (a large settlement)
+    definition: city center, downtown
+    disambig_hint: standard German term
+    example:
+      de: Wir treffen uns morgen in der **Innenstadt**.
+      en: We are meeting tomorrow in the city center.
+    story:
+      text: A compound of innen (inside/within) and Stadt (city), referring to the central part of a city.
+      wiktionary_quote: innen- + Stadt
+  Innovation|noun|f:
+    lemma: Innovation
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Innovation
+      plural: Innovationen
+    definition: innovation
+    example:
+      de: Die Firma setzt auf technische **Innovation**, um wettbewerbsfähig zu bleiben.
+      en: The company relies on technical innovation to remain competitive.
+  Insel|noun|f:
+    lemma: Insel
+    pos: noun
+    ipa: /ˈɪnzəl/
+    morphology:
+      gender: f
+      genitive: Insel
+      plural: Inseln
+    word_sub_hint: auf + Dat
+    definition: island, isle
+    example:
+      de: Wir machen Urlaub auf einer **Insel**.
+      en: We are vacationing on an island.
+    story:
+      text: This word was borrowed from the Latin word insula, meaning island.
+      wiktionary_quote: borrowed from Latin *isula, insula ("island")
+  Insolvenz|noun|f:
+    lemma: Insolvenz
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Insolvenz
+      plural: Insolvenzen
+    definition: insolvency, bankruptcy
+    example:
+      de: Die Firma musste leider **Insolvenz** anmelden.
+      en: Unfortunately, the company had to file for bankruptcy.
+  Installation|noun|f:
+    lemma: Installation
+    pos: noun
+    ipa: /ɪnstalaˈtsjoːn/
+    morphology:
+      gender: f
+      genitive: Installation
+      plural: Installationen
+    definition: installation, wiring
+    example:
+      de: Die **Installation** der neuen Software dauerte nur wenige Minuten.
+      en: The installation of the new software only took a few minutes.
+  Instanz|noun|f:
+    lemma: Instanz
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Instanz
+      plural: Instanzen
+    definition: authority, entity, or instance
+    example:
+      de: Du musst das Problem an eine höhere **Instanz** melden.
+      en: You have to report the problem to a higher authority.
+    story:
+      text: Originally from the Latin word for urgency, it first referred to pursuing legal matters and
+        later evolved to mean the office or authority responsible for those decisions.
+      wiktionary_quote: pursuit of a legal matter
+    mnemonic: Think of a 'legal instance' where you have to go to a higher authority.
+  Institution|noun|f:
+    lemma: Institution
+    pos: noun
+    ipa: '[ʔɪnstituˈtsi̯oːn]'
+    morphology:
+      gender: f
+      genitive: Institution
+      plural: Institutionen
+    definition: institution
+    example:
+      de: Die Universität ist eine staatliche **Institution**.
+      en: The university is a state institution.
+    story:
+      text: Borrowed from Latin institutio.
+      wiktionary_quote: Borrowed from Latin institutio
+  Institut|noun|n:
+    lemma: Institut
+    pos: noun
+    ipa: /ɪn.stiˈtuːt/
+    morphology:
+      gender: n
+      genitive: Institutes
+      plural: Institute
+    definition: institute, research department
+    example:
+      de: Das **Institut** forscht an neuen Medikamenten.
+      en: The institute is researching new medications.
+    story:
+      text: Derived from Latin institutum, referring to an established organization or arrangement.
+      wiktionary_quote: From Latin institutum
+  Instrument|noun|n:
+    lemma: Instrument
+    pos: noun
+    ipa: '[ˌɪnstʁuˈmɛnt]'
+    morphology:
+      gender: n
+      genitive: Instrumentes
+      plural: Instrumente
+    definition: instrument, tool
+    example:
+      de: Welches **Instrument** spielst du am liebsten?
+      en: Which instrument do you like to play most?
+    story:
+      text: This word is a direct cognate of the English instrument, coming from Latin.
+      wiktionary_quote: from Latin instrumentum
+  Inszenierung|noun|f:
+    lemma: Inszenierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Inszenierung
+      plural: Inszenierungen
+    parts:
+    - text: inszenieren
+      role: promotable
+      ref: inszenieren|verb|insep
+      gloss: to stage, to perform (a dramatic work)
+    - text: -ung
+      role: affix
+    definition: production, staging
+    disambig_hint: theatrical staging / directing
+    example:
+      de: Die **Inszenierung** des neuen Theaterstücks war wirklich beeindruckend.
+      en: The production of the new play was truly impressive.
+    story:
+      text: Formed from inszenieren (to stage) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: inszenieren ("to stage") + -ung ("-ing")
+  Integration|noun|f:
+    lemma: Integration
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Integration
+      plural: Integrationen
+    definition: integration
+    example:
+      de: Die **Integration** von Geflüchteten ist eine wichtige gesellschaftliche Aufgabe.
+      en: The integration of refugees is an important societal task.
+  Intelligenz|noun|f:
+    lemma: Intelligenz
+    pos: noun
+    ipa: /ɪntɛliˈɡɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Intelligenz
+      plural: Intelligenzen
+    definition: intelligence
+    example:
+      de: Sie besitzt eine sehr hohe **Intelligenz**.
+      en: She possesses a very high intelligence.
+    story:
+      text: Borrowed from Latin intelligentia.
+      wiktionary_quote: Borrowed from Latin intelligentia
+  Interesse|noun|n:
+    lemma: Interesse
+    pos: noun
+    ipa: /ˌɪn.təˈrɛsə/
+    morphology:
+      gender: n
+      genitive: Interesses
+      plural: Interessen
+    word_sub_hint: an + Dat
+    definition: interest, curiosity
+    example:
+      de: Ich habe **Interesse** an Musik.
+      en: I am interested in music.
+    story:
+      text: Borrowed from Latin and French, this word describes the state of being concerned or curious
+        about something.
+      wiktionary_quote: Medieval Latin interesse
+  Internetseite|noun|f:
+    lemma: Internetseite
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Internetseite
+      plural: Internetseiten
+    parts:
+    - text: Internet
+      role: promotable
+      ref: Internet|noun|n
+      gloss: internet
+    - text: Seite
+      role: promotable
+      ref: Seite|noun|f
+      gloss: side (a bounding straight edge of a two-dimensional shape)
+    definition: website
+    disambig_hint: German term
+    example:
+      de: Ich besuche jeden Tag diese **Internetseite**.
+      en: I visit this website every day.
+    story:
+      text: A compound of Internet and Seite (page/side), referring to a digital page on the web.
+      wiktionary_quote: Internet + Seite
+  Internet|noun|n:
+    lemma: Internet
+    pos: noun
+    ipa: /ˈɪntɐnɛt/
+    morphology:
+      gender: n
+      genitive: Internets
+      uncountable: true
+    definition: the internet
+    example:
+      de: Ich surfe oft im **Internet**.
+      en: I often surf the internet.
+    story:
+      text: Borrowed from English Internet.
+      wiktionary_quote: Borrowed from English Internet.
+  Interpretation|noun|f:
+    lemma: Interpretation
+    pos: noun
+    ipa: /ɪntɐpretaˈtsioːn/
+    morphology:
+      gender: f
+      genitive: Interpretation
+      plural: Interpretationen
+    definition: interpretation
+    example:
+      de: Deine **Interpretation** des Textes ist sehr interessant.
+      en: Your interpretation of the text is very interesting.
+  Interview|noun|n:
+    lemma: Interview
+    pos: noun
+    ipa: /ˈɪntɐˌvjuː/
+    morphology:
+      gender: n
+      genitive: Interviews
+      plural: Interviews
+    definition: interview
+    example:
+      de: Das **Interview** mit dem Star war sehr spannend.
+      en: The interview with the star was very exciting.
+  Investition|noun|f:
+    lemma: Investition
+    pos: noun
+    ipa: /ʔɪnvɛstiˈtsi̯oːn/
+    morphology:
+      gender: f
+      genitive: Investition
+      plural: Investitionen
+    parts:
+    - text: investieren
+      role: promotable
+      ref: investieren|verb|insep
+      gloss: to invest (time, money, etc.)
+    - text: -tion
+      role: affix
+    definition: investment
+    example:
+      de: Diese **Investition** wird uns in Zukunft viel Geld bringen.
+      en: This investment will bring us a lot of money in the future.
+    story:
+      text: Formed from investieren (to invest) and the suffix -tion. It describes placing capital to
+        gain a profit.
+      wiktionary_quote: From investieren + -tion
+  Investor|noun|m:
+    lemma: Investor
+    pos: noun
+    ipa: /ɪnˈvɛstoɐ/
+    morphology:
+      gender: m
+      genitive: Investors
+      plural: Investoren
+    definition: investor
+    disambig_hint: 'not: Anleger'
+    example:
+      de: Der **Investor** kauft viele Aktien der Firma.
+      en: The investor buys many shares of the company.
+    story:
+      text: This word was borrowed directly from English investor.
+      wiktionary_quote: Borrowed from English investor
+  Ironie|noun|f:
+    lemma: Ironie
+    pos: noun
+    ipa: /iʁoˈniː/
+    morphology:
+      gender: f
+      genitive: Ironie
+      plural: Ironien
+    definition: irony
+    example:
+      de: Seine **Ironie** ist manchmal schwer zu verstehen.
+      en: His irony is sometimes hard to understand.
+  Irrtum|noun|m:
+    lemma: Irrtum
+    pos: noun
+    ipa: /ˈɪʁtʊm/
+    morphology:
+      gender: m
+      genitive: Irrtumes
+      plural: Irrtümer
+    parts:
+    - text: irren
+      role: promotable
+      ref: irren|verb|insep
+      gloss: to err, to be wrong, to be mistaken
+    - text: -tum
+      role: affix
+    definition: error, mistake
+    example:
+      de: Das war ein schrecklicher **Irrtum**.
+      en: That was a terrible mistake.
+    story:
+      text: Built from irren (to err/wander) and the suffix -tum, it literally describes the state of
+        having wandered off the correct path. It is related to the English word error.
+      wiktionary_quote: Equivalent to irren ("to wander") + -tum
+  Italiener|noun|m:
+    lemma: Italiener
+    pos: noun
+    ipa: /itaˈli̯eːnɐ/
+    morphology:
+      gender: m
+      genitive: Italieners
+      plural: Italiener
+    parts:
+    - text: Italien
+      role: excluded
+      reason: low_freq
+      gloss: Italy (a country in Southern Europe)
+    - text: -er
+      role: affix
+    definition: Italian person
+    example:
+      de: Mein bester Freund ist ein **Italiener**.
+      en: My best friend is an Italian.
+    story:
+      text: This word is formed by adding the suffix -er to Italien (Italy), which denotes a person from
+        a specific place.
+      wiktionary_quote: From Italien + -er
+  ich|pron|:
+    lemma: ich
+    pos: pron
+    ipa: /ɪç/
+    definition: I
+    example:
+      de: '**Ich** bin müde.'
+      en: I am tired.
+  ideal|adj|:
+    lemma: ideal
+    pos: adj
+    ipa: /ideˈaːl/
+    definition: perfect, optimal
+    disambig_hint: 'optimal/best possible · not: perfekt'
+    example:
+      de: Das ist die **ideale** Lösung für unser Problem.
+      en: That is the ideal solution for our problem.
+    story:
+      text: Borrowed from Latin, it describes something that exists as a perfect idea rather than in reality.
+        It is a sibling to the word ideell.
+      wiktionary_quote: existing in idea
+  identifizieren|verb|insep:
+    lemma: identifizieren
+    pos: verb
+    ipa: /ʔidɛntifiˈtsiːɐ̯n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: identifiziert
+        wir: identifizieren
+        du: identifizierst
+        ihr: identifiziert
+        sie: identifizieren
+        ich: identifiziere
+      preterite: identifizierte
+      participle: identifiziert
+      auxiliaries:
+      - haben
+    definition: to identify
+    example:
+      de: Die Polizei konnte den Täter schnell **identifizieren**.
+      en: The police were able to identify the perpetrator quickly.
+  identisch|adj|:
+    lemma: identisch
+    pos: adj
+    ipa: /iˈdɛntɪʃ/
+    definition: identical, the same
+    example:
+      de: Die beiden Autos sind fast **identisch**.
+      en: The two cars are almost identical.
+  ignorieren|verb|insep:
+    lemma: ignorieren
+    pos: verb
+    ipa: /ɪ.ɡnoˈriː.rən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: ignoriert
+        wir: ignorieren
+        du: ignorierst
+        ihr: ignoriert
+        sie: ignorieren
+        ich: ignoriere
+      preterite: ignorierte
+      participle: ignoriert
+      auxiliaries:
+      - haben
+    definition: to ignore
+    example:
+      de: Bitte **ignoriere** meine Fehler nicht.
+      en: Please do not ignore my mistakes.
+    story:
+      text: Derived from the Latin word for 'not knowing' combined with the common German verb ending
+        -ieren.
+      wiktionary_quote: From Latin ignoro + -ieren
+  ihr|det|:
+    lemma: ihr
+    pos: det
+    ipa: /iːr/
+    definition: her, its
+    example:
+      de: Das ist **ihr** Hund.
+      en: That is her dog.
+  ihr|pron|:
+    lemma: ihr
+    pos: pron
+    ipa: /iːr/
+    definition: you (plural, familiar)
+    disambig_hint: plural, familiar
+    example:
+      de: Was macht **ihr** heute?
+      en: What are you doing today?
+    story:
+      text: This is the plural form of 'you' used when speaking to a group of friends or children, similar
+        to the English word ye.
+      wiktionary_quote: English ye
+  illegal|adj|:
+    lemma: illegal
+    pos: adj
+    ipa: /ˈɪleɡaːl/
+    definition: illegal
+    example:
+      de: Das Parken hier ist leider **illegal**.
+      en: Parking here is unfortunately illegal.
+  immerhin|adv|:
+    lemma: immerhin
+    pos: adv
+    ipa: '[ˈɪmɐˈhɪn]'
+    definition: at least, after all
+    disambig_hint: after all / still
+    example:
+      de: Es regnet, aber **immerhin** ist es warm.
+      en: It's raining, but at least it is warm.
+    story:
+      text: A combination of immer (always) and hin (there/onwards), which evolved from describing a continuing
+        action into a way to point out a contrasting positive fact.
+      wiktionary_quote: Univerbation of immer ("always") + hin
+    mnemonic: Think of 'immer' (always) and 'hin' (onwards) as pushing the conversation forward to a positive
+      point.
+  immer|adv|:
+    lemma: immer
+    pos: adv
+    ipa: /ˈɪmɐ/
+    definition: always, all the time
+    disambig_hint: general use / all the time
+    example:
+      de: Du bist **immer** so nett.
+      en: You are always so kind.
+  impfen|verb|insep:
+    lemma: impfen
+    pos: verb
+    ipa: '[ˈʔɪmpfɱ̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: impft
+        wir: impfen
+        du: impfst
+        ihr: impft
+        sie: impfen
+        ich: impfe
+      preterite: impfte
+      participle: geimpft
+      auxiliaries:
+      - haben
+    word_sub_hint: gegen + Akk
+    definition: to vaccinate
+    example:
+      de: Der Arzt muss das Kind gegen Masern **impfen**.
+      en: The doctor has to vaccinate the child against measles.
+    story:
+      text: Originally meaning 'to graft' a plant, the word shifted to medical vaccination—essentially
+        'planting' a vaccine into the body. It is related to the English word imp.
+      wiktionary_quote: to graft
+  im|contraction|:
+    lemma: im
+    pos: contraction
+    ipa: /ɪm/
+    definition: in the
+    example:
+      de: Ich bin **im** Garten.
+      en: I am in the garden.
+  indem|conj|:
+    lemma: indem
+    pos: conj
+    ipa: /ɪnˈdeːm/
+    definition: by, by doing something
+    example:
+      de: Man lernt eine Sprache, **indem** man sie spricht.
+      en: One learns a language by speaking it.
+  indes|conj|:
+    lemma: indes
+    pos: conj
+    ipa: '[ʔɪnˈdɛs]'
+    definition: nevertheless, and yet
+    example:
+      de: Es regnete stark, **indes** gingen sie spazieren.
+      en: It was raining hard, and yet they went for a walk.
+    story:
+      text: The word comes from the phrase innen des, which literally means within that.
+      wiktionary_quote: Middle High German innen des
+    mnemonic: Think of it as in-this moment, but used to show a contrast.
+  indirekt|adj|:
+    lemma: indirekt
+    pos: adj
+    ipa: /ˈɪndiˌʁɛkt/
+    definition: indirect, implied
+    example:
+      de: Das war eine **indirekte** Antwort auf meine Frage.
+      en: That was an indirect answer to my question.
+  individuell|adj|:
+    lemma: individuell
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: individueller
+      superlative: am individuellsten
+    definition: individual, personalized
+    example:
+      de: Jeder Schüler bekommt einen **individuellen** Lernplan.
+      en: Every student receives an individual learning plan.
+    story:
+      text: Borrowed from French, this word describes things tailored to a single person.
+      wiktionary_quote: From French individuel.
+  infolge|prep|:
+    lemma: infolge
+    pos: prep
+    ipa: ''
+    word_sub_hint: + Gen
+    definition: because of, due to
+    disambig_hint: 'as a consequence of · not: wegen, aufgrund'
+    example:
+      de: Die Straße ist **infolge** eines Unfalls gesperrt.
+      en: The road is closed due to an accident.
+    story:
+      text: A combination of 'in' and 'Folge' (sequence/consequence), literally meaning something happens
+        as a result of what came before. It is related to the verb 'folgen' (to follow).
+      wiktionary_quote: Univerbation of in + Folge
+    mnemonic: Think of it as something that 'follows' a cause.
+  informieren|verb|insep:
+    lemma: informieren
+    pos: verb
+    ipa: /ɪnfoʁˈmiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: informiert
+        wir: informieren
+        du: informierst
+        ihr: informiert
+        sie: informieren
+        ich: informiere
+      preterite: informierte
+      participle: informiert
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    definition: to inform, to update
+    disambig_hint: to update/provide info
+    example:
+      de: Bitte **informieren** Sie mich über den Termin.
+      en: Please inform me about the appointment.
+    story:
+      text: Borrowed from French informer.
+      wiktionary_quote: Borrowed from French informer
+  inhaltlich|adj|:
+    lemma: inhaltlich
+    pos: adj
+    ipa: ''
+    definition: relating to the content
+    example:
+      de: Das Buch ist **inhaltlich** sehr interessant.
+      en: The book is very interesting in terms of content.
+  inklusive|prep|:
+    lemma: inklusive
+    pos: prep
+    ipa: ''
+    definition: including
+    disambig_hint: often used for prices/costs
+    example:
+      de: Der Preis ist **inklusive** Frühstück.
+      en: The price includes breakfast.
+    story:
+      text: Borrowed from Medieval Latin, this word is a direct sibling to the English word inclusive.
+      wiktionary_quote: Borrowed from Medieval Latin inclusivus
+  inmitten|prep|:
+    lemma: inmitten
+    pos: prep
+    ipa: /ɪnˈmɪtn̩/
+    word_sub_hint: + Gen
+    definition: amid, in the middle of
+    example:
+      de: Das kleine Haus steht **inmitten** eines großen Waldes.
+      en: The small house stands in the middle of a large forest.
+    story:
+      text: The word combines in (in) and mitten (middle), literally placing something inside the center
+        of a surrounding area.
+      wiktionary_quote: in mitten
+  innen|adv|:
+    lemma: innen
+    pos: adv
+    ipa: /ˈɪnən/
+    definition: inside, within
+    disambig_hint: internal side / within
+    example:
+      de: Es ist draußen kalt, aber **innen** ist es warm.
+      en: It is cold outside, but it is warm inside.
+  innerhalb|prep|:
+    lemma: innerhalb
+    pos: prep
+    ipa: /ˈɪnɐhalp/
+    word_sub_hint: + Gen
+    definition: within, inside of
+    disambig_hint: 'spatial or temporal · not: binnen'
+    example:
+      de: Das Buch ist **innerhalb** der Tasche.
+      en: The book is inside the bag.
+    story:
+      text: A combination of 'inner' (inner) and '-halb' (side/half), literally meaning on the inner side.
+      wiktionary_quote: inner + -halb
+  inne|adv|:
+    lemma: inne
+    pos: adv
+    ipa: /ɪnə/
+    definition: inside
+    disambig_hint: poetic / archaic
+    example:
+      de: Er ist bereits **inne**.
+      en: He is already inside.
+  insbesondere|adv|:
+    lemma: insbesondere
+    pos: adv
+    ipa: /ɪnsbəˈzɔndəʁə/
+    definition: particularly, in particular
+    example:
+      de: Ich mag Obst, **insbesondere** Äpfel.
+      en: I like fruit, especially apples.
+    story:
+      text: A combination of 'in' and 'Besondere' (something special), literally meaning 'into the special'.
+        It is related to the adjective 'besonder-'.
+      wiktionary_quote: ins + Besondere
+  insgesamt|adv|:
+    lemma: insgesamt
+    pos: adv
+    ipa: /ˈɪnsɡəˌzamt/
+    definition: in total, altogether
+    example:
+      de: Das kostet **insgesamt** zehn Euro.
+      en: That costs ten euros in total.
+  insofern|adv|:
+    lemma: insofern
+    pos: adv
+    ipa: /ɪnˈzoː.fɛʁn/
+    definition: in that respect, to that extent
+    example:
+      de: Das ist **insofern** problematisch, als wir kein Geld haben.
+      en: That is problematic in that respect, as we have no money.
+    story:
+      text: A combination of 'in' (in), 'so' (so), and 'fern' (far), literally meaning 'into so far'.
+      wiktionary_quote: in ("in") + so ("so") + fern ("far")
+  installieren|verb|insep:
+    lemma: installieren
+    pos: verb
+    ipa: /ˈɪnstaˈliːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: installiert
+        wir: installieren
+        du: installierst
+        ihr: installiert
+        sie: installieren
+        ich: installiere
+      preterite: installierte
+      participle: installiert
+      auxiliaries:
+      - haben
+    definition: to install
+    disambig_hint: 'software/systems · not: einbauen'
+    example:
+      de: Ich muss die neue Software auf meinem Laptop **installieren**.
+      en: I have to install the new software on my laptop.
+  inszenieren|verb|insep:
+    lemma: inszenieren
+    pos: verb
+    ipa: /ɪnst͡seˈniːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: inszeniert
+        wir: inszenieren
+        du: inszenierst
+        ihr: inszeniert
+        sie: inszenieren
+        ich: inszeniere
+      preterite: inszenierte
+      participle: inszeniert
+      auxiliaries:
+      - haben
+    parts:
+    - text: in-
+      role: affix
+    - text: Szene
+      role: promotable
+      ref: Szene|noun|f
+      gloss: scene; tableau
+    - text: -ieren
+      role: affix
+    definition: to stage or orchestrate
+    example:
+      de: Der Regisseur möchte das Stück modern **inszenieren**.
+      en: The director wants to stage the play in a modern way.
+    story:
+      text: Built from 'in-' and 'Szene' (scene), meaning to put something into a scene. It can refer
+        to theater or the deliberate staging of a situation.
+      wiktionary_quote: in- + Szene + -ieren
+  ins|contraction|:
+    lemma: ins
+    pos: contraction
+    ipa: /ɪns/
+    word_sub_hint: + Akk
+    definition: into the
+    example:
+      de: Wir gehen **ins** Kino.
+      en: We are going to the cinema.
+  integrieren|verb|insep:
+    lemma: integrieren
+    pos: verb
+    ipa: /ɪntəˈɡʁiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: integriert
+        wir: integrieren
+        du: integrierst
+        ihr: integriert
+        sie: integrieren
+        ich: integriere
+      preterite: integrierte
+      participle: integriert
+      auxiliaries:
+      - haben
+    definition: to integrate
+    example:
+      de: Wir müssen die neuen Mitarbeiter schnell **integrieren**.
+      en: We must integrate the new employees quickly.
+    story:
+      text: Borrowed from Latin via French, this word describes making something a whole or part of a
+        larger group.
+      wiktionary_quote: ultimately from Latin integro
+  integriert|adj|:
+    lemma: integriert
+    pos: adj
+    ipa: ''
+    definition: integrated
+    disambig_hint: merged into a whole
+    example:
+      de: Er ist gut in die neue Klasse **integriert**.
+      en: He is well integrated into the new class.
+  intelligent|adj|:
+    lemma: intelligent
+    pos: adj
+    ipa: /ʔɪntɛliˈɡɛnt/
+    morphology:
+      comparative: intelligenter
+      superlative: am intelligentesten
+    definition: intelligent
+    disambig_hint: 'intellectual · not: klug'
+    example:
+      de: Sie ist eine sehr **intelligente** Frau.
+      en: She is a very intelligent woman.
+    story:
+      text: Derived from Latin roots meaning "between" and "choose," suggesting the ability to discern
+        or pick out meanings.
+      wiktionary_quote: inter ("between") + lego ("choose, pick out, read")
+  intensiv|adj|:
+    lemma: intensiv
+    pos: adj
+    ipa: /ɪntɛnˈziːf/
+    morphology:
+      comparative: intensiver
+      superlative: am intensivsten
+    definition: intense, acute
+    example:
+      de: Er hat eine **intensive** Ausbildung gemacht.
+      en: He completed an intensive training program.
+  interessant|adj|:
+    lemma: interessant
+    pos: adj
+    ipa: /ˌɪn.tə.ʁɛˈsant/
+    morphology:
+      comparative: interessanter
+      superlative: am interessantesten
+    definition: interesting
+    example:
+      de: Das Buch ist sehr **interessant**.
+      en: The book is very interesting.
+    story:
+      text: Borrowed from French interessant.
+      wiktionary_quote: Borrowed from French interessant.
+  interessieren|verb|insep:
+    lemma: interessieren
+    pos: verb
+    ipa: /ˌɪn.tə.ʁɛˈsiː.ʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: interessiert
+        wir: interessieren
+        du: interessierst
+        ihr: interessiert
+        sie: interessieren
+        ich: interessiere
+      preterite: interessierte
+      participle: interessiert
+      auxiliaries:
+      - haben
+    definition: to interest
+    example:
+      de: Das Thema **interessiert** mich sehr.
+      en: The topic interests me a lot.
+  interessiert|adj|:
+    lemma: interessiert
+    pos: adj
+    ipa: /ɪntəʁˈsiːɐ̯t/
+    morphology:
+      comparative: interessierter
+      superlative: am interessiertesten
+    word_sub_hint: an + Dat
+    definition: interested
+    example:
+      de: Ich bin an Musik **interessiert**.
+      en: I am interested in music.
+  international|adj|:
+    lemma: international
+    pos: adj
+    ipa: /ˌɪntɐnat͡si̯oˈnaːl/
+    parts:
+    - text: inter-
+      role: affix
+    - text: national
+      role: promotable
+      ref: national|adj|
+      gloss: national (being part of a nation's identity or character)
+    definition: international; foreign
+    example:
+      de: Das ist ein **internationales** Projekt.
+      en: This is an international project.
+    story:
+      text: A combination of inter- (between) and national, referring to things involving multiple nations.
+      wiktionary_quote: inter- + national
+  intern|adj|:
+    lemma: intern
+    pos: adj
+    ipa: /ɪnˈtɛʁn/
+    definition: internal
+    example:
+      de: Das ist eine **interne** Angelegenheit der Firma.
+      en: This is an internal company matter.
+    story:
+      text: Borrowed from Latin internus, meaning 'inside'.
+      wiktionary_quote: From Latin internus
+  investieren|verb|insep:
+    lemma: investieren
+    pos: verb
+    ipa: /ɪnvɛsˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: investiert
+        wir: investieren
+        du: investierst
+        ihr: investiert
+        sie: investieren
+        ich: investiere
+      preterite: investierte
+      participle: investiert
+      auxiliaries:
+      - haben
+    word_sub_hint: in + Akk
+    definition: to invest
+    disambig_hint: 'financial capital · not: anlegen'
+    example:
+      de: Ich möchte mein Geld in Aktien **investieren**.
+      en: I want to invest my money in stocks.
+    story:
+      text: Originally from Latin meaning 'to clothe,' it evolved through Italian and English to describe
+        putting money into something for profit.
+      wiktionary_quote: from Latin investire
+  inzwischen|adv|:
+    lemma: inzwischen
+    pos: adv
+    ipa: /ɪnˈt͡svɪʃn̩/
+    definition: meanwhile, in the meantime
+    disambig_hint: most common / in the meantime
+    example:
+      de: Ich koche, **inzwischen** deckst du den Tisch.
+      en: I am cooking; meanwhile, you set the table.
+    story:
+      text: The word combines in (in) and zwischen (between), literally meaning in between two events
+        or points in time.
+      wiktionary_quote: in + zwischen
+  in|prep|:
+    lemma: in
+    pos: prep
+    ipa: /ʔɪn/
+    word_sub_hint: + Dat / + Akk
+    definition: in, inside, into
+    example:
+      de: Ich bin **in** der Küche.
+      en: I am in the kitchen.
+  irgendein|det|:
+    lemma: irgendein
+    pos: det
+    ipa: /ˈɪrɡəntˌaɪ̯n/
+    definition: some, any
+    example:
+      de: Hast du **irgendeine** Idee, wie wir das lösen können?
+      en: Do you have any idea how we can solve this?
+  irgendetwas|pron|:
+    lemma: irgendetwas
+    pos: pron
+    ipa: /ˌɪʁɡn̩tˈʔɛtvas/
+    definition: anything, something
+    example:
+      de: Ich möchte **irgendetwas** essen.
+      en: I want to eat something.
+  irgendwann|adv|:
+    lemma: irgendwann
+    pos: adv
+    ipa: /ˈɪʁɡəntˈvan/
+    definition: sometime, someday
+    example:
+      de: Wir sehen uns **irgendwann** wieder.
+      en: We will see each other again sometime.
+  irgendwelche|pron|:
+    lemma: irgendwelche
+    pos: pron
+    ipa: /ˈɪʁɡn̩tˌvɛlçə/
+    definition: any, some
+    example:
+      de: Hast du **irgendwelche** Fragen zu diesem Thema?
+      en: Do you have any questions about this topic?
+  irgendwie|adv|:
+    lemma: irgendwie
+    pos: adv
+    ipa: /ɪɐ̯ɡəntˈviː/
+    definition: somehow, for some reason
+    example:
+      de: Wir müssen das **irgendwie** schaffen.
+      en: We have to manage this somehow.
+    story:
+      text: A combination of irgend- (some/any) and wie (how), literally meaning 'in some way'.
+      wiktionary_quote: irgend + wie
+  irgendwo|adv|:
+    lemma: irgendwo
+    pos: adv
+    ipa: /ˈɪʁɡəntˌvoː/
+    definition: somewhere, anywhere
+    example:
+      de: Ich habe meinen Schlüssel **irgendwo** verloren.
+      en: I lost my key somewhere.
+    story:
+      text: A combination of irgenden (any) and wo (where), literally meaning 'any-where'.
+      wiktionary_quote: irgend ("any; at all") + wo ("where")
+  irgend|adv|:
+    lemma: irgend
+    pos: adv
+    ipa: ''
+    definition: any, some
+    example:
+      de: Hast du **irgend** eine Idee, wie wir das lösen können?
+      en: Do you have any idea how we can solve this?
+    story:
+      text: The root hwargin originally meant somewhere, which evolved into the modern word used to express
+        an unspecified or any possible option.
+      wiktionary_quote: ultimately from Proto-Germanic *hwargin
+  irren|verb|insep:
+    lemma: irren
+    pos: verb
+    ipa: /ˈɪʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: irrt
+        wir: irren
+        du: irrst
+        ihr: irrt
+        sie: irren
+        ich: irre
+      preterite: irrte
+      participle: geirrt
+      auxiliaries:
+      - haben
+    definition: to be mistaken
+    example:
+      de: Ich glaube, ich **irre mich** im Datum.
+      en: I think I am mistaken about the date.
+    mnemonic: Think of 'error'—when you irren, you make an error.
+  italienisch|adj|:
+    lemma: italienisch
+    pos: adj
+    ipa: /ˌi.taˈli̯eː.nɪʃ/
+    parts:
+    - text: Italien
+      role: excluded
+      reason: low_freq
+      gloss: Italy (a country in Southern Europe)
+    - text: -isch
+      role: affix
+    definition: Italian
+    example:
+      de: Ich liebe das **italienische** Essen.
+      en: I love Italian food.
+    story:
+      text: Formed by combining Italien (Italy) with the suffix -isch, which is used to create adjectives
+        of origin or nationality.
+      wiktionary_quote: Italien + -isch

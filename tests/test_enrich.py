@@ -1258,6 +1258,62 @@ class TestGenerateItemContentAndCardConversion:
         assert [p.role for p in card.parts] == ["affix", "promotable", "affix"]
         assert validate_card(card) == []
 
+    def test_planned_item_to_card_normalizes_uk_part_glosses_to_us_english(
+        self,
+    ) -> None:
+        item = _make_item(
+            lemma="Umzug",
+            pos="noun",
+            disambiguator="m",
+            kind="compound",
+            morph={"gender": "m", "article": "der", "plural": "Umzüge"},
+            glosses=["move, relocation"],
+            etymology_text="From um- + Zug.",
+            lexical_parts=[
+                {
+                    "part": "Zug",
+                    "canonical_key": "Zug|noun|m",
+                    "status": "promoted",
+                    "part_gloss": "train (particularly travelling on rails); harbour/harbor; honour; colour; fibres; neighbour; favour; travellers",
+                }
+            ],
+            bound_affixes=["um-"],
+        )
+        res = ContentResult(
+            canonical_key=item.canonical_key,
+            lemma=item.lemma,
+            definition="move, relocation",
+            example_de="Der **Umzug** dauerte zwei Tage.",
+            example_en="The move took two days.",
+            word_sub_hint="",
+            story="",
+            mnemonic="",
+            story_source="",
+            quote_verified=True,
+            quote_reason="empty_story",
+            example_ok=True,
+            example_reason="exact_or_inflected_match",
+            status="ok",
+        )
+        card = planned_item_to_card(item, res)
+        gloss = card.parts[1].gloss or ""
+        assert verify_us_english(gloss, field="definition") == (True, "ok")
+        assert "traveling" in gloss
+        assert "harbor" in gloss and "harbour" not in gloss
+        assert "honor" in gloss
+        assert "color" in gloss
+        assert "fibers" in gloss
+        assert "neighbor" in gloss
+        assert "favor" in gloss
+        assert "travelers" in gloss
+
+    def test_verify_us_english_rejects_uk_idioms_in_disambig_hint(self) -> None:
+        ok, reason = verify_us_english(
+            "colloquial rubbish · not: Unsinn", field="disambig_hint"
+        )
+        assert not ok
+        assert reason == "uk_idiom:rubbish"
+
 
 class TestLegacySqliteRetired:
     def test_no_content_cache_in_enrich_or_cli(self) -> None:

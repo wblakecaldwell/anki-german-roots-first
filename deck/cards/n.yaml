@@ -1,0 +1,2299 @@
+schema_version: 1
+cards:
+  Nachbarschaft|noun|f:
+    lemma: Nachbarschaft
+    pos: noun
+    ipa: /ˈnaxba(ːɐ̯)ʃaft/
+    morphology:
+      gender: f
+      genitive: Nachbarschaft
+      plural: Nachbarschaften
+    parts:
+    - text: Nachbar
+      role: promotable
+      ref: Nachbar|noun|m
+      gloss: neighbor
+    - text: -schaft
+      role: affix
+    definition: neighborhood
+    disambig_hint: immediate vicinity / neighbors
+    example:
+      de: In unserer **Nachbarschaft** gibt es viele nette Menschen.
+      en: There are many nice people in our neighborhood.
+    story:
+      text: Built from Nachbar (neighbor) and the suffix -schaft, which creates abstract nouns for groups
+        or states. The root Nachbar itself comes from words meaning 'near' and 'dweller'.
+      wiktionary_quote: Nachbar + -schaft
+  Nachbar|noun|m:
+    lemma: Nachbar
+    pos: noun
+    ipa: /ˈnaxbaːr/
+    morphology:
+      gender: m
+      genitive: Nachbarn
+      plural: Nachbarn
+      weak_masc: true
+    definition: neighbor
+    example:
+      de: Mein **Nachbar** ist sehr freundlich.
+      en: My neighbor is very friendly.
+    story:
+      text: The word combines nach, meaning near or next, with Bauer, meaning dweller. It literally describes
+        someone who dwells nearby.
+      wiktionary_quote: nah, nach ("near, next, after") + Bauer ("dweller, farmer")
+  Nachfolger|noun|m:
+    lemma: Nachfolger
+    pos: noun
+    ipa: /ˈnaːxˌfɔlɡɐ/
+    morphology:
+      gender: m
+      genitive: Nachfolgers
+      plural: Nachfolger
+    definition: successor
+    example:
+      de: Wer ist dein **Nachfolger** in der Firma?
+      en: Who is your successor at the company?
+  Nachfolge|noun|f:
+    lemma: Nachfolge
+    pos: noun
+    ipa: /ˈnaːxˌfɔlɡə/
+    morphology:
+      gender: f
+      genitive: Nachfolge
+      plural: Nachfolgen
+    definition: succession
+    example:
+      de: Er ist für die **Nachfolge** des Direktors vorgesehen.
+      en: He is intended for the succession of the director.
+  Nachfrage|noun|f:
+    lemma: Nachfrage
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Nachfrage
+      plural: Nachfragen
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: Frage
+      role: promotable
+      ref: Frage|noun|f
+      gloss: question (interrogative sentence or phrase)
+    definition: demand, request
+    disambig_hint: economic market demand
+    example:
+      de: Die **Nachfrage** nach Elektroautos steigt.
+      en: The demand for electric cars is increasing.
+    story:
+      text: A compound of 'nach' (after) and 'Frage' (question). It literally means asking further or
+        following up, which leads to the economic sense of 'demand'.
+      wiktionary_quote: analysable as nach- + Frage
+  Nachhaltigkeit|noun|f:
+    lemma: Nachhaltigkeit
+    pos: noun
+    ipa: /ˈnaːχhaltɪçkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Nachhaltigkeit
+      uncountable: true
+    parts:
+    - text: nachhaltig
+      role: promotable
+      ref: nachhaltig|adj|
+      gloss: long-term, sustainable, permanent, ongoing, lasting
+    - text: -keit
+      role: affix
+    definition: sustainability
+    example:
+      de: Wir müssen die **Nachhaltigkeit** unserer Ressourcen verbessern.
+      en: We must improve the sustainability of our resources.
+    story:
+      text: Formed from nachhaltig (sustainable) and the suffix -keit, which turns adjectives into abstract
+        nouns.
+      wiktionary_quote: nachhaltig ("sustainable") + -keit
+  Nachmittag|noun|m:
+    lemma: Nachmittag
+    pos: noun
+    ipa: /ˈnaːx.mɪˌtaːk/
+    morphology:
+      gender: m
+      genitive: Nachmittages
+      plural: Nachmittage
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: Mittag
+      role: promotable
+      ref: Mittag|noun|m
+      gloss: noon, midday, late morning, early afternoon (time from about 11 a.m. to 2 p.m)
+    definition: afternoon
+    example:
+      de: Ich habe am **Nachmittag** Zeit.
+      en: I have time in the afternoon.
+    story:
+      text: A compound of nach (after) and Mittag (noon), literally meaning the time after midday.
+      wiktionary_quote: nach + Mittag
+  Nachricht|noun|f:
+    lemma: Nachricht
+    pos: noun
+    ipa: /ˈnaːxrɪçt/
+    morphology:
+      gender: f
+      genitive: Nachricht
+      plural: Nachrichten
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: richten
+      role: promotable
+      ref: richten|verb|insep
+      gloss: to direct, to point
+    definition: news, message
+    disambig_hint: a single message/piece of news
+    example:
+      de: Ich habe eine wichtige **Nachricht** erhalten.
+      en: I received an important message.
+    story:
+      text: Formed from 'nach' (after) and 'richten' (to direct/set right), it originally referred to
+        the act of reporting or setting things straight after an event. It is related to the verb 'richten'.
+      wiktionary_quote: deverbal from nach + richten
+  Nachteil|noun|m:
+    lemma: Nachteil
+    pos: noun
+    ipa: /ˈnaːxtai̯l/
+    morphology:
+      gender: m
+      genitive: Nachteiles
+      plural: Nachteile
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    definition: disadvantage, drawback
+    example:
+      de: Ein großer **Nachteil** dieses Autos ist der hohe Preis.
+      en: A big disadvantage of this car is the high price.
+    story:
+      text: A compound of 'nach' (after) and 'Teil' (part), created specifically as the opposite of 'Vorteil'
+        (advantage).
+      wiktionary_quote: antonym of Vorteil
+  Nacht|noun|f:
+    lemma: Nacht
+    pos: noun
+    ipa: /naxt/
+    morphology:
+      gender: f
+      genitive: Nacht
+      plural: Nächte
+    definition: night, darkness
+    example:
+      de: Die **Nacht** ist sehr kalt.
+      en: The night is very cold.
+  Nachweis|noun|m:
+    lemma: Nachweis
+    pos: noun
+    ipa: /ˈnaːχˌvaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Nachweises
+      plural: Nachweise
+    definition: proof, verification
+    disambig_hint: verification/certification
+    example:
+      de: Können Sie einen **Nachweis** für Ihre Qualifikationen vorlegen?
+      en: Can you provide proof of your qualifications?
+    story:
+      text: This noun is derived from the verb nachweisen, which means to prove or demonstrate something.
+      wiktionary_quote: Deverbal from nachweisen
+  Nachwuchs|noun|m:
+    lemma: Nachwuchs
+    pos: noun
+    ipa: /ˈnaːxˌvuːks/
+    morphology:
+      gender: m
+      genitive: Nachwuchses
+      plural: Nachwüchse
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: Wuchs
+      role: excluded
+      reason: low_freq
+      gloss: growth; growing
+    definition: offspring, next generation
+    example:
+      de: Die Firma braucht dringend neuen **Nachwuchs**.
+      en: The company urgently needs new blood.
+    story:
+      text: A compound of 'nach' (after) and 'Wuchs' (growth), literally meaning the growth that comes
+        after. It refers to both biological children and new talent in a profession.
+      wiktionary_quote: noun to nachwachsen
+  Nagel|noun|m:
+    lemma: Nagel
+    pos: noun
+    ipa: /ˈnaːɡəl/
+    morphology:
+      gender: m
+      genitive: Nagels
+      plural: Nägel
+    definition: nail (finger or metal)
+    example:
+      de: Ich muss den **Nagel** mit dem Hammer in die Wand schlagen.
+      en: I have to drive the nail into the wall with the hammer.
+  Nahrung|noun|f:
+    lemma: Nahrung
+    pos: noun
+    ipa: '[ˈnaːʁʊŋ]'
+    morphology:
+      gender: f
+      genitive: Nahrung
+      plural: Nahrungen
+    parts:
+    - text: nähren
+      role: promotable
+      ref: nähren|verb|insep
+      gloss: to feed
+    - text: -ung
+      role: affix
+    definition: food, nourishment
+    disambig_hint: nourishment/sustenance
+    example:
+      de: Gesunde **Nahrung** ist wichtig für das Wachstum.
+      en: Healthy food is important for growth.
+    story:
+      text: This word is formed from nähren (to feed) and the suffix -ung, which turns a verb into a noun.
+      wiktionary_quote: nähren ("to feed") + -ung ("-ing")
+  Name|noun|m:
+    lemma: Name
+    pos: noun
+    ipa: /ˈnaːmə/
+    morphology:
+      gender: m
+      genitive: Namens
+      plural: Namen
+      weak_masc: true
+    definition: name
+    disambig_hint: proper noun (person/place)
+    example:
+      de: Wie ist dein **Name**?
+      en: What is your name?
+  Nase|noun|f:
+    lemma: Nase
+    pos: noun
+    ipa: /ˈnaːzə/
+    morphology:
+      gender: f
+      genitive: Nase
+      plural: Nasen
+    definition: nose
+    example:
+      de: Er hat eine kleine **Nase**.
+      en: He has a small nose.
+    story:
+      text: This word is an English cognate, sharing the same root as nose.
+      wiktionary_quote: English nose
+  Nationalität|noun|f:
+    lemma: Nationalität
+    pos: noun
+    ipa: /ˌnatsi̯onaliˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Nationalität
+      plural: Nationalitäten
+    parts:
+    - text: national
+      role: promotable
+      ref: national|adj|
+      gloss: national (being part of a nation's identity or character)
+    - text: -ität
+      role: affix
+    definition: nationality
+    example:
+      de: Welche **Nationalität** haben Sie?
+      en: What is your nationality?
+    story:
+      text: This word combines national, meaning related to a nation, with the suffix -itat to create
+        an abstract noun.
+      wiktionary_quote: Borrowed from New Latin nationalis
+  Nationalmannschaft|noun|f:
+    lemma: Nationalmannschaft
+    pos: noun
+    ipa: '[nat͡si̯oˈnaːlˌmanʃaft]'
+    morphology:
+      gender: f
+      genitive: Nationalmannschaft
+      plural: Nationalmannschaften
+    parts:
+    - text: national
+      role: promotable
+      ref: national|adj|
+      gloss: national (being part of a nation's identity or character)
+    - text: Mannschaft
+      role: promotable
+      ref: Mannschaft|noun|f
+      gloss: crew members of a ship
+    definition: national sports team
+    example:
+      de: Die **Nationalmannschaft** gewinnt das Spiel.
+      en: The national team wins the game.
+    story:
+      text: A compound of national and Mannschaft (originally ship's crew), now referring to a sports
+        team.
+      wiktionary_quote: national + Mannschaft
+  Nationalspieler|noun|m:
+    lemma: Nationalspieler
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Nationalspielers
+      plural: Nationalspieler
+    parts:
+    - text: national
+      role: promotable
+      ref: national|adj|
+      gloss: national (being part of a nation's identity or character)
+    - text: Spieler
+      role: promotable
+      ref: Spieler|noun|m
+      gloss: player
+    definition: national team player
+    example:
+      de: Er ist ein bekannter **Nationalspieler** in der deutschen Mannschaft.
+      en: He is a well-known national player on the German team.
+    story:
+      text: A compound of 'national' and 'Spieler' (player), referring to someone who plays for their
+        country.
+      wiktionary_quote: national + Spieler
+  Nation|noun|f:
+    lemma: Nation
+    pos: noun
+    ipa: /na.ˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Nation
+      plural: Nationen
+    definition: nation, sovereign state
+    example:
+      de: Jede **Nation** hat ihre eigene Kultur.
+      en: Every nation has its own culture.
+  Naturschutz|noun|m:
+    lemma: Naturschutz
+    pos: noun
+    ipa: '[naˈtuːɐ̯ˌʃʊts]'
+    morphology:
+      gender: m
+      genitive: Naturschutzes
+      uncountable: true
+    parts:
+    - text: Natur
+      role: promotable
+      ref: Natur|noun|f
+      gloss: nature (the natural world)
+    - text: Schutz
+      role: promotable
+      ref: Schutz|noun|m
+      gloss: protection
+    definition: nature conservation
+    example:
+      de: Wir müssen mehr für den **Naturschutz** tun.
+      en: We must do more for nature conservation.
+    story:
+      text: A compound of Natur (nature) and Schutz (protection), referring to the act of protecting the
+        environment.
+      wiktionary_quote: Natur ("nature, environment") + Schutz ("conservation")
+  Natur|noun|f:
+    lemma: Natur
+    pos: noun
+    ipa: '[naˈtuːɐ̯]'
+    morphology:
+      gender: f
+      genitive: Natur
+      plural: Naturen
+    definition: nature, the natural world
+    example:
+      de: Ich gehe gerne in die **Natur**.
+      en: I like going into nature.
+  Nazi|noun|m:
+    lemma: Nazi
+    pos: noun
+    ipa: /ˈnaːtsi/
+    morphology:
+      gender: m
+      genitive: Nazis
+      plural: Nazis
+    definition: a National Socialist
+    example:
+      de: Im Geschichtsunterricht lernen wir über die Zeit der **Nazis**.
+      en: In history class, we learn about the era of the Nazis.
+    story:
+      text: The word is a shortened version of Nationalsozialist, specifically mimicking the pronunciation
+        of Nati- and influenced by the word for socialist.
+      wiktionary_quote: representing the pronunciation of Nati- in Nationalsozialist
+  Nebel|noun|m:
+    lemma: Nebel
+    pos: noun
+    ipa: /ˈneːbəl/
+    morphology:
+      gender: m
+      genitive: Nebels
+      plural: Nebel
+    definition: fog, mist
+    example:
+      de: Im Herbst gibt es oft dichten **Nebel** am Morgen.
+      en: In autumn, there is often thick fog in the morning.
+    story:
+      text: This word is related to the Latin nebula, which refers to mist or fog.
+      wiktionary_quote: Latin nebula ("mist, fog")
+  Nerv|noun|m:
+    lemma: Nerv
+    pos: noun
+    ipa: /nɛrf/
+    morphology:
+      gender: m
+      genitive: Nervs
+      plural: Nerven
+    definition: nerve
+    example:
+      de: Das Kältegefühl wird über den **Nerv** an das Gehirn geleitet.
+      en: The sensation of cold is transmitted via the nerve to the brain.
+    story:
+      text: Borrowed from Latin nervus, this word refers to the anatomical fibers of the nervous system.
+      wiktionary_quote: From Latin nervus
+  Netzwerk|noun|n:
+    lemma: Netzwerk
+    pos: noun
+    ipa: /ˈnɛt͡sˌvɛʁk/
+    morphology:
+      gender: n
+      genitive: Netzwerkes
+      plural: Netzwerke
+    parts:
+    - text: Netz
+      role: promotable
+      ref: Netz|noun|n
+      gloss: net; web; mesh (construction of interwoven fibers, e.g. that of a fisher, a spider, etc.)
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    definition: network
+    example:
+      de: Das **Netzwerk** ist heute sehr langsam.
+      en: The network is very slow today.
+    story:
+      text: A compound of Netz (net) and Werk (work), referring to a structure created by interwoven connections.
+      wiktionary_quote: Cognate with English network
+  Netz|noun|n:
+    lemma: Netz
+    pos: noun
+    ipa: /nɛt͡s/
+    morphology:
+      gender: n
+      genitive: Netzes
+      plural: Netze
+    definition: net, network, internet
+    example:
+      de: Ich habe hier leider kein **Netz**.
+      en: Unfortunately, I have no signal here.
+    story:
+      text: A direct cognate of the English word net.
+      wiktionary_quote: English net
+  Neubau|noun|m:
+    lemma: Neubau
+    pos: noun
+    ipa: '[ˈnɔɪ̯baʊ̯]'
+    morphology:
+      gender: m
+      genitive: Neubaus
+      plural: Neubauten
+    definition: new building
+    example:
+      de: Der **Neubau** der Schule ist sehr modern.
+      en: The school's new building is very modern.
+    story:
+      text: A compound of 'neu' (new) and 'Bau' (building/construction).
+      wiktionary_quote: Neu + Bau
+  Neues|noun|n:
+    lemma: Neues
+    pos: noun
+    ipa: '[ˈnɔɪ̯əs]'
+    morphology:
+      gender: n
+      genitive: Neuen
+      uncountable: true
+      adjectival: true
+      definite_nom: das Neue
+    definition: something new
+    example:
+      de: Ich habe etwas **Neues** gelernt.
+      en: I learned something new.
+    story:
+      text: This is a nominalization of the adjective neu (new), turning an adjective into a noun to refer
+        to an unspecified new thing.
+      wiktionary_quote: Nominalization of neu ("new")
+  Neujahr|noun|n:
+    lemma: Neujahr
+    pos: noun
+    ipa: /ˈnɔʏ̯ˌjaːɐ̯/
+    morphology:
+      gender: n
+      genitive: Neujahrs
+      plural: Neujahre
+    parts:
+    - text: neu
+      role: promotable
+      ref: neu|adj|
+      gloss: new
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    definition: New Year
+    example:
+      de: Wir feiern **Neujahr** immer mit der ganzen Familie.
+      en: We always celebrate New Year with the whole family.
+  Newsletter|noun|m:
+    lemma: Newsletter
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Newsletters
+      plural: Newsletters
+    definition: newsletter
+    example:
+      de: Ich abonniere deinen **Newsletter**, um keine Neuigkeiten zu verpassen.
+      en: I am subscribing to your newsletter so I don't miss any news.
+  News|noun|pl:
+    lemma: News
+    pos: noun
+    ipa: '[njuːs]'
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    definition: news
+    disambig_hint: modern/Anglicism
+    example:
+      de: Hast du die neuesten **News** schon gelesen?
+      en: Have you read the latest news already?
+  Niederlage|noun|f:
+    lemma: Niederlage
+    pos: noun
+    ipa: /ˈniːdɐˌlaːɡə/
+    morphology:
+      gender: f
+      genitive: Niederlage
+      plural: Niederlagen
+    definition: defeat, loss
+    example:
+      de: Die Mannschaft hat eine schwere **Niederlage** erlebt.
+      en: The team suffered a heavy defeat.
+    story:
+      text: This word comes from the verb niederlegen, meaning to lay something down. In a military or
+        sports context, being 'laid down' represents the act of defeat.
+      wiktionary_quote: deverbal from niederlegen
+    mnemonic: Think of 'laying down' your weapons after a loss.
+  Niederländer|noun|m:
+    lemma: Niederländer
+    pos: noun
+    ipa: '[ˈniːdɐˌlɛndɐ]'
+    morphology:
+      gender: m
+      genitive: Niederländers
+      plural: Niederländer
+    parts:
+    - text: Niederlande
+      role: excluded
+      reason: low_freq
+      gloss: Netherlands (the main constituent country of the Kingdom of the Netherlands, located primarily
+        in Western Europe bordering Germany and Belgium)
+    - text: -er
+      role: affix
+    definition: a Dutch person
+    example:
+      de: Mein bester Freund ist ein **Niederländer**.
+      en: My best friend is a Dutchman.
+    story:
+      text: Formed from Niederlande (Netherlands), which literally means 'low lands', combined with the
+        person-suffix -er.
+      wiktionary_quote: nieder- ("low, nether") + Lande ("lands (in a certain region)")
+  Niederschlag|noun|m:
+    lemma: Niederschlag
+    pos: noun
+    ipa: /ˈniːdɐˌʃlaːk/
+    morphology:
+      gender: m
+      genitive: Niederschlages
+      plural: Niederschläge
+    parts:
+    - text: nieder
+      role: promotable
+      ref: nieder|adj|
+      gloss: low
+    - text: Schlag
+      role: promotable
+      ref: Schlag|noun|m
+      gloss: blow, hit
+    definition: precipitation, rainfall
+    example:
+      de: Der **Niederschlag** in diesem Monat war sehr hoch.
+      en: The precipitation this month was very high.
+    story:
+      text: A compound of nieder (down) and Schlag (blow/hit), describing water that 'hits' the ground
+        from above. It is related to the verb niederschlagen.
+      wiktionary_quote: Deverbal from niederschlagen
+  Nikolaus|noun|m:
+    lemma: Nikolaus
+    pos: noun
+    ipa: /ˈnɪkoˌlaʊ̯s/
+    morphology:
+      gender: m
+      genitive: Nikolauses
+      plural: Nikoläuse
+    definition: Santa Claus, Saint Nicholas
+    example:
+      de: Die Kinder freuen sich auf den **Nikolaus** am sechsten Dezember.
+      en: The children are looking forward to Saint Nicholas on December 6th.
+    story:
+      text: Borrowed from Latin Nicolaus, similar to the English name Nicholas.
+      wiktionary_quote: Borrowed from Latin Nicolaus
+  Niveau|noun|n:
+    lemma: Niveau
+    pos: noun
+    ipa: /niˈvoː/
+    morphology:
+      gender: n
+      genitive: Niveaus
+      plural: Niveaus
+    definition: level, standard
+    disambig_hint: 'standard/quality · not: Level'
+    example:
+      de: Das **Niveau** des Gesprächs war sehr hoch.
+      en: The level of the conversation was very high.
+    story:
+      text: Borrowed from French, this word describes both physical height and the quality or standard
+        of something.
+      wiktionary_quote: Borrowed from French niveau
+  Norden|noun|m:
+    lemma: Norden
+    pos: noun
+    ipa: /ˈnɔrdən/
+    morphology:
+      gender: m
+      genitive: Nordens
+      uncountable: true
+    definition: north (direction or region)
+    disambig_hint: the cardinal direction
+    example:
+      de: Hamburg liegt im **Norden** von Deutschland.
+      en: Hamburg is located in the north of Germany.
+  Nord|noun|m:
+    lemma: Nord
+    pos: noun
+    ipa: /nɔʁt/
+    morphology:
+      gender: m
+      genitive: Nords
+      uncountable: true
+    definition: the north, north wind
+    disambig_hint: specifically the north wind
+    example:
+      de: Ein kalter **Nord** weht heute über das Land.
+      en: A cold north wind is blowing across the land today.
+  Norm|noun|f:
+    lemma: Norm
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Norm
+      plural: Normen
+    definition: norm, standard, rule
+    example:
+      de: Das ist keine gesellschaftliche **Norm** mehr.
+      en: That is no longer a social norm.
+  Note|noun|f:
+    lemma: Note
+    pos: noun
+    ipa: /ˈnoːtə/
+    morphology:
+      gender: f
+      genitive: Note
+      plural: Noten
+    definition: grade, musical note
+    example:
+      de: Ich habe eine gute **Note** in Mathe bekommen.
+      en: I got a good grade in math.
+    story:
+      text: Derived from the Latin word for 'mark' or 'sign'. In modern German, it refers to both a mark
+        on a test and a musical note.
+      wiktionary_quote: Ultimately from Latin nota ("mark, sign, remark, note")
+  Notfall|noun|m:
+    lemma: Notfall
+    pos: noun
+    ipa: /ˈnoːtfal/
+    morphology:
+      gender: m
+      genitive: Notfalles
+      plural: Notfälle
+    parts:
+    - text: Not
+      role: promotable
+      ref: Not|noun|f
+      gloss: need, imminence
+    - text: Fall
+      role: promotable
+      ref: Fall|noun|m
+      gloss: fall, drop (the act of falling or an instance thereof)
+    definition: emergency
+    disambig_hint: urgent situation requiring immediate action
+    example:
+      de: Rufen Sie im **Notfall** sofort den Krankenwagen.
+      en: Call an ambulance immediately in case of emergency.
+    story:
+      text: A compound of Not (need/distress) and Fall (case), literally meaning a 'case of need'.
+      wiktionary_quote: Not ("emergency") + Fall ("case")
+  Notiz|noun|f:
+    lemma: Notiz
+    pos: noun
+    ipa: /noˈtiːts/
+    morphology:
+      gender: f
+      genitive: Notiz
+      plural: Notizen
+    definition: note, memo
+    example:
+      de: Ich schreibe mir eine kurze **Notiz** für das Meeting.
+      en: I am writing a short note for the meeting.
+    story:
+      text: The word comes from the Latin notitia, which refers to a known fact or notice.
+      wiktionary_quote: Borrowed from Latin notitia
+  Notwendigkeit|noun|f:
+    lemma: Notwendigkeit
+    pos: noun
+    ipa: /ˌnoːtˈvɛn.dɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Notwendigkeit
+      plural: Notwendigkeiten
+    parts:
+    - text: notwendig
+      role: promotable
+      ref: notwendig|adj|
+      gloss: necessary; essential; indispensable
+    - text: -keit
+      role: affix
+    definition: necessity
+    example:
+      de: Es besteht die **Notwendigkeit**, sofort zu handeln.
+      en: There is a necessity to act immediately.
+    story:
+      text: Built from 'notwendig' (necessary) and the suffix '-keit'. The root comes from Not (need/distress)
+        and wendig (maneuverable), originally meaning something needed to turn away or avert a crisis.
+      wiktionary_quote: necessary to avert the distress
+    mnemonic: Think of 'Not' (need) and 'wendig' (turning/winding)—you need to turn the situation around.
+  Not|noun|f:
+    lemma: Not
+    pos: noun
+    ipa: /noːt/
+    morphology:
+      gender: f
+      genitive: Not
+      plural: Nöte
+    definition: emergency, distress, need
+    disambig_hint: state of distress or extreme need
+    example:
+      de: In einer **Not** hilft man sich gegenseitig.
+      en: In a time of need, people help each other.
+    story:
+      text: This word is a cognate of the English word need.
+      wiktionary_quote: English need
+  November|noun|m:
+    lemma: November
+    pos: noun
+    ipa: /noˈvɛmbɐ/
+    morphology:
+      gender: m
+      genitive: Novembers
+      plural: November
+    definition: November
+    example:
+      de: Im **November** ist es oft kalt.
+      en: It is often cold in November.
+  Nudel|noun|f:
+    lemma: Nudel
+    pos: noun
+    ipa: /ˈnuːdəl/
+    morphology:
+      gender: f
+      genitive: Nudel
+      plural: Nudeln
+    definition: noodle, pasta
+    example:
+      de: Ich esse am liebsten **Nudeln** mit Tomatensoße.
+      en: I like eating pasta with tomato sauce the most.
+    story:
+      text: The word might come from Knödel, meaning dumpling, or the Latin root minutulus, which means
+        a small piece of dough.
+      wiktionary_quote: diminutive of minutus ("diminished, diminutive, lessened")
+  Nummer|noun|f:
+    lemma: Nummer
+    pos: noun
+    ipa: /ˈnʊmɐ/
+    morphology:
+      gender: f
+      genitive: Nummer
+      plural: Nummern
+    definition: number, size, or issue
+    disambig_hint: 'identifier (e.g. phone, house) · not: Zahl'
+    example:
+      de: Welche **Nummer** haben Sie bei Schuhen?
+      en: What shoe size do you have?
+    story:
+      text: Borrowed from Italian and Latin, this word's feminine gender was likely influenced by the
+        German word Zahl.
+      wiktionary_quote: influence of Zahl f
+  Nutzen|noun|m:
+    lemma: Nutzen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Nutzens
+      plural: Nutzen
+    definition: benefit, use
+    example:
+      de: Welchen **Nutzen** hat dieses neue Gesetz für uns?
+      en: What benefit does this new law have for us?
+  Nutzer|noun|m:
+    lemma: Nutzer
+    pos: noun
+    ipa: '[ˈnʊtsɐ]'
+    morphology:
+      gender: m
+      genitive: Nutzers
+      plural: Nutzer
+    parts:
+    - text: nutzen
+      role: promotable
+      ref: nutzen|verb|insep
+      gloss: to make use of; to deploy; to exploit; to harness; to take (the opportunity of)
+    - text: -er
+      role: affix
+    definition: user
+    disambig_hint: general/modern usage
+    example:
+      de: Der **Nutzer** hat sein Passwort vergessen.
+      en: The user has forgotten their password.
+    story:
+      text: Formed from the verb nutzen (to make use of) and the suffix -er, meaning 'one who uses'. It
+        is closely related to the noun Nutzen (use/benefit).
+      wiktionary_quote: nutzen + -er
+  Nutzung|noun|f:
+    lemma: Nutzung
+    pos: noun
+    ipa: /ˈnʊtsʊŋ/
+    morphology:
+      gender: f
+      genitive: Nutzung
+      plural: Nutzungen
+    parts:
+    - text: nutzen
+      role: promotable
+      ref: nutzen|verb|insep
+      gloss: to make use of; to deploy; to exploit; to harness; to take (the opportunity of)
+    - text: -ung
+      role: affix
+    definition: use, utilization
+    disambig_hint: utilization for a specific purpose
+    example:
+      de: Die **Nutzung** des Internets ist kostenlos.
+      en: The use of the internet is free.
+    story:
+      text: Formed from the verb nutzen (to use) and the suffix -ung, which turns verbs into nouns. It
+        is closely related to the noun Nutzen (benefit/use).
+      wiktionary_quote: nutzen + -ung
+  Nähe|noun|f:
+    lemma: Nähe
+    pos: noun
+    ipa: /ˈnɛːə/
+    morphology:
+      gender: f
+      genitive: Nähe
+      uncountable: true
+    word_sub_hint: in der + Dat
+    parts:
+    - text: nah
+      role: promotable
+      ref: nah|adj|
+      gloss: near (in space or time or in an abstract sense), close, nearby
+    - text: -e
+      role: affix
+    definition: nearness, vicinity
+    example:
+      de: Ich wohne in der **Nähe** vom Park.
+      en: I live near the park.
+    story:
+      text: This word is formed from 'nah' (near) plus the suffix '-e', which turns the adjective into
+        a noun meaning 'ness'.
+      wiktionary_quote: analysable as nah + -e
+  nachdem|conj|:
+    lemma: nachdem
+    pos: conj
+    ipa: /naːxˈdeːm/
+    definition: after (that)
+    example:
+      de: Ich gehe schlafen, **nachdem** ich gegessen habe.
+      en: I am going to sleep after I have eaten.
+    story:
+      text: This conjunction is formed from the preposition 'nach' (after) and the article 'dem'.
+      wiktionary_quote: Equivalent to nach dem
+  nachdenken|verb|sep:
+    lemma: nachdenken
+    pos: verb
+    ipa: /ˈnaːxˌdɛŋkŋ̩/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: denken
+      verb_class: weak
+      present:
+        er: denkt nach
+        wir: denken nach
+        du: denkst nach
+        ihr: denkt nach
+        sie: denken nach
+        ich: denke nach
+      preterite: dachte nach
+      participle: nachgedacht
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: denken
+      role: promotable
+      ref: denken|verb|insep
+      gloss: not to forget; to remember
+    definition: to reflect, to ponder
+    example:
+      de: Ich muss über das Problem erst **nachdenken**.
+      en: I have to think about the problem first.
+    story:
+      text: This compound combines 'nach' (after) and 'denken' (to think), literally meaning to keep thinking
+        about something after the initial event has occurred.
+      wiktionary_quote: nach- + denken
+  nachfragen|verb|sep:
+    lemma: nachfragen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: fragen
+      verb_class: weak
+      present:
+        er: fragt nach
+        wir: fragen nach
+        du: fragst nach
+        ihr: fragt nach
+        sie: fragen nach
+        ich: frage nach
+      preterite: fragte nach
+      participle: nachgefragt
+      auxiliaries:
+      - haben
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: fragen
+      role: promotable
+      ref: fragen|verb|insep
+      gloss: to ask
+    definition: to inquire, to ask again
+    disambig_hint: 'to ask for clarification · not: anfragen'
+    example:
+      de: Ich **frage** beim Kundenservice noch einmal **nach**.
+      en: I will inquire with customer service once more.
+    story:
+      text: A compound of 'nach' (after) and 'fragen' (to ask), literally meaning to ask after something
+        for more information.
+      wiktionary_quote: nach- + fragen
+  nachgehen|verb|sep:
+    lemma: nachgehen
+    pos: verb
+    ipa: /ˈnaːxˌɡeːən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht nach
+        wir: gehen nach
+        du: gehst nach
+        ihr: geht nach
+        sie: gehen nach
+        ich: gehe nach
+      preterite: ging nach
+      participle: nachgegangen
+      auxiliaries:
+      - sein
+    word_sub_hint: + Dat
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to investigate, to follow up
+    example:
+      de: Die Polizei muss diesem Hinweis unbedingt **nachgehen**.
+      en: The police must absolutely follow up on this lead.
+    story:
+      text: The word combines nach, meaning after, and gehen, meaning to go. Literally going after something
+        leads to investigating or pursuing it.
+      wiktionary_quote: Equivalent to nach- + gehen
+  nachhaltig|adj|:
+    lemma: nachhaltig
+    pos: adj
+    ipa: /ˈnaːxhaltɪɡ/
+    morphology:
+      comparative: nachhaltiger
+      superlative: am nachhaltigsten
+    parts:
+    - text: nachhalten
+      role: excluded
+      reason: low_freq
+      gloss: to keep track of
+    - text: -ig
+      role: affix
+    definition: sustainable, long-term
+    example:
+      de: Wir brauchen eine **nachhaltige** Lösung für dieses Problem.
+      en: We need a sustainable solution for this problem.
+    story:
+      text: The root nachhalten means to last or keep, and the suffix -ig turns it into an adjective describing
+        something that lasts over time.
+      wiktionary_quote: to last, to keep
+  nachher|adv|:
+    lemma: nachher
+    pos: adv
+    ipa: /ˈnaːxˌheːɐ̯/
+    definition: later, afterwards
+    disambig_hint: afterwards, in a short while
+    example:
+      de: Ich rufe dich **nachher** an.
+      en: I will call you later.
+    story:
+      text: A combination of 'nach' (after) and 'her' (towards the speaker), literally meaning 'afterwards
+        towards here'.
+      wiktionary_quote: nach + her
+  nachholen|verb|sep:
+    lemma: nachholen
+    pos: verb
+    ipa: /ˈnaːxˌhoːlən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: holen
+      verb_class: weak
+      present:
+        er: holt nach
+        wir: holen nach
+        du: holst nach
+        ihr: holt nach
+        sie: holen nach
+        ich: hole nach
+      preterite: holte nach
+      participle: nachgeholt
+      auxiliaries:
+      - haben
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: holen
+      role: promotable
+      ref: holen|verb|insep
+      gloss: to (go) get, to fetch (to go somewhere and take something to bring back)
+    definition: to make up, catch up
+    example:
+      de: Ich muss die versäumte Prüfung nächste Woche **nachholen**.
+      en: I have to make up the missed exam next week.
+    story:
+      text: The word combines nach, meaning after, and holen, meaning to fetch. It literally means fetching
+        something later than originally planned.
+      wiktionary_quote: literally "to fetch [something] after"
+  nachkommen|verb|sep:
+    lemma: nachkommen
+    pos: verb
+    ipa: /ˈnaːxˌkɔmən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: kommen
+      verb_class: strong
+      present:
+        er: kommt nach
+        wir: kommen nach
+        du: kommst nach
+        ihr: kommt nach
+        sie: kommen nach
+        ich: komme nach
+      preterite: kam nach
+      participle: nachgekommen
+      auxiliaries:
+      - sein
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    definition: to come later; to follow
+    example:
+      de: Ich bin jetzt beschäftigt, aber ich **komme** später **nach**.
+      en: I am busy right now, but I will come later.
+    story:
+      text: A compound of 'nach' (after) and 'kommen' (to come), literally meaning to arrive after someone
+        else has already gone.
+      wiktionary_quote: nach- + kommen
+  nachlesen|verb|sep:
+    lemma: nachlesen
+    pos: verb
+    ipa: /ˈnaxˌleːzən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: lesen
+      verb_class: strong
+      present:
+        er: liest nach
+        wir: lesen nach
+        du: liest nach
+        ihr: lest nach
+        sie: lesen nach
+        ich: lese nach
+      preterite: las nach
+      participle: nachgelesen
+      auxiliaries:
+      - haben
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: lesen
+      role: promotable
+      ref: lesen|verb|insep
+      gloss: to read (to look at and understand symbols, words, or data)
+    definition: to look up, to proofread
+    example:
+      de: Ich muss die Details im Buch noch einmal **nachlesen**.
+      en: I need to look up the details in the book again.
+    story:
+      text: The word combines nach, meaning after, and lesen, meaning to read. It describes reading something
+        again later to verify information or check for errors.
+      wiktionary_quote: nach- + lesen
+  nachmittags|adv|:
+    lemma: nachmittags
+    pos: adv
+    ipa: /ˈnaːx.mɪˌtaːks/
+    definition: in the afternoon
+    example:
+      de: Ich gehe **nachmittags** oft im Park spazieren.
+      en: I often go for a walk in the park in the afternoons.
+    story:
+      text: This is a compound of Nachmittag, meaning afternoon, and the suffix -s, which indicates that
+        the action happens repeatedly.
+      wiktionary_quote: From Nachmittag ("afternoon") + -s.
+  nachsehen|verb|sep:
+    lemma: nachsehen
+    pos: verb
+    ipa: /ˈnaːxˌzeːən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: sehen
+      verb_class: strong
+      present:
+        er: sieht nach
+        wir: sehen nach
+        du: siehst nach
+        ihr: seht nach
+        sie: sehen nach
+        ich: sehe nach
+      preterite: sah nach
+      participle: nachgesehen
+      auxiliaries:
+      - haben
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: to check, to look up
+    disambig_hint: separable · look up information
+    example:
+      de: Ich **sehe** schnell im Wörterbuch **nach**.
+      en: I will quickly check in the dictionary.
+    story:
+      text: The word combines nach, meaning after or behind, with sehen, meaning to see. It describes
+        the act of looking further into something to find an answer.
+      wiktionary_quote: nach + sehen
+  nachträglich|adj|:
+    lemma: nachträglich
+    pos: adj
+    ipa: /ˈnaːχˌtʁeːklɪç/
+    parts:
+    - text: Nachtrag
+      role: excluded
+      reason: low_freq
+      gloss: addendum (something to be added)
+    - text: -lich
+      role: affix
+    definition: subsequent, additional, belated
+    example:
+      de: Ich werde dir das Geld **nachträglich** bezahlen.
+      en: I will pay you the money later.
+    story:
+      text: Built from Nachtrag (addendum), which comes from nach (after) and tragen (to carry). It literally
+        describes something 'carried along after' the main event.
+      wiktionary_quote: From Nachtrag + -lich
+    mnemonic: Think of adding a 'night-cap' to your day—something added later on.
+  nachts|adv|:
+    lemma: nachts
+    pos: adv
+    ipa: '[naχts]'
+    definition: at night, during the night
+    example:
+      de: Ich lese **nachts** oft ein Buch.
+      en: I often read a book at night.
+    story:
+      text: This is the word Nacht (night) with an adverbial suffix -s, making it function as 'at night'.
+        It is a cognate with the English word nights.
+      wiktionary_quote: Cognate with English nights (adverb)
+  nachvollziehbar|adj|:
+    lemma: nachvollziehbar
+    pos: adj
+    ipa: /ˈnaːχfɔlˌtsiːbaːʁ/
+    morphology:
+      comparative: nachvollziehbarer
+      superlative: am nachvollziehbarsten
+    parts:
+    - text: nachvollziehen
+      role: promotable
+      ref: nachvollziehen|verb|sep
+      gloss: to understand, to comprehend (a line of thought, a development, a motivation; with a focus
+        on how something derives from previous steps or conditions)
+    - text: -bar
+      role: affix
+    definition: understandable, comprehensible
+    disambig_hint: logical / followable
+    example:
+      de: Deine Entscheidung ist für mich absolut **nachvollziehbar**.
+      en: Your decision is absolutely understandable to me.
+    story:
+      text: Built from nachvollziehen (to follow/retrace a thought process) and -bar (able to be), it
+        describes something that can be logically traced step-by-step.
+      wiktionary_quote: nachvollziehen + -bar
+  nachvollziehen|verb|sep:
+    lemma: nachvollziehen
+    pos: verb
+    ipa: /ˈnaːχfɔlˌt͡siːən/
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: vollziehen
+      verb_class: strong
+      present:
+        er: vollzieht nach
+        wir: vollziehen nach
+        du: vollziehst nach
+        ihr: vollzieht nach
+        sie: vollziehen nach
+        ich: vollziehe nach
+      preterite: vollzog nach
+      participle: nachvollzogen
+      auxiliaries:
+      - haben
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: vollziehen
+      role: promotable
+      ref: vollziehen|verb|insep
+      gloss: to put into practice, to implement, accomplish, carry out
+    definition: to comprehend, to follow
+    disambig_hint: to follow someone's logic/reasoning
+    example:
+      de: Ich kann deine Entscheidung leider nicht **nachvollziehen**.
+      en: Unfortunately, I cannot comprehend your decision.
+    story:
+      text: A compound of 'nach' (after) and 'vollziehen' (to carry out). It literally means to 'carry
+        out after,' as in retracing someone's steps or logic to understand how they reached a conclusion.
+      wiktionary_quote: nach- + vollziehen
+    mnemonic: Think of 'following' someone's footsteps (nach) to fully realize (vollziehen) their logic.
+  nachweisen|verb|sep:
+    lemma: nachweisen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: nach
+      sep_stem: weisen
+      verb_class: strong
+      present:
+        er: weist nach
+        wir: weisen nach
+        du: weist nach
+        ihr: weist nach
+        sie: weisen nach
+        ich: weise nach
+      preterite: wies nach
+      participle: nachgewiesen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: nach
+      role: promotable
+      ref: nach|prep|
+      gloss: after, past (later in time)
+    - text: weisen
+      role: promotable
+      ref: weisen|verb|insep
+      gloss: to indicate; to show
+    definition: to prove, verify
+    disambig_hint: 'verify/detect presence · not: beweisen'
+    example:
+      de: Die Polizei konnte die Tat **nachweisen**.
+      en: The police were able to prove the crime.
+    story:
+      text: Combines 'nach' (after) and 'weisen' (to point). It literally means to point back to evidence
+        to verify a fact.
+      wiktionary_quote: nach- + weisen
+    mnemonic: Think of 'pointing' (weisen) to the evidence 'after' (nach) a crime occurred.
+  nach|prep|:
+    lemma: nach
+    pos: prep
+    ipa: /naːx/
+    word_sub_hint: + Dat
+    definition: to, towards; after
+    disambig_hint: 'to a city/country · not: zu'
+    example:
+      de: Ich fahre **nach** Berlin.
+      en: I am traveling to Berlin.
+    story:
+      text: This word is closely related to the modern German word nah, meaning near.
+      wiktionary_quote: pertaining to modern nah
+  nackt|adj|:
+    lemma: nackt
+    pos: adj
+    ipa: /nakt/
+    morphology:
+      comparative: nackter
+      superlative: am nacktesten
+    definition: naked, nude, bare
+    example:
+      de: Das Baby ist völlig **nackt**.
+      en: The baby is completely naked.
+    story:
+      text: This word is a cognate with the English word naked.
+      wiktionary_quote: English naked
+  nahen|verb|insep:
+    lemma: nahen
+    pos: verb
+    ipa: '[ˈnaːən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: naht
+        wir: nahen
+        du: nahst
+        ihr: naht
+        sie: nahen
+        ich: nahe
+      preterite: nahte
+      participle: genaht
+      auxiliaries:
+      - sein
+      - haben
+    parts:
+    - text: nah
+      role: promotable
+      ref: nah|adj|
+      gloss: near (in space or time or in an abstract sense), close, nearby
+    - text: -en
+      role: affix
+    definition: to approach, to come near
+    disambig_hint: to draw near (poetic/formal)
+    example:
+      de: Der Winter **naht** in großen Schritten.
+      en: Winter is approaching rapidly.
+    story:
+      text: This verb is formed by adding the suffix -en to the adjective nah (near).
+      wiktionary_quote: equivalent to nah ("near") + -en
+  nahezu|adv|:
+    lemma: nahezu
+    pos: adv
+    ipa: /naːəˈt͡su/
+    definition: almost, nearly
+    disambig_hint: formal / precise
+    example:
+      de: Das ist **nahezu** unmöglich.
+      en: That is nearly impossible.
+    story:
+      text: A combination of nahe (near) and zu (to), literally meaning 'near to' a certain point or state.
+      wiktionary_quote: nahe ("near") + zu ("to")
+  nahe|prep|:
+    lemma: nahe
+    pos: prep
+    ipa: /ˈnaːə/
+    word_sub_hint: + Dat
+    definition: near
+    example:
+      de: Das Hotel liegt **nahe** dem Bahnhof.
+      en: The hotel is near the train station.
+    story:
+      text: This word is a cognate with the English word nigh.
+      wiktionary_quote: Cognate with Dutch na, English nigh
+  nah|adj|:
+    lemma: nah
+    pos: adj
+    ipa: /naː/
+    morphology:
+      comparative: näher
+      superlative: am nächsten
+    definition: near, close
+    example:
+      de: Das Hotel ist sehr **nah**.
+      en: The hotel is very close.
+    story:
+      text: This word is related to the English word nigh.
+      wiktionary_quote: Compare English nigh
+  naja|intj|:
+    lemma: naja
+    pos: intj
+    ipa: /na(ː)ˈja(ː)/
+    definition: well; if you say so
+    example:
+      de: '**Naja**, ich glaube, das ist nicht ganz richtig.'
+      en: Well, I think that is not quite right.
+    story:
+      text: The word combines na, meaning well, and ja, meaning yes, to create a hesitant or skeptical
+        response.
+      wiktionary_quote: na + ja, literally "well, yes"
+    make_prod: false
+  namens|prep|:
+    lemma: namens
+    pos: prep
+    ipa: ''
+    word_sub_hint: + Gen
+    definition: named, by the name of
+    example:
+      de: Ich spreche hier **namens** meiner Firma.
+      en: I am speaking here on behalf of my company.
+    story:
+      text: This word is the genitive form of 'Name', used here as a preposition to indicate who someone
+        represents.
+      wiktionary_quote: Genitive form of Name
+  nass|adj|:
+    lemma: nass
+    pos: adj
+    ipa: /nas/
+    morphology:
+      comparative: nasser
+      superlative: am nassesten
+    definition: wet
+    disambig_hint: 'soaked · not: feucht'
+    example:
+      de: Nach dem Regen ist die Wäsche immer noch **nass**.
+      en: After the rain, the laundry is still wet.
+  national|adj|:
+    lemma: national
+    pos: adj
+    ipa: /ˌnatsi̯oˈnaːl/
+    morphology:
+      comparative: nationaler
+      superlative: am nationalsten
+    definition: national, nationwide
+    example:
+      de: Das ist ein **nationales** Problem.
+      en: That is a national problem.
+    story:
+      text: Borrowed from New Latin and French, this word relates to the identity of a nation.
+      wiktionary_quote: Borrowed from New Latin nationalis
+  natürlich|adj|:
+    lemma: natürlich
+    pos: adj
+    ipa: /naˈtyːʁlɪç/
+    morphology:
+      comparative: natürlicher
+      superlative: am natürlichsten
+    parts:
+    - text: Natur
+      role: promotable
+      ref: Natur|noun|f
+      gloss: nature (the natural world)
+    - text: -lich
+      role: affix
+    definition: natural, normal
+    example:
+      de: Das ist **natürlich** möglich.
+      en: That is naturally possible.
+    story:
+      text: Formed from Natur (nature) and the suffix -lich, meaning something that follows the laws of
+        nature.
+      wiktionary_quote: Equivalent to Natur + -lich
+  na|intj|:
+    lemma: na
+    pos: intj
+    ipa: /na(ː)/
+    definition: well, so, huh
+    example:
+      de: '**Na**, wie war dein Tag?'
+      en: So, how was your day?
+    story:
+      text: This particle is likely a shortened form of the word 'nu' (now).
+      wiktionary_quote: unstressed form of nu
+    make_prod: false
+  nebenan|adv|:
+    lemma: nebenan
+    pos: adv
+    ipa: /ˌneːbənˈan/
+    definition: next door
+    example:
+      de: Meine beste Freundin wohnt direkt **nebenan**.
+      en: My best friend lives right next door.
+    story:
+      text: The word combines neben, meaning beside, and an, meaning at or on, to describe something located
+        right next to you.
+      wiktionary_quote: neben + an
+  nebenbei|adv|:
+    lemma: nebenbei
+    pos: adv
+    ipa: /neːbm̩ˈbaɪ̯/
+    definition: by the way, additionally
+    disambig_hint: 'simultaneously/aside · not: übrigens'
+    example:
+      de: Ich höre **nebenbei** oft Musik, während ich arbeite.
+      en: I often listen to music on the side while I work.
+    story:
+      text: A combination of 'neben' (beside) and 'bei' (at/near), literally meaning something happening
+        alongside a main activity.
+      wiktionary_quote: Univerbation of neben + bei
+  neben|prep|:
+    lemma: neben
+    pos: prep
+    ipa: /ˈneːbm̩/
+    word_sub_hint: + Dat
+    definition: next to, beside
+    example:
+      de: Ich sitze **neben** dir.
+      en: I am sitting next to you.
+  neblig|adj|:
+    lemma: neblig
+    pos: adj
+    ipa: /ˈneːblɪç/
+    morphology:
+      comparative: nebliger
+      superlative: am nebligsten
+    parts:
+    - text: Nebel
+      role: promotable
+      ref: Nebel|noun|m
+      gloss: fog, mist, haze
+    - text: -ig
+      role: affix
+    definition: foggy
+    example:
+      de: Es ist heute Morgen sehr **neblig** in der Stadt.
+      en: It is very foggy in the city this morning.
+    story:
+      text: The word is formed by combining Nebel, meaning fog, with the suffix -ig to create an adjective.
+      wiktionary_quote: Equivalent to Nebel + -ig
+  negativ|adj|:
+    lemma: negativ
+    pos: adj
+    ipa: /ˈneːɡaˌtiːf/
+    morphology:
+      comparative: negativer
+      superlative: am negativsten
+    definition: negative, pessimistic
+    example:
+      de: Er ist oft sehr **negativ**.
+      en: He is often very negative.
+  nehmen|verb|insep:
+    lemma: nehmen
+    pos: verb
+    ipa: /ˈneːmən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: nimmt
+        wir: nehmen
+        du: nimmst
+        ihr: nehmt
+        sie: nehmen
+        ich: nehme
+      preterite: nahm
+      participle: genommen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to take
+    disambig_hint: general use
+    example:
+      de: Ich **nehme** einen Apfel.
+      en: I am taking an apple.
+  nein|intj|:
+    lemma: nein
+    pos: intj
+    ipa: /naɪ̯n/
+    definition: 'no'
+    example:
+      de: „Kommst du mit?“ – „**Nein**, ich kann nicht.“
+      en: '"Are you coming along?" "No, I can''t."'
+    story:
+      text: The word is related to the English word none.
+      wiktionary_quote: Modern English none
+  nennen|verb|insep:
+    lemma: nennen
+    pos: verb
+    ipa: /ˈnɛnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: nennt
+        wir: nennen
+        du: nennst
+        ihr: nennt
+        sie: nennen
+        ich: nenne
+      preterite: nannte
+      participle: genannt
+      auxiliaries:
+      - haben
+    definition: to name, to call
+    disambig_hint: to call by a name
+    example:
+      de: Wie **nennen** Sie dieses Tier?
+      en: What do you call this animal?
+  nerven|verb|insep:
+    lemma: nerven
+    pos: verb
+    ipa: /ˈnɛʁfən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: nervt
+        wir: nerven
+        du: nervst
+        ihr: nervt
+        sie: nerven
+        ich: nerve
+      preterite: nervte
+      participle: genervt
+      auxiliaries:
+      - haben
+    definition: to annoy, to irritate
+    disambig_hint: to get on someone's nerves
+    example:
+      de: Hör bitte auf damit, du **nervst** mich gerade sehr!
+      en: Please stop it, you are really annoying me right now!
+    story:
+      text: This verb comes from the noun Nerv (nerve), based on the common phrase for getting on someone's
+        nerves.
+      wiktionary_quote: auf die Nerven gehen
+  nervös|adj|:
+    lemma: nervös
+    pos: adj
+    ipa: '[nɛɐ̯ˈvøːs]'
+    morphology:
+      comparative: nervöser
+      superlative: am nervösesten
+    parts:
+    - text: Nerv
+      role: promotable
+      ref: Nerv|noun|m
+      gloss: nerve
+    - text: -ös
+      role: affix
+    definition: nervous, anxious
+    example:
+      de: Ich bin vor der Prüfung sehr **nervös**.
+      en: I am very nervous before the exam.
+    story:
+      text: This word is formed from Nerv (nerve) and the suffix -ös, which creates adjectives similar
+        to the English '-ous'.
+      wiktionary_quote: equivalent to Nerv + -ös
+  nett|adj|:
+    lemma: nett
+    pos: adj
+    ipa: /nɛt/
+    morphology:
+      comparative: netter
+      superlative: am nettesten
+    definition: nice, friendly
+    example:
+      de: Meine neue Kollegin ist wirklich sehr **nett**.
+      en: My new colleague is really very nice.
+    story:
+      text: This word comes from the Latin root for shining or bright, which evolved into meaning 'neat'
+        and 'decent'. It is related to the English word neat.
+      wiktionary_quote: Compare English neat
+  neugierig|adj|:
+    lemma: neugierig
+    pos: adj
+    ipa: /ˈnɔʏ̯ˌɡiːʁɪç/
+    morphology:
+      comparative: neugieriger
+      superlative: am neugierigsten
+    word_sub_hint: auf + Akk
+    parts:
+    - text: neu
+      role: promotable
+      ref: neu|adj|
+      gloss: new
+    - text: gierig
+      role: promotable
+      ref: gierig|adj|
+      gloss: greedy
+    definition: curious, nosy
+    disambig_hint: inquisitive/nosy
+    example:
+      de: Die Kinder sind immer **neugierig** auf neue Abenteuer.
+      en: The children are always curious about new adventures.
+    story:
+      text: A compound of neu (new) and gierig (greedy), literally meaning 'greedy for new things'.
+      wiktionary_quote: Compound of neu ("new") + gierig ("greedy")
+  neulich|adv|:
+    lemma: neulich
+    pos: adv
+    ipa: /ˈnɔɪ̯lɪç/
+    definition: recently
+    example:
+      de: Ich habe ihn **neulich** im Supermarkt gesehen.
+      en: I saw him recently at the supermarket.
+    story:
+      text: The word combines neu, meaning new, with the suffix -lich to describe something that happened
+        in a recent timeframe.
+      wiktionary_quote: neu + -lich
+  neunzehn|num|:
+    lemma: neunzehn
+    pos: num
+    ipa: /ˈnɔʏ̯nˌt͡seːn/
+    definition: nineteen
+    example:
+      de: Ich habe **neunzehn** Euro in meiner Tasche.
+      en: I have nineteen euros in my pocket.
+  neunzig|num|:
+    lemma: neunzig
+    pos: num
+    ipa: /nɔɪ̯ntsɪk/
+    definition: ninety
+    example:
+      de: Das Buch kostet **neunzig** Euro.
+      en: The book costs ninety euros.
+    story:
+      text: It is a combination of neun, meaning nine, and the suffix -zig, which comes from an old word
+        for ten.
+      wiktionary_quote: neun + -zig
+  neun|num|:
+    lemma: neun
+    pos: num
+    ipa: /nɔʏ̯n/
+    definition: nine
+    example:
+      de: Ich habe **neun** Äpfel.
+      en: I have nine apples.
+    story:
+      text: This word is a cognate with the English word nine.
+      wiktionary_quote: English nine
+  neutral|adj|:
+    lemma: neutral
+    pos: adj
+    ipa: /nɔʏ̯ˈtʁaːl/
+    morphology:
+      comparative: neutraler
+      superlative: am neutralsten
+    definition: impartial, unbiased
+    example:
+      de: Ein Richter muss in einem Prozess immer **neutral** bleiben.
+      en: A judge must always remain neutral in a trial.
+    story:
+      text: Borrowed from Latin, this word originally described political positions before expanding to
+        include chemistry and electricity.
+      wiktionary_quote: borrowed from Latin neutralis
+  neu|adj|:
+    lemma: neu
+    pos: adj
+    ipa: /nɔʏ̯/
+    morphology:
+      comparative: neuer
+      superlative: am neuesten
+    definition: new, modern
+    example:
+      de: Ich habe ein **neues** Auto.
+      en: I have a new car.
+  nichts|pron|:
+    lemma: nichts
+    pos: pron
+    ipa: /nɪx(t)s/
+    definition: nothing
+    example:
+      de: Ich weiß **nichts**.
+      en: I know nothing.
+    story:
+      text: This word was originally a reinforcing phrase meaning "nothing of nothing," similar to how
+        one might say "absolutely nothing" in English. It is closely related to the word nicht (not).
+      wiktionary_quote: nothing of nothing
+  nicht|adv|:
+    lemma: nicht
+    pos: adv
+    ipa: /nɪçt/
+    definition: not
+    example:
+      de: Das ist **nicht** mein Buch.
+      en: That is not my book.
+    story:
+      text: Originally a combination of words meaning 'never' and 'thing/creature', effectively saying
+        'not one single thing'.
+      wiktionary_quote: contracted form of Old High German
+  nieder|adj|:
+    lemma: nieder
+    pos: adj
+    ipa: /ˈniː.dɐ/
+    morphology:
+      comparative: niederer
+      superlative: am niedersten
+    definition: low
+    disambig_hint: often used in compounds or as 'down'
+    example:
+      de: Das Haus liegt in einem **niederen** Tal.
+      en: The house is located in a low valley.
+    story:
+      text: This word is related to the English word nether.
+      wiktionary_quote: Cognates include English nether
+  niedrig|adj|:
+    lemma: niedrig
+    pos: adj
+    ipa: /ˈniːdʁɪç/
+    morphology:
+      comparative: niedriger
+      superlative: am niedrigsten
+    parts:
+    - text: nieder
+      role: promotable
+      ref: nieder|adj|
+      gloss: low
+    - text: -ig
+      role: affix
+    definition: low
+    disambig_hint: general term for height/level
+    example:
+      de: Die Decke in diesem Zimmer ist sehr **niedrig**.
+      en: The ceiling in this room is very low.
+    story:
+      text: The word comes from nieder, meaning low, combined with the suffix -ig to create an adjective.
+      wiktionary_quote: From nieder + -ig
+  niemals|adv|:
+    lemma: niemals
+    pos: adv
+    ipa: /ˈniːmaːls/
+    definition: never
+    disambig_hint: more emphatic
+    example:
+      de: Ich werde **niemals** ohne meinen Hund reisen.
+      en: I will never travel without my dog.
+    story:
+      text: This word is formed from 'nie' (never) and the suffix '-mals', which is used to indicate a
+        number of times.
+      wiktionary_quote: From nie + -mals
+  niemand|pron|:
+    lemma: niemand
+    pos: pron
+    ipa: /ˈniːmant/
+    definition: nobody, no one
+    example:
+      de: Hier ist **niemand** zu Hause.
+      en: Nobody is home here.
+    story:
+      text: This word combines nie (never) and Mann (man), literally meaning 'not a single man'. It is
+        related to the modern German word Mann.
+      wiktionary_quote: equivalent to nie ("never") + Mann ("man")
+  nie|adv|:
+    lemma: nie
+    pos: adv
+    ipa: /niː/
+    definition: never
+    disambig_hint: standard/common
+    example:
+      de: Ich war **nie** in Berlin.
+      en: I have never been to Berlin.
+  nirgends|adv|:
+    lemma: nirgends
+    pos: adv
+    ipa: /ˈnɪʁɡn̩ts/
+    definition: nowhere
+    disambig_hint: colloquial
+    example:
+      de: Ich kann meinen Schlüssel **nirgends** finden.
+      en: I can't find my key anywhere.
+  nirgendwo|adv|:
+    lemma: nirgendwo
+    pos: adv
+    ipa: /ˈnɪʁɡn̩tvoː/
+    definition: nowhere
+    disambig_hint: standard / formal
+    example:
+      de: Ich kann meinen Schlüssel **nirgendwo** finden.
+      en: I can't find my key anywhere.
+  nix|intj|:
+    lemma: nix
+    pos: intj
+    ipa: /nɪks/
+    definition: no way!
+    example:
+      de: Kommst du morgen mit? **Nix**!
+      en: Are you coming tomorrow? No way!
+    story:
+      text: This is a colloquial contraction of the standard German word nichts.
+      wiktionary_quote: contraction of it
+  nochmals|adv|:
+    lemma: nochmals
+    pos: adv
+    ipa: /ˈnɔχmaːls/
+    definition: again, once more
+    disambig_hint: 'one more time · not: wieder'
+    example:
+      de: Können Sie das bitte **nochmals** erklären?
+      en: Could you please explain that once more?
+  noch|adv|:
+    lemma: noch
+    pos: adv
+    ipa: /nɔx/
+    definition: still, yet
+    disambig_hint: yet / up to now
+    example:
+      de: Ich bin **noch** zu Hause.
+      en: I am still at home.
+    story:
+      text: This word comes from a combination of the words for "now" and "and," which is why it describes
+        something continuing from now into the future.
+      wiktionary_quote: '"now") + *-kwe ("and, also")'
+  normalerweise|adv|:
+    lemma: normalerweise
+    pos: adv
+    ipa: /nɔʁˈmaːlɐvaɪ̯zə/
+    definition: normally
+    example:
+      de: Ich trinke **normalerweise** morgens einen Kaffee.
+      en: I normally drink a coffee in the morning.
+    story:
+      text: This is formed from 'normal' and the suffix '-erweise', which turns adjectives into adverbs
+        of manner.
+      wiktionary_quote: normal + -erweise
+  normal|adj|:
+    lemma: normal
+    pos: adj
+    ipa: /nɔrˈmaːl/
+    morphology:
+      comparative: normaler
+      superlative: am normalsten
+    definition: ordinary, normal
+    example:
+      de: Das ist ein ganz **normaler** Tag.
+      en: That is a completely normal day.
+  notieren|verb|insep:
+    lemma: notieren
+    pos: verb
+    ipa: /noˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: notiert
+        wir: notieren
+        du: notierst
+        ihr: notiert
+        sie: notieren
+        ich: notiere
+      preterite: notierte
+      participle: notiert
+      auxiliaries:
+      - haben
+    definition: to write down, to note
+    example:
+      de: Ich **notiere** mir deinen Namen in mein Heft.
+      en: I am writing your name down in my notebook.
+    story:
+      text: Derived from the Latin word noto, meaning to mark or note.
+      wiktionary_quote: from Latin noto
+  notiert|adj|:
+    lemma: notiert
+    pos: adj
+    ipa: '[noˈtiːɐ̯t]'
+    definition: listed, noted
+    disambig_hint: written down
+    example:
+      de: Alle wichtigen Termine sind bereits im Kalender **notiert**.
+      en: All the important dates are already noted in the calendar.
+  notwendig|adj|:
+    lemma: notwendig
+    pos: adj
+    ipa: /ˈnoːtˌvɛndɪç/
+    morphology:
+      comparative: notwendiger
+      superlative: am notwendigsten
+    parts:
+    - text: Not
+      role: promotable
+      ref: Not|noun|f
+      gloss: need, imminence
+    - text: wendig
+      role: excluded
+      reason: low_freq
+      gloss: agile
+    definition: necessary, essential
+    disambig_hint: essential/inevitable
+    example:
+      de: Ein Pass ist für die Reise **notwendig**.
+      en: A passport is necessary for the trip.
+    story:
+      text: Combines Not (need/distress) and wendig (agile). It originally described something needed
+        to 'turn away' or avert a crisis.
+      wiktionary_quote: necessary to avert the distress
+    mnemonic: Think of needing to be 'agile' (wendig) during a time of 'need' (Not).
+  null|num|:
+    lemma: 'null'
+    pos: num
+    ipa: /nʊl/
+    definition: zero
+    example:
+      de: Das Thermometer zeigt heute leider **null** Grad an.
+      en: Unfortunately, the thermometer shows zero degrees today.
+    story:
+      text: The word comes from the Latin root nullus, meaning no or none, which describes a quantity
+        of nothing.
+      wiktionary_quote: Latin nulla, feminine singular of nullus ("no, none")
+  nunmehr|adv|:
+    lemma: nunmehr
+    pos: adv
+    ipa: /ˈnuːnˌmeːɐ̯/
+    definition: from now on, henceforth
+    disambig_hint: 'more formal/literary · not: fortan'
+    example:
+      de: Das Projekt ist **nunmehr** abgeschlossen.
+      en: The project is now complete.
+  nun|adv|:
+    lemma: nun
+    pos: adv
+    ipa: /nuːn/
+    definition: now, at this moment
+    disambig_hint: 'at this moment · not: jetzt, mittlerweile'
+    example:
+      de: Ich muss **nun** gehen.
+      en: I have to go now.
+  nur|adv|:
+    lemma: nur
+    pos: adv
+    ipa: /nuːɐ̯/
+    definition: only, just
+    disambig_hint: just/merely
+    example:
+      de: Ich habe **nur** einen Euro.
+      en: I only have one euro.
+  nutzen|verb|insep:
+    lemma: nutzen
+    pos: verb
+    ipa: /ˈnʊtsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: nutzt
+        wir: nutzen
+        du: nutzt
+        ihr: nutzt
+        sie: nutzen
+        ich: nutze
+      preterite: nutzte
+      participle: genutzt
+      auxiliaries:
+      - haben
+    definition: to use, to make use of
+    disambig_hint: to profit from or exploit
+    example:
+      de: Ich **nutze** mein Handy oft.
+      en: I use my phone often.
+    story:
+      text: This verb is the root for the modern German noun Nutzen (use/benefit).
+      wiktionary_quote: Compare modern Nutzen (noun)
+  nähern|verb|insep:
+    lemma: nähern
+    pos: verb
+    ipa: /ˈnɛːərn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: nähert
+        wir: nähern
+        du: näherst
+        ihr: nähert
+        sie: nähern
+        ich: nähere
+      preterite: näherte
+      participle: genähert
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to approach, to come near
+    disambig_hint: to move closer to
+    example:
+      de: Das Schiff **nähert** sich langsam dem Hafen.
+      en: The ship is slowly approaching the harbor.
+    story:
+      text: Derived from nahe (near), this verb describes the action of getting closer to something. It
+        is related to the English word near.
+      wiktionary_quote: Synchronically derived from nahe
+  nähren|verb|insep:
+    lemma: nähren
+    pos: verb
+    ipa: /ˈnɛːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: nährt
+        wir: nähren
+        du: nährst
+        ihr: nährt
+        sie: nähren
+        ich: nähre
+      preterite: nährte
+      participle: genährt
+      auxiliaries:
+      - haben
+    definition: to feed
+    example:
+      de: Die Mutter **nährt** ihr kleines Kind.
+      en: The mother feeds her small child.
+  nämlich|adv|:
+    lemma: nämlich
+    pos: adv
+    ipa: /ˈnɛːmlɪç/
+    definition: namely, specifically
+    example:
+      de: Ich habe ein Problem, **nämlich** Geld.
+      en: I have a problem, namely money.
+    story:
+      text: Built from Name (name) and -lich (-ly), it literally means 'by name,' used to specify exactly
+        what you are referring to.
+      wiktionary_quote: Name ("name") + -lich ("-ly")
+  nördlich|adj|:
+    lemma: nördlich
+    pos: adj
+    ipa: /ˈnœʁtlɪç/
+    morphology:
+      comparative: nördlicher
+      superlative: am nördlichsten
+    parts:
+    - text: Nord
+      role: promotable
+      ref: Nord|noun|m
+      gloss: the north (used without article; a short form of Norden)
+    - text: -lich
+      role: affix
+    definition: north, northern
+    example:
+      de: Hamburg liegt **nördlich** von Hannover.
+      en: Hamburg is located north of Hanover.
+    story:
+      text: A combination of Nord (north) and the suffix -lich, used to describe direction or location.
+      wiktionary_quote: Nord + -lich
+  nötig|adj|:
+    lemma: nötig
+    pos: adj
+    ipa: /ˈnøːtɪç/
+    morphology:
+      comparative: nötiger
+      superlative: am nötigsten
+    parts:
+    - text: Not
+      role: promotable
+      ref: Not|noun|f
+      gloss: need, imminence
+    - text: -ig
+      role: affix
+    definition: necessary
+    disambig_hint: 'needed · not: erforderlich'
+    example:
+      de: Ist das wirklich **nötig**?
+      en: Is that really necessary?
+    story:
+      text: Derived from Not (need/distress) and the suffix -ig, it describes something required by necessity.
+        It is related to the English word needy.
+      wiktionary_quote: Cognate with German Low German nödig, English needy
+  nützlich|adj|:
+    lemma: nützlich
+    pos: adj
+    ipa: /ˈnʏtslɪç/
+    morphology:
+      comparative: nützlicher
+      superlative: am nützlichsten
+    parts:
+    - text: Nutzen
+      role: promotable
+      ref: Nutzen|noun|m
+      gloss: benefit
+    - text: -lich
+      role: affix
+    definition: useful; helpful
+    disambig_hint: 'utilitarian/practical · not: hilfreich'
+    example:
+      de: Das Internet ist für meine Hausaufgaben sehr **nützlich**.
+      en: The internet is very useful for my homework.
+    story:
+      text: Formed from Nutzen (benefit/use) and the suffix -lich, meaning 'characterized by benefit'.
+      wiktionary_quote: equivalent to Nutzen + -lich

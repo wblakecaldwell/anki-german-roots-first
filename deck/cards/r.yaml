@@ -1,0 +1,3567 @@
+schema_version: 1
+cards:
+  Rabatt|noun|m:
+    lemma: Rabatt
+    pos: noun
+    ipa: /ʁaˈbat/
+    morphology:
+      gender: m
+      genitive: Rabatts
+      plural: Rabatte
+    definition: discount, price reduction
+    disambig_hint: commercial price reduction
+    example:
+      de: Wie viel **Rabatt** bekomme ich auf dieses Kleid?
+      en: How much of a discount do I get on this dress?
+    story:
+      text: This word comes from the Italian 'rabbatto', which is a cognate with the English word rebate.
+      wiktionary_quote: Cognate with English rebate
+  Rache|noun|f:
+    lemma: Rache
+    pos: noun
+    ipa: /ˈraxə/
+    morphology:
+      gender: f
+      genitive: Rache
+      uncountable: true
+    definition: revenge, vengeance
+    example:
+      de: Sie wollte ihre **Rache** an ihm nehmen.
+      en: She wanted to take her revenge on him.
+    story:
+      text: The word is related to the verb rächen (to avenge) and shares a root with the archaic English
+        word wreak.
+      wiktionary_quote: Cognate with archaic English wreak
+  Radfahrer|noun|m:
+    lemma: Radfahrer
+    pos: noun
+    ipa: /ˈʁa(ː)tˌfaːʁɐ/
+    morphology:
+      gender: m
+      genitive: Radfahrers
+      plural: Radfahrer
+    parts:
+    - text: Rad
+      role: promotable
+      ref: Rad|noun|n
+      gloss: wheel
+    - text: Fahrer
+      role: promotable
+      ref: Fahrer|noun|m
+      gloss: driver (person)
+    definition: cyclist
+    example:
+      de: Der **Radfahrer** fährt schnell durch die Stadt.
+      en: The cyclist rides quickly through the city.
+    story:
+      text: A compound of Rad (wheel/bicycle) and Fahrer (driver). It literally describes someone who
+        drives a bicycle.
+      wiktionary_quote: Rad ("bicycle") + Fahrer ("driver")
+  Radio|noun|n:
+    lemma: Radio
+    pos: noun
+    ipa: /ˈraːdi̯o/
+    morphology:
+      gender: n
+      genitive: Radios
+      plural: Radios
+    definition: radio
+    example:
+      de: Ich höre jeden Morgen **Radio**.
+      en: I listen to the radio every morning.
+    story:
+      text: This word was borrowed from English, which shortened the term 'radiotelegraphy'.
+      wiktionary_quote: from English radio, short for radiotelegraphy
+  Radweg|noun|m:
+    lemma: Radweg
+    pos: noun
+    ipa: '[ˈʁaːtˌveːk]'
+    morphology:
+      gender: m
+      genitive: Radweges
+      plural: Radwege
+    parts:
+    - text: Rad
+      role: promotable
+      ref: Rad|noun|n
+      gloss: wheel
+    - text: Weg
+      role: promotable
+      ref: Weg|noun|m
+      gloss: path, trail, track (usually for foot traffic)
+    definition: bicycle lane
+    example:
+      de: Bitte fahre vorsichtig auf dem **Radweg**.
+      en: Please ride carefully on the bicycle lane.
+    story:
+      text: A compound of Rad (wheel) and Weg (path), literally meaning a 'wheel path'.
+      wiktionary_quote: Rad + Weg
+  Rad|noun|n:
+    lemma: Rad
+    pos: noun
+    ipa: /ʁaːt/
+    morphology:
+      gender: n
+      genitive: Rades
+      plural: Räder
+    definition: wheel, bicycle
+    example:
+      de: Mein Fahrrad hat ein kaputtes **Rad**.
+      en: My bicycle has a broken wheel.
+    story:
+      text: This word comes from an ancient root meaning "to roll." It is related to the English word
+        rotary.
+      wiktionary_quote: English rotary
+  Rahmen|noun|m:
+    lemma: Rahmen
+    pos: noun
+    ipa: /ˈʁaːmən/
+    morphology:
+      gender: m
+      genitive: Rahmens
+      plural: Rahmen
+    definition: frame, scope
+    example:
+      de: Das Bild hat einen goldenen **Rahmen**.
+      en: The picture has a golden frame.
+  Rakete|noun|f:
+    lemma: Rakete
+    pos: noun
+    ipa: /ʁaˈkeːtə/
+    morphology:
+      gender: f
+      genitive: Rakete
+      plural: Raketen
+    definition: rocket, missile
+    example:
+      de: Die **Rakete** startete pünktlich ins Weltall.
+      en: The rocket launched into space on time.
+    story:
+      text: Originally borrowed from the Italian word for a small distaff (a tool used in spinning wool),
+        which resembles the shape of an early rocket.
+      wiktionary_quote: diminutive of rocca ("distaff")
+  Rand|noun|m:
+    lemma: Rand
+    pos: noun
+    ipa: /ʁant/
+    morphology:
+      gender: m
+      genitive: Randes
+      plural: Ränder
+    definition: edge, rim
+    example:
+      de: Das Glas ist am **Rand** leicht beschädigt.
+      en: The glass is slightly damaged at the rim.
+    story:
+      text: Related to the English word rand.
+      wiktionary_quote: Cognate with English rand
+  Rang|noun|m:
+    lemma: Rang
+    pos: noun
+    ipa: /raŋ/
+    morphology:
+      gender: m
+      genitive: Ranges
+      plural: Ränge
+    definition: rank, status, or level
+    example:
+      de: Er hat einen hohen **Rang** in der Firma.
+      en: He has a high rank in the company.
+    story:
+      text: Borrowed from French, this word refers to a position in a hierarchy or a physical row of seats.
+      wiktionary_quote: borrowed from French rang
+  Rapper|noun|m:
+    lemma: Rapper
+    pos: noun
+    ipa: /ˈʁɛpɐ/
+    morphology:
+      gender: m
+      genitive: Rappers
+      plural: Rapper
+    definition: rapper
+    example:
+      de: Der **Rapper** schreibt seine Texte selbst.
+      en: The rapper writes his own lyrics.
+  Rasen|noun|m:
+    lemma: Rasen
+    pos: noun
+    ipa: /ˈraːzən/
+    morphology:
+      gender: m
+      genitive: Rasens
+      plural: Rasen
+    definition: lawn, turf
+    example:
+      de: Ich muss am Wochenende den **Rasen** mähen.
+      en: I have to mow the lawn on the weekend.
+    story:
+      text: Originally linked to words for moisture and muck, it evolved from describing sod or turf to
+        the manicured grass we call a lawn. It is related to the German word Wasen.
+      wiktionary_quote: inherited as German Wasen
+  Rasse|noun|f:
+    lemma: Rasse
+    pos: noun
+    ipa: /ˈʁasə/
+    morphology:
+      gender: f
+      genitive: Rasse
+      plural: Rassen
+    definition: race, breed
+    disambig_hint: ethnic group or breed
+    example:
+      de: Welche **Rasse** ist dieser Hund?
+      en: What breed is this dog?
+    story:
+      text: Borrowed from French and Italian, this word refers to biological categories or animal breeds.
+      wiktionary_quote: From French race, from Italian razza
+  Rassismus|noun|m:
+    lemma: Rassismus
+    pos: noun
+    ipa: '[ʁaˈsɪsmʊs]'
+    morphology:
+      gender: m
+      genitive: Rassismus
+      uncountable: true
+    parts:
+    - text: Rasse
+      role: promotable
+      ref: Rasse|noun|f
+      gloss: race (subspecies), breed
+    - text: -ismus
+      role: affix
+    definition: racism
+    example:
+      de: Wir müssen gemeinsam gegen **Rassismus** kämpfen.
+      en: We must fight against racism together.
+    story:
+      text: This word combines Rasse (race) with the suffix -ismus, used to describe a system of belief
+        or ideology.
+      wiktionary_quote: From Rasse + -ismus
+  Rate|noun|f:
+    lemma: Rate
+    pos: noun
+    ipa: /ˈʁaːtə/
+    morphology:
+      gender: f
+      genitive: Rate
+      plural: Raten
+    definition: installment, payment rate
+    example:
+      de: Ich muss die letzte **Rate** für mein neues Auto bezahlen.
+      en: I have to pay the last installment for my new car.
+    story:
+      text: Derived from the Latin word for 'calculated' or 'fixed,' referring to a set portion of a total
+        sum.
+      wiktionary_quote: from Latin rata
+  Rathaus|noun|n:
+    lemma: Rathaus
+    pos: noun
+    ipa: '[ˈʁaːthaʊ̯s]'
+    morphology:
+      gender: n
+      genitive: Rathauses
+      plural: Rathäuser
+    parts:
+    - text: Rat
+      role: promotable
+      ref: Rat|noun|m
+      gloss: advice, counsel
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    definition: city hall, town hall
+    example:
+      de: Das **Rathaus** steht direkt am Marktplatz.
+      en: The town hall is located right on the market square.
+    story:
+      text: A compound of Rat (council) and Haus (house), referring to the building where the city council
+        meets.
+      wiktionary_quote: Rat ("council") + Haus ("house")
+  Rat|noun|m:
+    lemma: Rat
+    pos: noun
+    ipa: /raːt/
+    morphology:
+      gender: m
+      genitive: Rates
+      plural: Räte
+    definition: advice, counsel
+    example:
+      de: Ich brauche deinen **Rat**.
+      en: I need your advice.
+    story:
+      text: This word is a cognate with the English noun read (meaning counsel or advice).
+      wiktionary_quote: Cognate with Dutch raad, English rede and read (noun)
+  Rauchen|noun|n:
+    lemma: Rauchen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Rauchens
+      uncountable: true
+    definition: smoking
+    example:
+      de: Das **Rauchen** ist in diesem Gebäude verboten.
+      en: Smoking is forbidden in this building.
+  Rauch|noun|m:
+    lemma: Rauch
+    pos: noun
+    ipa: /ʁaʊ̯x/
+    morphology:
+      gender: m
+      genitive: Rauches
+      plural: Rauche
+    definition: smoke, fume
+    example:
+      de: Der **Rauch** aus der Küche riecht nach Fisch.
+      en: The smoke from the kitchen smells like fish.
+    story:
+      text: This word is related to the German verb riechen (to smell).
+      wiktionary_quote: related root
+  Raum|noun|m:
+    lemma: Raum
+    pos: noun
+    ipa: /ʁaʊ̯m/
+    morphology:
+      gender: m
+      genitive: Raumes
+      plural: Räume
+    definition: room, space
+    disambig_hint: 'general space/volume · not: Zimmer'
+    example:
+      de: Das ist ein sehr großer **Raum**.
+      en: This is a very large room.
+  Reaktion|noun|f:
+    lemma: Reaktion
+    pos: noun
+    ipa: /ʁeakˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Reaktion
+      plural: Reaktionen
+    definition: reaction
+    example:
+      de: Seine **Reaktion** war sehr überraschend.
+      en: His reaction was very surprising.
+  Realität|noun|f:
+    lemma: Realität
+    pos: noun
+    ipa: /ˌʁea̯liˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Realität
+      plural: Realitäten
+    definition: reality, fact
+    disambig_hint: 'abstract/philosophical · not: Wirklichkeit'
+    example:
+      de: Das ist leider die **Realität**.
+      en: Unfortunately, that is the reality.
+    story:
+      text: Borrowed from French réalite.
+      wiktionary_quote: Borrowed from French realite
+  Recherche|noun|f:
+    lemma: Recherche
+    pos: noun
+    ipa: /reˈʃɛrʃə/
+    morphology:
+      gender: f
+      genitive: Recherche
+      plural: Recherchen
+    definition: research, investigation
+    disambig_hint: investigation/fact-finding
+    example:
+      de: Die **Recherche** für den Artikel hat sehr lange gedauert.
+      en: The research for the article took a very long time.
+    story:
+      text: This word was borrowed from French to describe the act of searching or investigating, particularly
+        in journalism.
+      wiktionary_quote: from French recherche
+  Rechner|noun|m:
+    lemma: Rechner
+    pos: noun
+    ipa: /ˈʁɛçnɐ/
+    morphology:
+      gender: m
+      genitive: Rechners
+      plural: Rechner
+    parts:
+    - text: rechnen
+      role: promotable
+      ref: rechnen|verb|insep
+      gloss: to count, reckon, calculate, compute
+    - text: -er
+      role: affix
+    definition: computer, calculator
+    disambig_hint: 'calculator/computing device · not: Computer'
+    example:
+      de: Mein neuer **Rechner** ist sehr schnell.
+      en: My new computer is very fast.
+    story:
+      text: Derived from rechnen (to calculate) and the suffix -er, meaning 'one who calculates'.
+      wiktionary_quote: From rechnen + -er
+  Rechnung|noun|f:
+    lemma: Rechnung
+    pos: noun
+    ipa: /ˈʁɛçnʊŋ(k)/
+    morphology:
+      gender: f
+      genitive: Rechnung
+      plural: Rechnungen
+    parts:
+    - text: rechnen
+      role: promotable
+      ref: rechnen|verb|insep
+      gloss: to count, reckon, calculate, compute
+    - text: -ung
+      role: affix
+    definition: bill, invoice
+    example:
+      de: Kann ich bitte die **Rechnung** haben?
+      en: Can I have the bill, please?
+    story:
+      text: Derived from rechnen (to calculate) and the suffix -ung, which turns verbs into nouns. It
+        refers to the result of calculating a cost.
+      wiktionary_quote: English reckoning
+  Rechter|noun|m:
+    lemma: Rechter
+    pos: noun
+    ipa: /ˈʁɛçtɐ/
+    morphology:
+      gender: m
+      genitive: Rechten
+      plural: Rechten
+      definite_pl: die Rechten
+      adjectival: true
+      definite_nom: der Rechte
+    definition: right-winger
+    example:
+      de: Er ist ein bekannter **Rechter** in seiner Stadt.
+      en: He is a well-known right-winger in his city.
+    story:
+      text: This word is a noun formed from the adjective recht, which means right.
+      wiktionary_quote: Substantivisation of recht
+  Rechtsanwalt|noun|m:
+    lemma: Rechtsanwalt
+    pos: noun
+    ipa: /ˈʁɛçt͡sʔanˌvalt/
+    morphology:
+      gender: m
+      genitive: Rechtsanwaltes
+      plural: Rechtsanwälte
+    parts:
+    - text: Recht
+      role: promotable
+      ref: Recht|noun|n
+      gloss: right, privilege
+    - text: Anwalt
+      role: promotable
+      ref: Anwalt|noun|m
+      gloss: attorney, lawyer
+    definition: lawyer
+    disambig_hint: formal/certified lawyer
+    example:
+      de: Mein **Rechtsanwalt** hilft mir bei dem Vertrag.
+      en: My lawyer is helping me with the contract.
+    story:
+      text: A compound of Recht (law) and Anwalt (attorney), literally meaning a 'law-advocate'.
+      wiktionary_quote: Recht ("law") + -s- + Anwalt ("lawyer")
+  Rechtsprechung|noun|f:
+    lemma: Rechtsprechung
+    pos: noun
+    ipa: '[ˈʁɛçtˌʃpʁɛçʊŋ]'
+    morphology:
+      gender: f
+      genitive: Rechtsprechung
+      plural: Rechtsprechungen
+    parts:
+    - text: Recht
+      role: promotable
+      ref: Recht|noun|n
+      gloss: right, privilege
+    - text: sprechen
+      role: promotable
+      ref: sprechen|verb|insep
+      gloss: to speak (some language, the truth, etc.)
+    - text: -ung
+      role: affix
+    definition: case law, jurisdiction
+    example:
+      de: Die **Rechtsprechung** des Oberlandesgerichts ist in diesem Fall entscheidend.
+      en: The case law of the Higher Regional Court is decisive in this case.
+    story:
+      text: A compound of Recht (law/right) and sprechen (to speak), referring to the act of 'speaking
+        the law' through judicial decisions. It is related to the verb Recht sprechen.
+      wiktionary_quote: Recht + sprechen + -ung
+  Recht|noun|n:
+    lemma: Recht
+    pos: noun
+    ipa: /ʁɛçt/
+    morphology:
+      gender: n
+      genitive: Rechtes
+      plural: Rechte
+    definition: law, right, privilege
+    disambig_hint: 'legal system / a right · not: Gesetz'
+    example:
+      de: Jeder Mensch hat ein **Recht** auf Freiheit.
+      en: Every person has a right to freedom.
+    story:
+      text: This word refers to both a legal system (law) and an individual's entitlement (right). It
+        is directly related to the English word right.
+      wiktionary_quote: English right
+  Redaktion|noun|f:
+    lemma: Redaktion
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Redaktion
+      plural: Redaktionen
+    definition: editorial staff, newsroom
+    example:
+      de: Die **Redaktion** arbeitet an dem neuen Artikel.
+      en: The editorial staff is working on the new article.
+    story:
+      text: 'Borrowed from French, this word refers to the team or office that edits content. Be careful:
+        it is a false cognate of the English word ''redaction'' (which means censoring text).'
+      wiktionary_quote: Borrowed from French redaction
+    mnemonic: Think of a 'redactor' as an editor, but in German, it refers to the whole office staff.
+  Rede|noun|f:
+    lemma: Rede
+    pos: noun
+    ipa: /ˈreːdə/
+    morphology:
+      gender: f
+      genitive: Rede
+      plural: Reden
+    definition: speech, address
+    example:
+      de: Der Präsident hält eine kurze **Rede**.
+      en: The president is giving a short speech.
+    story:
+      text: This word comes from the same root as reden (to talk) and is related to Rat (counsel).
+      wiktionary_quote: from the same root as reden
+  Reform|noun|f:
+    lemma: Reform
+    pos: noun
+    ipa: /ʁeˈfɔʁm/
+    morphology:
+      gender: f
+      genitive: Reform
+      plural: Reformen
+    definition: reform, improvement
+    example:
+      de: Die Regierung plant eine große **Reform** des Bildungssystems.
+      en: The government is planning a major reform of the education system.
+    story:
+      text: This noun comes from the verb reformieren, meaning to shape or form something again.
+      wiktionary_quote: From reformieren.
+  Regal|noun|n:
+    lemma: Regal
+    pos: noun
+    ipa: /ʁeˈɡaːl/
+    morphology:
+      gender: n
+      genitive: Regals
+      plural: Regale
+    definition: shelf, shelving unit
+    example:
+      de: Ich stelle die Bücher ins **Regal**.
+      en: I am putting the books on the shelf.
+    story:
+      text: This word is related to Reihe (row) and Riegel (bar), reflecting the idea of things arranged
+        in a line or supported by bars.
+      wiktionary_quote: originally "row, line"
+  Regelung|noun|f:
+    lemma: Regelung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Regelung
+      plural: Regelungen
+    definition: regulation, rule
+    disambig_hint: 'arrangement/settlement · not: Verordnung'
+    example:
+      de: Die neue **Regelung** ist sehr kompliziert.
+      en: The new regulation is very complicated.
+  Regel|noun|f:
+    lemma: Regel
+    pos: noun
+    ipa: '[ˈʁeːɡl̩]'
+    morphology:
+      gender: f
+      genitive: Regel
+      plural: Regeln
+    definition: rule, regulation
+    disambig_hint: regulation, principle
+    example:
+      de: Das ist eine wichtige **Regel**.
+      en: That is an important rule.
+    story:
+      text: Derived from the Latin word regula, meaning a straight edge or rule.
+      wiktionary_quote: from Latin regula (“rule”)
+  Regen|noun|m:
+    lemma: Regen
+    pos: noun
+    ipa: /ˈʁeːɡən/
+    morphology:
+      gender: m
+      genitive: Regens
+      plural: Regen
+    definition: rain
+    example:
+      de: Der **Regen** fällt heute sehr stark.
+      en: The rain is falling very heavily today.
+    story:
+      text: This word is a cognate with the English word rain.
+      wiktionary_quote: Cognate with Yiddish (regn), Dutch regen, English rain
+  Regierungschef|noun|m:
+    lemma: Regierungschef
+    pos: noun
+    ipa: /ʁeˈɡiːʁʊŋsˌʃɛf/
+    morphology:
+      gender: m
+      genitive: Regierungschefs
+      plural: Regierungschefs
+    parts:
+    - text: Regierung
+      role: promotable
+      ref: Regierung|noun|f
+      gloss: government/administration
+    - text: Chef
+      role: promotable
+      ref: Chef|noun|m
+      gloss: boss, chief
+    definition: head of government
+    example:
+      de: Der **Regierungschef** besucht morgen die Hauptstadt.
+      en: The head of government is visiting the capital tomorrow.
+    story:
+      text: A compound of Regierung (government) and Chef (boss/chief), literally meaning the 'government
+        boss'.
+      wiktionary_quote: Regierung + -s- + Chef
+  Regierung|noun|f:
+    lemma: Regierung
+    pos: noun
+    ipa: /reˈɡiːrʊŋ/
+    morphology:
+      gender: f
+      genitive: Regierung
+      plural: Regierungen
+    parts:
+    - text: regieren
+      role: promotable
+      ref: regieren|verb|insep
+      gloss: to govern
+    - text: -ung
+      role: affix
+    definition: government, administration
+    example:
+      de: Die **Regierung** plant neue Gesetze.
+      en: The government is planning new laws.
+    story:
+      text: This word is formed from regieren (to govern) and the suffix -ung, which turns a verb into
+        a noun describing an action or result.
+      wiktionary_quote: equivalent to regieren (“to reign”) + -ung
+  Regie|noun|f:
+    lemma: Regie
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Regie
+      plural: Regien
+    definition: direction (film or theater)
+    disambig_hint: film or theater direction
+    example:
+      de: Wer hat die **Regie** bei diesem Film übernommen?
+      en: Who took the direction for this movie?
+    story:
+      text: Borrowed from French, referring to the management or direction of a production.
+      wiktionary_quote: Borrowed from French regie
+  Regime|noun|n:
+    lemma: Regime
+    pos: noun
+    ipa: /ʁeˈʒiːm/
+    morphology:
+      gender: n
+      genitive: Regimes
+      plural: Regime
+    definition: regime, government
+    example:
+      de: Das Volk wollte das alte **Regime** stürzen.
+      en: The people wanted to overthrow the old regime.
+    story:
+      text: Borrowed from French, which comes from the Latin word for guidance or rule.
+      wiktionary_quote: Borrowed from French regime
+  Region|noun|f:
+    lemma: Region
+    pos: noun
+    ipa: /ʁeˈɡi̯oːn/
+    morphology:
+      gender: f
+      genitive: Region
+      plural: Regionen
+    definition: region, area
+    example:
+      de: Diese **Region** ist sehr schön.
+      en: This region is very beautiful.
+    story:
+      text: A learned borrowing from Latin regiō.
+      wiktionary_quote: Learned borrowing from Latin regiō.
+  Regisseur|noun|m:
+    lemma: Regisseur
+    pos: noun
+    ipa: '[ʁeʒɪˈsøːɐ̯]'
+    morphology:
+      gender: m
+      genitive: Regisseurs
+      plural: Regisseure
+    definition: film or theater director
+    example:
+      de: Der **Regisseur** gibt den Schauspielern Anweisungen.
+      en: The director gives instructions to the actors.
+    story:
+      text: Borrowed from French, though it is a false friend because the word for film director in modern
+        French is different.
+      wiktionary_quote: Borrowed from French regisseur
+  Reichtum|noun|m:
+    lemma: Reichtum
+    pos: noun
+    ipa: /ˈʁaɪ̯çtuːm/
+    morphology:
+      gender: m
+      genitive: Reichtums
+      plural: Reichtümer
+    parts:
+    - text: reich
+      role: promotable
+      ref: reich|adj|
+      gloss: rich, wealthy (having a lot of money and possessions)
+    - text: -tum
+      role: affix
+    definition: wealth, richness
+    disambig_hint: general state of being rich
+    example:
+      de: Sein großer **Reichtum** kommt von seinen Investitionen.
+      en: His great wealth comes from his investments.
+    story:
+      text: This word is formed by combining reich (rich) with the suffix -tum, which turns adjectives
+        into abstract nouns.
+      wiktionary_quote: equivalent to reich + -tum
+  Reichweite|noun|f:
+    lemma: Reichweite
+    pos: noun
+    ipa: /ˈʁaɪ̯çˌvaɪ̯tə/
+    morphology:
+      gender: f
+      genitive: Reichweite
+      plural: Reichweiten
+    definition: range, reach
+    example:
+      de: Das Elektroauto hat eine große **Reichweite**.
+      en: The electric car has a long range.
+  Reich|noun|n:
+    lemma: Reich
+    pos: noun
+    ipa: /ʁaɪ̯ç/
+    morphology:
+      gender: n
+      genitive: Reiches
+      plural: Reiche
+    definition: empire, realm
+    example:
+      de: Das Römische **Reich** war sehr mächtig.
+      en: The Roman Empire was very powerful.
+    story:
+      text: Derived from a root meaning 'mighty' or 'powerful', it describes the territory over which
+        such power is exercised. It shares this root with the adjective reich (rich).
+      wiktionary_quote: power, might, empire
+  Reifen|noun|m:
+    lemma: Reifen
+    pos: noun
+    ipa: /ˈraɪ̯fən/
+    morphology:
+      gender: m
+      genitive: Reifens
+      plural: Reifen
+    definition: tire, hoop
+    example:
+      de: Mein Auto hat einen kaputten **Reifen**.
+      en: My car has a flat tire.
+    story:
+      text: The word comes from the root Reif, meaning a ring or hoop, which describes the circular shape
+        of a tire.
+      wiktionary_quote: Stem variant of Reif
+  Reihenfolge|noun|f:
+    lemma: Reihenfolge
+    pos: noun
+    ipa: /ˈʁaɪ̯ənˌfɔlɡə/
+    morphology:
+      gender: f
+      genitive: Reihenfolge
+      plural: Reihenfolgen
+    parts:
+    - text: Reihe
+      role: promotable
+      ref: Reihe|noun|f
+      gloss: row
+    - text: Folge
+      role: promotable
+      ref: Folge|noun|f
+      gloss: sequence
+    definition: order, sequence
+    disambig_hint: 'sequence · not: Bestellung'
+    example:
+      de: Bitte halten Sie die richtige **Reihenfolge** ein.
+      en: Please maintain the correct order.
+    story:
+      text: A compound of Reihe (row) and Folge (sequence), describing how things follow one another in
+        a line.
+      wiktionary_quote: Reihe + Folge
+  Reihe|noun|f:
+    lemma: Reihe
+    pos: noun
+    ipa: /ˈʁaɪ̯ə/
+    morphology:
+      gender: f
+      genitive: Reihe
+      plural: Reihen
+    definition: row, series
+    example:
+      de: Wir sitzen in der ersten **Reihe**.
+      en: We are sitting in the first row.
+  Reinigung|noun|f:
+    lemma: Reinigung
+    pos: noun
+    ipa: /ˈʁaɪ̯niɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Reinigung
+      plural: Reinigungen
+    parts:
+    - text: reinigen
+      role: promotable
+      ref: reinigen|verb|insep
+      gloss: to clean
+    - text: -ung
+      role: affix
+    definition: cleaning, dry cleaner
+    example:
+      de: Ich bringe meine Jacke zur **Reinigung**.
+      en: I am taking my jacket to the dry cleaner's.
+    story:
+      text: Formed from reinigen (to clean) and the suffix -ung, which turns verbs into nouns. It is related
+        to the English word rinse.
+      wiktionary_quote: Cognate with English rinse
+  Reisebüro|noun|n:
+    lemma: Reisebüro
+    pos: noun
+    ipa: '[ˈʁaɪ̯zəbyˌʁoː]'
+    morphology:
+      gender: n
+      genitive: Reisebüros
+      plural: Reisebüros
+    parts:
+    - text: Reise
+      role: promotable
+      ref: Reise|noun|f
+      gloss: journey, travel
+    - text: Büro
+      role: promotable
+      ref: Büro|noun|n
+      gloss: office (room for working)
+    definition: travel agency
+    example:
+      de: Ich buche meinen Urlaub in einem **Reisebüro**.
+      en: I am booking my vacation at a travel agency.
+  Reiseführer|noun|m:
+    lemma: Reiseführer
+    pos: noun
+    ipa: '[ˈʁaɪ̯zəˌfyːʁɐ]'
+    morphology:
+      gender: m
+      genitive: Reiseführers
+      plural: Reiseführer
+    parts:
+    - text: Reise
+      role: promotable
+      ref: Reise|noun|f
+      gloss: journey, travel
+    - text: Führer
+      role: promotable
+      ref: Führer|noun|m
+      gloss: guide (person who assists people by providing information, giving directions, etc.)
+    definition: tour guide, travel guidebook
+    example:
+      de: Der **Reiseführer** zeigt uns die wichtigsten Sehenswürdigkeiten der Stadt.
+      en: The tour guide is showing us the city's most important sights.
+    story:
+      text: This compound combines Reise, meaning travel, and Führer, meaning guide or leader.
+      wiktionary_quote: From Reise + Führer
+  Reise|noun|f:
+    lemma: Reise
+    pos: noun
+    ipa: /ˈʁaɪ̯zə/
+    morphology:
+      gender: f
+      genitive: Reise
+      plural: Reisen
+    definition: journey, trip
+    example:
+      de: Die **Reise** nach Berlin war sehr schön.
+      en: The trip to Berlin was very beautiful.
+  Reis|noun|m:
+    lemma: Reis
+    pos: noun
+    ipa: /ʁaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Reises
+      plural: Reise
+    definition: rice
+    example:
+      de: Ich esse am liebsten **Reis** mit Gemüse.
+      en: I prefer eating rice with vegetables.
+    story:
+      text: The word comes from Latin and Ancient Greek, similar to the English word rice.
+      wiktionary_quote: See also English rice
+  Reiter|noun|m:
+    lemma: Reiter
+    pos: noun
+    ipa: /ˈʁaɪ̯tɐ/
+    morphology:
+      gender: m
+      genitive: Reiters
+      plural: Reiter
+    definition: rider, horse rider
+    example:
+      de: Der **Reiter** sitzt sicher auf seinem Pferd.
+      en: The rider sits securely on his horse.
+    story:
+      text: Derived from the verb reiten (to ride). It is closely related to Ritter (knight), which originally
+        shared the same root before becoming a distinct word.
+      wiktionary_quote: formation from the verb ritan "to ride"
+  Reiz|noun|m:
+    lemma: Reiz
+    pos: noun
+    ipa: /ʁaɪ̯t͡s/
+    morphology:
+      gender: m
+      genitive: Reizes
+      plural: Reize
+    definition: stimulus, charm, appeal
+    example:
+      de: Die Farben dieses Bildes haben einen besonderen **Reiz**.
+      en: The colors of this picture have a special appeal.
+    story:
+      text: This noun is derived from the verb reizen (to irritate or stimulate). It describes something
+        that triggers a reaction, whether it is a biological stimulus or an aesthetic attraction.
+      wiktionary_quote: Back-formation from reizen
+    mnemonic: Think of something that 'rises' to your attention as a Reiz (appeal).
+  Rekord|noun|m:
+    lemma: Rekord
+    pos: noun
+    ipa: /ʁeˈkɔʁt/
+    morphology:
+      gender: m
+      genitive: Rekordes
+      plural: Rekorde
+    definition: record, achievement
+    example:
+      de: Sein neuer **Rekord** ist wirklich beeindruckend.
+      en: His new record is really impressive.
+  Religion|noun|f:
+    lemma: Religion
+    pos: noun
+    ipa: /ʁeliˈɡi̯oːn/
+    morphology:
+      gender: f
+      genitive: Religion
+      plural: Religionen
+    definition: religion
+    example:
+      de: Welche **Religion** hast du?
+      en: What religion do you have?
+    story:
+      text: Borrowed from Latin religio.
+      wiktionary_quote: Borrowed from Latin religio
+  Rendite|noun|f:
+    lemma: Rendite
+    pos: noun
+    ipa: /ʁɛnˈdiːtə/
+    morphology:
+      gender: f
+      genitive: Rendite
+      plural: Renditen
+    definition: yield, return on investment
+    example:
+      de: Die **Rendite** dieser Aktie ist sehr hoch.
+      en: The yield on this stock is very high.
+    story:
+      text: Borrowed from Italian, this word refers to the income generated from capital. It is a sibling
+        of the German word Rente (pension/annuity).
+      wiktionary_quote: Borrowed from Italian rendita
+  Rennen|noun|n:
+    lemma: Rennen
+    pos: noun
+    ipa: '[ˈʁɛnən]'
+    morphology:
+      gender: n
+      genitive: Rennens
+      plural: Rennen
+    definition: race, running
+    disambig_hint: competition of speed
+    example:
+      de: Wer hat das **Rennen** gewonnen?
+      en: Who won the race?
+    story:
+      text: This noun is derived from the verb rennen (to run).
+      wiktionary_quote: From the verb rennen ("run")
+  Rente|noun|f:
+    lemma: Rente
+    pos: noun
+    ipa: /ˈʁɛntə/
+    morphology:
+      gender: f
+      genitive: Rente
+      plural: Renten
+    definition: pension, retirement pay
+    example:
+      de: Mein Opa bekommt seit einem Jahr seine **Rente**.
+      en: My grandpa has been receiving his pension for a year.
+    story:
+      text: This word was borrowed from French, which in turn took it from Latin. It refers to the regular
+        payment received after retiring.
+      wiktionary_quote: Borrowed from Old French rente
+  Rentner|noun|m:
+    lemma: Rentner
+    pos: noun
+    ipa: '[ˈʁɛntnɐ]'
+    morphology:
+      gender: m
+      genitive: Rentners
+      plural: Rentner
+    parts:
+    - text: Rente
+      role: promotable
+      ref: Rente|noun|f
+      gloss: pension, retirement pay
+    - text: -ner
+      role: affix
+    definition: pensioner, retiree
+    example:
+      de: Mein Opa ist **Rentner** und hat viel Zeit für uns.
+      en: My grandpa is a retiree and has plenty of time for us.
+    story:
+      text: This word is formed from Rente (pension) and the suffix -ner, which denotes a person who receives
+        or does something.
+      wiktionary_quote: Borrowed from Old French rente
+  Reparatur|noun|f:
+    lemma: Reparatur
+    pos: noun
+    ipa: /ʁepaʁaˈtuːɐ̯/
+    morphology:
+      gender: f
+      genitive: Reparatur
+      plural: Reparaturen
+    definition: repair, mending
+    example:
+      de: Die **Reparatur** meines Autos war sehr teuer.
+      en: The repair of my car was very expensive.
+    story:
+      text: Derived from Latin reparatura, meaning things about to be repaired.
+      wiktionary_quote: from Latin reparatura
+  Reporter|noun|m:
+    lemma: Reporter
+    pos: noun
+    ipa: /ʁeˈpɔʁtəʁ/
+    morphology:
+      gender: m
+      genitive: Reporters
+      plural: Reporter
+    definition: news reporter
+    example:
+      de: Der **Reporter** stellt dem Politiker eine schwierige Frage.
+      en: The reporter asks the politician a difficult question.
+  Republikaner|noun|m:
+    lemma: Republikaner
+    pos: noun
+    ipa: /ʁepubliˈkaːnɐ/
+    morphology:
+      gender: m
+      genitive: Republikaners
+      plural: Republikaner
+    definition: a republican
+    example:
+      de: Er ist ein überzeugter **Republikaner**.
+      en: He is a convinced republican.
+  Republik|noun|f:
+    lemma: Republik
+    pos: noun
+    ipa: '[ʁepuˈbliːk]'
+    morphology:
+      gender: f
+      genitive: Republik
+      plural: Republiken
+    definition: republic
+    example:
+      de: Deutschland ist eine föderale **Republik**.
+      en: Germany is a federal republic.
+    story:
+      text: Borrowed from French republique.
+      wiktionary_quote: Borrowed from French republique
+  Reserve|noun|f:
+    lemma: Reserve
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Reserve
+      plural: Reserven
+    definition: reserve, backup
+    example:
+      de: Wir haben noch eine **Reserve** an Wasser im Keller.
+      en: We still have a reserve of water in the basement.
+    story:
+      text: Derived from Latin roots meaning "to save back," it refers to something kept aside for future
+        use. It is related to the verb reservieren.
+      wiktionary_quote: from Latin reservare ("save back")
+  Resonanz|noun|f:
+    lemma: Resonanz
+    pos: noun
+    ipa: /ʁezoˈnant͡s/
+    morphology:
+      gender: f
+      genitive: Resonanz
+      plural: Resonanzen
+    definition: resonance, response
+    example:
+      de: Das neue Projekt stieß auf eine positive **Resonanz** in der Bevölkerung.
+      en: The new project received a positive response from the population.
+    story:
+      text: Borrowed from Latin, this word describes both physical sound resonance and the emotional response
+        people have to an idea.
+      wiktionary_quote: Borrowed from Latin resonantia
+  Respekt|noun|m:
+    lemma: Respekt
+    pos: noun
+    ipa: /ʁəˈspɛkt/
+    morphology:
+      gender: m
+      genitive: Respektes
+      uncountable: true
+    word_sub_hint: vor + Dat
+    definition: respect, regard
+    example:
+      de: Ich habe großen **Respekt** vor meinem Lehrer.
+      en: I have great respect for my teacher.
+  Restaurant|noun|n:
+    lemma: Restaurant
+    pos: noun
+    ipa: /rɛs.toˈrãː/
+    morphology:
+      gender: n
+      genitive: Restaurants
+      plural: Restaurants
+    definition: restaurant
+    disambig_hint: formal dining establishment
+    example:
+      de: Wir gehen heute in ein **Restaurant**.
+      en: We are going to a restaurant today.
+    story:
+      text: Borrowed from French, this word is used identically in both languages.
+      wiktionary_quote: Borrowed from French restaurant
+  Rest|noun|m:
+    lemma: Rest
+    pos: noun
+    ipa: /ʁɛst/
+    morphology:
+      gender: m
+      genitive: Restes
+      plural: Reste
+    definition: rest, remainder
+    example:
+      de: Ich esse morgen den **Rest** vom Kuchen.
+      en: I will eat the rest of the cake tomorrow.
+    story:
+      text: The word was borrowed from the Italian resto, which comes from the Latin root meaning to remain.
+      wiktionary_quote: Borrowed from Italian resto, from restare ("to remain")
+  Resultat|noun|n:
+    lemma: Resultat
+    pos: noun
+    ipa: /ʁezʊlˈtaːt/
+    morphology:
+      gender: n
+      genitive: Resultates
+      plural: Resultate
+    parts:
+    - text: resultieren
+      role: excluded
+      reason: opaque
+      gloss: to result
+    - text: -at
+      role: affix
+    definition: result
+    disambig_hint: formal/mathematical result
+    example:
+      de: Das **Resultat** des Tests war sehr positiv.
+      en: The result of the test was very positive.
+    story:
+      text: This word is built from resultieren (to result) and the suffix -at, forming a noun that describes
+        the outcome of a process.
+      wiktionary_quote: resultieren + -at
+  Rettung|noun|f:
+    lemma: Rettung
+    pos: noun
+    ipa: /ˈʁɛtʊŋ/
+    morphology:
+      gender: f
+      genitive: Rettung
+      plural: Rettungen
+    parts:
+    - text: retten
+      role: promotable
+      ref: retten|verb|insep
+      gloss: to save, to rescue
+    - text: -ung
+      role: affix
+    definition: rescue, emergency service
+    example:
+      de: Die **Rettung** kam sehr schnell zum Unfallort.
+      en: The rescue service arrived very quickly at the scene of the accident.
+    story:
+      text: Formed from retten (to save) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: retten + -ung
+  Revision|noun|f:
+    lemma: Revision
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Revision
+      plural: Revisionen
+    definition: revision, change; audit
+    example:
+      de: Die **Revision** des Textes dauerte zwei Stunden.
+      en: The revision of the text took two hours.
+    story:
+      text: Borrowed from French, this word comes from the Latin root for 'looking again' (re- + visio).
+        It is related to other words involving sight or viewing, like the German word 'Vision'.
+      wiktionary_quote: Borrowed from French revision, from Latin revisio
+  Revolution|noun|f:
+    lemma: Revolution
+    pos: noun
+    ipa: /ˌʁe(ː).vo.luˈtsi̯oːn/
+    morphology:
+      gender: f
+      genitive: Revolution
+      plural: Revolutionen
+    definition: revolution
+    example:
+      de: Die **Revolution** änderte das gesamte politische System des Landes.
+      en: The revolution changed the entire political system of the country.
+    story:
+      text: Borrowed from French, this word describes a fundamental change in power or organizational
+        structures.
+      wiktionary_quote: Borrowed from French revolution
+  Rezeption|noun|f:
+    lemma: Rezeption
+    pos: noun
+    ipa: /ˌʁet͡sɛpˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Rezeption
+      plural: Rezeptionen
+    definition: reception desk, reception
+    example:
+      de: Bitte melden Sie sich an der **Rezeption** des Hotels.
+      en: Please check in at the hotel reception desk.
+    story:
+      text: Borrowed from Latin receptio, meaning the act of receiving.
+      wiktionary_quote: Borrowed from Latin receptio
+  Rezept|noun|n:
+    lemma: Rezept
+    pos: noun
+    ipa: /ʁeˈt͡sɛpt/
+    morphology:
+      gender: n
+      genitive: Rezeptes
+      plural: Rezepte
+    definition: recipe, medical prescription
+    example:
+      de: Ich brauche ein **Rezept** für dieses Medikament.
+      en: I need a prescription for this medication.
+    story:
+      text: It comes from the Latin word for 'received,' which is why it's a cognate with English receipt.
+      wiktionary_quote: cognate with English receipt
+  Rhythmus|noun|m:
+    lemma: Rhythmus
+    pos: noun
+    ipa: /ˈʁʏtmʊs/
+    morphology:
+      gender: m
+      genitive: Rhythmus
+      plural: Rhythmen
+    definition: rhythm, repetitive pattern
+    example:
+      de: Die Musik hat einen sehr schnellen **Rhythmus**.
+      en: The music has a very fast rhythm.
+  Richter|noun|m:
+    lemma: Richter
+    pos: noun
+    ipa: /ˈʁɪçtɐ/
+    morphology:
+      gender: m
+      genitive: Richters
+      plural: Richter
+    definition: judge
+    example:
+      de: Der **Richter** entscheidet über den Fall.
+      en: The judge decides on the case.
+    story:
+      text: This is an agent noun based on the verb richten, meaning to set right or direct.
+      wiktionary_quote: agent noun of richten
+  Richtlinie|noun|f:
+    lemma: Richtlinie
+    pos: noun
+    ipa: /ˈʁɪçtˌliːni̯ə/
+    morphology:
+      gender: f
+      genitive: Richtlinie
+      plural: Richtlinien
+    parts:
+    - text: richten
+      role: promotable
+      ref: richten|verb|insep
+      gloss: to direct, to point
+    - text: Linie
+      role: promotable
+      ref: Linie|noun|f
+      gloss: line
+    definition: guideline, policy
+    example:
+      de: Die Firma hat eine neue **Richtlinie** für das Homeoffice erstellt.
+      en: The company has created a new guideline for working from home.
+    story:
+      text: A compound of richten (to direct) and Linie (line), literally creating a 'directing line'
+        to follow.
+      wiktionary_quote: richt(en) ("direct, guide, follow") + Linie ("line")
+  Richtung|noun|f:
+    lemma: Richtung
+    pos: noun
+    ipa: /ˈʁɪçtʊŋ/
+    morphology:
+      gender: f
+      genitive: Richtung
+      plural: Richtungen
+    parts:
+    - text: richten
+      role: promotable
+      ref: richten|verb|insep
+      gloss: to direct, to point
+    - text: -ung
+      role: affix
+    definition: direction
+    disambig_hint: way/orientation
+    example:
+      de: In welche **Richtung** gehst du?
+      en: Which direction are you going in?
+    story:
+      text: Formed from richten (to direct/align) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: richten + -ung
+  Riese|noun|m:
+    lemma: Riese
+    pos: noun
+    ipa: /ˈʁiːzə/
+    morphology:
+      gender: m
+      genitive: Riesen
+      plural: Riesen
+      weak_masc: true
+    definition: giant
+    example:
+      de: In dem Märchen gibt es einen freundlichen **Riesen**.
+      en: There is a friendly giant in the fairy tale.
+  Rind|noun|n:
+    lemma: Rind
+    pos: noun
+    ipa: /ʁɪnt/
+    morphology:
+      gender: n
+      genitive: Rindes
+      plural: Rinder
+    definition: cattle, beef
+    example:
+      de: Das Steak ist aus hochwertigem **Rind**.
+      en: The steak is made from high-quality beef.
+    story:
+      text: The root rinthaz referred to bovine animals, and it is related to the English word rother.
+      wiktionary_quote: English rother
+  Ring|noun|m:
+    lemma: Ring
+    pos: noun
+    ipa: /ʁɪŋ/
+    morphology:
+      gender: m
+      genitive: Ringes
+      plural: Ringe
+    definition: ring, jewelry
+    example:
+      de: Sie trägt einen wunderschönen **Ring** an ihrem Finger.
+      en: She is wearing a beautiful ring on her finger.
+    story:
+      text: This word is a cognate with the English ring.
+      wiktionary_quote: cognate with Danish ring, Dutch ring, English ring, Swedish ring
+  Risiko|noun|n:
+    lemma: Risiko
+    pos: noun
+    ipa: /ˈʁɪziko/
+    morphology:
+      gender: n
+      genitive: Risikos
+      plural: Risiken
+    definition: risk
+    example:
+      de: Das ist ein zu großes **Risiko**.
+      en: That is too big a risk.
+  Riss|noun|m:
+    lemma: Riss
+    pos: noun
+    ipa: /ʁɪs/
+    morphology:
+      gender: m
+      genitive: Risses
+      plural: Risse
+    definition: crack, fissure
+    example:
+      de: In der Wand gibt es einen kleinen **Riss**.
+      en: There is a small crack in the wall.
+  Ritter|noun|m:
+    lemma: Ritter
+    pos: noun
+    ipa: /ˈʁɪtɐ/
+    morphology:
+      gender: m
+      genitive: Ritters
+      plural: Ritter
+    parts:
+    - text: reiten
+      role: promotable
+      ref: reiten|verb|insep
+      gloss: to ride; to do horseriding
+    - text: -er
+      role: affix
+    definition: knight
+    example:
+      de: Der **Ritter** trägt eine schwere Rüstung.
+      en: The knight wears heavy armor.
+    story:
+      text: Derived from reiten (to ride), it originally meant any horseman, but later evolved to specifically
+        describe the noble rank of a knight. It is closely related to the modern word Reiter (rider).
+      wiktionary_quote: equivalent to German reiten + -er
+  Roboter|noun|m:
+    lemma: Roboter
+    pos: noun
+    ipa: /ˈʁɔbɔtɐ/
+    morphology:
+      gender: m
+      genitive: Roboters
+      plural: Roboter
+    parts:
+    - text: roboten
+      role: excluded
+      reason: archaic
+      gloss: to toil
+    - text: -er
+      role: affix
+    definition: robot
+    example:
+      de: Der **Roboter** hilft den Menschen in der Fabrik.
+      en: The robot helps the people in the factory.
+    story:
+      text: Derived from roboten (to toil), referring to the forced labor of serfs.
+      wiktionary_quote: derived from Czech robot
+  Rock|noun|m:
+    lemma: Rock
+    pos: noun
+    ipa: /ʁɔk/
+    morphology:
+      gender: m
+      genitive: Rocks
+      uncountable: true
+    definition: rock music
+    example:
+      de: Ich höre am liebsten **Rock**.
+      en: I prefer listening to rock music.
+    story:
+      text: This word was borrowed from the English term rock, which is a shortened version of rock and
+        roll.
+      wiktionary_quote: Borrowed from English rock, an ellipsis of rock and roll.
+  Rohr|noun|n:
+    lemma: Rohr
+    pos: noun
+    ipa: /ʁoːɐ̯/
+    morphology:
+      gender: n
+      genitive: Rohres
+      plural: Rohre
+    definition: pipe, tube
+    example:
+      de: Das Wasser fließt durch ein **Rohr**.
+      en: The water flows through a pipe.
+    story:
+      text: Originally referring to a hollow plant like a rush, it evolved to describe any hollow cylinder
+        used for transport.
+      wiktionary_quote: English rush
+    mnemonic: Think of a 'rush' (the plant) to remember the hollow shape of a Rohr.
+  Roller|noun|m:
+    lemma: Roller
+    pos: noun
+    ipa: /ˈʁɔlɐ/
+    morphology:
+      gender: m
+      genitive: Rollers
+      plural: Roller
+    parts:
+    - text: rollen
+      role: promotable
+      ref: rollen|verb|insep
+      gloss: to roll
+    - text: -er
+      role: affix
+    definition: scooter, motorscooter
+    example:
+      de: Er fährt jeden Morgen mit seinem **Roller** zur Arbeit.
+      en: He rides his scooter to work every morning.
+    story:
+      text: The word comes from rollen, meaning to roll, combined with the suffix -er to describe something
+        that rolls.
+      wiktionary_quote: From rollen + -er
+  Rolle|noun|f:
+    lemma: Rolle
+    pos: noun
+    ipa: /ˈʁɔlə/
+    morphology:
+      gender: f
+      genitive: Rolle
+      plural: Rollen
+    definition: role, part; roll, spool
+    disambig_hint: 'part in a play/society · not: Funktion'
+    example:
+      de: Sie spielt eine wichtige **Rolle**.
+      en: She plays an important role.
+    story:
+      text: Originally referring to a roll of parchment, the word evolved into meaning a theatrical role.
+        It is related to the verb rollen.
+      wiktionary_quote: from Old French rolle
+    mnemonic: Think of an actor's role being written on a scroll (a roll).
+  Romantik|noun|f:
+    lemma: Romantik
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Romantik
+      uncountable: true
+    definition: romanticism
+    example:
+      de: Die **Romantik** war eine bedeutende Epoche in der Kunst und Literatur.
+      en: Romanticism was a significant era in art and literature.
+    story:
+      text: This noun is a back-formation from the adjective romantisch.
+      wiktionary_quote: Back-formation from romantisch
+  Roman|noun|m:
+    lemma: Roman
+    pos: noun
+    ipa: /ʁoˈmaːn/
+    morphology:
+      gender: m
+      genitive: Romanes
+      plural: Romane
+    definition: novel
+    example:
+      de: Ich lese gerade einen spannenden **Roman**.
+      en: I am currently reading an exciting novel.
+    story:
+      text: Borrowed from French, this word refers to a long fictional story.
+      wiktionary_quote: From French roman
+  Rosa|noun|n:
+    lemma: Rosa
+    pos: noun
+    ipa: /ˈʁoːza/
+    morphology:
+      gender: n
+      genitive: Rosas
+      plural: Rosas
+    definition: pink
+    example:
+      de: Meine Lieblingsfarbe ist **Rosa**.
+      en: My favorite color is pink.
+  Rose|noun|f:
+    lemma: Rose
+    pos: noun
+    ipa: /ˈʁoːzə/
+    morphology:
+      gender: f
+      genitive: Rose
+      plural: Rosen
+    definition: rose
+    example:
+      de: Ich schenke meiner Mutter eine rote **Rose**.
+      en: I am giving my mother a red rose.
+    story:
+      text: This word comes directly from the Latin rosa.
+      wiktionary_quote: from Latin rosa
+  Rot-Grün|noun|n:
+    lemma: Rot-Grün
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Rot-Grüns
+      uncountable: true
+    definition: a specific political coalition
+    example:
+      de: Das **Rot-Grün** regierte Deutschland viele Jahre lang.
+      en: The Red-Green coalition governed Germany for many years.
+    story:
+      text: The word combines the colors red and green to represent two different political parties.
+      wiktionary_quote: From rot-grün.
+  Rote|noun|f:
+    lemma: Rote
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Rote
+      plural: Roten
+    definition: female communist or socialist
+    example:
+      de: Die **Rote** kämpft für soziale Gerechtigkeit.
+      en: The communist woman fights for social justice.
+    mnemonic: Think of the color red, which is traditionally associated with communism.
+  Rot|noun|n:
+    lemma: Rot
+    pos: noun
+    ipa: '[ʁoːt]'
+    morphology:
+      gender: n
+      genitive: Rots
+      plural: Rots
+    definition: the color red
+    example:
+      de: Meine Lieblingsfarbe ist **Rot**.
+      en: My favorite color is red.
+    story:
+      text: This noun is a nominalization of the adjective rot (red).
+      wiktionary_quote: Nominalization of rot
+  Route|noun|f:
+    lemma: Route
+    pos: noun
+    ipa: /ˈʁuːtə/
+    morphology:
+      gender: f
+      genitive: Route
+      plural: Routen
+    definition: route, way
+    example:
+      de: Welche **Route** nehmen wir zum Flughafen?
+      en: Which route are we taking to the airport?
+    story:
+      text: Borrowed from French, this word refers to a specific path or course of travel.
+      wiktionary_quote: from French route
+  Rucksack|noun|m:
+    lemma: Rucksack
+    pos: noun
+    ipa: /ˈʁʊkzak/
+    morphology:
+      gender: m
+      genitive: Rucksackes
+      plural: Rucksäcke
+    parts:
+    - text: Rücken
+      role: promotable
+      ref: Rücken|noun|m
+      gloss: back
+    - text: Sack
+      role: promotable
+      ref: Sack|noun|m
+      gloss: sack (large bag, especially one made of fabric)
+    definition: backpack, rucksack
+    example:
+      de: Ich packe meinen **Rucksack** für die Wanderung.
+      en: I am packing my backpack for the hike.
+    story:
+      text: A compound of Rücken (back) and Sack (sack), literally a bag for the back.
+      wiktionary_quote: Rücken ("back") + Sack ("sack")
+  Ruf|noun|m:
+    lemma: Ruf
+    pos: noun
+    ipa: /ʁuːf/
+    morphology:
+      gender: m
+      genitive: Rufes
+      plural: Rufe
+    definition: call, shout; reputation
+    example:
+      de: Die Firma hat einen sehr guten **Ruf**.
+      en: The company has a very good reputation.
+  Ruhestand|noun|m:
+    lemma: Ruhestand
+    pos: noun
+    ipa: /ˈʁuːəˌʃtant/
+    morphology:
+      gender: m
+      genitive: Ruhestandes
+      uncountable: true
+    definition: retirement
+    example:
+      de: Mein Vater genießt seinen **Ruhestand** in vollen Zügen.
+      en: My father is thoroughly enjoying his retirement.
+    story:
+      text: A compound of Ruhe (rest) and Stand (status/position), referring to the state of being retired.
+        It follows the pattern of other status words like Familienstand (marital status).
+      wiktionary_quote: From Ruhe and Stand
+  Ruhe|noun|f:
+    lemma: Ruhe
+    pos: noun
+    ipa: /ˈʁuːə/
+    morphology:
+      gender: f
+      genitive: Ruhe
+      uncountable: true
+    definition: quiet, calm, peace
+    example:
+      de: Ich brauche jetzt ein bisschen **Ruhe**.
+      en: I need a little peace and quiet now.
+  Runde|noun|f:
+    lemma: Runde
+    pos: noun
+    ipa: '[ˈʁʊndə]'
+    morphology:
+      gender: f
+      genitive: Runde
+      plural: Runden
+    parts:
+    - text: rund
+      role: promotable
+      ref: rund|adj|
+      gloss: circular
+    - text: -e
+      role: affix
+    definition: round, lap, circle
+    example:
+      de: Ich kaufe eine **Runde** für alle.
+      en: I'll buy a round for everyone.
+    story:
+      text: Derived from 'rund' (circular), this word describes anything that comes full circle, whether
+        it is a lap on a track or a round of drinks.
+      wiktionary_quote: From rund + -e
+  Rundfunk|noun|m:
+    lemma: Rundfunk
+    pos: noun
+    ipa: /ˈʁʊntfʊŋk/
+    morphology:
+      gender: m
+      genitive: Rundfunks
+      uncountable: true
+    parts:
+    - text: rund
+      role: promotable
+      ref: rund|adj|
+      gloss: circular
+    - text: Funk
+      role: promotable
+      ref: Funk|noun|m
+      gloss: funk (music)
+    definition: broadcasting, radio
+    example:
+      de: Der **Rundfunk** spielt immer noch eine wichtige Rolle in der Gesellschaft.
+      en: Broadcasting still plays an important role in society.
+    story:
+      text: A compound of rund (round) and Funk (radio), referring to the way radio waves spread in all
+        directions.
+      wiktionary_quote: rund ("round") + Funk ("radio")
+  Rundgang|noun|m:
+    lemma: Rundgang
+    pos: noun
+    ipa: /ˈʁʊntˌɡaŋ/
+    morphology:
+      gender: m
+      genitive: Rundganges
+      plural: Rundgänge
+    definition: walk, tour
+    disambig_hint: guided tour or circuit
+    example:
+      de: Wir machen einen kurzen **Rundgang** durch das Museum.
+      en: We are taking a short tour through the museum.
+  Russe|noun|m:
+    lemma: Russe
+    pos: noun
+    ipa: /ˈʁʊsə/
+    morphology:
+      gender: m
+      genitive: Russen
+      plural: Russen
+      weak_masc: true
+    definition: a Russian person
+    example:
+      de: Mein bester Freund ist ein **Russe**.
+      en: My best friend is a Russian.
+  Rätsel|noun|n:
+    lemma: Rätsel
+    pos: noun
+    ipa: /ˈʁɛːtsəl/
+    morphology:
+      gender: n
+      genitive: Rätsels
+      plural: Rätsel
+    parts:
+    - text: raten
+      role: promotable
+      ref: raten|verb|insep
+      gloss: to advise; to recommend
+    - text: -sel
+      role: affix
+    definition: riddle, puzzle
+    example:
+      de: Ich kann dieses **Rätsel** nicht lösen.
+      en: I cannot solve this riddle.
+    story:
+      text: Derived from raten (to guess or advise) plus the suffix -sel, creating a noun for something
+        that requires guessing.
+      wiktionary_quote: Equivalent to raten + -sel
+  Räuber|noun|m:
+    lemma: Räuber
+    pos: noun
+    ipa: /ˈʁɔʏ̯bɐ/
+    morphology:
+      gender: m
+      genitive: Räubers
+      plural: Räuber
+    parts:
+    - text: rauben
+      role: promotable
+      ref: rauben|verb|insep
+      gloss: to rob, to steal (criminal act)
+    - text: -er
+      role: affix
+    definition: robber, thief
+    example:
+      de: Der **Räuber** stahl das Gold aus der Bank.
+      en: The robber stole the gold from the bank.
+    story:
+      text: This word is formed from rauben (to rob) plus the suffix -er, which denotes a person who performs
+        an action.
+      wiktionary_quote: rauben + -er
+  Römer|noun|m:
+    lemma: Römer
+    pos: noun
+    ipa: /ˈrøːmər/
+    morphology:
+      gender: m
+      genitive: Römers
+      plural: Römer
+    parts:
+    - text: Rom
+      role: excluded
+      reason: low_freq
+      gloss: Rome (a major city, the capital of Italy and the Italian region of Lazio, located on the
+        Tiber River; the ancient capital of the Roman Empire)
+    - text: -er
+      role: affix
+    definition: a Roman
+    example:
+      de: Der **Römer** baute eine große Stadt.
+      en: The Roman built a large city.
+    story:
+      text: This word is formed by taking Rom (Rome) and adding the suffix -er to denote a person from
+        that place.
+      wiktionary_quote: Equivalent to Rom + -er
+  Rückblick|noun|m:
+    lemma: Rückblick
+    pos: noun
+    ipa: /ˈʁʏkˌblɪk/
+    morphology:
+      gender: m
+      genitive: Rückblickes
+      plural: Rückblicke
+    parts:
+    - text: rück-
+      role: affix
+    - text: Blick
+      role: promotable
+      ref: Blick|noun|m
+      gloss: glance, look
+    definition: review, retrospective
+    example:
+      de: Im **Rückblick** auf das Jahr war vieles erfolgreich.
+      en: Looking back on the year, many things were successful.
+    story:
+      text: A combination of rück- (back) and Blick (look/glance), literally meaning a 'look back' at
+        past events.
+      wiktionary_quote: From rück- + Blick
+  Rücken|noun|m:
+    lemma: Rücken
+    pos: noun
+    ipa: /ˈʁʏkn̩/
+    morphology:
+      gender: m
+      genitive: Rückens
+      plural: Rücken
+    definition: back
+    disambig_hint: body part
+    example:
+      de: Mein **Rücken** tut heute sehr weh.
+      en: My back hurts a lot today.
+    story:
+      text: The word is related to the concept of a ridge, describing the raised part of the body.
+      wiktionary_quote: More at ridge
+  Rückgang|noun|m:
+    lemma: Rückgang
+    pos: noun
+    ipa: /ˈʁʏkˌɡaŋ/
+    morphology:
+      gender: m
+      genitive: Rückganges
+      plural: Rückgänge
+    parts:
+    - text: rück-
+      role: affix
+    - text: Gang
+      role: promotable
+      ref: Gang|noun|m
+      gloss: motion, movement, progress, way, going
+    definition: decline, decrease
+    example:
+      de: Es gibt einen starken **Rückgang** der Preise.
+      en: There is a sharp decline in prices.
+    story:
+      text: A combination of rück- (back) and Gang (way/movement), literally describing a 'backward movement'
+        or a drop in numbers. It is related to the English word gang.
+      wiktionary_quote: Cognate with English gang
+  Rückkehr|noun|f:
+    lemma: Rückkehr
+    pos: noun
+    ipa: /ˈrʏkkeːɐ̯/
+    morphology:
+      gender: f
+      genitive: Rückkehr
+      uncountable: true
+    parts:
+    - text: rück-
+      role: affix
+    - text: Kehr
+      role: excluded
+      reason: archaic
+      gloss: tour, rounds
+    definition: return
+    example:
+      de: Wir freuen uns auf die **Rückkehr** nach Hause.
+      en: We are looking forward to the return home.
+    story:
+      text: Built from rück- (back) and Kehr (turn), it literally describes the act of turning back. It
+        is related to the verb kehren.
+      wiktionary_quote: Deverbal from kehren ("to turn")
+  Rückseite|noun|f:
+    lemma: Rückseite
+    pos: noun
+    ipa: /ˈʁʏkˌsaɪ̯tə/
+    morphology:
+      gender: f
+      genitive: Rückseite
+      plural: Rückseiten
+    word_sub_hint: auf + Dat
+    parts:
+    - text: rück-
+      role: affix
+    - text: Seite
+      role: promotable
+      ref: Seite|noun|f
+      gloss: side (a bounding straight edge of a two-dimensional shape)
+    definition: back, reverse side
+    disambig_hint: reverse side of an object
+    example:
+      de: Bitte unterschreiben Sie das Dokument auf der **Rückseite**.
+      en: Please sign the document on the back.
+    story:
+      text: A compound of 'rück-' (back/rear) and 'Seite' (side). It literally describes the side that
+        is at the back.
+      wiktionary_quote: From rück- + Seite
+  Rücksicht|noun|f:
+    lemma: Rücksicht
+    pos: noun
+    ipa: /ˈʁʏkzɪçt/
+    morphology:
+      gender: f
+      genitive: Rücksicht
+      plural: Rücksichten
+    word_sub_hint: auf + Akk
+    parts:
+    - text: rück-
+      role: affix
+    - text: Sicht
+      role: promotable
+      ref: Sicht|noun|f
+      gloss: view
+    definition: consideration, thoughtfulness
+    disambig_hint: thoughtfulness / empathy
+    example:
+      de: Bitte nimm mehr **Rücksicht** auf deine Nachbarn.
+      en: Please be more considerate of your neighbors.
+    story:
+      text: A combination of rück- (back) and Sicht (view), literally meaning to 'look back' at others.
+        It is a translation of the Latin word respectus.
+      wiktionary_quote: calque of Latin respectus
+    mnemonic: Think of 'looking back' (rück-sicht) to see if your actions affect others.
+  Rückstand|noun|m:
+    lemma: Rückstand
+    pos: noun
+    ipa: /ˈʁʏkˌʃtant/
+    morphology:
+      gender: m
+      genitive: Rückstandes
+      plural: Rückstände
+    parts:
+    - text: rück-
+      role: affix
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: backlog, residue, arrears
+    example:
+      de: Wir müssen den **Rückstand** an Arbeit schnell aufholen.
+      en: We need to catch up on the backlog of work quickly.
+    story:
+      text: Combining 'rück-' (back) and 'Stand' (standing/status), it describes something that has been
+        left behind or remains from a previous state. It is related to the English word stand.
+      wiktionary_quote: Cognate with English stand
+  Rücktritt|noun|m:
+    lemma: Rücktritt
+    pos: noun
+    ipa: /ˈʁʏkˌtʁɪt/
+    morphology:
+      gender: m
+      genitive: Rücktrittes
+      plural: Rücktritte
+    parts:
+    - text: rück-
+      role: affix
+    - text: Tritt
+      role: promotable
+      ref: Tritt|noun|m
+      gloss: step
+    definition: resignation, cancellation
+    example:
+      de: Der Minister gab gestern seinen **Rücktritt** bekannt.
+      en: The minister announced his resignation yesterday.
+    story:
+      text: Combining rück- (back) and Tritt (step), it literally means taking a step back from a position
+        or agreement. It is related to the verb zurücktreten.
+      wiktionary_quote: rück- ("back-") + Tritt ("step")
+  Rückzug|noun|m:
+    lemma: Rückzug
+    pos: noun
+    ipa: /ˈʁykˌtsuːk/
+    morphology:
+      gender: m
+      genitive: Rückzuges
+      plural: Rückzüge
+    parts:
+    - text: rück-
+      role: affix
+    - text: Zug
+      role: promotable
+      ref: Zug|noun|m
+      gloss: train (multiple vehicles one behind the other, particularly traveling on rails)
+    definition: retreat
+    example:
+      de: Die Armee begann den **Rückzug** aus der Stadt.
+      en: The army began the retreat from the city.
+    story:
+      text: Combining rück- (back) and Zug (a pull or movement), it literally describes the act of pulling
+        back. It is the noun form of the verb ziehen (to pull/draw).
+      wiktionary_quote: associated noun of ziehen
+  radikal|adj|:
+    lemma: radikal
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: radikaler
+      superlative: am radikalsten
+    definition: radical, extreme
+    example:
+      de: Er hat eine **radikale** Entscheidung getroffen.
+      en: He made a radical decision.
+  ran|adv|:
+    lemma: ran
+    pos: adv
+    ipa: '[ʁan]'
+    definition: near, close to
+    disambig_hint: close in proximity
+    example:
+      de: Komm bitte ein Stück **ran**!
+      en: Please come a little closer!
+    story:
+      text: The word is a shortened version of heran, which combines her meaning here and an meaning to
+        or toward.
+      wiktionary_quote: Shortened form of heran
+  rasch|adj|:
+    lemma: rasch
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: rascher
+      superlative: am raschesten
+    definition: quick, rapid
+    disambig_hint: rapid or prompt
+    example:
+      de: Bitte antworte mir **rasch** auf meine E-Mail.
+      en: Please answer my email quickly.
+    story:
+      text: This word is a cognate with the English word rash, though in German it describes speed rather
+        than impulsiveness.
+      wiktionary_quote: Cognate with Swedish rask, Danish rask, English rash
+  raten|verb|insep:
+    lemma: raten
+    pos: verb
+    ipa: /ˈʁaːtn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: rät
+        wir: raten
+        du: rätst
+        ihr: ratet
+        sie: raten
+        ich: rate
+      preterite: riet
+      participle: geraten
+      auxiliaries:
+      - haben
+    definition: to advise or to guess
+    example:
+      de: Kannst du **raten**, wie alt ich bin?
+      en: Can you guess how old I am?
+    story:
+      text: This word is a cognate with the English words rede and read.
+      wiktionary_quote: Cognate with Low German raden, Dutch raden, English rede, read
+  rauben|verb|insep:
+    lemma: rauben
+    pos: verb
+    ipa: '[ˈʁaʊ̯bm̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: raubt
+        wir: rauben
+        du: raubst
+        ihr: raubt
+        sie: rauben
+        ich: raube
+      preterite: raubte
+      participle: geraubt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to rob, to steal
+    example:
+      de: Die Diebe wollten dem Touristen seine Tasche **rauben**.
+      en: The thieves wanted to rob the tourist of his bag.
+    mnemonic: Think of a 'robber' who 'raubt' things.
+  rauchen|verb|insep:
+    lemma: rauchen
+    pos: verb
+    ipa: /ˈʁaʊ̯xən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: raucht
+        wir: rauchen
+        du: rauchst
+        ihr: raucht
+        sie: rauchen
+        ich: rauche
+      preterite: rauchte
+      participle: geraucht
+      auxiliaries:
+      - haben
+    parts:
+    - text: Rauch
+      role: promotable
+      ref: Rauch|noun|m
+      gloss: smoke, fume
+    - text: -en
+      role: affix
+    definition: to smoke
+    example:
+      de: Hier im Restaurant darf man nicht **rauchen**.
+      en: Smoking is not allowed here in the restaurant.
+    story:
+      text: The word is based on Rauch (smoke). The meaning of inhaling tobacco was later borrowed from
+        the French word fumer.
+      wiktionary_quote: calque of French fumer
+  rauschen|verb|insep:
+    lemma: rauschen
+    pos: verb
+    ipa: /ˈraʊ̯ʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rauscht
+        wir: rauschen
+        du: rauschst
+        ihr: rauscht
+        sie: rauschen
+        ich: rausche
+      preterite: rauschte
+      participle: gerauscht
+      auxiliaries:
+      - haben
+      - sein
+    definition: to rustle, rush, or whiz
+    example:
+      de: Ich liebe es, wenn die Blätter im Wind **rauschen**.
+      en: I love it when the leaves rustle in the wind.
+    story:
+      text: This word describes a continuous, rushing sound and is a cognate with the English word rush.
+      wiktionary_quote: Cognate with Dutch ruisen and, possibly, with English rush
+  raus|adv|:
+    lemma: raus
+    pos: adv
+    ipa: /ʁaʊ̯s/
+    definition: out, out of there
+    disambig_hint: colloquial / short form
+    example:
+      de: Geh bitte schnell **raus**!
+      en: Please go out quickly!
+    story:
+      text: This is a shortened version of the word heraus.
+      wiktionary_quote: Clipping of heraus
+  reagieren|verb|insep:
+    lemma: reagieren
+    pos: verb
+    ipa: /ʁeaˈɡiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reagiert
+        wir: reagieren
+        du: reagierst
+        ihr: reagiert
+        sie: reagieren
+        ich: reagiere
+      preterite: reagierte
+      participle: reagiert
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    definition: to react, to respond
+    example:
+      de: Wie **reagiert** er auf die Nachricht?
+      en: How is he reacting to the news?
+  realisieren|verb|insep:
+    lemma: realisieren
+    pos: verb
+    ipa: /ˌʁeːaliˈziːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: realisiert
+        wir: realisieren
+        du: realisierst
+        ihr: realisiert
+        sie: realisieren
+        ich: realisiere
+      preterite: realisierte
+      participle: realisiert
+      auxiliaries:
+      - haben
+    definition: to implement or to understand
+    example:
+      de: Wir müssen diesen Plan endlich **realisieren**.
+      en: We finally have to implement this plan.
+    story:
+      text: Originally borrowed from French to mean 'making something real,' the meaning 'to understand'
+        was later adopted from English.
+      wiktionary_quote: semantic loan from English realize
+  realistisch|adj|:
+    lemma: realistisch
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: realistischer
+      superlative: am realistischsten
+    definition: realistic
+    example:
+      de: Sei bitte **realistisch**, das schaffen wir nicht in einer Stunde.
+      en: Please be realistic; we can't manage that in one hour.
+  real|adj|:
+    lemma: real
+    pos: adj
+    ipa: /ʁeˈal/
+    morphology:
+      comparative: realer
+      superlative: am realsten
+    definition: real, realistic
+    disambig_hint: realistic / not imaginary
+    example:
+      de: Das ist ein **reales** Problem in unserer Gesellschaft.
+      en: That is a real problem in our society.
+    story:
+      text: Borrowed from Late Latin realis, this word describes things that actually exist in reality.
+      wiktionary_quote: Borrowed from Late Latin realis
+  rechnen|verb|insep:
+    lemma: rechnen
+    pos: verb
+    ipa: /ˈʁɛçnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rechnet
+        wir: rechnen
+        du: rechnest
+        ihr: rechnet
+        sie: rechnen
+        ich: rechne
+      preterite: rechnete
+      participle: gerechnet
+      auxiliaries:
+      - haben
+    definition: to calculate, to count
+    disambig_hint: to count / basic arithmetic
+    example:
+      de: Ich kann gut mit Zahlen **rechnen**.
+      en: I can calculate well with numbers.
+    story:
+      text: This word is related to the English word reckon.
+      wiktionary_quote: English reckon
+  rechtfertigen|verb|insep:
+    lemma: rechtfertigen
+    pos: verb
+    ipa: /ˈʁɛçtfɛʁtiɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rechtfertigt
+        wir: rechtfertigen
+        du: rechtfertigst
+        ihr: rechtfertigt
+        sie: rechtfertigen
+        ich: rechtfertige
+      preterite: rechtfertigte
+      participle: gerechtfertigt
+      auxiliaries:
+      - haben
+    parts:
+    - text: recht
+      role: promotable
+      ref: recht|adj|
+      gloss: right, right-hand (direction)
+    - text: fertigen
+      role: promotable
+      ref: fertigen|verb|insep
+      gloss: to produce, to manufacture
+    definition: to justify, to defend
+    disambig_hint: 'to defend one''s actions · not: begründen'
+    example:
+      de: Du musst dein Verhalten nicht vor mir **rechtfertigen**.
+      en: You don't have to justify your behavior to me.
+    story:
+      text: A compound of recht (right/just) and fertigen (to make/prepare), literally meaning to make
+        something right. It is related to the word rechtschaffen (honest/righteous).
+      wiktionary_quote: recht + fertigen
+  rechtlich|adj|:
+    lemma: rechtlich
+    pos: adj
+    ipa: '[ˈʁɛçtlɪç]'
+    parts:
+    - text: recht
+      role: promotable
+      ref: recht|adj|
+      gloss: right, right-hand (direction)
+    - text: -lich
+      role: affix
+    definition: legal; lawful
+    disambig_hint: 'pertaining to the law · not: gesetzlich'
+    example:
+      de: Das ist aus **rechtlichen** Gründen leider nicht möglich.
+      en: Unfortunately, this is not possible for legal reasons.
+    story:
+      text: Built from 'recht' (right/correct) and the suffix '-lich', it describes things that are according
+        to the law. It is related to the English word 'right'.
+      wiktionary_quote: English right
+  rechts|adv|:
+    lemma: rechts
+    pos: adv
+    ipa: /ʁɛçt͡s/
+    definition: on the right
+    example:
+      de: Biegen Sie an der Ampel **rechts** ab.
+      en: Turn right at the traffic light.
+    story:
+      text: Formed from recht (right) plus an adverbial suffix to indicate direction.
+      wiktionary_quote: From recht ("right") + -s ("adverbial suffix")
+  rechtzeitig|adj|:
+    lemma: rechtzeitig
+    pos: adj
+    ipa: /ˈʁɛçtˌt͡saɪ̯tɪç/
+    definition: on time, punctual
+    disambig_hint: 'early enough to avoid delay · not: pünktlich'
+    example:
+      de: Bitte kommen Sie **rechtzeitig** zum Termin.
+      en: Please arrive on time for the appointment.
+  recht|adj|:
+    lemma: recht
+    pos: adj
+    ipa: /ʁɛçt/
+    morphology:
+      comparative: rechter
+      superlative: am rechtesten
+    definition: correct, right
+    disambig_hint: 'justified/entitled · not: richtig'
+    example:
+      de: Das ist die **rechte** Antwort.
+      en: That is the correct answer.
+    story:
+      text: This word shares a root with the English word right, originally meaning something that is
+        straight or correct.
+      wiktionary_quote: Cognate with Yiddish רעכט (rekht), Icelandic réttur, Dutch recht, English right,
+        Danish ret.
+  reden|verb|insep:
+    lemma: reden
+    pos: verb
+    ipa: /ˈʁeːdən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: redet
+        wir: reden
+        du: redest
+        ihr: redet
+        sie: reden
+        ich: rede
+      preterite: redete
+      participle: geredet
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    definition: to talk, to speak
+    example:
+      de: Wir müssen über das Problem **reden**.
+      en: We need to talk about the problem.
+    story:
+      text: This verb is closely related to the noun Rede, meaning a speech or talk.
+      wiktionary_quote: derivative of reda, redia
+  reduzieren|verb|insep:
+    lemma: reduzieren
+    pos: verb
+    ipa: /ʁeduˈt͡siːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reduziert
+        wir: reduzieren
+        du: reduzierst
+        ihr: reduziert
+        sie: reduzieren
+        ich: reduziere
+      preterite: reduzierte
+      participle: reduziert
+      auxiliaries:
+      - haben
+    definition: to reduce, simplify
+    disambig_hint: 'simplify or scale down · not: verringern'
+    example:
+      de: Wir müssen die Kosten **reduzieren**.
+      en: We have to reduce the costs.
+    story:
+      text: Derived from Latin reduco, this verb follows the common pattern of adding -ieren to create
+        a formal action word.
+      wiktionary_quote: From Latin reduco + -ieren
+  regelmäßig|adj|:
+    lemma: regelmäßig
+    pos: adj
+    ipa: /ˈʁeːɡəlˌmɛːsɪç/
+    morphology:
+      comparative: regelmäßiger
+      superlative: am regelmäßigsten
+    parts:
+    - text: Regel
+      role: promotable
+      ref: Regel|noun|f
+      gloss: rule
+    - text: -mäßig
+      role: affix
+    definition: regular, periodic
+    example:
+      de: Ich treibe **regelmäßig** Sport.
+      en: I exercise regularly.
+    story:
+      text: Built from Regel (rule) and the suffix -mäßig, meaning 'according to a rule' or pattern.
+      wiktionary_quote: Regel (rule; the usual, the default, the norm)
+  regeln|verb|insep:
+    lemma: regeln
+    pos: verb
+    ipa: /ˈʁeːɡl̩n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: regelt
+        wir: regeln
+        du: regelst
+        ihr: regelt
+        sie: regeln
+        ich: regle
+      preterite: regelte
+      participle: geregelt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Regel
+      role: promotable
+      ref: Regel|noun|f
+      gloss: rule
+    - text: -en
+      role: affix
+    definition: to regulate, to settle
+    example:
+      de: Ich **regle** das Problem schnell.
+      en: I will settle the problem quickly.
+    story:
+      text: Derived from Regel (rule), meaning to bring something into order or follow a specific rule.
+        It is related to the word Regel.
+      wiktionary_quote: Base word Regel (rule; the usual, the default, the norm)
+  regelrecht|adj|:
+    lemma: regelrecht
+    pos: adj
+    ipa: /ˈʁeːɡl̩ˌʁɛçt/
+    parts:
+    - text: Regel
+      role: promotable
+      ref: Regel|noun|f
+      gloss: rule
+    - text: recht
+      role: promotable
+      ref: recht|adj|
+      gloss: right, right-hand (direction)
+    definition: downright, complete
+    example:
+      de: Das war ein **regelrechter** Albtraum.
+      en: That was a complete nightmare.
+    story:
+      text: Combining Regel (rule) and recht (right/correct), it literally means 'according to the rules,'
+        which evolved into meaning something is a textbook or absolute example of its kind.
+      wiktionary_quote: Regel ("rule") + recht ("right")
+  regen|verb|insep:
+    lemma: regen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: regt
+        wir: regen
+        du: regst
+        ihr: regt
+        sie: regen
+        ich: rege
+      preterite: regte
+      participle: geregt
+      auxiliaries:
+      - haben
+    definition: to move or stir
+    example:
+      de: Er **regte** sich keinen Millimeter.
+      en: He didn't budge a millimeter.
+    story:
+      text: This verb is the causative form of ragen (to tower/stick out), meaning it literally describes
+        making something stand up or move.
+      wiktionary_quote: causative of ragen
+  rege|adj|:
+    lemma: rege
+    pos: adj
+    ipa: /ˈʁeːɡə/
+    morphology:
+      comparative: reger
+      superlative: am regesten
+    definition: brisk, lively
+    example:
+      de: Die Diskussion im Seminar war sehr **rege**.
+      en: The discussion in the seminar was very lively.
+    story:
+      text: Derived from the verb regen (to move/stir), describing something that is actively moving or
+        spirited.
+      wiktionary_quote: From the verb regen
+  regieren|verb|insep:
+    lemma: regieren
+    pos: verb
+    ipa: /ʁeˈɡiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: regiert
+        wir: regieren
+        du: regierst
+        ihr: regiert
+        sie: regieren
+        ich: regiere
+      preterite: regierte
+      participle: regiert
+      auxiliaries:
+      - haben
+    definition: to govern
+    example:
+      de: Wer wird das Land in der nächsten Periode **regieren**?
+      en: Who will govern the country in the next term?
+    story:
+      text: Borrowed from French and Latin, this word is the root for other German terms like Regierung
+        (government).
+      wiktionary_quote: borrowed from Old French reger
+  regional|adj|:
+    lemma: regional
+    pos: adj
+    ipa: /ʁeɡi̯oˈnaːl/
+    definition: regional
+    example:
+      de: Das ist ein **regional** bekanntes Produkt.
+      en: This is a regionally known product.
+    story:
+      text: Borrowed from Latin regionalis.
+      wiktionary_quote: Borrowed from Latin regionalis
+  registrieren|verb|insep:
+    lemma: registrieren
+    pos: verb
+    ipa: /ʁeɡɪsˈtʁiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: registriert
+        wir: registrieren
+        du: registrierst
+        ihr: registriert
+        sie: registrieren
+        ich: registriere
+      preterite: registrierte
+      participle: registriert
+      auxiliaries:
+      - haben
+    definition: to register; to notice
+    disambig_hint: to record officially / notice
+    example:
+      de: Bitte **registrieren** Sie Ihr neues Handy online.
+      en: Please register your new phone online.
+  registriert|adj|:
+    lemma: registriert
+    pos: adj
+    ipa: ''
+    definition: registered
+    example:
+      de: Das Auto ist offiziell **registriert**.
+      en: The car is officially registered.
+  regnen|verb|insep:
+    lemma: regnen
+    pos: verb
+    ipa: /ˈʁeːɡnɛn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: regnet
+        wir: regnen
+        du: regnest
+        ihr: regnet
+        sie: regnen
+        ich: regne
+      preterite: regnete
+      participle: geregnet
+      auxiliaries:
+      - haben
+    definition: to rain
+    example:
+      de: Es wird heute wahrscheinlich den ganzen Tag **regnen**.
+      en: It will probably rain all day today.
+  reichen|verb|insep:
+    lemma: reichen
+    pos: verb
+    ipa: /ˈʁaɪ̯çn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reicht
+        wir: reichen
+        du: reichst
+        ihr: reicht
+        sie: reichen
+        ich: reiche
+      preterite: reichte
+      participle: gereicht
+      auxiliaries:
+      - haben
+    definition: to reach; to suffice
+    disambig_hint: stretch out to; be enough
+    example:
+      de: Das Geld **reicht** leider nicht für alles.
+      en: Unfortunately, the money is not enough for everything.
+    story:
+      text: This word shares a root with the English word reach.
+      wiktionary_quote: English reach
+  reichlich|adj|:
+    lemma: reichlich
+    pos: adj
+    ipa: /ˈʁaɪ̯çlɪç/
+    morphology:
+      comparative: reichlicher
+      superlative: am reichlichsten
+    parts:
+    - text: reichen
+      role: promotable
+      ref: reichen|verb|insep
+      gloss: to reach (extend a certain distance)
+    - text: -lich
+      role: affix
+    definition: plentiful, abundant
+    example:
+      de: Wir haben **reichlich** Zeit für das Abendessen.
+      en: We have plenty of time for dinner.
+    story:
+      text: Derived from reich (rich), this word describes a quantity that is 'rich' or more than enough.
+        It is related to the verb reichen, meaning to suffice.
+      wiktionary_quote: By surface analysis, reich ("rich") + -lich
+  reich|adj|:
+    lemma: reich
+    pos: adj
+    ipa: /ʁaɪ̯ç/
+    morphology:
+      comparative: reicher
+      superlative: am reichsten
+    definition: rich, wealthy
+    example:
+      de: Er ist sehr **reich** und besitzt viele Autos.
+      en: He is very rich and owns many cars.
+    story:
+      text: Originally, this word meant 'mighty' or 'ruler,' linking wealth to power. It is related to
+        the German word Reich (empire).
+      wiktionary_quote: derivative of *riks ("king, ruler")
+  reinigen|verb|insep:
+    lemma: reinigen
+    pos: verb
+    ipa: /ˈʁaɪ̯niɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reinigt
+        wir: reinigen
+        du: reinigst
+        ihr: reinigt
+        sie: reinigen
+        ich: reinige
+      preterite: reinigte
+      participle: gereinigt
+      auxiliaries:
+      - haben
+    definition: to clean
+    disambig_hint: 'to purify/decontaminate · not: putzen'
+    example:
+      de: Ich muss meine Schuhe gründlich **reinigen**.
+      en: I have to clean my shoes thoroughly.
+    story:
+      text: This verb is derived from the word 'rein' (pure, clean). It is a cognate with the English
+        word rinse.
+      wiktionary_quote: verbal derivative of rein ("pure, clean")
+  rein|adj|:
+    lemma: rein
+    pos: adj
+    ipa: /ʁaɪn/
+    morphology:
+      comparative: reiner
+      superlative: am reinsten
+    definition: pure, clear
+    disambig_hint: clean/uncontaminated
+    example:
+      de: Das Wasser ist völlig **rein**.
+      en: The water is completely pure.
+    story:
+      text: This word comes from a root meaning to sift or divide, referring to the process of removing
+        impurities.
+      wiktionary_quote: divide, sift
+  reisen|verb|insep:
+    lemma: reisen
+    pos: verb
+    ipa: /ˈʁaɪ̯sn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reist
+        wir: reisen
+        du: reist
+        ihr: reist
+        sie: reisen
+        ich: reise
+      preterite: reiste
+      participle: gereist
+      auxiliaries:
+      - sein
+    definition: to travel
+    example:
+      de: Ich **reise** gerne nach Italien.
+      en: I like to travel to Italy.
+  reiten|verb|insep:
+    lemma: reiten
+    pos: verb
+    ipa: /ˈʁaɪ̯tən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: reitet
+        wir: reiten
+        du: reitest
+        ihr: reitet
+        sie: reiten
+        ich: reite
+      preterite: ritt
+      participle: geritten
+      auxiliaries:
+      - sein
+      - haben
+    definition: to ride (a horse)
+    disambig_hint: on horseback
+    example:
+      de: Sie möchte im Urlaub durch die Berge **reiten**.
+      en: She wants to ride through the mountains during her vacation.
+    story:
+      text: This word is a cognate with the English word ride.
+      wiktionary_quote: Cognate with Dutch rijden, Low German rieden, English ride, Danish ride, Swedish
+        rida
+  reißen|verb|insep:
+    lemma: reißen
+    pos: verb
+    ipa: /ˈʁaɪ̯sn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: reißt
+        wir: reißen
+        du: reißt
+        ihr: reißt
+        sie: reißen
+        ich: reiße
+      preterite: riss
+      participle: gerissen
+      auxiliaries:
+      - haben
+      - sein
+    definition: to tear or rip
+    example:
+      de: Pass auf, dass du das Papier nicht **reißt**!
+      en: Be careful not to tear the paper!
+    story:
+      text: Originally meaning 'to scratch,' this word evolved to describe the action of tearing or ripping
+        something apart. It is related to the English word write, as writing once meant scratching marks
+        into a surface.
+      wiktionary_quote: Cognate with English rat
+  relativ|adj|:
+    lemma: relativ
+    pos: adj
+    ipa: /ʁelaˈtiːf/
+    morphology:
+      comparative: relativer
+      superlative: am relativsten
+    definition: relative
+    example:
+      de: Das ist **relativ** einfach.
+      en: That is relatively easy.
+    story:
+      text: Borrowed from Latin relativus.
+      wiktionary_quote: From Latin relativus.
+  relevant|adj|:
+    lemma: relevant
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: relevanter
+      superlative: am relevantesten
+    definition: relevant
+    example:
+      de: Diese Information ist für das Projekt nicht **relevant**.
+      en: This information is not relevant to the project.
+  religiös|adj|:
+    lemma: religiös
+    pos: adj
+    ipa: /ʁeliˈɡjøːs/
+    morphology:
+      comparative: religiöser
+      superlative: am religiösesten
+    definition: religious
+    example:
+      de: Sie ist ein sehr **religiöser** Mensch.
+      en: She is a very religious person.
+    story:
+      text: Borrowed from Latin religiosus, it uses the common German suffix -ös to form an adjective.
+      wiktionary_quote: Latin religiosus
+  rennen|verb|insep:
+    lemma: rennen
+    pos: verb
+    ipa: /ˈʁɛnn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rennt
+        wir: rennen
+        du: rennst
+        ihr: rennt
+        sie: rennen
+        ich: renne
+      preterite: rannte
+      participle: gerannt
+      auxiliaries:
+      - sein
+    definition: to run, to race
+    disambig_hint: to run fast / race
+    example:
+      de: Die Kinder **rennen** schnell zum Spielplatz.
+      en: The children run quickly to the playground.
+    story:
+      text: 'This word merged from two older roots: one meaning ''to flow'' and another meaning ''to make
+        something run''. It is related to the English word run.'
+      wiktionary_quote: English run as well
+  renovieren|verb|insep:
+    lemma: renovieren
+    pos: verb
+    ipa: /ʁenoˈviːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: renoviert
+        wir: renovieren
+        du: renovierst
+        ihr: renoviert
+        sie: renovieren
+        ich: renoviere
+      preterite: renovierte
+      participle: renoviert
+      auxiliaries:
+      - haben
+    definition: to renovate
+    example:
+      de: Wir wollen im nächsten Jahr unser altes Haus **renovieren**.
+      en: We want to renovate our old house next year.
+    story:
+      text: Borrowed from French renover, which comes from the Latin renovo meaning to make new again.
+      wiktionary_quote: Borrowed from Middle French renover
+  reparieren|verb|insep:
+    lemma: reparieren
+    pos: verb
+    ipa: /ʁepaˈʁiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: repariert
+        wir: reparieren
+        du: reparierst
+        ihr: repariert
+        sie: reparieren
+        ich: repariere
+      preterite: reparierte
+      participle: repariert
+      auxiliaries:
+      - haben
+    definition: to repair
+    example:
+      de: Kannst du mein kaputtes Fahrrad **reparieren**?
+      en: Can you repair my broken bicycle?
+    story:
+      text: Borrowed from Latin, this word is a direct sibling to the English word repair.
+      wiktionary_quote: Borrowed from Latin reparo
+  reservieren|verb|insep:
+    lemma: reservieren
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: reserviert
+        wir: reservieren
+        du: reservierst
+        ihr: reserviert
+        sie: reservieren
+        ich: reserviere
+      preterite: reservierte
+      participle: reserviert
+      auxiliaries:
+      - haben
+    definition: to reserve
+    example:
+      de: Ich möchte einen Tisch für heute Abend **reservieren**.
+      en: I would like to reserve a table for tonight.
+  retten|verb|insep:
+    lemma: retten
+    pos: verb
+    ipa: /ˈʁɛtn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rettet
+        wir: retten
+        du: rettest
+        ihr: rettet
+        sie: retten
+        ich: rette
+      preterite: rettete
+      participle: gerettet
+      auxiliaries:
+      - haben
+    definition: to save, to rescue
+    disambig_hint: 'to rescue · not: sparen'
+    example:
+      de: Die Feuerwehr konnte den Hund **retten**.
+      en: The fire department was able to rescue the dog.
+    story:
+      text: This word is a cognate with the English word rid, as in getting rid of danger to save someone.
+      wiktionary_quote: Cognate with Dutch redden, English redd and rid
+  richten|verb|insep:
+    lemma: richten
+    pos: verb
+    ipa: '[ˈʁɪçtn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: richtet
+        wir: richten
+        du: richtest
+        ihr: richtet
+        sie: richten
+        ich: richte
+      preterite: richtete
+      participle: gerichtet
+      auxiliaries:
+      - haben
+    definition: to direct, to point
+    example:
+      de: Er **richtet** seinen Blick auf das Bild.
+      en: He directs his gaze at the picture.
+    story:
+      text: This word is a cognate with English right, meaning to make something straight or correct.
+      wiktionary_quote: Cognate with English right
+  richtig|adj|:
+    lemma: richtig
+    pos: adj
+    ipa: /ˈʁɪçtɪç/
+    morphology:
+      comparative: richtiger
+      superlative: am richtigsten
+    parts:
+    - text: recht
+      role: promotable
+      ref: recht|adj|
+      gloss: right, right-hand (direction)
+    - text: -ig
+      role: affix
+    definition: correct, right
+    disambig_hint: factually accurate/true
+    example:
+      de: Das ist die **richtige** Antwort.
+      en: That is the correct answer.
+    story:
+      text: Derived from recht (right), adding the suffix -ig to turn the concept of being 'right' into
+        a descriptive adjective.
+      wiktionary_quote: Equivalent to recht + -ig
+  riechen|verb|insep:
+    lemma: riechen
+    pos: verb
+    ipa: /ˈʁiːçən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: riecht
+        wir: riechen
+        du: riechst
+        ihr: riecht
+        sie: riechen
+        ich: rieche
+      preterite: roch
+      participle: gerochen
+      auxiliaries:
+      - haben
+    definition: to smell
+    example:
+      de: Die Blumen **riechen** sehr gut.
+      en: The flowers smell very good.
+    story:
+      text: This word is related to Rauch (smoke) and Geruch (smell), connecting the act of smelling to
+        the scent of smoke.
+      wiktionary_quote: Compare English reek
+  riesig|adj|:
+    lemma: riesig
+    pos: adj
+    ipa: /ˈʁiːzɪç/
+    morphology:
+      comparative: riesiger
+      superlative: am riesigsten
+    parts:
+    - text: Riese
+      role: promotable
+      ref: Riese|noun|m
+      gloss: giant
+    - text: -ig
+      role: affix
+    definition: gigantic, huge
+    example:
+      de: Das Haus hat einen **riesigen** Garten.
+      en: The house has a huge garden.
+    story:
+      text: Derived from Riese (giant), this word literally describes something as being like a giant.
+      wiktionary_quote: From Riese ("giant") + -ig
+  rollen|verb|insep:
+    lemma: rollen
+    pos: verb
+    ipa: /ˈʁɔlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rollt
+        wir: rollen
+        du: rollst
+        ihr: rollt
+        sie: rollen
+        ich: rolle
+      preterite: rollte
+      participle: gerollt
+      auxiliaries:
+      - sein
+      - haben
+    definition: to roll
+    example:
+      de: Der Ball **rollt** langsam den Hügel hinunter.
+      en: The ball rolls slowly down the hill.
+    story:
+      text: Derived from Latin rotula, meaning a small wheel.
+      wiktionary_quote: from Latin rotula
+  romantisch|adj|:
+    lemma: romantisch
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: romantischer
+      superlative: am romantischsten
+    parts:
+    - text: Romantik
+      role: promotable
+      ref: Romantik|noun|f
+      gloss: romanticism
+    - text: -isch
+      role: affix
+    definition: romantic
+    example:
+      de: Das Abendessen bei Kerzenschein war sehr **romantisch**.
+      en: The candlelit dinner was very romantic.
+    story:
+      text: Derived from Romantik (romanticism), this adjective describes things that are emotional or
+        idealistic.
+      wiktionary_quote: Borrowed from English romantic
+  rosa|adj|:
+    lemma: rosa
+    pos: adj
+    ipa: /ˈʁoːza/
+    morphology:
+      comparative: rosaner
+      superlative: am rosansten
+    definition: pink
+    example:
+      de: Sie trägt heute ein **rosa** Kleid.
+      en: She is wearing a pink dress today.
+    story:
+      text: The word comes from the Latin rosa, which means rose.
+      wiktionary_quote: From Latin rosa
+  rot-grün|adj|:
+    lemma: rot-grün
+    pos: adj
+    ipa: /ˈʁoːtˈɡʁyːn/
+    parts:
+    - text: rot
+      role: promotable
+      ref: rot|adj|
+      gloss: red (color)
+    - text: grün
+      role: promotable
+      ref: grün|adj|
+      gloss: green (in color)
+    definition: red-green, coalition of specific parties
+    example:
+      de: Die **rot-grüne** Regierung plant neue Klimaschutzgesetze.
+      en: The red-green government is planning new climate protection laws.
+    story:
+      text: The word combines rot (red) and grün (green), the colors representing these specific political
+        parties.
+      wiktionary_quote: derived from the colors representing these parties
+  rot-rot|adj|:
+    lemma: rot-rot
+    pos: adj
+    ipa: ''
+    definition: red-red, a specific political coalition
+    example:
+      de: Die Stadt wird von einer **rot-roten** Koalition regiert.
+      en: The city is governed by a red-red coalition.
+  rot-weiß|adj|:
+    lemma: rot-weiß
+    pos: adj
+    ipa: /ˈʁoːtˈvaɪ̯s/
+    definition: red and white
+    example:
+      de: Die Flagge ist **rot-weiß**.
+      en: The flag is red and white.
+  rot|adj|:
+    lemma: rot
+    pos: adj
+    ipa: /roːt/
+    morphology:
+      comparative: röter
+      superlative: am rötesten
+    definition: red
+    example:
+      de: Das Auto ist **rot**.
+      en: The car is red.
+    story:
+      text: This word is a cognate of the English word red.
+      wiktionary_quote: English red
+  rufen|verb|insep:
+    lemma: rufen
+    pos: verb
+    ipa: /ˈʁuːfən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: ruft
+        wir: rufen
+        du: rufst
+        ihr: ruft
+        sie: rufen
+        ich: rufe
+      preterite: rief
+      participle: gerufen
+      auxiliaries:
+      - haben
+    definition: to call or shout
+    example:
+      de: Kannst du mich bitte **rufen**?
+      en: Can you please call me?
+  ruhen|verb|insep:
+    lemma: ruhen
+    pos: verb
+    ipa: /ˈʁuːən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: ruht
+        wir: ruhen
+        du: ruhst
+        ihr: ruht
+        sie: ruhen
+        ich: ruhe
+      preterite: ruhte
+      participle: geruht
+      auxiliaries:
+      - haben
+    definition: to rest, to sleep
+    example:
+      de: Nach der langen Wanderung darf ich mich endlich **ruhen**.
+      en: After the long hike, I can finally rest.
+    story:
+      text: This verb is the root for the noun Ruhe, meaning rest or peace.
+      wiktionary_quote: See Ruhe ("rest")
+  ruhig|adj|:
+    lemma: ruhig
+    pos: adj
+    ipa: /ˈʁuː.ɪç/
+    morphology:
+      comparative: ruhiger
+      superlative: am ruhigsten
+    parts:
+    - text: Ruhe
+      role: promotable
+      ref: Ruhe|noun|f
+      gloss: calm, relative quietness (absence of loud sounds)
+    - text: -ig
+      role: affix
+    definition: quiet; calm
+    disambig_hint: 'calm, peaceful · not: still, leise'
+    example:
+      de: Bitte sei jetzt ganz **ruhig**.
+      en: Please be very quiet now.
+    story:
+      text: Derived from Ruhe (rest/peace) plus the adjective suffix -ig.
+      wiktionary_quote: Ruhe + -ig
+  runden|verb|insep:
+    lemma: runden
+    pos: verb
+    ipa: /ˈʁʊndən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rundet
+        wir: runden
+        du: rundest
+        ihr: rundet
+        sie: runden
+        ich: runde
+      preterite: rundete
+      participle: gerundet
+      auxiliaries:
+      - haben
+    parts:
+    - text: rund
+      role: promotable
+      ref: rund|adj|
+      gloss: circular
+    - text: -en
+      role: affix
+    definition: to round (a number)
+    example:
+      de: Bitte **runden** Sie die Zahl auf zwei Stellen.
+      en: Please round the number to two decimal places.
+    story:
+      text: This verb is formed from the adjective rund (round) by adding the infinitive ending -en.
+      wiktionary_quote: from rund ("round", adjective) + -en (infinitive ending)
+  rund|adj|:
+    lemma: rund
+    pos: adj
+    ipa: /rʊnt/
+    morphology:
+      comparative: runder
+      superlative: am rundesten
+    definition: round, circular
+    example:
+      de: Der Tisch ist **rund**.
+      en: The table is round.
+    story:
+      text: Derived from the Latin word for wheel, which describes a circular shape.
+      wiktionary_quote: Latin rotundus (“round”)
+  runter|adv|:
+    lemma: runter
+    pos: adv
+    ipa: /rʊntɐ/
+    definition: down, downstairs
+    disambig_hint: colloquial
+    example:
+      de: Komm bitte schnell **runter**!
+      en: Please come down quickly!
+    story:
+      text: A contraction of herunter, which combines her- (here) and unter (under).
+      wiktionary_quote: Contraction of herunter
+  russisch|adj|:
+    lemma: russisch
+    pos: adj
+    ipa: /ˈʁʊsɪʃ/
+    morphology:
+      comparative: russischer
+      superlative: am russischsten
+    parts:
+    - text: Russe
+      role: promotable
+      ref: Russe|noun|m
+      gloss: Russian (person)
+    - text: -isch
+      role: affix
+    definition: Russian
+    example:
+      de: Ich lese ein **russisches** Buch.
+      en: I am reading a Russian book.
+    story:
+      text: The word comes from the root Ros, meaning Russian people, combined with the suffix -isch to
+        create an adjective.
+      wiktionary_quote: Medieval Latin Russus, from Medieval Greek Ros (Rhos)
+  rutschen|verb|insep:
+    lemma: rutschen
+    pos: verb
+    ipa: /ˈʁʊtʃn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rutscht
+        wir: rutschen
+        du: rutschst
+        ihr: rutscht
+        sie: rutschen
+        ich: rutsche
+      preterite: rutschte
+      participle: gerutscht
+      auxiliaries:
+      - sein
+    definition: to slip, to slide
+    example:
+      de: Vorsicht! Die Straße ist glatt und man kann leicht **rutschen**.
+      en: Careful! The road is slippery and you can easily slip.
+    story:
+      text: This word is onomatopoeic, meaning it was created to sound like the action of sliding or slipping.
+      wiktionary_quote: onomatopoeic Middle High German
+  räumen|verb|insep:
+    lemma: räumen
+    pos: verb
+    ipa: /ˈʁɔɪ̯mən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: räumt
+        wir: räumen
+        du: räumst
+        ihr: räumt
+        sie: räumen
+        ich: räume
+      preterite: räumte
+      participle: geräumt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Raum
+      role: promotable
+      ref: Raum|noun|m
+      gloss: space
+    - text: -en
+      role: affix
+    definition: to clear or vacate
+    example:
+      de: Bitte **räumen** Sie das Gebäude sofort!
+      en: Please evacuate the building immediately!
+    story:
+      text: Based on the word Raum (room/space), this verb literally means to make room or create space
+        by removing things.
+      wiktionary_quote: Raum + -en
+  rüber|adv|:
+    lemma: rüber
+    pos: adv
+    ipa: /ˈʁyːbɐ/
+    definition: over here, over there
+    example:
+      de: Komm doch mal kurz **rüber**!
+      en: Just come over here for a second!
+    story:
+      text: The word is a shortened version of heruber, which means to come over here.
+      wiktionary_quote: Clipping of herüber.
+  rücken|verb|insep:
+    lemma: rücken
+    pos: verb
+    ipa: /ˈʁʏkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rückt
+        wir: rücken
+        du: rückst
+        ihr: rückt
+        sie: rücken
+        ich: rücke
+      preterite: rückte
+      participle: gerückt
+      auxiliaries:
+      - haben
+      - sein
+    definition: to move or push
+    example:
+      de: Kannst du den Tisch bitte ein Stück **rücken**?
+      en: Can you please move the table a bit?
+    story:
+      text: This word is related to the English word rock, describing a jerking or pushing motion.
+      wiktionary_quote: English rock
+  rückwärts|adv|:
+    lemma: rückwärts
+    pos: adv
+    ipa: /ˈʁʏkˌvɛʁts/
+    definition: backwards
+    example:
+      de: Das Auto fährt langsam **rückwärts** aus der Garage.
+      en: The car is slowly backing out of the garage.
+    story:
+      text: The word combines rück, meaning back, with -wärts, which indicates a direction.
+      wiktionary_quote: From rück + -wärts
+  rühren|verb|insep:
+    lemma: rühren
+    pos: verb
+    ipa: /ˈryːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rührt
+        wir: rühren
+        du: rührst
+        ihr: rührt
+        sie: rühren
+        ich: rühre
+      preterite: rührte
+      participle: gerührt
+      auxiliaries:
+      - haben
+    definition: to stir; to move emotionally
+    example:
+      de: Die traurige Geschichte **rührt** mich sehr.
+      en: The sad story moves me very much.
+    story:
+      text: This word describes both physical stirring and the 'stirring' of emotions. It is related to
+        the English word rear in the sense of moving or stirring.
+      wiktionary_quote: Cognate with Dutch roeren, now rare English rear ("to move, stir")
+  rüsten|verb|insep:
+    lemma: rüsten
+    pos: verb
+    ipa: /ˈʁʏstən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: rüstet
+        wir: rüsten
+        du: rüstest
+        ihr: rüstet
+        sie: rüsten
+        ich: rüste
+      preterite: rüstete
+      participle: gerüstet
+      auxiliaries:
+      - haben
+    definition: to equip, to arm
+    disambig_hint: prepare for battle or task
+    example:
+      de: Die Soldaten **rüsten** sich für den Kampf.
+      en: The soldiers are arming themselves for the fight.
+    story:
+      text: The root hrusten meant to prepare or adorn, which evolved into the idea of equipping oneself
+        with gear or weapons.
+      wiktionary_quote: prepare, adorn
+    mnemonic: Think of getting ready for a rust-colored autumn battle by arming yourself.

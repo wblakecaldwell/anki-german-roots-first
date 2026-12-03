@@ -1,0 +1,3028 @@
+schema_version: 1
+cards:
+  Labor|noun|n:
+    lemma: Labor
+    pos: noun
+    ipa: '[laˈboːɐ̯]'
+    morphology:
+      gender: n
+      genitive: Labors
+      plural: Labors
+    definition: laboratory
+    example:
+      de: Die Forscher arbeiten den ganzen Tag im **Labor**.
+      en: The researchers work in the laboratory all day.
+    story:
+      text: A shortened version of the word Laboratorium, derived from Latin.
+      wiktionary_quote: Clipping of Laboratorium
+  Lachen|noun|n:
+    lemma: Lachen
+    pos: noun
+    ipa: /ˈlaχn̩/
+    morphology:
+      gender: n
+      genitive: Lachens
+      uncountable: true
+    definition: laughter
+    example:
+      de: Ihr **Lachen** ist wirklich ansteckend.
+      en: Her laughter is really contagious.
+  Laden|noun|m:
+    lemma: Laden
+    pos: noun
+    ipa: /ˈlaːdən/
+    morphology:
+      gender: m
+      genitive: Ladens
+      plural: Läden
+    definition: shop, store
+    disambig_hint: small shop/store · colloquial
+    example:
+      de: Ich gehe in den **Laden**.
+      en: I am going to the shop.
+    story:
+      text: Originally referring to a board or plank, it evolved to mean the counter or shutter of a shop,
+        and eventually the store itself. It is related to the word Latte (slat).
+      wiktionary_quote: board; plank; shutter; shop
+  Ladung|noun|f:
+    lemma: Ladung
+    pos: noun
+    ipa: /ˈlaːdʊŋ/
+    morphology:
+      gender: f
+      genitive: Ladung
+      plural: Ladungen
+    parts:
+    - text: laden
+      role: promotable
+      ref: laden|verb|insep
+      gloss: to load (something) e.g. into a container or onto a vehicle, to load up
+    - text: -ung
+      role: affix
+    definition: cargo, load, or electrical charge
+    example:
+      de: Das Schiff bringt eine große **Ladung** Getreide in den Hafen.
+      en: The ship is bringing a large load of grain into the harbor.
+    story:
+      text: This word is formed from laden (to load) and the suffix -ung, which turns a verb into a noun.
+      wiktionary_quote: laden + -ung
+  Lady|noun|f:
+    lemma: Lady
+    pos: noun
+    ipa: /ˈlɛɪ̯di/
+    morphology:
+      gender: f
+      genitive: Lady
+      plural: Ladys
+    definition: lady, noblewoman
+    disambig_hint: noblewoman / title
+    example:
+      de: Die **Lady** trägt ein sehr elegantes Kleid.
+      en: The lady is wearing a very elegant dress.
+    story:
+      text: Borrowed from English to describe a woman of high social standing or refinement.
+      wiktionary_quote: borrowed from English lady
+  Lager|noun|n:
+    lemma: Lager
+    pos: noun
+    ipa: /ˈlaːɡɐ/
+    morphology:
+      gender: n
+      genitive: Lagers
+      plural: Lager
+    definition: warehouse, camp, or stock
+    example:
+      de: Die Waren liegen im **Lager**.
+      en: The goods are in the warehouse.
+    story:
+      text: Originally meaning a place to sleep or lie down, it evolved into describing temporary camps
+        and eventually permanent storage warehouses. It is related to the English word lair.
+      wiktionary_quote: English lair
+  Lage|noun|f:
+    lemma: Lage
+    pos: noun
+    ipa: /ˈlaːɡə/
+    morphology:
+      gender: f
+      genitive: Lage
+      plural: Lagen
+    definition: location, position; situation
+    disambig_hint: 'situation or position · not: Standort'
+    example:
+      de: Die **Lage** der Wohnung ist toll.
+      en: The location of the apartment is great.
+    story:
+      text: Derived from liegen (to lie), it describes how something 'lies' in space or how a situation
+        'lies'. It is related to Lager (camp/bed).
+      wiktionary_quote: deverbal from liegen
+  Lampe|noun|f:
+    lemma: Lampe
+    pos: noun
+    ipa: /ˈlampə/
+    morphology:
+      gender: f
+      genitive: Lampe
+      plural: Lampen
+    definition: lamp, light bulb
+    example:
+      de: Ich muss die **Lampe** im Wohnzimmer austauschen.
+      en: I have to replace the lamp in the living room.
+    story:
+      text: This word is a cognate with English lamp.
+      wiktionary_quote: Cognate with English lamp
+  Landeshauptstadt|noun|f:
+    lemma: Landeshauptstadt
+    pos: noun
+    ipa: /ˈlandəsˌhaʊ̯ptʃtat/
+    morphology:
+      gender: f
+      genitive: Landeshauptstadt
+      plural: Landeshauptstädte
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Hauptstadt
+      role: promotable
+      ref: Hauptstadt|noun|f
+      gloss: capital (city)
+    definition: state capital
+    example:
+      de: München ist die **Landeshauptstadt** von Bayern.
+      en: Munich is the state capital of Bavaria.
+    story:
+      text: A compound of Land (state/country) and Hauptstadt (capital city).
+      wiktionary_quote: Land + -es- + Hauptstadt
+  Landesregierung|noun|f:
+    lemma: Landesregierung
+    pos: noun
+    ipa: /ˈlandəsʁeˌɡiːʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Landesregierung
+      plural: Landesregierungen
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Regierung
+      role: promotable
+      ref: Regierung|noun|f
+      gloss: government/administration
+    definition: state government
+    example:
+      de: Die **Landesregierung** plant neue Gesetze für die Schulen.
+      en: The state government is planning new laws for the schools.
+    story:
+      text: A compound of Land (country/state) and Regierung (government).
+      wiktionary_quote: Land + -es- + Regierung
+  Landgericht|noun|n:
+    lemma: Landgericht
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Landgerichtes
+      plural: Landgerichte
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Gericht
+      role: promotable
+      ref: Gericht|noun|n
+      gloss: court (of justice)
+    definition: district court
+    example:
+      de: Der Fall wird vor dem **Landgericht** verhandelt.
+      en: The case is being heard in the district court.
+    story:
+      text: A compound of Land (country/region) and Gericht (court), referring to a regional court of
+        justice.
+      wiktionary_quote: Land + Gericht
+  Landkreis|noun|m:
+    lemma: Landkreis
+    pos: noun
+    ipa: /ˈlantˌkʁaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Landkreises
+      plural: Landkreise
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Kreis
+      role: promotable
+      ref: Kreis|noun|m
+      gloss: circle
+    definition: county, administrative district
+    example:
+      de: Ich wohne in einem kleinen **Landkreis**.
+      en: I live in a small county.
+    story:
+      text: A compound of Land (country/land) and Kreis (circle), referring to a circular administrative
+        district.
+      wiktionary_quote: Land + Kreis
+  Landrat|noun|m:
+    lemma: Landrat
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Landrates
+      plural: Landräte
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Rat
+      role: promotable
+      ref: Rat|noun|m
+      gloss: advice, counsel
+    definition: district administrator, county council
+    example:
+      de: Der **Landrat** leitet die Verwaltung des Landkreises.
+      en: The district administrator leads the administration of the district.
+    story:
+      text: A compound of Land (country/land) and Rat (counsel/advice), referring to the official who
+        provides administrative guidance for a district.
+      wiktionary_quote: From Land + Rat
+  Landschaft|noun|f:
+    lemma: Landschaft
+    pos: noun
+    ipa: /ˈlantʃaft/
+    morphology:
+      gender: f
+      genitive: Landschaft
+      plural: Landschaften
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: -schaft
+      role: affix
+    definition: landscape, scenery
+    example:
+      de: Die **Landschaft** in den Alpen ist wunderschön.
+      en: The landscape in the Alps is beautiful.
+    story:
+      text: A compound of Land (land) and the suffix -schaft, which creates collective nouns or states
+        of being.
+      wiktionary_quote: Land + -schaft
+  Landtagswahl|noun|f:
+    lemma: Landtagswahl
+    pos: noun
+    ipa: /ˈlan(t).taːksˌvaːl/
+    morphology:
+      gender: f
+      genitive: Landtagswahl
+      plural: Landtagswahlen
+    parts:
+    - text: Landtag
+      role: promotable
+      ref: Landtag|noun|m
+      gloss: Landtag (representative assembly or parliament in some German-speaking countries)
+    - text: Wahl
+      role: promotable
+      ref: Wahl|noun|f
+      gloss: choice, selection
+    definition: state election
+    example:
+      de: Die **Landtagswahl** findet im nächsten Monat statt.
+      en: The state election takes place next month.
+    story:
+      text: This is a compound of Landtag, meaning state parliament, and Wahl, meaning election.
+      wiktionary_quote: parliament of a federal state
+  Landtag|noun|m:
+    lemma: Landtag
+    pos: noun
+    ipa: /ˈlan(t)ˌtaːk/
+    morphology:
+      gender: m
+      genitive: Landtags
+      plural: Landtage
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: state parliament
+    example:
+      de: Der **Landtag** diskutiert über das neue Gesetz.
+      en: The state parliament is discussing the new law.
+    story:
+      text: A compound of Land (country/state) and Tag (day), referring to the designated day when representatives
+        met.
+      wiktionary_quote: Land + Tag
+  Landung|noun|f:
+    lemma: Landung
+    pos: noun
+    ipa: '[ˈlandʊŋ]'
+    morphology:
+      gender: f
+      genitive: Landung
+      plural: Landungen
+    parts:
+    - text: landen
+      role: promotable
+      ref: landen|verb|insep
+      gloss: to land (to reach solid ground in an air, water or space vessel)
+    - text: -ung
+      role: affix
+    definition: landing
+    example:
+      de: Die **Landung** des Flugzeugs war sehr sanft.
+      en: The plane's landing was very smooth.
+    story:
+      text: This is a combination of landen (to land) and the suffix -ung, which turns verbs into nouns.
+        It is closely related to the word Land.
+      wiktionary_quote: derived from the cognate form of German Land
+  Landwirtschaft|noun|f:
+    lemma: Landwirtschaft
+    pos: noun
+    ipa: /ˈlantvɪʁtʃaft/
+    morphology:
+      gender: f
+      genitive: Landwirtschaft
+      plural: Landwirtschaften
+    parts:
+    - text: Landwirt
+      role: promotable
+      ref: Landwirt|noun|m
+      gloss: farmer, agriculturist (male or of unspecified gender)
+    - text: -schaft
+      role: affix
+    definition: agriculture, farming
+    example:
+      de: Die **Landwirtschaft** ist für viele Menschen in dieser Region wichtig.
+      en: Agriculture is important for many people in this region.
+    story:
+      text: A compound of Land (land) and Wirtschaft (economy/householding), referring to the management
+        of land for food production. It is related to Landwirt (farmer).
+      wiktionary_quote: Land ("land") + Wirtschaft ("householding, economy")
+  Landwirt|noun|m:
+    lemma: Landwirt
+    pos: noun
+    ipa: /ˈlantˌvɪʁt/
+    morphology:
+      gender: m
+      genitive: Landwirtes
+      plural: Landwirte
+    parts:
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    - text: Wirt
+      role: excluded
+      reason: opaque
+      gloss: host; caretaker
+    definition: farmer
+    disambig_hint: 'professional/agricultural · not: Bauer'
+    example:
+      de: Der **Landwirt** arbeitet den ganzen Tag auf seinem Feld.
+      en: The farmer works in his field all day.
+    story:
+      text: A compound of Land (land) and Wirt (host/caretaker), meaning someone who takes care of the
+        land. It is closely related to Landwirtschaft (agriculture).
+      wiktionary_quote: Land ("land") + Wirt ("host; caretaker")
+  Land|noun|n:
+    lemma: Land
+    pos: noun
+    ipa: /lant/
+    morphology:
+      gender: n
+      genitive: Landes
+      plural: Länder
+    definition: country, land
+    disambig_hint: geographic area / territory
+    example:
+      de: Ich liebe mein **Land**.
+      en: I love my country.
+  Langeweile|noun|f:
+    lemma: Langeweile
+    pos: noun
+    ipa: /ˈlaŋəˌvaɪ̯lə/
+    morphology:
+      gender: f
+      genitive: Langeweile
+      uncountable: true
+    parts:
+    - text: lang
+      role: promotable
+      ref: lang|adj|
+      gloss: long; lengthy (in space or time)
+    - text: Weile
+      role: excluded
+      reason: opaque
+      gloss: while
+    definition: boredom
+    example:
+      de: Ich sterbe vor **Langeweile** in diesem Meeting.
+      en: I am dying of boredom in this meeting.
+    story:
+      text: The word combines lang, meaning long, and Weile, meaning a while or period of time. It describes
+        the feeling when a moment feels like it lasts forever.
+      wiktionary_quote: From lang ("long", adjective) + -e- + Weile ("while", noun)
+  Laptop|noun|m:
+    lemma: Laptop
+    pos: noun
+    ipa: /ˈlɛptɔp/
+    morphology:
+      gender: m
+      genitive: Laptops
+      plural: Laptops
+    definition: laptop computer
+    example:
+      de: Ich stelle meinen **Laptop** auf den Tisch.
+      en: I am putting my laptop on the table.
+  Last|noun|f:
+    lemma: Last
+    pos: noun
+    ipa: /last/
+    morphology:
+      gender: f
+      genitive: Last
+      plural: Lasten
+    definition: load, burden
+    example:
+      de: Die **Last** war viel zu schwer für ihn.
+      en: The load was much too heavy for him.
+    story:
+      text: This word comes from a root meaning 'to put or lay out,' which is why it's related to the
+        English word laden.
+      wiktionary_quote: English laden
+  Laufzeit|noun|f:
+    lemma: Laufzeit
+    pos: noun
+    ipa: /ˈlaʊ̯ftsaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Laufzeit
+      plural: Laufzeiten
+    definition: run time, period of validity
+    example:
+      de: Die **Laufzeit** des Vertrages beträgt zwei Jahre.
+      en: The contract's period of validity is two years.
+  Lauf|noun|m:
+    lemma: Lauf
+    pos: noun
+    ipa: /laʊ̯f/
+    morphology:
+      gender: m
+      genitive: Laufes
+      plural: Läufe
+    definition: run, race
+    example:
+      de: Der **Lauf** war sehr anstrengend.
+      en: The race was very exhausting.
+  Laune|noun|f:
+    lemma: Laune
+    pos: noun
+    ipa: /ˈlaʊ̯.nə/
+    morphology:
+      gender: f
+      genitive: Laune
+      plural: Launen
+    definition: mood, humor
+    disambig_hint: emotional state, temper
+    example:
+      de: Sie hat heute sehr gute **Laune**.
+      en: She is in a very good mood today.
+    story:
+      text: The word comes from the Latin root luna, meaning moon. It connects to mood because the changing
+        phases of the moon are like a person's shifting emotions.
+      wiktionary_quote: borrowed from Latin luna ("moon")
+    mnemonic: Think of how some people say the moon (luna) affects their mood.
+  Lautsprecher|noun|m:
+    lemma: Lautsprecher
+    pos: noun
+    ipa: /ˈlaʊ̯tˌʃpʁɛçɐ/
+    morphology:
+      gender: m
+      genitive: Lautsprechers
+      plural: Lautsprecher
+    parts:
+    - text: laut
+      role: promotable
+      ref: laut|prep|
+      gloss: according to
+    - text: Sprecher
+      role: promotable
+      ref: Sprecher|noun|m
+      gloss: one who speaks in a presentation or performance, such as a radio drama or voiceover
+    definition: loudspeaker, speaker
+    example:
+      de: Kannst du den **Lautsprecher** bitte etwas leiser stellen?
+      en: Can you please turn the speaker down a bit?
+    story:
+      text: A compound of laut (loud) and Sprecher (speaker), created as a direct translation of the English
+        word loudspeaker.
+      wiktionary_quote: calque of English loudspeaker
+  Lebensjahr|noun|n:
+    lemma: Lebensjahr
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Lebensjahres
+      plural: Lebensjahre
+    definition: year of one's life
+    example:
+      de: Im zehnten **Lebensjahr** lernte er schwimmen.
+      en: He learned to swim in his tenth year of life.
+  Lebensmittel|noun|n:
+    lemma: Lebensmittel
+    pos: noun
+    ipa: /ˈleːbənsˌmɪtəl/
+    morphology:
+      gender: n
+      genitive: Lebensmittels
+      plural: Lebensmittel
+    parts:
+    - text: Leben
+      role: promotable
+      ref: Leben|noun|n
+      gloss: living
+    - text: Mittel
+      role: promotable
+      ref: Mittel|noun|n
+      gloss: agent, appliance
+    definition: food, groceries
+    disambig_hint: groceries/foodstuffs
+    example:
+      de: Ich muss heute noch frische **Lebensmittel** kaufen.
+      en: I still have to buy fresh groceries today.
+    story:
+      text: A compound of Leben (life) and Mittel (means), literally meaning the 'means for life'.
+      wiktionary_quote: Leben ("life") + -s- + Mittel ("means, resources")
+  Lebensqualität|noun|f:
+    lemma: Lebensqualität
+    pos: noun
+    ipa: /ˈleːbn̩skvaliˌtɛːt/
+    morphology:
+      gender: f
+      genitive: Lebensqualität
+      plural: Lebensqualitäten
+    parts:
+    - text: Leben
+      role: promotable
+      ref: Leben|noun|n
+      gloss: living
+    - text: Qualität
+      role: promotable
+      ref: Qualität|noun|f
+      gloss: quality (level of excellence, level of being free from defects)
+    definition: quality of life
+    example:
+      de: Ein schöner Park verbessert die **Lebensqualität** in der Stadt.
+      en: A beautiful park improves the quality of life in the city.
+    story:
+      text: A compound of Leben (life) and Qualität (quality), describing the overall standard of living.
+      wiktionary_quote: Leben + -s- + Qualität
+  Lebensraum|noun|m:
+    lemma: Lebensraum
+    pos: noun
+    ipa: /ˈleːbm̩sˌʁaʊ̯m/
+    morphology:
+      gender: m
+      genitive: Lebensraumes
+      plural: Lebensräume
+    parts:
+    - text: Leben
+      role: promotable
+      ref: Leben|noun|n
+      gloss: living
+    - text: Raum
+      role: promotable
+      ref: Raum|noun|m
+      gloss: space
+    definition: living space; habitat
+    disambig_hint: habitat; biological or geopolitical space
+    example:
+      de: Der Wald ist der natürliche **Lebensraum** für viele Tiere.
+      en: The forest is the natural habitat for many animals.
+    story:
+      text: A compound of Leben (life) and Raum (space), referring to the area needed for a species to
+        survive.
+      wiktionary_quote: Leben ("life") + -s- + Raum ("space")
+  Leben|noun|n:
+    lemma: Leben
+    pos: noun
+    ipa: /ˈleːbən/
+    morphology:
+      gender: n
+      genitive: Lebens
+      plural: Leben
+    definition: life
+    example:
+      de: Das **Leben** ist schön.
+      en: Life is beautiful.
+    story:
+      text: This noun is the gerund form of the verb leben (to live).
+      wiktionary_quote: gerund of leben
+  Leder|noun|n:
+    lemma: Leder
+    pos: noun
+    ipa: /ˈleːdər/
+    morphology:
+      gender: n
+      genitive: Leders
+      plural: Leder
+    definition: leather
+    example:
+      de: Diese Jacke ist aus echtem **Leder**.
+      en: This jacket is made of real leather.
+  Leere|noun|f:
+    lemma: Leere
+    pos: noun
+    ipa: /ˈleːʁə/
+    morphology:
+      gender: f
+      genitive: Leere
+      uncountable: true
+    parts:
+    - text: leer
+      role: promotable
+      ref: leer|adj|
+      gloss: empty
+    - text: -e
+      role: affix
+    definition: emptiness, void
+    example:
+      de: Nach dem Abschied spürte sie eine große **Leere** in ihrem Herzen.
+      en: After the farewell, she felt a great emptiness in her heart.
+    story:
+      text: This noun is derived from the adjective leer (empty).
+      wiktionary_quote: leer + -e
+  Lee|noun|f:
+    lemma: Lee
+    pos: noun
+    ipa: /leː/
+    morphology:
+      gender: f
+      genitive: Lee
+      uncountable: true
+    definition: leeward side
+    example:
+      de: Das Schiff liegt geschützt in der **Lee**.
+      en: The ship is sheltered on the leeward side.
+    story:
+      text: This word is a cognate with the English word lee.
+      wiktionary_quote: Cognate with Dutch lij, English lee
+  Legende|noun|f:
+    lemma: Legende
+    pos: noun
+    ipa: /leˈɡɛndə/
+    morphology:
+      gender: f
+      genitive: Legende
+      plural: Legenden
+    definition: legend, story
+    disambig_hint: 'biographical story/map key · not: Sage'
+    example:
+      de: Die **Legende** über den Schatz ist sehr bekannt.
+      en: The legend about the treasure is very well known.
+    story:
+      text: Originally referred to a story about a saint, now used for any mythical tale or map key.
+      wiktionary_quote: story of a saint
+  Lehrerin|noun|f:
+    lemma: Lehrerin
+    pos: noun
+    ipa: /ˈleː.rə.rɪn/
+    morphology:
+      gender: f
+      genitive: Lehrerin
+      plural: Lehrerinnen
+    parts:
+    - text: Lehrer
+      role: promotable
+      ref: Lehrer|noun|m
+      gloss: one who teaches, teacher, instructor, especially a school teacher
+    - text: -in
+      role: affix
+    definition: female teacher
+    example:
+      de: Die **Lehrerin** erklärt die Grammatik sehr geduldig.
+      en: The teacher explains the grammar very patiently.
+    story:
+      text: This word is formed by adding the feminine suffix -in to Lehrer, which comes from lehren (to
+        teach).
+      wiktionary_quote: equivalent to lehren + -er
+  Lehrer|noun|m:
+    lemma: Lehrer
+    pos: noun
+    ipa: /ˈleːrər/
+    morphology:
+      gender: m
+      genitive: Lehrers
+      plural: Lehrer
+    parts:
+    - text: lehren
+      role: promotable
+      ref: lehren|verb|insep
+      gloss: to teach (a class, a subject); to be a teacher
+    - text: -er
+      role: affix
+    definition: teacher, instructor
+    example:
+      de: Mein **Lehrer** ist sehr nett.
+      en: My teacher is very nice.
+    story:
+      text: This word is formed from the verb lehren (to teach) and the suffix -er, which denotes a person
+        who performs an action.
+      wiktionary_quote: equivalent to lehren + -er
+  Lehre|noun|f:
+    lemma: Lehre
+    pos: noun
+    ipa: /ˈleːʁə/
+    morphology:
+      gender: f
+      genitive: Lehre
+      plural: Lehren
+    definition: apprenticeship, teaching, doctrine
+    example:
+      de: Nach seiner **Lehre** als Bäcker fand er schnell einen Job.
+      en: After his apprenticeship as a baker, he quickly found a job.
+    story:
+      text: This word is part of a family including lehren (to teach) and lernen (to learn). It shares
+        roots with the English word lore.
+      wiktionary_quote: Related to German lehren and lernen
+  Leib|noun|m:
+    lemma: Leib
+    pos: noun
+    ipa: /laɪ̯p/
+    morphology:
+      gender: m
+      genitive: Leibes
+      plural: Leiber
+    definition: torso, body
+    example:
+      de: Er hat einen sehr kräftigen **Leib**.
+      en: He has a very strong torso.
+    story:
+      text: Originally meaning 'life', this word shifted to refer to the physical body that sustains life.
+        It is a cognate with English 'life'.
+      wiktionary_quote: English life
+  Leiche|noun|f:
+    lemma: Leiche
+    pos: noun
+    ipa: /ˈlaɪ̯çə/
+    morphology:
+      gender: f
+      genitive: Leiche
+      plural: Leichen
+    definition: dead body, corpse
+    example:
+      de: Die Polizei untersuchte die **Leiche** im Garten.
+      en: The police examined the corpse in the garden.
+    story:
+      text: This word is related to German 'gleich' (equal) and the suffix '-lich', as well as English
+        'like'.
+      wiktionary_quote: Related to German gleich, English like and German -lich
+  Leidenschaft|noun|f:
+    lemma: Leidenschaft
+    pos: noun
+    ipa: /ˈlaɪ̯dənˌʃaft/
+    morphology:
+      gender: f
+      genitive: Leidenschaft
+      plural: Leidenschaften
+    parts:
+    - text: Leiden
+      role: excluded
+      reason: opaque
+      gloss: suffering
+    - text: -schaft
+      role: affix
+    definition: passion, fervent interest
+    example:
+      de: Musik ist seine größte **Leidenschaft**.
+      en: Music is his greatest passion.
+    story:
+      text: Built from Leiden (suffering) and -schaft, this word was created as a direct translation of
+        the Latin 'passio'. It connects the idea of intense suffering with intense emotional desire.
+      wiktionary_quote: calque of Latin passio
+    mnemonic: Think of how 'passion' can be both a joy and a painful longing.
+  Leid|noun|n:
+    lemma: Leid
+    pos: noun
+    ipa: /laɪ̯t/
+    morphology:
+      gender: n
+      genitive: Leides
+      uncountable: true
+    definition: suffering, grief, sorrow
+    example:
+      de: Nach dem Unfall musste sie viel **Leid** ertragen.
+      en: After the accident, she had to endure a lot of suffering.
+    story:
+      text: Originally meaning 'loathsome' or 'hateful', it evolved to describe the feeling of distress.
+        It is a cognate with the English word loath.
+      wiktionary_quote: Cognate with Dutch leed, English loath
+  Leinwand|noun|f:
+    lemma: Leinwand
+    pos: noun
+    ipa: /ˈlaɪ̯nvant/
+    morphology:
+      gender: f
+      genitive: Leinwand
+      plural: Leinwände
+    definition: canvas, screen
+    example:
+      de: Der Projektor wirft das Bild direkt auf die **Leinwand**.
+      en: The projector casts the image directly onto the screen.
+    story:
+      text: A compound of linen (Lein) and garment (Gewand), originally referring to linen fabric used
+        for clothing or painting.
+      wiktionary_quote: influence of Gewand
+  Leistung|noun|f:
+    lemma: Leistung
+    pos: noun
+    ipa: /ˈlaɪ̯stʊŋ/
+    morphology:
+      gender: f
+      genitive: Leistung
+      plural: Leistungen
+    parts:
+    - text: leisten
+      role: promotable
+      ref: leisten|verb|insep
+      gloss: to perform (a task, work), to accomplish (a task), to achieve (a goal)
+    - text: -ung
+      role: affix
+    definition: performance, achievement
+    disambig_hint: achievement or output
+    example:
+      de: Seine **Leistung** in der Schule ist sehr gut.
+      en: His performance in school is very good.
+    story:
+      text: Formed from the verb leisten (to perform or achieve) and the suffix -ung, which turns verbs
+        into nouns.
+      wiktionary_quote: leisten + -ung
+  Leiter|noun|f:
+    lemma: Leiter
+    pos: noun
+    ipa: /ˈlaɪ̯tər/
+    morphology:
+      gender: f
+      genitive: Leiter
+      plural: Leitern
+    definition: ladder
+    example:
+      de: Ich stehe auf der **Leiter**.
+      en: I am standing on the ladder.
+  Leiter|noun|m:
+    lemma: Leiter
+    pos: noun
+    ipa: /ˈlaɪ̯tər/
+    morphology:
+      gender: m
+      genitive: Leiters
+      plural: Leiter
+    parts:
+    - text: leiten
+      role: promotable
+      ref: leiten|verb|insep
+      gloss: to lead
+    - text: -er
+      role: affix
+    definition: leader, manager, conductor
+    disambig_hint: 'manager, director · not: Anführer'
+    example:
+      de: Der **Leiter** der Firma plant das neue Projekt.
+      en: The company manager is planning the new project.
+    story:
+      text: Derived from leiten (to lead) and the suffix -er, referring to a person who leads.
+      wiktionary_quote: Equivalent to leiten ("to lead") + -er
+  Leitung|noun|f:
+    lemma: Leitung
+    pos: noun
+    ipa: '[ˈlaɪ̯tʊŋ]'
+    morphology:
+      gender: f
+      genitive: Leitung
+      plural: Leitungen
+    parts:
+    - text: leiten
+      role: promotable
+      ref: leiten|verb|insep
+      gloss: to lead
+    - text: -ung
+      role: affix
+    definition: cable, wire; management
+    disambig_hint: electrical wire/line
+    example:
+      de: Die **Leitung** des Kabels ist defekt.
+      en: The cable line is defective.
+    story:
+      text: Based on leiten (to lead), this word refers to anything that leads something, like electricity
+        in a wire or people in management. It is cognate with English leading.
+      wiktionary_quote: Cognate with English leading
+  Lernen|noun|n:
+    lemma: Lernen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Lernens
+      uncountable: true
+    definition: learning, study
+    example:
+      de: Das **Lernen** macht mir viel Spaß.
+      en: I really enjoy learning.
+  Lesen|noun|n:
+    lemma: Lesen
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Lesens
+      uncountable: true
+    definition: reading
+    disambig_hint: the act of reading
+    example:
+      de: Das **Lesen** von Büchern macht Spaß.
+      en: Reading books is fun.
+  Leser|noun|m:
+    lemma: Leser
+    pos: noun
+    ipa: /ˈleːzɐ/
+    morphology:
+      gender: m
+      genitive: Lesers
+      plural: Leser
+    parts:
+    - text: lesen
+      role: promotable
+      ref: lesen|verb|insep
+      gloss: to read (to look at and understand symbols, words, or data)
+    - text: -er
+      role: affix
+    definition: reader
+    example:
+      de: Der **Leser** findet das Buch sehr spannend.
+      en: The reader finds the book very exciting.
+    story:
+      text: This word is formed from the verb lesen (to read) and the suffix -er, which denotes a person
+        who performs an action.
+      wiktionary_quote: lesen + -er
+  Lesung|noun|f:
+    lemma: Lesung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Lesung
+      plural: Lesungen
+    definition: a reading, public recital
+    disambig_hint: public recital
+    example:
+      de: Der Autor hält heute eine **Lesung** in der Buchhandlung.
+      en: The author is giving a reading at the bookstore today.
+    story:
+      text: While it now refers to reading text, it is cognate with the English word leasing in the sense
+        of gathering.
+      wiktionary_quote: Cognate with English leasing ("gathering")
+  Letzterer|noun|m:
+    lemma: Letzterer
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Letzteren
+      plural: Letzteren
+      definite_pl: die Letzteren
+      adjectival: true
+      definite_nom: der Letztere
+    definition: the latter
+    example:
+      de: Ich mag Tee und Kaffee, aber der **Letztere** schmeckt mir besser.
+      en: I like tea and coffee, but the latter tastes better to me.
+  Letzter|noun|m:
+    lemma: Letzter
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Letzten
+      plural: Letzten
+      definite_pl: die Letzten
+      adjectival: true
+      definite_nom: der Letzte
+    definition: the last one
+    example:
+      de: Wer kommt als **Letzter** zur Party?
+      en: Who is the last one to arrive at the party?
+  Leute|noun|pl:
+    lemma: Leute
+    pos: noun
+    ipa: /ˈlɔɪ.tə/
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    definition: people
+    disambig_hint: casual group of persons
+    example:
+      de: Die **Leute** sind sehr nett.
+      en: The people are very nice.
+  Level|noun|m:
+    lemma: Level
+    pos: noun
+    ipa: /ˈlɛvl̩/
+    morphology:
+      gender: m
+      genitive: Levels
+      plural: Levels
+    definition: level, stage
+    disambig_hint: 'stage (e.g. gaming/difficulty) · not: Niveau'
+    example:
+      de: Er erreicht endlich den nächsten **Level** im Spiel.
+      en: He finally reaches the next level in the game.
+  Licht|noun|n:
+    lemma: Licht
+    pos: noun
+    ipa: /lɪçt/
+    morphology:
+      gender: n
+      genitive: Lichtes
+      plural: Lichter
+    definition: light, lamp
+    example:
+      de: Kannst du bitte das **Licht** anmachen?
+      en: Can you please turn on the light?
+    story:
+      text: This word is a cognate of the English word light.
+      wiktionary_quote: English light
+  Liebe|noun|f:
+    lemma: Liebe
+    pos: noun
+    ipa: /ˈliːbə/
+    morphology:
+      gender: f
+      genitive: Liebe
+      plural: Lieben
+    definition: love, affection
+    example:
+      de: Die **Liebe** ist sehr wichtig.
+      en: Love is very important.
+    story:
+      text: Related with English love.
+      wiktionary_quote: English love
+  Lied|noun|n:
+    lemma: Lied
+    pos: noun
+    ipa: /ˈliːt/
+    morphology:
+      gender: n
+      genitive: Liedes
+      plural: Lieder
+    definition: song
+    example:
+      de: Ich mag dieses **Lied** sehr.
+      en: I like this song very much.
+  Lieferung|noun|f:
+    lemma: Lieferung
+    pos: noun
+    ipa: /ˈliːfəʁʊŋ/
+    morphology:
+      gender: f
+      genitive: Lieferung
+      plural: Lieferungen
+    parts:
+    - text: liefern
+      role: promotable
+      ref: liefern|verb|insep
+      gloss: to supply, provide
+    - text: -ung
+      role: affix
+    definition: delivery, shipment
+    example:
+      de: Die **Lieferung** kommt morgen an.
+      en: The delivery arrives tomorrow.
+    story:
+      text: This noun is formed from the verb liefern (to supply/deliver) and the suffix -ung, which turns
+        verbs into nouns describing a process or result.
+      wiktionary_quote: liefern + -ung
+  Liga|noun|f:
+    lemma: Liga
+    pos: noun
+    ipa: /ˈliːɡa/
+    morphology:
+      gender: f
+      genitive: Liga
+      plural: Ligen
+    definition: league, sports organization
+    example:
+      de: Welche **Liga** ist die beste der Welt?
+      en: Which league is the best in the world?
+    story:
+      text: Derived from Latin ligo meaning "to tie," reflecting how a league ties different teams or
+        organizations together.
+      wiktionary_quote: derived from Latin ligo ("to tie")
+  Linie|noun|f:
+    lemma: Linie
+    pos: noun
+    ipa: /ˈliːni̯ə/
+    morphology:
+      gender: f
+      genitive: Linie
+      plural: Linien
+    definition: line
+    disambig_hint: 'geometric or boundary · not: Zeile, Strich'
+    example:
+      de: Bitte ziehen Sie eine gerade **Linie**.
+      en: Please draw a straight line.
+  Linker|noun|m:
+    lemma: Linker
+    pos: noun
+    ipa: /ˈlɪŋkɐ/
+    morphology:
+      gender: m
+      genitive: Linken
+      plural: Linken
+      definite_pl: die Linken
+      adjectival: true
+      definite_nom: der Linke
+    definition: left-winger, leftist
+    example:
+      de: Mein Bruder ist ein überzeugter **Linker**.
+      en: My brother is a convinced leftist.
+    story:
+      text: This word is formed by turning the adjective link, meaning left, into a noun.
+      wiktionary_quote: Substantivisation of link
+  Link|noun|m:
+    lemma: Link
+    pos: noun
+    ipa: /ˈliŋk/
+    morphology:
+      gender: m
+      genitive: Links
+      plural: Links
+    definition: hyperlink, web link
+    example:
+      de: Klick bitte auf diesen **Link**.
+      en: Please click on this link.
+  Lippe|noun|f:
+    lemma: Lippe
+    pos: noun
+    ipa: /ˈlɪpə/
+    morphology:
+      gender: f
+      genitive: Lippe
+      plural: Lippen
+    definition: lip
+    example:
+      de: Sie hat eine kleine Wunde an der **Lippe**.
+      en: She has a small wound on her lip.
+  Liste|noun|f:
+    lemma: Liste
+    pos: noun
+    ipa: /ˈlɪstə/
+    morphology:
+      gender: f
+      genitive: Liste
+      plural: Listen
+    definition: list
+    example:
+      de: Ich schreibe eine **Liste** für den Supermarkt.
+      en: I am writing a list for the supermarket.
+    story:
+      text: This word is a cognate with the English word list.
+      wiktionary_quote: Cognate with Dutch lijst and English list
+  Literatur|noun|f:
+    lemma: Literatur
+    pos: noun
+    ipa: /lɪtəraˈtuːr/
+    morphology:
+      gender: f
+      genitive: Literatur
+      plural: Literaturen
+    definition: literature, written works
+    example:
+      de: Ich lese gerne klassische **Literatur**.
+      en: I enjoy reading classic literature.
+    story:
+      text: Borrowed from Latin litteratura, referring to written works.
+      wiktionary_quote: borrowed from Latin litteratura
+  Liter|noun|m:
+    lemma: Liter
+    pos: noun
+    ipa: /ˈlɪtɐ/
+    morphology:
+      gender: m
+      genitive: Liters
+      plural: Liter
+    definition: liter
+    example:
+      de: Ich kaufe einen **Liter** Milch.
+      en: I am buying a liter of milk.
+    story:
+      text: The word was borrowed from French, which comes from the Ancient Greek litra.
+      wiktionary_quote: Borrowed from French litre, from Ancient Greek litra
+  Lizenz|noun|f:
+    lemma: Lizenz
+    pos: noun
+    ipa: /liˈtsɛn(t)s/
+    morphology:
+      gender: f
+      genitive: Lizenz
+      plural: Lizenzen
+    definition: license
+    example:
+      de: Ich muss eine neue **Lizenz** für die Software kaufen.
+      en: I have to buy a new license for the software.
+  Lob|noun|m:
+    lemma: Lob
+    pos: noun
+    ipa: /lɔp/
+    morphology:
+      gender: m
+      genitive: Lobs
+      plural: Lobs
+    definition: praise
+    example:
+      de: Der Chef gab mir ein großes **Lob** für meine Arbeit.
+      en: The boss gave me a lot of praise for my work.
+  Loch|noun|n:
+    lemma: Loch
+    pos: noun
+    ipa: /lɔx/
+    morphology:
+      gender: n
+      genitive: Loches
+      plural: Löcher
+    definition: hole, gap
+    example:
+      de: Es gibt ein kleines **Loch** in meiner Socke.
+      en: There is a small hole in my sock.
+    story:
+      text: This word is a sibling to Lücke (gap) and Luke (hatch), all originating from a root meaning
+        'lock' or 'hole'.
+      wiktionary_quote: Doublet of Lücke ("gap") and Luke ("hatch")
+  Logik|noun|f:
+    lemma: Logik
+    pos: noun
+    ipa: /ˈloːɡɪk/
+    morphology:
+      gender: f
+      genitive: Logik
+      plural: Logiken
+    definition: logic
+    example:
+      de: Seine **Logik** ist in diesem Fall absolut überzeugend.
+      en: His logic is absolutely convincing in this case.
+    story:
+      text: Borrowed from Latin and Ancient Greek, this word refers to the system of reasoning.
+      wiktionary_quote: Borrowed from Latin logica
+  Logo|noun|n:
+    lemma: Logo
+    pos: noun
+    ipa: /ˈloːɡo/
+    morphology:
+      gender: n
+      genitive: Logos
+      plural: Logos
+    definition: logo, logotype
+    example:
+      de: Das neue **Logo** der Firma sieht sehr modern aus.
+      en: The company's new logo looks very modern.
+  Lohn|noun|m:
+    lemma: Lohn
+    pos: noun
+    ipa: /loːn/
+    morphology:
+      gender: m
+      genitive: Lohnes
+      plural: Löhne
+    definition: wage, reward
+    example:
+      de: Sein **Lohn** ist im Vergleich zu anderen Jobs sehr hoch.
+      en: His wage is very high compared to other jobs.
+  Lokal|noun|n:
+    lemma: Lokal
+    pos: noun
+    ipa: /loˈkaːl/
+    morphology:
+      gender: n
+      genitive: Lokales
+      plural: Lokale
+    definition: restaurant, pub, eatery
+    disambig_hint: casual eatery or pub
+    example:
+      de: Wir treffen uns heute Abend in einem kleinen **Lokal**.
+      en: We are meeting tonight in a small restaurant.
+    story:
+      text: Borrowed from French, this word refers to a specific 'local' spot or establishment.
+      wiktionary_quote: Borrowed from French local
+  Luft|noun|f:
+    lemma: Luft
+    pos: noun
+    ipa: /lʊft/
+    morphology:
+      gender: f
+      genitive: Luft
+      plural: Lüfte
+    definition: air, atmosphere
+    example:
+      de: Ich brauche etwas frische **Luft**.
+      en: I need some fresh air.
+  Lust|noun|f:
+    lemma: Lust
+    pos: noun
+    ipa: /lʊst/
+    morphology:
+      gender: f
+      genitive: Lust
+      plural: Lüste
+    word_sub_hint: auf + Akk
+    definition: desire, pleasure, joy
+    example:
+      de: Ich habe keine **Lust** auf Hausaufgaben.
+      en: I have no desire to do homework.
+    story:
+      text: This word is a cognate with the English word lust, though in modern German it more broadly
+        refers to any kind of pleasure or desire.
+      wiktionary_quote: Cognate with English lust
+  Luxemburger|noun|m:
+    lemma: Luxemburger
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Luxemburgers
+      plural: Luxemburger
+    parts:
+    - text: Luxemburg
+      role: excluded
+      reason: low_freq
+      gloss: Luxembourg (a small country in Western Europe)
+    - text: -er
+      role: affix
+    definition: person from Luxembourg
+    example:
+      de: Mein neuer Kollege ist ein **Luxemburger**.
+      en: My new colleague is from Luxembourg.
+    story:
+      text: The word combines Luxemburg, meaning the city or country of Luxembourg, with the suffix -er
+        to describe a person from that location.
+      wiktionary_quote: From Luxemburg + -er
+  Luxus|noun|m:
+    lemma: Luxus
+    pos: noun
+    ipa: /ˈlʊksʊs/
+    morphology:
+      gender: m
+      genitive: Luxus
+      uncountable: true
+    definition: luxury
+    example:
+      de: Ein großes Haus ist für viele Menschen der absolute **Luxus**.
+      en: A big house is the absolute luxury for many people.
+    story:
+      text: Borrowed from Latin luxus, meaning extravagance.
+      wiktionary_quote: Borrowed from Latin luxus
+  Lächeln|noun|n:
+    lemma: Lächeln
+    pos: noun
+    ipa: /ˈlɛçəln/
+    morphology:
+      gender: n
+      genitive: Lächelns
+      plural: Lächeln
+    definition: smile
+    example:
+      de: Ihr **Lächeln** ist sehr freundlich.
+      en: Her smile is very friendly.
+    story:
+      text: This noun is the nominalized form of the verb lächeln (to smile).
+      wiktionary_quote: Nominalised infinitive of lächeln
+  Länge|noun|f:
+    lemma: Länge
+    pos: noun
+    ipa: /ˈlɛŋə/
+    morphology:
+      gender: f
+      genitive: Länge
+      plural: Längen
+    parts:
+    - text: lang
+      role: promotable
+      ref: lang|adj|
+      gloss: long; lengthy (in space or time)
+    - text: -e
+      role: affix
+    definition: length
+    example:
+      de: Wie groß ist die **Länge** des Tisches?
+      en: How long is the table?
+    story:
+      text: This word is formed by adding the suffix -e to lang (long).
+      wiktionary_quote: equivalent to lang + -e
+  Lärm|noun|m:
+    lemma: Lärm
+    pos: noun
+    ipa: /lɛʁm/
+    morphology:
+      gender: m
+      genitive: Lärmes
+      uncountable: true
+    definition: noise, racket
+    disambig_hint: loud, disturbing racket
+    example:
+      de: Der **Lärm** in der Stadt ist manchmal wirklich extrem.
+      en: The noise in the city is sometimes really extreme.
+    story:
+      text: This word is a shortened version of Alarm, which comes from the Italian allarme. It's a sibling
+        to the modern German word Alarm.
+      wiktionary_quote: shortened from Alarm
+    mnemonic: Think of an 'Alarm' going off; that creates a lot of Lärm.
+  Läufer|noun|m:
+    lemma: Läufer
+    pos: noun
+    ipa: /ˈlɔʏ̯fɐ/
+    morphology:
+      gender: m
+      genitive: Läufers
+      plural: Läufer
+    parts:
+    - text: laufen
+      role: promotable
+      ref: laufen|verb|insep
+      gloss: to walk; to jog; to run (to move on foot; either at a normal or an increased speed)
+    - text: -er
+      role: affix
+    definition: runner; walker
+    example:
+      de: Der **Läufer** gewinnt das Rennen.
+      en: The runner wins the race.
+    story:
+      text: Created from laufen (to run/walk) plus the suffix -er, which denotes a person who performs
+        an action.
+      wiktionary_quote: equivalent to laufen + -er
+  Löffel|noun|m:
+    lemma: Löffel
+    pos: noun
+    ipa: /ˈlœfl̩/
+    morphology:
+      gender: m
+      genitive: Löffels
+      plural: Löffel
+    definition: spoon
+    example:
+      de: Ich esse die Suppe mit einem **Löffel**.
+      en: I am eating the soup with a spoon.
+    story:
+      text: The root lap means to lick or lap, describing how you use a spoon to scoop liquid.
+      wiktionary_quote: derived from *lap- ("to lick; to lap")
+    mnemonic: Think of a dog lapping up water; a Löffel is the tool humans use to lap soup.
+  Lösung|noun|f:
+    lemma: Lösung
+    pos: noun
+    ipa: /ˈløːzʊŋ/
+    morphology:
+      gender: f
+      genitive: Lösung
+      plural: Lösungen
+    parts:
+    - text: lösen
+      role: promotable
+      ref: lösen|verb|insep
+      gloss: to loose; to loosen; to detach; to remove
+    - text: -ung
+      role: affix
+    definition: solution, answer
+    example:
+      de: Ich kenne die **Lösung**.
+      en: I know the solution.
+    story:
+      text: Derived from lösen (to loosen/detach) and the suffix -ung. It describes the act of 'loosening'
+        a problem to find the answer.
+      wiktionary_quote: equivalent to lösen + -ung
+  Löwe|noun|m:
+    lemma: Löwe
+    pos: noun
+    ipa: /ˈløːvə/
+    morphology:
+      gender: m
+      genitive: Löwen
+      plural: Löwen
+      weak_masc: true
+    definition: lion
+    example:
+      de: Der **Löwe** ist das Königreich der Tiere.
+      en: The lion is the king of animals.
+  Lücke|noun|f:
+    lemma: Lücke
+    pos: noun
+    ipa: '[ˈlʏkə]'
+    morphology:
+      gender: f
+      genitive: Lücke
+      plural: Lücken
+    definition: gap, opening
+    example:
+      de: Es gibt eine kleine **Lücke** in der Mauer.
+      en: There is a small gap in the wall.
+    story:
+      text: This word is part of a family including Loch (hole) and Luke (hatch), all referring to openings
+        or gaps.
+      wiktionary_quote: Doublet of Loch ("hole") and Luke ("hatch")
+  Lüge|noun|f:
+    lemma: Lüge
+    pos: noun
+    ipa: /ˈlyːɡə/
+    morphology:
+      gender: f
+      genitive: Lüge
+      plural: Lügen
+    definition: a lie
+    example:
+      de: Ich kann diese **Lüge** nicht länger glauben.
+      en: I can no longer believe this lie.
+    story:
+      text: This noun is derived from the verb lügen, meaning to lie.
+      wiktionary_quote: from the root of lügen ("to lie")
+  lachen|verb|insep:
+    lemma: lachen
+    pos: verb
+    ipa: /ˈlaxən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lacht
+        wir: lachen
+        du: lachst
+        ihr: lacht
+        sie: lachen
+        ich: lache
+      preterite: lachte
+      participle: gelacht
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    definition: to laugh, to smile
+    example:
+      de: Wir **lachen** über den lustigen Film.
+      en: We are laughing at the funny movie.
+  laden|verb|insep:
+    lemma: laden
+    pos: verb
+    ipa: /ˈlaːdən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: lädt
+        wir: laden
+        du: lädst
+        ihr: ladet
+        sie: laden
+        ich: lade
+      preterite: lud
+      participle: geladen
+      auxiliaries:
+      - haben
+    definition: to load, to charge
+    example:
+      de: Ich muss mein Handy **laden**.
+      en: I have to charge my phone.
+    story:
+      text: This word describes filling something up, whether it is a truck with goods or a battery with
+        power. It is related to the English word laden.
+      wiktionary_quote: Compare English laden
+  lagern|verb|insep:
+    lemma: lagern
+    pos: verb
+    ipa: /ˈlaːɡɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lagert
+        wir: lagern
+        du: lagerst
+        ihr: lagert
+        sie: lagern
+        ich: lagere
+      preterite: lagerte
+      participle: gelagert
+      auxiliaries:
+      - haben
+    parts:
+    - text: Lager
+      role: promotable
+      ref: Lager|noun|n
+      gloss: place where one sleeps, such as a bed or a spot in a barn, etc.
+    - text: -ern
+      role: affix
+    definition: to store, to deposit
+    example:
+      de: Wir **lagern** die alten Kisten im Keller.
+      en: We are storing the old boxes in the basement.
+    story:
+      text: Derived from Lager (a place to sleep or a lair), it describes placing something in a resting
+        spot for long-term storage. It is related to the English word lair.
+      wiktionary_quote: English lair
+  landen|verb|insep:
+    lemma: landen
+    pos: verb
+    ipa: /ˈlandən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: landet
+        wir: landen
+        du: landest
+        ihr: landet
+        sie: landen
+        ich: lande
+      preterite: landete
+      participle: gelandet
+      auxiliaries:
+      - sein
+      - haben
+    definition: to land, to end up
+    example:
+      de: Das Flugzeug wird pünktlich in Berlin **landen**.
+      en: The plane will land in Berlin on time.
+    story:
+      text: Derived from the word Land ("land").
+      wiktionary_quote: cognate form of German Land ("land")
+  lange|adv|:
+    lemma: lange
+    pos: adv
+    ipa: '[ˈlaŋə]'
+    definition: for a long time
+    example:
+      de: Ich war **lange** im Kino.
+      en: I was at the cinema for a long time.
+  langfristig|adj|:
+    lemma: langfristig
+    pos: adj
+    ipa: /ˈlaŋˌfʁɪstɪç/
+    morphology:
+      comparative: langfristiger
+      superlative: am langfristigsten
+    parts:
+    - text: lang
+      role: promotable
+      ref: lang|adj|
+      gloss: long; lengthy (in space or time)
+    - text: Frist
+      role: promotable
+      ref: Frist|noun|f
+      gloss: term, deadline, period (time limit)
+    - text: -ig
+      role: affix
+    definition: long-term
+    example:
+      de: Wir brauchen eine **langfristige** Lösung für dieses Problem.
+      en: We need a long-term solution for this problem.
+    story:
+      text: Combines lang (long) and Frist (deadline/period), referring to a duration that extends far
+        into the future.
+      wiktionary_quote: lang + Frist + -ig
+  langsam|adj|:
+    lemma: langsam
+    pos: adj
+    ipa: /ˈlaŋzaːm/
+    morphology:
+      comparative: langsamer
+      superlative: am langsamsten
+    parts:
+    - text: lang
+      role: promotable
+      ref: lang|adj|
+      gloss: long; lengthy (in space or time)
+    - text: -sam
+      role: affix
+    definition: slow
+    example:
+      de: Das Auto fährt sehr **langsam**.
+      en: The car is driving very slowly.
+    story:
+      text: Built from lang (long) and the suffix -sam, it literally describes something that takes a
+        long time.
+      wiktionary_quote: lang + -sam
+  langweilig|adj|:
+    lemma: langweilig
+    pos: adj
+    ipa: /ˈlaŋvaɪ̯lɪç/
+    morphology:
+      comparative: langweiliger
+      superlative: am langweiligsten
+    parts:
+    - text: Langeweile
+      role: promotable
+      ref: Langeweile|noun|f
+      gloss: boredom, ennui, tedium
+    - text: -ig
+      role: affix
+    definition: boring, dull
+    example:
+      de: Der Film ist leider sehr **langweilig**.
+      en: Unfortunately, the movie is very boring.
+    story:
+      text: Combines lang (long) and Weile (while), describing something that makes a period of time feel
+        too long.
+      wiktionary_quote: lang ("long", adjective) + Weile ("while", noun)
+  lang|adj|:
+    lemma: lang
+    pos: adj
+    ipa: /laŋ(k)/
+    morphology:
+      comparative: länger
+      superlative: am längsten
+    definition: long, lengthy
+    example:
+      de: Der Weg ist sehr **lang**.
+      en: The way is very long.
+  lassen|verb|insep:
+    lemma: lassen
+    pos: verb
+    ipa: '[ˈlasn̩]'
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: lässt
+        wir: lassen
+        du: lässt
+        ihr: lasst
+        sie: lassen
+        ich: lasse
+      preterite: ließ
+      participle: gelassen
+      auxiliaries:
+      - haben
+    definition: to let, allow
+    example:
+      de: Bitte **lass** mich jetzt gehen.
+      en: Please let me go now.
+    story:
+      text: This word is a cognate of the English word let.
+      wiktionary_quote: English let
+  lasten|verb|insep:
+    lemma: lasten
+    pos: verb
+    ipa: '[ˈlastn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lastet
+        wir: lasten
+        du: lastest
+        ihr: lastet
+        sie: lasten
+        ich: laste
+      preterite: lastete
+      participle: gelastet
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Dat
+    definition: to weigh on
+    example:
+      de: Die schweren Sorgen **lasten** auf seinen Schultern.
+      en: The heavy worries weigh on his shoulders.
+    story:
+      text: This verb comes from the root of Last, meaning "burden" or "load."
+      wiktionary_quote: root of Last ("burden, load")
+  laufend|adj|:
+    lemma: laufend
+    pos: adj
+    ipa: '[ˈlaʊ̯fn̩t]'
+    definition: current, ongoing
+    disambig_hint: ongoing / in progress
+    example:
+      de: Das ist ein **laufendes** Projekt.
+      en: This is an ongoing project.
+  laufen|verb|insep:
+    lemma: laufen
+    pos: verb
+    ipa: /ˈlaʊ̯fən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: läuft
+        wir: laufen
+        du: läufst
+        ihr: lauft
+        sie: laufen
+        ich: laufe
+      preterite: lief
+      participle: gelaufen
+      auxiliaries:
+      - sein
+    definition: to run, walk, or jog
+    disambig_hint: to run, walk or jog
+    example:
+      de: Ich **laufe** schnell nach Hause.
+      en: I am running home quickly.
+    story:
+      text: This word is related to the English words leap and lope.
+      wiktionary_quote: English leap and lope
+  lauten|verb|insep:
+    lemma: lauten
+    pos: verb
+    ipa: /ˈlaʊ̯.tən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lautet
+        wir: lauten
+        du: lautest
+        ihr: lautet
+        sie: lauten
+        ich: laute
+      preterite: lautete
+      participle: gelautet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Laut
+      role: excluded
+      reason: low_freq
+      gloss: any sound
+    - text: -en
+      role: affix
+    definition: to read, to be worded
+    disambig_hint: to be worded / to read as
+    example:
+      de: Wie **lautet** deine Telefonnummer?
+      en: What is your phone number?
+    story:
+      text: Derived from Laut (sound), this word originally meant 'to sound' or 'ring,' but now refers
+        to the specific wording of a text or answer.
+      wiktionary_quote: Equivalent to Laut + -en
+    mnemonic: Think of the 'sound' (Laut) of someone reading a specific sentence aloud.
+  laut|prep|:
+    lemma: laut
+    pos: prep
+    ipa: ''
+    word_sub_hint: + Dat
+    definition: according to
+    disambig_hint: citing a source or report
+    example:
+      de: '**Laut** dem Bericht ist es wahr.'
+      en: According to the report, it is true.
+    story:
+      text: The word comes from the root lut, meaning wording. It describes something that is true according
+        to the exact words spoken or written.
+      wiktionary_quote: according to the wording
+    mnemonic: Think of reading a report out loud to confirm what it says.
+  lebendig|adj|:
+    lemma: lebendig
+    pos: adj
+    ipa: /leˈbɛndɪç/
+    morphology:
+      comparative: lebendiger
+      superlative: am lebendigsten
+    parts:
+    - text: leben
+      role: promotable
+      ref: leben|verb|insep
+      gloss: to live, to be alive
+    - text: -ig
+      role: affix
+    definition: alive, lively
+    example:
+      de: Die Stadt ist am Wochenende sehr **lebendig**.
+      en: The city is very lively on the weekend.
+    story:
+      text: Formed from leben (to live) plus the adjective-forming suffix -ig, meaning 'characterized
+        by life'.
+      wiktionary_quote: equivalent to lebend + -ig
+  leben|verb|insep:
+    lemma: leben
+    pos: verb
+    ipa: /ˈleːbən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lebt
+        wir: leben
+        du: lebst
+        ihr: lebt
+        sie: leben
+        ich: lebe
+      preterite: lebte
+      participle: gelebt
+      auxiliaries:
+      - haben
+    definition: to live, to be alive
+    disambig_hint: to be alive
+    example:
+      de: Ich **lebe** in Berlin.
+      en: I live in Berlin.
+    story:
+      text: This word is a cognate with the English word live.
+      wiktionary_quote: English live
+  lecker|adj|:
+    lemma: lecker
+    pos: adj
+    ipa: /ˈlɛkɐ/
+    definition: tasty, yummy
+    example:
+      de: Der Kuchen schmeckt wirklich **lecker**.
+      en: The cake tastes really delicious.
+    story:
+      text: This word comes from the root meaning "to lick," describing food so good you want to lick
+        your lips.
+      wiktionary_quote: derived from the verb Proto-West Germanic *likkon ("to lick")
+    mnemonic: Think of 'licking' your plate because the food is so tasty.
+  lediglich|adv|:
+    lemma: lediglich
+    pos: adv
+    ipa: /ˈleːdɪklɪç/
+    definition: merely, only
+    disambig_hint: more formal
+    example:
+      de: Ich habe **lediglich** fünf Euro dabei.
+      en: I only have five euros with me.
+    story:
+      text: Formed from ledig (free/unmarried) and the suffix -lich. It evolved from meaning 'free of
+        everything else' to simply meaning 'only'.
+      wiktionary_quote: ledig + -lich
+  ledig|adj|:
+    lemma: ledig
+    pos: adj
+    ipa: /ˈleːdɪç/
+    morphology:
+      comparative: lediger
+      superlative: am ledigsten
+    definition: unmarried, single
+    example:
+      de: Mein Bruder ist seit fünf Jahren **ledig**.
+      en: My brother has been single for five years.
+  leeren|verb|insep:
+    lemma: leeren
+    pos: verb
+    ipa: /leːɐ̯n/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: leert
+        wir: leeren
+        du: leerst
+        ihr: leert
+        sie: leeren
+        ich: leere
+      preterite: leerte
+      participle: geleert
+      auxiliaries:
+      - haben
+    parts:
+    - text: leer
+      role: promotable
+      ref: leer|adj|
+      gloss: empty
+    - text: -en
+      role: affix
+    definition: to empty
+    example:
+      de: Ich muss zuerst den Mülleimer **leeren**.
+      en: I have to empty the trash can first.
+    story:
+      text: This verb is formed from the adjective 'leer' (empty) plus the verbal suffix '-en'.
+      wiktionary_quote: leer + -en
+  leer|adj|:
+    lemma: leer
+    pos: adj
+    ipa: /leːɐ̯/
+    morphology:
+      comparative: leerer
+      superlative: am leersten
+    definition: empty
+    example:
+      de: Die Flasche ist leider **leer**.
+      en: Unfortunately, the bottle is empty.
+    story:
+      text: This word is a cognate with the English word leer.
+      wiktionary_quote: Cognate with Bavarian lar, Dutch laar, English leer
+  legal|adj|:
+    lemma: legal
+    pos: adj
+    ipa: '[leːˈɡaːl]'
+    definition: legal
+    disambig_hint: 'lawful/not prohibited · not: rechtlich'
+    example:
+      de: Ist dieser Vertrag **legal**?
+      en: Is this contract legal?
+    story:
+      text: Borrowed from Latin, based on the word for law.
+      wiktionary_quote: borrowing from Latin legalis
+  legen|verb|insep:
+    lemma: legen
+    pos: verb
+    ipa: /ˈleːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: legt
+        wir: legen
+        du: legst
+        ihr: legt
+        sie: legen
+        ich: lege
+      preterite: legte
+      participle: gelegt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to put or place
+    example:
+      de: Ich **lege** das Buch auf den Tisch.
+      en: I put the book on the table.
+    story:
+      text: This word is related to the English word lay.
+      wiktionary_quote: Compare English lay
+  lehnen|verb|insep:
+    lemma: lehnen
+    pos: verb
+    ipa: /ˈleːnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lehnt
+        wir: lehnen
+        du: lehnst
+        ihr: lehnt
+        sie: lehnen
+        ich: lehne
+      preterite: lehnte
+      participle: gelehnt
+      auxiliaries:
+      - haben
+    definition: to lean
+    example:
+      de: Ich **lehne** mich gegen die Wand.
+      en: I lean against the wall.
+    story:
+      text: This word is a cognate with the English word lean.
+      wiktionary_quote: Cognate with Dutch leunen, English lean
+  lehren|verb|insep:
+    lemma: lehren
+    pos: verb
+    ipa: /ˈleːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lehrt
+        wir: lehren
+        du: lehrst
+        ihr: lehrt
+        sie: lehren
+        ich: lehre
+      preterite: lehrte
+      participle: gelehrt
+      auxiliaries:
+      - haben
+    definition: to teach
+    disambig_hint: 'to impart knowledge · not: unterrichten'
+    example:
+      de: Der Professor **lehrt** seine Studenten Physik.
+      en: The professor teaches his students physics.
+    story:
+      text: This word is closely related to lernen (to learn). It comes from a root meaning 'track' or
+        'trail', suggesting that teaching is like showing someone the right path.
+      wiktionary_quote: Related to lernen
+  leicht|adj|:
+    lemma: leicht
+    pos: adj
+    ipa: /laɪ̯çt/
+    morphology:
+      comparative: leichter
+      superlative: am leichtesten
+    definition: light; easy
+    example:
+      de: Die Prüfung war sehr **leicht**.
+      en: The exam was very easy.
+    story:
+      text: This word is a cognate of the English word light.
+      wiktionary_quote: Compare English light
+  leiden|verb|insep:
+    lemma: leiden
+    pos: verb
+    ipa: /ˈlaɪ̯dən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: leidet
+        wir: leiden
+        du: leidest
+        ihr: leidet
+        sie: leiden
+        ich: leide
+      preterite: litt
+      participle: gelitten
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Dat
+    definition: to suffer, to endure
+    disambig_hint: to be in pain/distress
+    example:
+      de: Er **leidet** an einer schweren Krankheit.
+      en: He is suffering from a serious illness.
+    story:
+      text: The word evolved from a meaning of 'traveling' or 'going' to the idea of enduring hardship.
+        It is closely linked to the noun Leid, meaning sorrow.
+      wiktionary_quote: developed from "go, travel" via "endure" to "suffer"
+    mnemonic: Think of 'leiden' as the root of 'loath' (something you hate or suffer through).
+  leider|adv|:
+    lemma: leider
+    pos: adv
+    ipa: /ˈlaɪ̯dɐ/
+    definition: unfortunately
+    example:
+      de: Ich habe **leider** keine Zeit.
+      en: Unfortunately, I have no time.
+    story:
+      text: This word is related to the German root 'leid' (sorrow/pain), essentially meaning something
+        that causes regret.
+      wiktionary_quote: comparative form of leid
+  leidtun|verb|sep:
+    lemma: leidtun
+    pos: verb
+    ipa: '[ˈlaɪ̯ttuːn]'
+    morphology:
+      separable: true
+      sep_prefix: leid
+      sep_stem: tun
+      verb_class: irregular
+      present:
+        er: tut leid
+        wir: tun leid
+        du: tust leid
+        ihr: tut leid
+        sie: tun leid
+        ich: tue leid
+      preterite: tat leid
+      participle: leidgetan
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: leid
+      role: promotable
+      ref: leid|adj|
+      gloss: distressing, uncomfortable
+    - text: tun
+      role: promotable
+      ref: tun|verb|insep
+      gloss: to do (to perform or execute an action)
+    definition: to be sorry
+    example:
+      de: Es **tut** mir sehr **leid**, dass ich deinen Geburtstag vergessen habe.
+      en: I am very sorry that I forgot your birthday.
+    story:
+      text: The word combines leid, meaning distressing or uncomfortable, with tun, meaning to do. Literally,
+        it describes something doing distress to a person.
+      wiktionary_quote: distressing, uncomfortable
+    mnemonic: Think of the word loath (from the same root as leid) to remember that this is about something
+      unpleasant.
+  leid|adj|:
+    lemma: leid
+    pos: adj
+    ipa: /laɪ̯t/
+    morphology:
+      comparative: leider
+      superlative: am leidesten
+    definition: distressing, uncomfortable
+    example:
+      de: Das ist mir wirklich sehr **leid**.
+      en: I am truly very sorry about that.
+    story:
+      text: This word is related to the English word loath.
+      wiktionary_quote: English loath
+  leihen|verb|insep:
+    lemma: leihen
+    pos: verb
+    ipa: /ˈlaɪ̯ən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: leiht
+        wir: leihen
+        du: leihst
+        ihr: leiht
+        sie: leihen
+        ich: leihe
+      preterite: lieh
+      participle: geliehen
+      auxiliaries:
+      - haben
+    definition: to borrow or lend
+    disambig_hint: general term
+    example:
+      de: Kannst du mir bitte dein Fahrrad **leihen**?
+      en: Can you lend me your bicycle, please?
+  leise|adj|:
+    lemma: leise
+    pos: adj
+    ipa: /ˈlaɪ.zə/
+    morphology:
+      comparative: leiser
+      superlative: am leisesten
+    definition: quiet, soft
+    disambig_hint: 'low volume, soft · not: ruhig, still'
+    example:
+      de: Bitte sprich **leise**, das Baby schläft.
+      en: Please speak quietly, the baby is sleeping.
+  leisten|verb|insep:
+    lemma: leisten
+    pos: verb
+    ipa: /ˈlaɪ̯stn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: leistet
+        wir: leisten
+        du: leistest
+        ihr: leistet
+        sie: leisten
+        ich: leiste
+      preterite: leistete
+      participle: geleistet
+      auxiliaries:
+      - haben
+    definition: to achieve, perform, or afford
+    disambig_hint: to perform or afford
+    example:
+      de: Ich kann mir das Auto nicht **leisten**.
+      en: I cannot afford the car.
+    story:
+      text: This word is a cognate with the English word last.
+      wiktionary_quote: Cognate with English last
+  leiten|verb|insep:
+    lemma: leiten
+    pos: verb
+    ipa: /ˈlaɪ̯tən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: leitet
+        wir: leiten
+        du: leitest
+        ihr: leitet
+        sie: leiten
+        ich: leite
+      preterite: leitete
+      participle: geleitet
+      auxiliaries:
+      - haben
+    definition: to lead, manage, or conduct
+    disambig_hint: to manage or conduct
+    example:
+      de: Sie **leitet** die Abteilung seit zwei Jahren.
+      en: She has been managing the department for two years.
+    story:
+      text: This word is a cognate with the English word lead.
+      wiktionary_quote: Cognate with English lead
+  lenken|verb|insep:
+    lemma: lenken
+    pos: verb
+    ipa: /ˈlɛŋkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lenkt
+        wir: lenken
+        du: lenkst
+        ihr: lenkt
+        sie: lenken
+        ich: lenke
+      preterite: lenkte
+      participle: gelenkt
+      auxiliaries:
+      - haben
+    definition: to steer, guide, or regulate
+    disambig_hint: 'guide/direct · not: steuern'
+    example:
+      de: Der Kapitän kann das Schiff sicher in den Hafen **lenken**.
+      en: The captain can steer the ship safely into the harbor.
+    story:
+      text: This word is related to Gelenk (joint), as steering involves the pivoting or bending motion
+        of a joint.
+      wiktionary_quote: related to Gelenk
+  lernen|verb|insep:
+    lemma: lernen
+    pos: verb
+    ipa: /ˈlɛrnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lernt
+        wir: lernen
+        du: lernst
+        ihr: lernt
+        sie: lernen
+        ich: lerne
+      preterite: lernte
+      participle: gelernt
+      auxiliaries:
+      - haben
+    definition: to learn, to study
+    example:
+      de: Ich **lerne** jeden Tag Deutsch.
+      en: I study German every day.
+    story:
+      text: This word is related to lehren (to teach), reflecting the two sides of gaining and sharing
+        knowledge.
+      wiktionary_quote: Cognate with Old English leornian (Modern English learn)
+  lesen|verb|insep:
+    lemma: lesen
+    pos: verb
+    ipa: /ˈleːzn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: liest
+        wir: lesen
+        du: liest
+        ihr: lest
+        sie: lesen
+        ich: lese
+      preterite: las
+      participle: gelesen
+      auxiliaries:
+      - haben
+    definition: to read
+    disambig_hint: to decode text
+    example:
+      de: Ich **lese** gerne ein Buch.
+      en: I like reading a book.
+    story:
+      text: Originally meaning 'to gather,' the word evolved to describe gathering information from a
+        page. It is related to the English word lease, though that meaning is now obsolete.
+      wiktionary_quote: to gather
+  letztendlich|adv|:
+    lemma: letztendlich
+    pos: adv
+    ipa: /lɛtstˈʔɛntlɪç/
+    definition: eventually, finally
+    example:
+      de: Wir haben **letztendlich** eine Lösung gefunden.
+      en: We eventually found a solution.
+    story:
+      text: It combines letzt, meaning last, and endlich, meaning final, to describe the ultimate result
+        of a process.
+      wiktionary_quote: letzt- + endlich
+  letzte|adj|:
+    lemma: letzte
+    pos: adj
+    ipa: /ˈlɛt͡stə/
+    definition: last
+    example:
+      de: Das ist die **letzte** Chance.
+      en: This is the last chance.
+    story:
+      text: It is the superlative form of 'late', meaning the one that comes after all others. It is related
+        to the English words latest and last.
+      wiktionary_quote: cognate to English late
+  letztlich|adv|:
+    lemma: letztlich
+    pos: adv
+    ipa: /ˈlɛtstlɪç/
+    definition: finally, ultimately
+    disambig_hint: ultimately / when all is said and done
+    example:
+      de: Wir haben **letztlich** doch eine Lösung gefunden.
+      en: Ultimately, we did find a solution.
+    story:
+      text: Formed from 'letzt' (last) and the suffix '-lich', literally meaning 'in a last manner'.
+      wiktionary_quote: letzt- + -lich
+  leuchten|verb|insep:
+    lemma: leuchten
+    pos: verb
+    ipa: '[ˈlɔʏ̯ç.tn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: leuchtet
+        wir: leuchten
+        du: leuchtest
+        ihr: leuchtet
+        sie: leuchten
+        ich: leuchte
+      preterite: leuchtete
+      participle: geleuchtet
+      auxiliaries:
+      - haben
+    definition: to shine
+    disambig_hint: to glow or radiate light
+    example:
+      de: Die Sterne **leuchten** hell am Nachthimmel.
+      en: The stars shine brightly in the night sky.
+  lieben|verb|insep:
+    lemma: lieben
+    pos: verb
+    ipa: /ˈliːbən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: liebt
+        wir: lieben
+        du: liebst
+        ihr: liebt
+        sie: lieben
+        ich: liebe
+      preterite: liebte
+      participle: geliebt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: lieb
+      role: promotable
+      ref: lieb|adj|
+      gloss: lovable; dear; darling; sweet; good-hearted; kind
+    - text: -en
+      role: affix
+    definition: to love
+    example:
+      de: Ich **liebe** dich von ganzem Herzen.
+      en: I love you with all my heart.
+    story:
+      text: Derived from the word lieb (dear/sweet), meaning to treat someone as dear. It is related to
+        English love.
+      wiktionary_quote: Related to English love
+  liebevoll|adj|:
+    lemma: liebevoll
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: liebevoller
+      superlative: am liebevollsten
+    parts:
+    - text: Liebe
+      role: promotable
+      ref: Liebe|noun|f
+      gloss: love (tender feeling of affection)
+    - text: -voll
+      role: affix
+    definition: loving, affectionate
+    example:
+      de: Sie hat eine sehr **liebevolle** Art mit Kindern.
+      en: She has a very loving way with children.
+    story:
+      text: A combination of Liebe (love) and -voll (full), literally meaning 'full of love'. It is related
+        to the English word love.
+      wiktionary_quote: English love
+  lieb|adj|:
+    lemma: lieb
+    pos: adj
+    ipa: /liːp/
+    morphology:
+      comparative: lieber
+      superlative: am liebsten
+    definition: kind, sweet, dear
+    example:
+      de: Meine Oma ist ein sehr **lieber** Mensch.
+      en: My grandma is a very kind person.
+  liefern|verb|insep:
+    lemma: liefern
+    pos: verb
+    ipa: /ˈliːfɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: liefert
+        wir: liefern
+        du: lieferst
+        ihr: liefert
+        sie: liefern
+        ich: liefere
+      preterite: lieferte
+      participle: geliefert
+      auxiliaries:
+      - haben
+    definition: to deliver, supply
+    disambig_hint: to supply goods/services
+    example:
+      de: Die Firma **liefert** das Paket morgen.
+      en: The company delivers the package tomorrow.
+    story:
+      text: This word entered German through the technical vocabulary of the Hanseatic League, likely
+        borrowed from French livrer.
+      wiktionary_quote: technical vocabulary of the Hanseatic League
+  liegen|verb|insep:
+    lemma: liegen
+    pos: verb
+    ipa: /ˈliːɡən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: liegt
+        wir: liegen
+        du: liegst
+        ihr: liegt
+        sie: liegen
+        ich: liege
+      preterite: lag
+      participle: gelegen
+      auxiliaries:
+      - haben
+    definition: to lie, be located
+    disambig_hint: to be located / horizontal
+    example:
+      de: Das Buch **liegt** auf dem Tisch.
+      en: The book is lying on the table.
+    story:
+      text: This word shares a root with the English word lie.
+      wiktionary_quote: English lie
+  lila|adj|:
+    lemma: lila
+    pos: adj
+    ipa: /ˈliːla/
+    definition: purple, lilac
+    example:
+      de: Sie trägt heute ein **lila** Kleid.
+      en: She is wearing a purple dress today.
+    story:
+      text: The word comes from the French word lilas, which refers to the lilac flower.
+      wiktionary_quote: From French lilas
+  links|adv|:
+    lemma: links
+    pos: adv
+    ipa: /lɪŋks/
+    definition: on the left
+    example:
+      de: Biegen Sie bitte **links** ab.
+      en: Please turn left.
+  link|adj|:
+    lemma: link
+    pos: adj
+    ipa: /lɪŋk/
+    morphology:
+      comparative: linker
+      superlative: am linkesten
+    definition: dubious, untrustworthy
+    example:
+      de: Sein Angebot klingt mir etwas **link**.
+      en: His offer sounds a bit fishy to me.
+    story:
+      text: Originally meaning 'left', the word evolved to describe something untrustworthy, as the left
+        hand was historically associated with dishonesty or clumsiness.
+      wiktionary_quote: Old High German *link, lenk ("left")
+    mnemonic: Think of someone using their 'left' hand to sneakily steal something from behind your back.
+  live|adv|:
+    lemma: live
+    pos: adv
+    ipa: /laɪ̯f/
+    definition: live, in real time
+    example:
+      de: Das Konzert wird **live** übertragen.
+      en: The concert is being broadcast live.
+    story:
+      text: This word is borrowed directly from English to describe real-time broadcasts.
+      wiktionary_quote: Borrowed from English live
+  loben|verb|insep:
+    lemma: loben
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lobt
+        wir: loben
+        du: lobst
+        ihr: lobt
+        sie: loben
+        ich: lobe
+      preterite: lobte
+      participle: gelobt
+      auxiliaries:
+      - haben
+    definition: to praise
+    example:
+      de: Der Lehrer **lobt** die Schülerin für ihre gute Arbeit.
+      en: The teacher praises the student for her good work.
+    story:
+      text: The verb loben is closely related to the noun Lob (praise).
+      wiktionary_quote: related to the noun Lob
+  locken|verb|insep:
+    lemma: locken
+    pos: verb
+    ipa: '[ˈlɔkn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lockt
+        wir: locken
+        du: lockst
+        ihr: lockt
+        sie: locken
+        ich: locke
+      preterite: lockte
+      participle: gelockt
+      auxiliaries:
+      - haben
+    definition: to curl
+    example:
+      de: Sie möchte ihre Haare **locken**.
+      en: She wants to curl her hair.
+    story:
+      text: The word comes from Locke, meaning curl, and describes the action of making hair curly.
+      wiktionary_quote: from Locke ("curl")
+  locker|adj|:
+    lemma: locker
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: lockerer
+      superlative: am lockersten
+    definition: loose; relaxed
+    example:
+      de: Nach der Arbeit bin ich endlich **locker**.
+      en: After work, I am finally relaxed.
+    story:
+      text: Originally related to the words for 'gap' (Lücke) and 'hole' (Loch), describing something
+        that isn't tight.
+      wiktionary_quote: related to Lücke ("gap") and Loch ("hole")
+    mnemonic: Think of a 'lock' being opened; once it's unlocked, everything becomes locker (loose).
+  logisch|adj|:
+    lemma: logisch
+    pos: adj
+    ipa: '[ˈloːɡɪʃ]'
+    morphology:
+      comparative: logischer
+      superlative: am logischsten
+    definition: logical
+    example:
+      de: Das ist eine **logische** Entscheidung.
+      en: That is a logical decision.
+    story:
+      text: Derived from the Latin word logicus, adapted with the common German adjective suffix -isch.
+      wiktionary_quote: Latin logicus
+  lohnen|verb|insep:
+    lemma: lohnen
+    pos: verb
+    ipa: '[ˈloːnən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lohnt
+        wir: lohnen
+        du: lohnst
+        ihr: lohnt
+        sie: lohnen
+        ich: lohne
+      preterite: lohnte
+      participle: gelohnt
+      auxiliaries:
+      - haben
+      reflexive: true
+      reflexive_case: acc
+    parts:
+    - text: Lohn
+      role: promotable
+      ref: Lohn|noun|m
+      gloss: wage
+    - text: -en
+      role: affix
+    definition: to be worthwhile, pay off
+    example:
+      de: Es **lohnt sich**, früh aufzustehen.
+      en: It is worthwhile to get up early.
+    story:
+      text: The word is based on Lohn (reward/wage), so something that 'lohnt sich' literally provides
+        a reward for the effort.
+      wiktionary_quote: Lohn + -en
+  lokal|adj|:
+    lemma: lokal
+    pos: adj
+    ipa: ''
+    definition: local
+    example:
+      de: Ich kaufe meine Eier gerne bei einem **lokalen** Bauern.
+      en: I like to buy my eggs from a local farmer.
+    story:
+      text: Derived from the Latin word for 'place'. It is part of a family including words like Lokal
+        (a local pub or restaurant).
+      wiktionary_quote: from locus ("place, spot, location")
+  losgehen|verb|sep:
+    lemma: losgehen
+    pos: verb
+    ipa: /ˈloːsˌɡeːən/
+    morphology:
+      separable: true
+      sep_prefix: los
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht los
+        wir: gehen los
+        du: gehst los
+        ihr: geht los
+        sie: gehen los
+        ich: gehe los
+      preterite: ging los
+      participle: losgegangen
+      auxiliaries:
+      - sein
+    parts:
+    - text: los
+      role: promotable
+      ref: los|adv|
+      gloss: rid of, free of
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to leave, to start
+    disambig_hint: to set off / start a journey
+    example:
+      de: Wir müssen jetzt **losgehen**, sonst verpassen wir den Zug.
+      en: We have to leave now, otherwise we'll miss the train.
+    story:
+      text: A compound of 'los' (free/rid of) and 'gehen' (to go), literally meaning to set yourself free
+        to start walking.
+      wiktionary_quote: los- + gehen
+  loslassen|verb|sep:
+    lemma: loslassen
+    pos: verb
+    ipa: /ˈloːsˌlasən/
+    morphology:
+      separable: true
+      sep_prefix: los
+      sep_stem: lassen
+      verb_class: strong
+      present:
+        er: lässt los
+        wir: lassen los
+        du: lässt los
+        ihr: lasst los
+        sie: lassen los
+        ich: lasse los
+      preterite: ließ los
+      participle: losgelassen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: los
+      role: promotable
+      ref: los|adv|
+      gloss: rid of, free of
+    - text: lassen
+      role: promotable
+      ref: lassen|verb|insep
+      gloss: to allow; to permit; to let
+    definition: to let go
+    example:
+      de: Du musst die Vergangenheit endlich **loslassen**.
+      en: You finally have to let go of the past.
+    story:
+      text: The word combines los, meaning free of, and lassen, meaning to let. Together, they describe
+        the act of letting something be free.
+      wiktionary_quote: rid of, free of
+  loswerden|verb|sep:
+    lemma: loswerden
+    pos: verb
+    ipa: /ˈloːsˌveːɐ̯dn̩/
+    morphology:
+      separable: true
+      sep_prefix: los
+      sep_stem: werden
+      verb_class: irregular
+      present:
+        er: wird los
+        wir: werden los
+        du: wirst los
+        ihr: werdet los
+        sie: werden los
+        ich: werde los
+      preterite: wurde los
+      participle: losgeworden
+      auxiliaries:
+      - sein
+    word_sub_hint: + Akk
+    parts:
+    - text: los
+      role: promotable
+      ref: los|adv|
+      gloss: rid of, free of
+    - text: werden
+      role: promotable
+      ref: werden|verb|insep
+      gloss: will, to be going to, forms the future tense
+    definition: to get rid of
+    example:
+      de: Ich will diesen alten Schrank endlich **loswerden**.
+      en: I finally want to get rid of this old cupboard.
+    story:
+      text: A compound of 'los' (free/rid) and 'werden' (to become), literally meaning to become free
+        of something.
+      wiktionary_quote: From los + werden
+  los|adv|:
+    lemma: los
+    pos: adv
+    ipa: /loːs/
+    definition: off, away, free
+    example:
+      de: Jetzt geht es **los**!
+      en: Now it's starting!
+    story:
+      text: This word is related to the English word loose, describing something that is no longer held
+        back or tied down.
+      wiktionary_quote: Compare English loose
+  lustig|adj|:
+    lemma: lustig
+    pos: adj
+    ipa: /ˈlʊstɪç/
+    morphology:
+      comparative: lustiger
+      superlative: am lustigsten
+    parts:
+    - text: Lust
+      role: promotable
+      ref: Lust|noun|f
+      gloss: desire; the wish to do or have something
+    - text: -ig
+      role: affix
+    definition: funny, humorous
+    disambig_hint: humorous, amusing
+    example:
+      de: Der Film ist wirklich **lustig**.
+      en: The movie is really funny.
+    story:
+      text: Built from Lust (pleasure/joy) and the suffix -ig (-y), it literally describes something that
+        brings pleasure.
+      wiktionary_quote: Lust ("pleasure, joy; wish") + -ig ("-y")
+  lächeln|verb|insep:
+    lemma: lächeln
+    pos: verb
+    ipa: /ˈlɛçəln/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: lächelt
+        wir: lächeln
+        du: lächelst
+        ihr: lächelt
+        sie: lächeln
+        ich: lächle
+      preterite: lächelte
+      participle: gelächelt
+      auxiliaries:
+      - haben
+    parts:
+    - text: lachen
+      role: promotable
+      ref: lachen|verb|insep
+      gloss: to laugh
+    - text: -eln
+      role: affix
+    definition: to smile
+    example:
+      de: Sie **lächelt** immer, wenn sie ihn sieht.
+      en: She always smiles when she sees him.
+    story:
+      text: This word is built from lachen (to laugh) plus the suffix -eln, which creates a softer or
+        repetitive version of the action.
+      wiktionary_quote: lachen + -eln
+  lächerlich|adj|:
+    lemma: lächerlich
+    pos: adj
+    ipa: /ˈlɛçɐlɪç/
+    morphology:
+      comparative: lächerlicher
+      superlative: am lächerlichsten
+    parts:
+    - text: lachen
+      role: promotable
+      ref: lachen|verb|insep
+      gloss: to laugh
+    - text: -lich
+      role: affix
+    definition: ridiculous, laughable
+    example:
+      de: Das ist eine **lächerliche** Idee!
+      en: That is a ridiculous idea!
+    story:
+      text: Derived from lachen (to laugh), this word describes something so absurd it makes you laugh.
+      wiktionary_quote: Equivalent to lachen + -er- + -lich
+  längst|adv|:
+    lemma: längst
+    pos: adv
+    ipa: /lɛŋst/
+    definition: long ago
+    example:
+      de: Das habe ich **längst** vergessen.
+      en: I forgot that long ago.
+    story:
+      text: This is the superlative form of 'lang' (long), literally meaning 'the longest [time ago].'
+      wiktionary_quote: lang + -st
+  löschen|verb|insep:
+    lemma: löschen
+    pos: verb
+    ipa: /ˈlœʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: löscht
+        wir: löschen
+        du: löschst
+        ihr: löscht
+        sie: löschen
+        ich: lösche
+      preterite: löschte
+      participle: gelöscht
+      auxiliaries:
+      - haben
+    definition: to delete, erase or extinguish
+    example:
+      de: Kannst du bitte die alte Datei **löschen**?
+      en: Can you please delete the old file?
+  lösen|verb|insep:
+    lemma: lösen
+    pos: verb
+    ipa: /ˈløːsɛn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: löst
+        wir: lösen
+        du: löst
+        ihr: löst
+        sie: lösen
+        ich: löse
+      preterite: löste
+      participle: gelöst
+      auxiliaries:
+      - haben
+    definition: to solve, to loosen
+    example:
+      de: Kannst du dieses Rätsel **lösen**?
+      en: Can you solve this puzzle?
+    story:
+      text: This word is a cognate with the English word loose, connecting the idea of loosening a knot
+        to solving a problem.
+      wiktionary_quote: Cognate with Dutch lozen, English loose
+  lügen|verb|insep:
+    lemma: lügen
+    pos: verb
+    ipa: /ˈlyːɡən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: lügt
+        wir: lügen
+        du: lügst
+        ihr: lügt
+        sie: lügen
+        ich: lüge
+      preterite: log
+      participle: gelogen
+      auxiliaries:
+      - haben
+    definition: to lie
+    disambig_hint: tell a falsehood
+    example:
+      de: Du solltest niemals deine Eltern **lügen**.
+      en: You should never lie to your parents.
+    story:
+      text: The vowel shifted from i to u in the word lügen to avoid confusion with the unrelated verb
+        liegen, which means to lie down horizontally.
+      wiktionary_quote: standardized to avoid homophony with unrelated liegen
+    mnemonic: Think of a lie as something that is 'loopy' or twisted, like the sound of lügen.

@@ -412,11 +412,11 @@ def verify_us_english(text: str, *, field: str = "definition") -> tuple[bool, st
             continue
         return False, f"uk_spelling:{word.lower()}"
 
-    if field in {"definition", "example_en"}:
+    if field in {"definition", "example_en", "disambig_hint"}:
         for label, pat in _CLEAR_UK_IDIOMS:
             if pat.search(raw):
                 return False, f"uk_idiom:{label}"
-    elif field == "disambig_hint":
+    if field == "disambig_hint":
         m_di = _DISAMBIG_UK_IDIOMS_RE.search(raw)
         if m_di:
             return False, f"uk_idiom:{m_di.group(0).lower()}"
@@ -2072,6 +2072,45 @@ _EXCLUDED_STATUS_TO_REASON: dict[str, str] = {
     "archaic_or_bound": "archaic",
 }
 
+_UK_TO_US_REPLACEMENTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bharbour/harbor\b", re.IGNORECASE), "harbor"),
+    (re.compile(r"\bcolour(s|ed|ing|ful)?\b", re.IGNORECASE), r"color\1"),
+    (re.compile(r"\bflavour(s|ed|ing)?\b", re.IGNORECASE), r"flavor\1"),
+    (re.compile(r"\bfavour(s|ed|ing|ite|ites|able)?\b", re.IGNORECASE), r"favor\1"),
+    (re.compile(r"\bhonour(s|ed|ing|able)?\b", re.IGNORECASE), r"honor\1"),
+    (re.compile(r"\bdishonour(s|ed)?\b", re.IGNORECASE), r"dishonor\1"),
+    (re.compile(r"\bhumour(s|ed)?\b", re.IGNORECASE), r"humor\1"),
+    (re.compile(r"\blabour(s|ed|er|ers)?\b", re.IGNORECASE), r"labor\1"),
+    (
+        re.compile(r"\bneighbour(s|ing|hood|hoods)?\b", re.IGNORECASE),
+        r"neighbor\1",
+    ),
+    (re.compile(r"\bbehaviour(s|al)?\b", re.IGNORECASE), r"behavior\1"),
+    (re.compile(r"\bodour(s|less)?\b", re.IGNORECASE), r"odor\1"),
+    (re.compile(r"\bharbour(s)?\b", re.IGNORECASE), r"harbor\1"),
+    (re.compile(r"\bfibre(s)?\b", re.IGNORECASE), r"fiber\1"),
+    (re.compile(r"\bdefence(s)?\b", re.IGNORECASE), r"defense\1"),
+    (re.compile(r"\boffence(s)?\b", re.IGNORECASE), r"offense\1"),
+    (re.compile(r"\btravell(er|ers|ing|ed)\b", re.IGNORECASE), r"travel\1"),
+    (re.compile(r"\bcancell(ed|ing)\b", re.IGNORECASE), r"cancel\1"),
+    (re.compile(r"\bjudgement(s)?\b", re.IGNORECASE), r"judgment\1"),
+    (re.compile(r"\bmetre(s)?\b", re.IGNORECASE), r"meter\1"),
+    (re.compile(r"\blitre(s)?\b", re.IGNORECASE), r"liter\1"),
+    (re.compile(r"\bcentre(s)?\b", re.IGNORECASE), r"center\1"),
+    (re.compile(r"\btheatre(s)?\b", re.IGNORECASE), r"theater\1"),
+    (re.compile(r"\bgrey\b", re.IGNORECASE), "gray"),
+    (re.compile(r"\bcosy\b", re.IGNORECASE), "cozy"),
+    (re.compile(r"\bper\s+cent\b", re.IGNORECASE), "percent"),
+)
+
+
+def normalize_us_english_spelling(text: str) -> str:
+    """Normalize deterministic Wiktionary UK spellings in part glosses to US English."""
+    out = text
+    for pat, repl in _UK_TO_US_REPLACEMENTS:
+        out = pat.sub(repl, out)
+    return out
+
 
 def _parts_from_planned_item(item: PlannedItem) -> list[CardPart]:
     """Build left-to-right CardPart list: prefixes -> lexical parts -> suffixes (REQ-CARD-12)."""
@@ -2095,10 +2134,10 @@ def _parts_from_planned_item(item: PlannedItem) -> list[CardPart]:
         if not text:
             continue
         status = str(lp.get("status") or "")
-        gloss = (
-            strip_control_chars(str(lp.get("part_gloss") or lp.get("gloss") or ""))
-            or None
+        raw_gloss = strip_control_chars(
+            str(lp.get("part_gloss") or lp.get("gloss") or "")
         )
+        gloss = normalize_us_english_spelling(raw_gloss) or None
         ref = lp.get("canonical_key") or lp.get("ref")
         if status in _EXCLUDED_STATUSES or lp.get("role") == "excluded":
             reason = str(

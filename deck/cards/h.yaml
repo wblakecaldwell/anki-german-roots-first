@@ -1,0 +1,3695 @@
+schema_version: 1
+cards:
+  Haar|noun|n:
+    lemma: Haar
+    pos: noun
+    ipa: /haːr/
+    morphology:
+      gender: n
+      genitive: Haares
+      plural: Haare
+    definition: hair
+    example:
+      de: Sie hat sehr lange, blonde **Haare**.
+      en: She has very long, blonde hair.
+    story:
+      text: This word is a cognate of the English word hair.
+      wiktionary_quote: English hair
+  Hafen|noun|m:
+    lemma: Hafen
+    pos: noun
+    ipa: /ˈhaːfn̩/
+    morphology:
+      gender: m
+      genitive: Hafens
+      plural: Häfen
+    definition: harbor, port
+    example:
+      de: Das Schiff liegt im **Hafen** von Hamburg.
+      en: The ship is in the port of Hamburg.
+    story:
+      text: The word is a cognate to the English word haven.
+      wiktionary_quote: Cognate to Dutch haven and English haven
+  Haftbefehl|noun|m:
+    lemma: Haftbefehl
+    pos: noun
+    ipa: /ˈhaftbəˌfeːl/
+    morphology:
+      gender: m
+      genitive: Haftbefehles
+      plural: Haftbefehle
+    parts:
+    - text: Haft
+      role: promotable
+      ref: Haft|noun|f
+      gloss: arrest, custody, imprisonment (the state of being confined by order of a government or ruler)
+    - text: Befehl
+      role: promotable
+      ref: Befehl|noun|m
+      gloss: command, order
+    definition: arrest warrant
+    example:
+      de: Die Polizei hat einen **Haftbefehl** gegen den Verdächtigen erwirkt.
+      en: The police obtained an arrest warrant for the suspect.
+    story:
+      text: A compound of Haft (custody/arrest) and Befehl (order), literally meaning an 'arrest order'.
+      wiktionary_quote: Haft ("arrest") + Befehl ("order")
+  Haftung|noun|f:
+    lemma: Haftung
+    pos: noun
+    ipa: /ˈhaftʊŋ/
+    morphology:
+      gender: f
+      genitive: Haftung
+      plural: Haftungen
+    parts:
+    - text: haften
+      role: promotable
+      ref: haften|verb|insep
+      gloss: to stick, to adhere
+    - text: -ung
+      role: affix
+    definition: liability, legal responsibility
+    example:
+      de: Die Firma übernimmt die volle **Haftung** für den Schaden.
+      en: The company assumes full liability for the damage.
+    story:
+      text: Derived from haften (to stick or be liable) and the suffix -ung. It describes the legal 'sticking'
+        of a responsibility to a person or company.
+      wiktionary_quote: haften ("to be liable, to stick") + -ung
+  Haft|noun|f:
+    lemma: Haft
+    pos: noun
+    ipa: /haft/
+    morphology:
+      gender: f
+      genitive: Haft
+      uncountable: true
+    word_sub_hint: in + Dat
+    definition: custody, imprisonment
+    example:
+      de: Der Verdächtige befindet sich in **Haft**.
+      en: The suspect is in custody.
+    mnemonic: Think of 'haft' as the part of a tool you grip tightly, just as custody grips someone in
+      place.
+  Hahn|noun|m:
+    lemma: Hahn
+    pos: noun
+    ipa: /haːn/
+    morphology:
+      gender: m
+      genitive: Hahns
+      plural: Hähne
+    definition: rooster
+    example:
+      de: Der **Hahn** kräht jeden Morgen laut auf dem Bauernhof.
+      en: The rooster crows loudly every morning on the farm.
+  Haken|noun|m:
+    lemma: Haken
+    pos: noun
+    ipa: /ˈhaːkən/
+    morphology:
+      gender: m
+      genitive: Hakens
+      plural: Haken
+    definition: hook; catch, hitch
+    example:
+      de: Das Angebot klingt gut, aber es gibt einen **Haken**.
+      en: The offer sounds good, but there is a catch.
+    story:
+      text: While it literally means a curved hook, in a figurative sense, it refers to the 'catch' or
+        hidden difficulty in a deal. It is related to the English word hook.
+      wiktionary_quote: English hook
+  Halbfinale|noun|n:
+    lemma: Halbfinale
+    pos: noun
+    ipa: '[ˈhalpfiˌnaːlə]'
+    morphology:
+      gender: n
+      genitive: Halbfinales
+      plural: Halbfinale
+    parts:
+    - text: halb
+      role: promotable
+      ref: halb|adj|
+      gloss: half, halfway
+    - text: Finale
+      role: promotable
+      ref: Finale|noun|n
+      gloss: final
+    definition: semifinal
+    example:
+      de: Wer spielt im **Halbfinale** gegen Deutschland?
+      en: Who is playing against Germany in the semifinal?
+    story:
+      text: A transparent compound of halb (half) and Finale (final).
+      wiktionary_quote: halb ("semi-") + Finale ("final")
+  Halbjahr|noun|n:
+    lemma: Halbjahr
+    pos: noun
+    ipa: /ˈhalpˌjaːɐ̯/
+    morphology:
+      gender: n
+      genitive: Halbjahres
+      plural: Halbjahre
+    parts:
+    - text: halb
+      role: promotable
+      ref: halb|adj|
+      gloss: half, halfway
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    definition: half year
+    example:
+      de: Wir haben am Ende des **Halbjahres** eine Prüfung.
+      en: We have an exam at the end of the half year.
+    story:
+      text: A transparent compound combining halb (half) and Jahr (year).
+      wiktionary_quote: halb + Jahr
+  Halbpension|noun|f:
+    lemma: Halbpension
+    pos: noun
+    ipa: /ˈhalppaŋzi̯oːn/
+    morphology:
+      gender: f
+      genitive: Halbpension
+      uncountable: true
+    parts:
+    - text: halb
+      role: promotable
+      ref: halb|adj|
+      gloss: half, halfway
+    - text: Pension
+      role: promotable
+      ref: Pension|noun|f
+      gloss: boarding house, pension
+    definition: half board
+    example:
+      de: Das Hotel bietet Zimmer mit **Halbpension** an.
+      en: The hotel offers rooms with half board.
+    story:
+      text: This compound combines halb, meaning half, and Pension, referring to a boarding house, describing
+        a meal plan that covers only some of the daily meals.
+      wiktionary_quote: halb ("half") + Pension ("boardinghouse")
+  Halbzeit|noun|f:
+    lemma: Halbzeit
+    pos: noun
+    ipa: /ˈhalpˌtsaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Halbzeit
+      plural: Halbzeiten
+    parts:
+    - text: halb
+      role: promotable
+      ref: halb|adj|
+      gloss: half, halfway
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: half time, match half
+    example:
+      de: Wir führen in der **Halbzeit** mit zwei zu null.
+      en: We are leading two to zero at half time.
+    story:
+      text: A compound of halb (half) and Zeit (time), modeled after the English term half-time.
+      wiktionary_quote: after English half-time
+  Halle|noun|f:
+    lemma: Halle
+    pos: noun
+    ipa: /ˈhalə/
+    morphology:
+      gender: f
+      genitive: Halle
+      plural: Hallen
+    definition: hall, large room
+    disambig_hint: 'industrial/large open space · not: Saal'
+    example:
+      de: Wir treffen uns in der **Halle**.
+      en: We are meeting in the hall.
+    story:
+      text: This word is a cognate of the English word hall.
+      wiktionary_quote: English hall
+  Hall|noun|m:
+    lemma: Hall
+    pos: noun
+    ipa: /hal/
+    morphology:
+      gender: m
+      genitive: Halles
+      plural: Halle
+    definition: echo, reverberation
+    disambig_hint: 'reverberation · not: Echo'
+    example:
+      de: In der großen Kathedrale gibt es einen starken **Hall**.
+      en: There is a strong echo in the large cathedral.
+    story:
+      text: The word comes from a root meaning 'bright' or 'clear,' evolving through terms for ringing
+        out and resounding. It is related to the word hell (bright).
+      wiktionary_quote: to resound, ring out
+  Hals|noun|m:
+    lemma: Hals
+    pos: noun
+    ipa: /hals/
+    morphology:
+      gender: m
+      genitive: Halses
+      plural: Hälse
+    definition: neck, throat
+    example:
+      de: Ich habe seit gestern starke Schmerzen im **Hals**.
+      en: I have had a sore throat since yesterday.
+  Haltestelle|noun|f:
+    lemma: Haltestelle
+    pos: noun
+    ipa: /ˈhaltəˌʃtɛlə/
+    morphology:
+      gender: f
+      genitive: Haltestelle
+      plural: Haltestellen
+    word_sub_hint: an + Dat
+    parts:
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    - text: Stelle
+      role: promotable
+      ref: Stelle|noun|f
+      gloss: location, spot (specific location in space, relevant in context but typically otherwise unmarked)
+    definition: bus or tram stop
+    example:
+      de: Ich warte an der **Haltestelle** auf den Bus.
+      en: I am waiting at the bus stop for the bus.
+    story:
+      text: A combination of halten (to stop/hold) and Stelle (place), literally meaning the place where
+        a vehicle stops.
+      wiktionary_quote: halten + Stelle
+  Haltung|noun|f:
+    lemma: Haltung
+    pos: noun
+    ipa: '[ˈhaltʊŋ]'
+    morphology:
+      gender: f
+      genitive: Haltung
+      plural: Haltungen
+    parts:
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    - text: -ung
+      role: affix
+    definition: posture; attitude, stance
+    example:
+      de: Eine gute **Haltung** beim Sitzen ist sehr wichtig.
+      en: Good posture while sitting is very important.
+    story:
+      text: Derived from halten (to hold) and the suffix -ung, it literally describes how you 'hold' yourself,
+        whether physically or mentally.
+      wiktionary_quote: From halten + -ung
+  Hammer|noun|m:
+    lemma: Hammer
+    pos: noun
+    ipa: /ˈhamɐ/
+    morphology:
+      gender: m
+      genitive: Hammers
+      plural: Hämmer
+    definition: hammer, mallet
+    example:
+      de: Ich brauche einen **Hammer**, um den Nagel einzuschlagen.
+      en: I need a hammer to drive in the nail.
+    story:
+      text: The word is an English cognate, originally referring to a stone tool.
+      wiktionary_quote: English hammer
+  Handball|noun|m:
+    lemma: Handball
+    pos: noun
+    ipa: /ˈhantbal/
+    morphology:
+      gender: m
+      genitive: Handballes
+      plural: Handbälle
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: Ball
+      role: promotable
+      ref: Ball|noun|m
+      gloss: ball (round or roundish object, most commonly used in games)
+    definition: handball, handball ball
+    example:
+      de: Mein Bruder spielt seit zehn Jahren **Handball**.
+      en: My brother has been playing handball for ten years.
+    story:
+      text: A transparent compound of Hand (hand) and Ball (ball).
+      wiktionary_quote: Hand + Ball
+  Handbuch|noun|n:
+    lemma: Handbuch
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Handbuches
+      plural: Handbücher
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: Buch
+      role: promotable
+      ref: Buch|noun|n
+      gloss: book (collection of sheets of paper bound together to hinge at one edge; long work fit for
+        publication)
+    definition: handbook, manual
+    example:
+      de: Bitte lies das **Handbuch**, bevor du das Gerät benutzt.
+      en: Please read the manual before you use the device.
+    story:
+      text: A compound of Hand (hand) and Buch (book), referring to a book designed to be kept close at
+        hand for quick reference.
+      wiktionary_quote: Hand ("hand") + Buch ("book")
+  Handeln|noun|n:
+    lemma: Handeln
+    pos: noun
+    ipa: '[ˈhandl̩n]'
+    morphology:
+      gender: n
+      genitive: Handelns
+      uncountable: true
+    definition: action, behavior
+    disambig_hint: general behavior/acting
+    example:
+      de: Sein **Handeln** war in dieser Situation sehr mutig.
+      en: His action was very brave in this situation.
+  Handel|noun|m:
+    lemma: Handel
+    pos: noun
+    ipa: /ˈhandl̩/
+    morphology:
+      gender: m
+      genitive: Handels
+      plural: Händel
+    definition: trade, trading
+    example:
+      de: Der **Handel** mit Kaffee ist sehr wichtig.
+      en: The coffee trade is very important.
+    story:
+      text: Derived from the verb handeln (to act/deal), it describes the activity of trading goods.
+      wiktionary_quote: From handeln, later specialized to its current meaning.
+  Handlung|noun|f:
+    lemma: Handlung
+    pos: noun
+    ipa: /ˈhandlʊŋ/
+    morphology:
+      gender: f
+      genitive: Handlung
+      plural: Handlungen
+    parts:
+    - text: handeln
+      role: promotable
+      ref: handeln|verb|insep
+      gloss: to act; to take action
+    - text: -ung
+      role: affix
+    definition: action, deed, or plot
+    disambig_hint: deed or plot of a story
+    example:
+      de: Die **Handlung** des Films ist sehr spannend.
+      en: The plot of the movie is very exciting.
+    story:
+      text: Formed from handeln (to act/trade) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: handeln + -ung
+  Handtuch|noun|n:
+    lemma: Handtuch
+    pos: noun
+    ipa: /ˈhan(t)ˌtuːχ/
+    morphology:
+      gender: n
+      genitive: Handtuches
+      plural: Handtücher
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: Tuch
+      role: promotable
+      ref: Tuch|noun|n
+      gloss: 'cloth; piece of fabric or tissue of any kind: scarf, kerchief, blanket, towel, etc.'
+    definition: towel
+    example:
+      de: Ich brauche ein frisches **Handtuch** für die Dusche.
+      en: I need a fresh towel for the shower.
+    story:
+      text: This is a compound of Hand, meaning hand, and Tuch, meaning cloth.
+      wiktionary_quote: Hand ("hand") + Tuch ("cloth")
+  Handwerker|noun|m:
+    lemma: Handwerker
+    pos: noun
+    ipa: /ˈhantˌvɛʁkɐ/
+    morphology:
+      gender: m
+      genitive: Handwerkers
+      plural: Handwerker
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: Werker
+      role: excluded
+      reason: low_freq
+      gloss: workman
+    definition: craftsman, contractor
+    example:
+      de: Der **Handwerker** repariert das kaputte Waschbecken im Badezimmer.
+      en: The craftsman is repairing the broken sink in the bathroom.
+    story:
+      text: A compound of Hand (hand) and Werker (worker), referring to someone who works with their hands.
+      wiktionary_quote: Hand ("hand") + Werker ("worker")
+  Handwerk|noun|n:
+    lemma: Handwerk
+    pos: noun
+    ipa: /ˈhantvɛʁk/
+    morphology:
+      gender: n
+      genitive: Handwerkes
+      plural: Handwerke
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: Werk
+      role: promotable
+      ref: Werk|noun|n
+      gloss: work, achievement (the result of working)
+    definition: skilled manual trade, craft
+    example:
+      de: Mein Vater hat ein traditionelles **Handwerk** gelernt.
+      en: My father learned a traditional trade.
+    story:
+      text: A compound of Hand (hand) and Werk (work), referring to skilled labor done by hand.
+      wiktionary_quote: equivalent to Hand + Werk
+  Handy|noun|n:
+    lemma: Handy
+    pos: noun
+    ipa: /ˈhɛndi/
+    morphology:
+      gender: n
+      genitive: Handys
+      plural: Handys
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: -i
+      role: affix
+    definition: cell phone
+    disambig_hint: colloquial
+    example:
+      de: Ich habe mein **Handy** vergessen.
+      en: I forgot my cell phone.
+    story:
+      text: This word combines Hand, meaning hand, with a diminutive suffix to describe a phone small
+        enough to hold in your hand.
+      wiktionary_quote: anglicisation of Hand ("hand") + -i (diminutive suffix)
+  Hand|noun|f:
+    lemma: Hand
+    pos: noun
+    ipa: /hant/
+    morphology:
+      gender: f
+      genitive: Hand
+      plural: Hände
+    definition: hand
+    example:
+      de: Ich wasche meine **Hände**.
+      en: I am washing my hands.
+  Hang|noun|m:
+    lemma: Hang
+    pos: noun
+    ipa: /haŋ/
+    morphology:
+      gender: m
+      genitive: Hanges
+      plural: Hänge
+    definition: slope, hillside; inclination
+    example:
+      de: Das Haus liegt an einem steilen **Hang**.
+      en: The house is located on a steep slope.
+    story:
+      text: Derived from the verb hängen (to hang), imagining a slope as something that 'hangs' down from
+        a mountain. It also describes a mental 'lean' or inclination toward something.
+      wiktionary_quote: From hängen
+    mnemonic: Think of a slope as land that 'hangs' down from the peak.
+  Hardware|noun|f:
+    lemma: Hardware
+    pos: noun
+    ipa: /ˈhaːɐ̯tvɛːɐ̯/
+    morphology:
+      gender: f
+      genitive: Hardware
+      uncountable: true
+    definition: computer hardware
+    example:
+      de: Die **Hardware** meines Laptops ist schon sehr alt.
+      en: My laptop's hardware is already very old.
+  Hass|noun|m:
+    lemma: Hass
+    pos: noun
+    ipa: '[has]'
+    morphology:
+      gender: m
+      genitive: Hasses
+      uncountable: true
+    definition: hatred, hate
+    example:
+      de: Wir müssen den **Hass** in unserer Gesellschaft beenden.
+      en: We must end the hatred in our society.
+    story:
+      text: This word is a cognate of the English word hate.
+      wiktionary_quote: English hate
+  Haufen|noun|m:
+    lemma: Haufen
+    pos: noun
+    ipa: /ˈhaʊ̯fən/
+    morphology:
+      gender: m
+      genitive: Haufens
+      plural: Haufen
+    definition: heap, pile, crowd
+    example:
+      de: Dort liegt ein großer **Haufen** Wäsche auf dem Boden.
+      en: There is a large pile of laundry lying on the floor.
+    story:
+      text: This word is a cognate of the English word heap.
+      wiktionary_quote: English heap
+  Hauptbahnhof|noun|m:
+    lemma: Hauptbahnhof
+    pos: noun
+    ipa: /ˈhaʊ̯pt.baːnˌhoːf/
+    morphology:
+      gender: m
+      genitive: Hauptbahnhofes
+      plural: Hauptbahnhöfe
+    parts:
+    - text: haupt-
+      role: affix
+    - text: Bahnhof
+      role: promotable
+      ref: Bahnhof|noun|m
+      gloss: railway depot, railroad station, railway station, train station
+    definition: main train station
+    example:
+      de: Wir treffen uns morgen am **Hauptbahnhof**.
+      en: We are meeting tomorrow at the main train station.
+    story:
+      text: A compound of Haupt (main/chief) and Bahnhof (train station).
+      wiktionary_quote: haupt- + Bahnhof
+  Hauptsache|noun|f:
+    lemma: Hauptsache
+    pos: noun
+    ipa: /ˈhaʊ̯ptˌzaxə/
+    morphology:
+      gender: f
+      genitive: Hauptsache
+      plural: Hauptsachen
+    parts:
+    - text: haupt-
+      role: affix
+    - text: Sache
+      role: promotable
+      ref: Sache|noun|f
+      gloss: matter, affair, case, question, issue
+    definition: main thing, most important thing
+    example:
+      de: Das Wetter ist egal, die **Hauptsache** ist der Urlaub.
+      en: The weather doesn't matter; the main thing is the vacation.
+    story:
+      text: A compound of Haupt (chief/main) and Sache (matter/thing), literally meaning the 'chief matter'.
+      wiktionary_quote: haupt- + Sache
+  Hauptstadt|noun|f:
+    lemma: Hauptstadt
+    pos: noun
+    ipa: /ˈhaʊ̯ptˌʃtat/
+    morphology:
+      gender: f
+      genitive: Hauptstadt
+      plural: Hauptstädte
+    parts:
+    - text: haupt-
+      role: affix
+    - text: Stadt
+      role: promotable
+      ref: Stadt|noun|f
+      gloss: city (a large settlement)
+    definition: capital city
+    example:
+      de: Berlin ist die **Hauptstadt** von Deutschland.
+      en: Berlin is the capital of Germany.
+    story:
+      text: A compound of Haupt (main/chief) and Stadt (city), literally meaning the 'main city'.
+      wiktionary_quote: haupt- ("main, chief") + Stadt ("town, city")
+  Hauptstraße|noun|f:
+    lemma: Hauptstraße
+    pos: noun
+    ipa: /ˈhaʊ̯ptˌʃtʁaːsə/
+    morphology:
+      gender: f
+      genitive: Hauptstraße
+      plural: Hauptstraßen
+    parts:
+    - text: haupt-
+      role: affix
+    - text: Straße
+      role: promotable
+      ref: Straße|noun|f
+      gloss: street; road (a way wide enough to be passable for vehicles, generally paved, in or outside
+        a settlement)
+    definition: main street, major road
+    example:
+      de: Die Geschäfte liegen alle an der **Hauptstraße**.
+      en: The shops are all located on the main street.
+    story:
+      text: This is a compound of haupt, meaning main or head, and Straße, meaning street.
+      wiktionary_quote: haupt- + Straße
+  Haupt|noun|n:
+    lemma: Haupt
+    pos: noun
+    ipa: /haʊ̯pt/
+    morphology:
+      gender: n
+      genitive: Hauptes
+      plural: Häupter
+    definition: head; chief
+    disambig_hint: chief · formal/poetic
+    example:
+      de: Er ist das **Haupt** dieser Organisation.
+      en: He is the head of this organization.
+    story:
+      text: This word refers to the head, and it is a cognate with English head. It also serves as the
+        root for words like Häuptling (chief).
+      wiktionary_quote: Cognate with Dutch hoofd, German Low German Hööft, Häuft, Saterland Frisian Hööft,
+        English head
+  Hausaufgabe|noun|f:
+    lemma: Hausaufgabe
+    pos: noun
+    ipa: /ˈhaʊ̯sʔaʊ̯fˌɡaːbə/
+    morphology:
+      gender: f
+      genitive: Hausaufgabe
+      plural: Hausaufgaben
+    parts:
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    - text: Aufgabe
+      role: promotable
+      ref: Aufgabe|noun|f
+      gloss: duty, responsibility, mission, function, purpose
+    definition: homework
+    example:
+      de: Ich muss heute noch meine **Hausaufgabe** machen.
+      en: I still have to do my homework today.
+    story:
+      text: A compound of Haus (house) and Aufgabe (task), referring to a task performed at home.
+      wiktionary_quote: Haus ("house, home") + Aufgabe ("task")
+  Hausfrau|noun|f:
+    lemma: Hausfrau
+    pos: noun
+    ipa: /ˈhaʊ̯sfʁaʊ/
+    morphology:
+      gender: f
+      genitive: Hausfrau
+      plural: Hausfrauen
+    parts:
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    - text: Frau
+      role: promotable
+      ref: Frau|noun|f
+      gloss: woman (adult female human)
+    definition: housewife
+    example:
+      de: Meine Tante ist eine sehr engagierte **Hausfrau**.
+      en: My aunt is a very dedicated housewife.
+  Haushalt|noun|m:
+    lemma: Haushalt
+    pos: noun
+    ipa: /ˈhaʊ̯shalt/
+    morphology:
+      gender: m
+      genitive: Haushaltes
+      plural: Haushalte
+    parts:
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    definition: household, budget
+    example:
+      de: Wir müssen unseren **Haushalt** besser planen.
+      en: We need to plan our budget better.
+    story:
+      text: A compound of Haus (house) and halten (to hold/keep), referring to how a home is managed.
+        It relates to the English word household.
+      wiktionary_quote: Haus ("house") + halten ("to hold")
+  Hausmann|noun|m:
+    lemma: Hausmann
+    pos: noun
+    ipa: /ˈhaʊ̯sman/
+    morphology:
+      gender: m
+      genitive: Hausmannes
+      plural: Hausmänner
+    parts:
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    - text: Mann
+      role: promotable
+      ref: Mann|noun|m
+      gloss: man, male human being
+    definition: househusband
+    example:
+      de: Mein Mann ist seit zwei Jahren ein stolzer **Hausmann**.
+      en: My husband has been a proud househusband for two years.
+    story:
+      text: A compound of Haus (house) and Mann (man), referring to a man who manages the home.
+      wiktionary_quote: Equivalent to Haus + Mann
+  Haustür|noun|f:
+    lemma: Haustür
+    pos: noun
+    ipa: /ˈhaʊ̯styːɐ̯/
+    morphology:
+      gender: f
+      genitive: Haustür
+      plural: Haustüren
+    parts:
+    - text: Haus
+      role: promotable
+      ref: Haus|noun|n
+      gloss: house, building
+    - text: Tür
+      role: promotable
+      ref: Tür|noun|f
+      gloss: door (rigid plane on a hinge)
+    definition: front door
+    example:
+      de: Bitte schließ die **Haustür** ab, wenn du gehst.
+      en: Please lock the front door when you leave.
+    story:
+      text: A transparent compound of Haus (house) and Tür (door).
+      wiktionary_quote: Haus ("house") + Tür ("door")
+  Haus|noun|n:
+    lemma: Haus
+    pos: noun
+    ipa: '[haʊ̯s]'
+    morphology:
+      gender: n
+      genitive: Hauses
+      plural: Häuser
+    definition: house, building
+    example:
+      de: Das **Haus** ist sehr groß.
+      en: The house is very large.
+    story:
+      text: This word is a cognate with the English word house.
+      wiktionary_quote: English house
+  Haut|noun|f:
+    lemma: Haut
+    pos: noun
+    ipa: /haʊt/
+    morphology:
+      gender: f
+      genitive: Haut
+      plural: Häute
+    definition: skin, hide
+    example:
+      de: Die Sonne trocknet die **Haut** aus.
+      en: The sun dries out the skin.
+  Heer|noun|n:
+    lemma: Heer
+    pos: noun
+    ipa: /heːr/
+    morphology:
+      gender: n
+      genitive: Heeres
+      plural: Heere
+    definition: army
+    disambig_hint: 'traditional/land-based force · not: Armee'
+    example:
+      de: Das **Heer** rückte in die Stadt vor.
+      en: The army advanced into the city.
+  Heft|noun|n:
+    lemma: Heft
+    pos: noun
+    ipa: /hɛft/
+    morphology:
+      gender: n
+      genitive: Heftes
+      plural: Hefte
+    definition: notebook, exercise book
+    example:
+      de: Ich schreibe die Hausaufgaben in mein **Heft**.
+      en: I am writing the homework in my notebook.
+    story:
+      text: The word comes from heften, meaning to fasten or bind, referring to how the pages are held
+        together.
+      wiktionary_quote: backformation from heften ("to fasten")
+  Heide|noun|f:
+    lemma: Heide
+    pos: noun
+    ipa: /ˈhaɪ̯də/
+    morphology:
+      gender: f
+      genitive: Heide
+      plural: Heiden
+    definition: heath, heathland
+    example:
+      de: Wir haben einen langen Spaziergang durch die **Heide** gemacht.
+      en: We took a long walk through the heathland.
+    story:
+      text: This word refers to open, sandy landscapes and is a cognate with the English word heath.
+      wiktionary_quote: Cognate with English heath
+  Heiliger|noun|m:
+    lemma: Heiliger
+    pos: noun
+    ipa: /ˈhaɪ̯.lɪ.ɡɐ/
+    morphology:
+      gender: m
+      genitive: Heiligen
+      plural: Heiligen
+      definite_pl: die Heiligen
+      adjectival: true
+      definite_nom: der Heilige
+    definition: saint
+    example:
+      de: Der **Heilige** wird in der Kirche verehrt.
+      en: The saint is venerated in the church.
+    story:
+      text: This word is an adjectival noun formed from heilig, meaning holy or sacred.
+      wiktionary_quote: substantive of heilig ("holy, sacred")
+  Heil|noun|n:
+    lemma: Heil
+    pos: noun
+    ipa: /haɪ̯l/
+    morphology:
+      gender: n
+      genitive: Heiles
+      uncountable: true
+    definition: salvation, well-being
+    example:
+      de: Die Menschen beteten um ihr ewiges **Heil**.
+      en: The people prayed for their eternal salvation.
+  Heimat|noun|f:
+    lemma: Heimat
+    pos: noun
+    ipa: /ˈhaɪ̯ma(ː)t/
+    morphology:
+      gender: f
+      genitive: Heimat
+      plural: Heimaten
+    definition: homeland, home town
+    example:
+      de: Berlin ist meine **Heimat**.
+      en: Berlin is my home town.
+  Heimspiel|noun|n:
+    lemma: Heimspiel
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Heimspieles
+      plural: Heimspiele
+    definition: home game
+    example:
+      de: Unsere Mannschaft gewinnt fast jedes **Heimspiel**.
+      en: Our team wins almost every home game.
+  Heim|noun|n:
+    lemma: Heim
+    pos: noun
+    ipa: /haɪ̯m/
+    morphology:
+      gender: n
+      genitive: Heims
+      plural: Heime
+    definition: home, dwelling
+    disambig_hint: institution or ancestral home
+    example:
+      de: Nach der langen Reise kehrte er endlich in sein **Heim** zurück.
+      en: After the long journey, he finally returned to his home.
+    story:
+      text: This word is a cognate with the English word home.
+      wiktionary_quote: English home
+  Heizung|noun|f:
+    lemma: Heizung
+    pos: noun
+    ipa: '[ˈhaɪ̯t͡sʊŋ]'
+    morphology:
+      gender: f
+      genitive: Heizung
+      plural: Heizungen
+    parts:
+    - text: heizen
+      role: promotable
+      ref: heizen|verb|insep
+      gloss: to heat
+    - text: -ung
+      role: affix
+    definition: heating system, radiator
+    example:
+      de: Im Winter muss ich die **Heizung** im Wohnzimmer einschalten.
+      en: In winter, I have to turn on the heating in the living room.
+    story:
+      text: This word is formed from heizen (to heat) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: nominal suffix to form nouns from verbs
+  Hektar|noun|n:
+    lemma: Hektar
+    pos: noun
+    ipa: /ˈhɛktaːɐ̯/
+    morphology:
+      gender: n
+      genitive: Hektars
+      plural: Hektare
+    definition: hectare
+    example:
+      de: Der Bauer besitzt ein **Hektar** Land.
+      en: The farmer owns one hectare of land.
+    story:
+      text: Borrowed from French, this term refers to a metric unit of area.
+      wiktionary_quote: Borrowed from French hectare
+  Held|noun|m:
+    lemma: Held
+    pos: noun
+    ipa: /hɛlt/
+    morphology:
+      gender: m
+      genitive: Helden
+      plural: Helden
+      weak_masc: true
+    definition: hero, protagonist
+    example:
+      de: Der **Held** der Geschichte rettet die Stadt.
+      en: The hero of the story saves the city.
+  Helfer|noun|m:
+    lemma: Helfer
+    pos: noun
+    ipa: /ˈhɛlfɐ/
+    morphology:
+      gender: m
+      genitive: Helfers
+      plural: Helfer
+    parts:
+    - text: helfen
+      role: promotable
+      ref: helfen|verb|insep
+      gloss: to help (someone); to assist; to aid
+    - text: -er
+      role: affix
+    definition: helper, assistant
+    example:
+      de: Mein Bruder ist ein sehr guter **Helfer** im Garten.
+      en: My brother is a very good helper in the garden.
+    story:
+      text: This word is formed from helfen (to help) and the suffix -er, which denotes a person who performs
+        an action.
+      wiktionary_quote: helfen + -er
+  Helm|noun|m:
+    lemma: Helm
+    pos: noun
+    ipa: /hɛlm/
+    morphology:
+      gender: m
+      genitive: Helmes
+      plural: Helme
+    definition: helmet
+    example:
+      de: Der Motorradfahrer trägt immer einen **Helm**.
+      en: The motorcyclist always wears a helmet.
+    story:
+      text: This word is related to the English word helm.
+      wiktionary_quote: English helm
+  Hemd|noun|n:
+    lemma: Hemd
+    pos: noun
+    ipa: /hɛmt/
+    morphology:
+      gender: n
+      genitive: Hemdes
+      plural: Hemden
+    definition: shirt, dress shirt
+    disambig_hint: button-down
+    example:
+      de: Er trägt heute ein weißes **Hemd** zur Arbeit.
+      en: He is wearing a white shirt to work today.
+  Herausforderung|noun|f:
+    lemma: Herausforderung
+    pos: noun
+    ipa: '[hɛˈʁaʊ̯sˌfɔɐ̯dəʁʊŋ(k)]'
+    morphology:
+      gender: f
+      genitive: Herausforderung
+      plural: Herausforderungen
+    parts:
+    - text: herausfordern
+      role: promotable
+      ref: herausfordern|verb|sep
+      gloss: to challenge
+    - text: -ung
+      role: affix
+    definition: challenge, difficult task
+    example:
+      de: Das neue Projekt ist eine große **Herausforderung**.
+      en: The new project is a big challenge.
+    story:
+      text: Built from herausfordern (to challenge) and the suffix -ung, which turns verbs into nouns.
+        It literally describes the act of calling someone 'out' to prove themselves.
+      wiktionary_quote: herausfordern + -ung
+  Herausgeber|noun|m:
+    lemma: Herausgeber
+    pos: noun
+    ipa: /hɛ.ʀˈaʊ̯s.ɡeː.bɐ/
+    morphology:
+      gender: m
+      genitive: Herausgebers
+      plural: Herausgeber
+    parts:
+    - text: herausgeben
+      role: promotable
+      ref: herausgeben|verb|sep
+      gloss: to give/take/put something out of something (in direction towards the speaker)
+    - text: -er
+      role: affix
+    definition: editor, publisher
+    example:
+      de: Der **Herausgeber** hat das neue Buch gestern veröffentlicht.
+      en: The publisher released the new book yesterday.
+    story:
+      text: A combination of herausgeben (to put out/publish) and the person-suffix -er. It literally
+        describes someone who 'gives something out' to the public.
+      wiktionary_quote: From herausgeben + -er
+  Herberge|noun|f:
+    lemma: Herberge
+    pos: noun
+    ipa: /ˈhɛʁˌbɛʁɡə/
+    morphology:
+      gender: f
+      genitive: Herberge
+      plural: Herbergen
+    definition: hostel, inn
+    example:
+      de: Die Wanderer übernachteten in einer kleinen **Herberge**.
+      en: The hikers stayed overnight in a small inn.
+    story:
+      text: The root harja means army and bergu means shelter. It originally described a place where an
+        army could be sheltered or quartered.
+      wiktionary_quote: harjabergu
+    mnemonic: Think of a harbor for hikers; a Herberge is where you dock for the night.
+  Herbst|noun|m:
+    lemma: Herbst
+    pos: noun
+    ipa: /hɛʁpst/
+    morphology:
+      gender: m
+      genitive: Herbstes
+      plural: Herbste
+    definition: autumn, fall
+    example:
+      de: Im **Herbst** fallen die Blätter von den Bäumen.
+      en: In autumn, the leaves fall from the trees.
+    story:
+      text: This word is related to the English word harvest, as autumn is the time of gathering crops.
+      wiktionary_quote: English harvest
+  Herd|noun|m:
+    lemma: Herd
+    pos: noun
+    ipa: /heːrt/
+    morphology:
+      gender: m
+      genitive: Herdes
+      plural: Herde
+    definition: stove, cooker
+    disambig_hint: cooktop, range
+    example:
+      de: Ich koche das Abendessen auf dem **Herd**.
+      en: I am cooking dinner on the stove.
+    story:
+      text: The word comes from the English cognate hearth, referring to the floor of a fireplace where
+        cooking happened.
+      wiktionary_quote: Cognate with Dutch haard, English hearth
+  Herkunft|noun|f:
+    lemma: Herkunft
+    pos: noun
+    ipa: '[ˈheːɐ̯kʊnft]'
+    morphology:
+      gender: f
+      genitive: Herkunft
+      plural: Herkünfte
+    parts:
+    - text: her
+      role: promotable
+      ref: her|adv|
+      gloss: hither, to this place, to here, to me/us
+    - text: kunft
+      role: excluded
+      reason: low_freq
+      gloss: arrival, coming
+    definition: origin, source
+    disambig_hint: 'ancestry/provenance · not: Ursprung'
+    example:
+      de: Kannst du mir deine **Herkunft** verraten?
+      en: Can you tell me your origin?
+    story:
+      text: Built from 'her' (hither) and 'kunft' (from kommen, to come), it literally describes the place
+        from which someone or something has come. It is part of the same family as 'ankommen' (to arrive).
+      wiktionary_quote: from kommen
+  Herrschaft|noun|f:
+    lemma: Herrschaft
+    pos: noun
+    ipa: /ˈhɛʁʃaft/
+    morphology:
+      gender: f
+      genitive: Herrschaft
+      plural: Herrschaften
+    parts:
+    - text: hehr
+      role: excluded
+      reason: low_freq
+      gloss: awe-inspiring, sublime
+    - text: -schaft
+      role: affix
+    definition: rule, reign
+    disambig_hint: reign, dominion
+    example:
+      de: Die **Herrschaft** des Königs dauerte viele Jahre.
+      en: The king's reign lasted many years.
+    story:
+      text: The root hehr meant gray or venerable. It evolved into the idea of a noble leader, which combined
+        with -schaft to describe the state of ruling.
+      wiktionary_quote: first element remodelled after Herr
+    mnemonic: Think of a Lord (Herr) and his ship (schaft) as he sails through his reign.
+  Herr|noun|m:
+    lemma: Herr
+    pos: noun
+    ipa: /hɛr/
+    morphology:
+      gender: m
+      genitive: Herrn
+      plural: Herren
+      weak_masc: true
+    definition: man, gentleman, lord
+    disambig_hint: gentleman / formal address
+    example:
+      de: Guten Tag, **Herr** Schmidt!
+      en: Good day, Mr. Schmidt!
+    story:
+      text: The word comes from the root hairaz, meaning gray. It evolved to describe a venerable, gray-haired
+        elder and eventually became a title for a lord or master.
+      wiktionary_quote: originally comparative of her ("grey-haired, noble, venerable", whence German
+        hehr)
+    mnemonic: Think of a gray-haired gentleman to remember Herr.
+  Hersteller|noun|m:
+    lemma: Hersteller
+    pos: noun
+    ipa: /ˈheːɐ̯ˌʃtɛlɐ/
+    morphology:
+      gender: m
+      genitive: Herstellers
+      plural: Hersteller
+    parts:
+    - text: herstellen
+      role: promotable
+      ref: herstellen|verb|sep
+      gloss: to produce, manufacture
+    - text: -er
+      role: affix
+    definition: manufacturer
+    example:
+      de: Wer ist der **Hersteller** dieses Autos?
+      en: Who is the manufacturer of this car?
+    story:
+      text: Formed from herstellen (to produce) and the suffix -er, which denotes a person or entity that
+        performs an action.
+      wiktionary_quote: From herstellen + -er
+  Herstellung|noun|f:
+    lemma: Herstellung
+    pos: noun
+    ipa: '[ˈhɛɐ̯ʃtɛlʊŋ]'
+    morphology:
+      gender: f
+      genitive: Herstellung
+      plural: Herstellungen
+    parts:
+    - text: herstellen
+      role: promotable
+      ref: herstellen|verb|sep
+      gloss: to produce, manufacture
+    - text: -ung
+      role: affix
+    definition: production, manufacturing
+    disambig_hint: 'manufacturing · not: Produktion'
+    example:
+      de: Die **Herstellung** des Autos dauert zwei Tage.
+      en: The production of the car takes two days.
+    story:
+      text: This word is formed from herstellen (to produce) and the suffix -ung, which turns verbs into
+        nouns describing a process.
+      wiktionary_quote: herstellen + -ung
+  Herzog|noun|m:
+    lemma: Herzog
+    pos: noun
+    ipa: /ˈhɛrˌtsoːk/
+    morphology:
+      gender: m
+      genitive: Herzogs
+      plural: Herzöge
+    definition: duke
+    example:
+      de: Der **Herzog** regiert über ein kleines Land.
+      en: The duke rules over a small country.
+    story:
+      text: A compound of 'Heer' (army) and 'ziehen' (to pull/lead), literally meaning an army leader.
+      wiktionary_quote: army leader
+  Herz|noun|n:
+    lemma: Herz
+    pos: noun
+    ipa: /hɛrts/
+    morphology:
+      gender: n
+      genitive: Herzens
+      plural: Herzen
+    definition: heart
+    example:
+      de: Mein **Herz** schlägt sehr schnell.
+      en: My heart is beating very fast.
+  Highlight|noun|n:
+    lemma: Highlight
+    pos: noun
+    ipa: /ˈhaɪ̯laɪ̯t/
+    morphology:
+      gender: n
+      genitive: Highlights
+      plural: Highlights
+    definition: climax, culmination
+    disambig_hint: best part of an experience
+    example:
+      de: Das Konzert war das absolute **Highlight** des Abends.
+      en: The concert was the absolute highlight of the evening.
+  Hilfe|noun|f:
+    lemma: Hilfe
+    pos: noun
+    ipa: /ˈhɪlfə/
+    morphology:
+      gender: f
+      genitive: Hilfe
+      plural: Hilfen
+    definition: help, assistance
+    example:
+      de: Ich brauche deine **Hilfe**.
+      en: I need your help.
+  Himmel|noun|m:
+    lemma: Himmel
+    pos: noun
+    ipa: /ˈhɪməl/
+    morphology:
+      gender: m
+      genitive: Himmels
+      plural: Himmel
+    definition: sky, heaven
+    example:
+      de: Der **Himmel** ist heute strahlend blau.
+      en: The sky is bright blue today.
+  Hinblick|noun|m:
+    lemma: Hinblick
+    pos: noun
+    ipa: /ˈhɪnˌblɪk/
+    morphology:
+      gender: m
+      genitive: Hinblicks
+      uncountable: true
+    word_sub_hint: im ... auf + Akk
+    definition: regard, view
+    example:
+      de: Im **Hinblick** auf die Kosten ist das Projekt zu teuer.
+      en: With regard to the costs, the project is too expensive.
+    story:
+      text: This noun is formed from the verb hinblicken, meaning to look toward something.
+      wiktionary_quote: Back-formation from hinblicken
+  Hindernis|noun|n:
+    lemma: Hindernis
+    pos: noun
+    ipa: /ˈhɪndɐnɪs/
+    morphology:
+      gender: n
+      genitive: Hindernisses
+      plural: Hindernisse
+    parts:
+    - text: hindern
+      role: promotable
+      ref: hindern|verb|insep
+      gloss: to impede, hinder
+    - text: -nis
+      role: affix
+    definition: obstacle
+    disambig_hint: 'general blockage · not: Hürde'
+    example:
+      de: Das **Hindernis** auf der Straße war sehr groß.
+      en: The obstacle on the road was very large.
+    story:
+      text: Formed from 'hindern' (to hinder) and the suffix '-nis', which turns verbs into abstract nouns.
+      wiktionary_quote: hindern + -nis
+  Hinsicht|noun|f:
+    lemma: Hinsicht
+    pos: noun
+    ipa: /ˈhɪnzɪçt/
+    morphology:
+      gender: f
+      genitive: Hinsicht
+      plural: Hinsichten
+    word_sub_hint: in + Dat
+    definition: aspect, respect
+    disambig_hint: 'respect · not: Aspekt'
+    example:
+      de: In dieser **Hinsicht** hast du absolut recht.
+      en: In this respect, you are absolutely right.
+  Hintergrund|noun|m:
+    lemma: Hintergrund
+    pos: noun
+    ipa: '[ˈhɪntɐˌɡʁʊnt]'
+    morphology:
+      gender: m
+      genitive: Hintergrundes
+      plural: Hintergründe
+    parts:
+    - text: hinter
+      role: promotable
+      ref: hinter|prep|
+      gloss: behind, after
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    definition: background, context
+    example:
+      de: Das Bild hat einen schönen **Hintergrund**.
+      en: The picture has a beautiful background.
+    story:
+      text: A compound of hinter (behind) and Grund (ground), originally referring to the back scenery
+        in stage plays.
+      wiktionary_quote: originally in the context of stage plays
+  Hinweis|noun|m:
+    lemma: Hinweis
+    pos: noun
+    ipa: /ˈhɪnvaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Hinweises
+      plural: Hinweise
+    definition: hint, clue, pointer
+    example:
+      de: Vielen Dank für den **Hinweis**!
+      en: Thank you very much for the hint!
+    story:
+      text: This noun comes from the verb hinweisen, which means to point something out.
+      wiktionary_quote: Deverbal of hinweisen
+  Hirn|noun|n:
+    lemma: Hirn
+    pos: noun
+    ipa: /hɪʁn/
+    morphology:
+      gender: n
+      genitive: Hirnes
+      plural: Hirne
+    definition: brain
+    disambig_hint: colloquial or anatomical
+    example:
+      de: Das menschliche **Hirn** ist sehr komplex.
+      en: The human brain is very complex.
+  Historiker|noun|m:
+    lemma: Historiker
+    pos: noun
+    ipa: /hɪsˈtoːʁikɐ/
+    morphology:
+      gender: m
+      genitive: Historikers
+      plural: Historiker
+    definition: historian
+    example:
+      de: Der **Historiker** schreibt ein Buch über die Französische Revolution.
+      en: The historian is writing a book about the French Revolution.
+    story:
+      text: This word combines the Latin root for history with the German suffix -iker, used to denote
+        a person's profession or specialty.
+      wiktionary_quote: Latin historicus + German suffix -iker
+  Hitze|noun|f:
+    lemma: Hitze
+    pos: noun
+    ipa: /ˈhɪt͡sə/
+    morphology:
+      gender: f
+      genitive: Hitze
+      uncountable: true
+    definition: heat
+    example:
+      de: Die **Hitze** im Sommer ist oft unerträglich.
+      en: The heat in summer is often unbearable.
+    story:
+      text: This word is related to the English word heat.
+      wiktionary_quote: related with English heat
+  Hit|noun|m:
+    lemma: Hit
+    pos: noun
+    ipa: '[hɪt]'
+    morphology:
+      gender: m
+      genitive: Hits
+      plural: Hits
+    definition: a big success, hit
+    example:
+      de: Das neue Lied ist ein echter **Hit**.
+      en: The new song is a real hit.
+  Hobby|noun|n:
+    lemma: Hobby
+    pos: noun
+    ipa: /ˈhɔbi/
+    morphology:
+      gender: n
+      genitive: Hobbys
+      plural: Hobbys
+    definition: a hobby (activity)
+    example:
+      de: Mein liebstes **Hobby** ist das Lesen von Büchern.
+      en: My favorite hobby is reading books.
+  Hochschule|noun|f:
+    lemma: Hochschule
+    pos: noun
+    ipa: /ˈhoːxˌʃuːlə/
+    morphology:
+      gender: f
+      genitive: Hochschule
+      plural: Hochschulen
+    word_sub_hint: an + Dat
+    parts:
+    - text: hoch
+      role: promotable
+      ref: hoch|adj|
+      gloss: high, tall
+    - text: Schule
+      role: promotable
+      ref: Schule|noun|f
+      gloss: school (an institution dedicated to teaching and learning (especially before university);
+        department/institute at a college or university; art movement; followers of a particular doctrine)
+    definition: university, college
+    disambig_hint: general higher ed / college
+    example:
+      de: Sie studiert Medizin an einer **Hochschule**.
+      en: She is studying medicine at a university.
+    story:
+      text: A compound of hoch (high) and Schule (school), referring to a 'higher' level of education.
+      wiktionary_quote: hoch ("high") + Schule ("school")
+  Hochzeit|noun|f:
+    lemma: Hochzeit
+    pos: noun
+    ipa: /ˈhɔxˌt͡saɪ̯t/
+    morphology:
+      gender: f
+      genitive: Hochzeit
+      plural: Hochzeiten
+    parts:
+    - text: hoch
+      role: promotable
+      ref: hoch|adj|
+      gloss: high, tall
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: wedding, marriage ceremony
+    example:
+      de: Wir sind am Samstag zu einer **Hochzeit** eingeladen.
+      en: We are invited to a wedding on Saturday.
+    story:
+      text: A compound of hoch (high) and Zeit (time), referring to a 'high' or most important time/celebration.
+      wiktionary_quote: high celebration
+  Hockey|noun|n:
+    lemma: Hockey
+    pos: noun
+    ipa: /ˈhɔke/
+    morphology:
+      gender: n
+      genitive: Hockeys
+      uncountable: true
+    definition: hockey
+    example:
+      de: Mein Bruder spielt seit zehn Jahren **Hockey**.
+      en: My brother has been playing hockey for ten years.
+  Hoffnung|noun|f:
+    lemma: Hoffnung
+    pos: noun
+    ipa: /ˈhɔfnʊŋ/
+    morphology:
+      gender: f
+      genitive: Hoffnung
+      plural: Hoffnungen
+    parts:
+    - text: hoffen
+      role: promotable
+      ref: hoffen|verb|insep
+      gloss: to hope
+    - text: -ung
+      role: affix
+    definition: hope
+    example:
+      de: Ich habe die **Hoffnung**, dass er kommt.
+      en: I have the hope that he is coming.
+    story:
+      text: Derived from the verb hoffen (to hope) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: Cognate with Low German Huapnunge, Plautdietsch Hopninj, English hoping
+  Hof|noun|m:
+    lemma: Hof
+    pos: noun
+    ipa: /hoːf/
+    morphology:
+      gender: m
+      genitive: Hofes
+      plural: Höfe
+    definition: courtyard, farm, or court
+    example:
+      de: Die Kinder spielen im **Hof**.
+      en: The children are playing in the courtyard.
+  Holocaust|noun|m:
+    lemma: Holocaust
+    pos: noun
+    ipa: /ˈhoːloˌkaʊ̯st/
+    morphology:
+      gender: m
+      genitive: Holocaust
+      plural: Holocausts
+    definition: the Holocaust
+    example:
+      de: Wir lernen in der Schule über den **Holocaust**.
+      en: We learn about the Holocaust in school.
+  Holz|noun|n:
+    lemma: Holz
+    pos: noun
+    ipa: /hɔl(t)s/
+    morphology:
+      gender: n
+      genitive: Holzes
+      plural: Hölzer
+    definition: wood, material
+    example:
+      de: Der Tisch ist aus **Holz**.
+      en: The table is made of wood.
+    story:
+      text: This word refers to both the material and a small forest. It is related to the English word
+        holt, meaning a thicket or copse.
+      wiktionary_quote: Compare English holt
+  Homepage|noun|f:
+    lemma: Homepage
+    pos: noun
+    ipa: /ˈhɔʊ̯mpeːt͡ʃ/
+    morphology:
+      gender: f
+      genitive: Homepage
+      plural: Homepages
+    definition: homepage, website
+    example:
+      de: Ich besuche oft seine **Homepage**.
+      en: I often visit his homepage.
+  Honig|noun|m:
+    lemma: Honig
+    pos: noun
+    ipa: /ˈhoːnɪç/
+    morphology:
+      gender: m
+      genitive: Honigs
+      plural: Honige
+    definition: honey
+    example:
+      de: Ich esse gerne Brot mit **Honig**.
+      en: I like eating bread with honey.
+    story:
+      text: This word is a cognate with the English word honey.
+      wiktionary_quote: Cognate with English honey
+  Horizont|noun|m:
+    lemma: Horizont
+    pos: noun
+    ipa: /ho.ʁiˈtsɔnt/
+    morphology:
+      gender: m
+      genitive: Horizonts
+      plural: Horizonte
+    definition: horizon
+    example:
+      de: Die Sonne versinkt langsam hinter dem **Horizont**.
+      en: The sun is slowly sinking behind the horizon.
+    story:
+      text: The word comes from the Greek root oros, meaning boundary, referring to the visual limit of
+        our sight.
+      wiktionary_quote: from oros (horos, "boundary")
+  Horn|noun|n:
+    lemma: Horn
+    pos: noun
+    ipa: /hɔrn/
+    morphology:
+      gender: n
+      genitive: Hornes
+      plural: Hörner
+    definition: horn (animal or instrument)
+    example:
+      de: Das Nashorn hat ein sehr großes **Horn**.
+      en: The rhinoceros has a very large horn.
+    story:
+      text: This word is an English cognate, referring to both the animal growth and the musical instrument.
+      wiktionary_quote: English horn
+  Hose|noun|f:
+    lemma: Hose
+    pos: noun
+    ipa: /ˈhoːzə/
+    morphology:
+      gender: f
+      genitive: Hose
+      plural: Hosen
+    definition: pants
+    example:
+      de: Ich kaufe mir eine neue **Hose**.
+      en: I am buying myself a new pair of pants.
+  Hotel|noun|n:
+    lemma: Hotel
+    pos: noun
+    ipa: /hoˈtɛl/
+    morphology:
+      gender: n
+      genitive: Hotels
+      plural: Hotels
+    definition: hotel
+    example:
+      de: Wir übernachten in einem kleinen **Hotel**.
+      en: We are staying in a small hotel.
+    story:
+      text: Borrowed from French hotel.
+      wiktionary_quote: Borrowed from French hotel.
+  House|noun|m:
+    lemma: House
+    pos: noun
+    ipa: /haʊ̯s/
+    morphology:
+      gender: m
+      genitive: Houses
+      uncountable: true
+    definition: house music
+    example:
+      de: Ich liebe es, zu **House** zu tanzen.
+      en: I love dancing to house music.
+    story:
+      text: This word is borrowed directly from English to refer specifically to the music genre, making
+        it a doublet of the German word Haus.
+      wiktionary_quote: Borrowed from English house
+  Hubschrauber|noun|m:
+    lemma: Hubschrauber
+    pos: noun
+    ipa: /ˈhuːpˌʃraʊ̯bər/
+    morphology:
+      gender: m
+      genitive: Hubschraubers
+      plural: Hubschrauber
+    parts:
+    - text: Hub
+      role: promotable
+      ref: Hub|noun|m
+      gloss: lift, lifting
+    - text: Schraube
+      role: promotable
+      ref: Schraube|noun|f
+      gloss: most iconically, a screw in the sense of a fluted fastener
+    - text: -er
+      role: affix
+    definition: helicopter
+    example:
+      de: Der **Hubschrauber** fliegt über die Stadt.
+      en: The helicopter is flying over the city.
+    story:
+      text: A compound of Hub (lift) and Schraube (screw), describing the rotating blades that 'screw'
+        through the air to create lift.
+      wiktionary_quote: Compound of Hub ("lift") + Schraube ("screw") + -er
+  Hub|noun|m:
+    lemma: Hub
+    pos: noun
+    ipa: /huːp/
+    morphology:
+      gender: m
+      genitive: Hubes
+      plural: Hübe
+    definition: lift, stroke, puff
+    example:
+      de: Ein **Hub** des Nasensprays reicht meistens aus.
+      en: One puff of the nasal spray is usually enough.
+    story:
+      text: The word comes from heben, meaning to lift, describing the upward motion of a piston or a
+        spray.
+      wiktionary_quote: Deverbal from heben ("to lift")
+  Humor|noun|m:
+    lemma: Humor
+    pos: noun
+    ipa: '[huˈmoːɐ̯]'
+    morphology:
+      gender: m
+      genitive: Humors
+      plural: Humore
+    definition: humor
+    example:
+      de: Sein **Humor** ist wirklich sehr trocken.
+      en: His humor is really very dry.
+    story:
+      text: The word was borrowed from Latin humor, and later its meaning was influenced by the English
+        word humor.
+      wiktionary_quote: Borrowed from Latin humor; later a semantic loan from English humour.
+  Hund|noun|m:
+    lemma: Hund
+    pos: noun
+    ipa: /hʊnt/
+    morphology:
+      gender: m
+      genitive: Hundes
+      plural: Hunde
+    definition: dog
+    example:
+      de: Mein **Hund** spielt gerne im Garten.
+      en: My dog likes to play in the garden.
+    story:
+      text: This word is related to the English word hound.
+      wiktionary_quote: English hound
+  Hunger|noun|m:
+    lemma: Hunger
+    pos: noun
+    ipa: /ˈhʊŋɐ/
+    morphology:
+      gender: m
+      genitive: Hungers
+      uncountable: true
+    definition: hunger
+    example:
+      de: Ich habe großen **Hunger**.
+      en: I am very hungry.
+  Hut|noun|m:
+    lemma: Hut
+    pos: noun
+    ipa: /huːt/
+    morphology:
+      gender: m
+      genitive: Hutes
+      plural: Hüte
+    definition: hat
+    example:
+      de: Er trägt einen schwarzen **Hut**.
+      en: He is wearing a black hat.
+    story:
+      text: This word is related to the English word hood.
+      wiktionary_quote: English hood
+  Hähnchen|noun|n:
+    lemma: Hähnchen
+    pos: noun
+    ipa: /ˈhɛːnçən/
+    morphology:
+      gender: n
+      genitive: Hähnchens
+      plural: Hähnchen
+    parts:
+    - text: Hahn
+      role: promotable
+      ref: Hahn|noun|m
+      gloss: cock, rooster
+    - text: -chen
+      role: affix
+    definition: chicken (meat)
+    example:
+      de: Ich esse heute Abend ein gebratenes **Hähnchen**.
+      en: I am eating a roasted chicken tonight.
+    story:
+      text: The word combines Hahn, meaning rooster, with the diminutive suffix -chen to describe a small
+        chicken or chicken meat.
+      wiktionary_quote: From Hahn + -chen
+  Hälfte|noun|f:
+    lemma: Hälfte
+    pos: noun
+    ipa: /ˈhɛlftə/
+    morphology:
+      gender: f
+      genitive: Hälfte
+      plural: Hälften
+    parts:
+    - text: halb
+      role: promotable
+      ref: halb|adj|
+      gloss: half, halfway
+    - text: -te
+      role: affix
+    definition: half, fifty percent
+    example:
+      de: Ich esse nur die **Hälfte** vom Apfel.
+      en: I am only eating half of the apple.
+    story:
+      text: Derived from halb (half). The change from 'b' to 'ft' is a common pattern in German, similar
+        to how schreiben (to write) becomes Schrift (writing).
+      wiktionary_quote: derived from half (“half”)
+  Händler|noun|m:
+    lemma: Händler
+    pos: noun
+    ipa: /ˈhɛndlɐ/
+    morphology:
+      gender: m
+      genitive: Händlers
+      plural: Händler
+    parts:
+    - text: handeln
+      role: promotable
+      ref: handeln|verb|insep
+      gloss: to act; to take action
+    - text: -er
+      role: affix
+    definition: trader, merchant
+    example:
+      de: Der **Händler** verkauft frisches Obst auf dem Markt.
+      en: The trader sells fresh fruit at the market.
+    story:
+      text: Derived from handeln (to trade/negotiate), which comes from Hand (hand). A Händler is literally
+        someone who 'handles' goods to make a deal.
+      wiktionary_quote: From handeln + -er
+  Höhepunkt|noun|m:
+    lemma: Höhepunkt
+    pos: noun
+    ipa: /ˈhøːəˌpʊŋkt/
+    morphology:
+      gender: m
+      genitive: Höhepunktes
+      plural: Höhepunkte
+    parts:
+    - text: Höhe
+      role: promotable
+      ref: Höhe|noun|f
+      gloss: height, altitude
+    - text: Punkt
+      role: promotable
+      ref: Punkt|noun|m
+      gloss: dot (marking an abbreviation)
+    definition: climax, high point
+    disambig_hint: peak of a story/event
+    example:
+      de: Das Finale war der **Höhepunkt** des Konzerts.
+      en: The finale was the highlight of the concert.
+    story:
+      text: A compound of Höhe (height) and Punkt (point), literally describing the highest point of an
+        event or experience.
+      wiktionary_quote: Höhe ("height") + Punkt ("point")
+  Höhe|noun|f:
+    lemma: Höhe
+    pos: noun
+    ipa: /ˈhøːə/
+    morphology:
+      gender: f
+      genitive: Höhe
+      plural: Höhen
+    parts:
+    - text: hoch
+      role: promotable
+      ref: hoch|adj|
+      gloss: high, tall
+    - text: -e
+      role: affix
+    definition: height, altitude
+    example:
+      de: Das Haus hat eine große **Höhe**.
+      en: The house has a great height.
+    story:
+      text: Derived from the adjective hoch (high), adding the suffix -e to turn it into a noun.
+      wiktionary_quote: Analysable as hoch + -e
+  Höhle|noun|f:
+    lemma: Höhle
+    pos: noun
+    ipa: /ˈhøːlə/
+    morphology:
+      gender: f
+      genitive: Höhle
+      plural: Höhlen
+    parts:
+    - text: hohl
+      role: promotable
+      ref: hohl|adj|
+      gloss: hollow
+    - text: -e
+      role: affix
+    definition: cave, cavity
+    example:
+      de: Wir haben eine dunkle **Höhle** in den Bergen gefunden.
+      en: We found a dark cave in the mountains.
+    story:
+      text: Derived from hohl (hollow), this word describes a hollow space or cavity.
+      wiktionary_quote: hol ("hollow") + -i ("-ness")
+  Hölle|noun|f:
+    lemma: Hölle
+    pos: noun
+    ipa: /ˈhœlə/
+    morphology:
+      gender: f
+      genitive: Hölle
+      plural: Höllen
+    definition: hell
+    example:
+      de: Das ist die reinste **Hölle**!
+      en: This is absolute hell!
+    story:
+      text: The word comes from a root meaning 'to cover, hide, conceal', describing hell as a hidden
+        place. It is related to the English word hell.
+      wiktionary_quote: English hell
+  Hügel|noun|m:
+    lemma: Hügel
+    pos: noun
+    ipa: /ˈhyːɡl̩/
+    morphology:
+      gender: m
+      genitive: Hügels
+      plural: Hügel
+    definition: hill
+    example:
+      de: Wir wandern heute auf den kleinen **Hügel**.
+      en: We are hiking up the small hill today.
+  Hürde|noun|f:
+    lemma: Hürde
+    pos: noun
+    ipa: /ˈhʏrdə/
+    morphology:
+      gender: f
+      genitive: Hürde
+      plural: Hürden
+    definition: obstacle, hurdle
+    disambig_hint: metaphorical or athletic hurdle
+    example:
+      de: Wir müssen zuerst diese große **Hürde** überwinden.
+      en: First, we have to overcome this great obstacle.
+    story:
+      text: Originally referring to wickerwork fencing, the word evolved into a general term for obstacles.
+        The sports meaning is a direct translation of the English word hurdle.
+      wiktionary_quote: calque of English hurdle
+  Hütte|noun|f:
+    lemma: Hütte
+    pos: noun
+    ipa: /ˈhʏtə/
+    morphology:
+      gender: f
+      genitive: Hütte
+      plural: Hütten
+    definition: hut, cabin, cottage
+    example:
+      de: Wir übernachten in einer kleinen **Hütte** in den Bergen.
+      en: We are staying overnight in a small cabin in the mountains.
+    story:
+      text: This word is a cognate of the English word hut.
+      wiktionary_quote: English hut
+  haben|verb|insep:
+    lemma: haben
+    pos: verb
+    ipa: /ˈhaːbən/
+    morphology:
+      separable: false
+      verb_class: irregular
+      present:
+        er: hat
+        wir: haben
+        du: hast
+        ihr: habt
+        sie: haben
+        ich: habe
+      preterite: hatte
+      participle: gehabt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to have, to own
+    example:
+      de: Ich **habe** einen Hund.
+      en: I have a dog.
+    story:
+      text: This word is an English cognate, meaning to possess or hold.
+      wiktionary_quote: English have
+  haften|verb|insep:
+    lemma: haften
+    pos: verb
+    ipa: /ˈhaftn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: haftet
+        wir: haften
+        du: haftest
+        ihr: haftet
+        sie: haften
+        ich: hafte
+      preterite: haftete
+      participle: gehaftet
+      auxiliaries:
+      - haben
+    word_sub_hint: für + Akk
+    definition: to stick, to be liable
+    example:
+      de: Die Firma muss für den Schaden **haften**.
+      en: The company must be liable for the damage.
+    story:
+      text: The word comes from Haft, meaning a clasp or fastener, which is why it describes both physical
+        sticking and legal binding.
+      wiktionary_quote: From Haft.
+    mnemonic: Think of a legal liability as something that sticks to you like glue.
+  halb|adj|:
+    lemma: halb
+    pos: adj
+    ipa: /halp/
+    definition: half
+    example:
+      de: Ich möchte nur eine **halbe** Pizza.
+      en: I only want half a pizza.
+    story:
+      text: This word is an English cognate, meaning the same thing and sounding very similar.
+      wiktionary_quote: English half
+  hallo|intj|:
+    lemma: hallo
+    pos: intj
+    ipa: /ˈhalo/
+    definition: hello, hi
+    example:
+      de: '**Hallo**, wie geht es dir heute?'
+      en: Hello, how are you doing today?
+    story:
+      text: The word comes from the root holon, meaning to fetch. It was originally used as a call to
+        hail a ferryman on the other side of a river bank.
+      wiktionary_quote: emphatic imperative of holon ("to fetch, used especially in hailing a ferryman")
+  halten|verb|insep:
+    lemma: halten
+    pos: verb
+    ipa: /ˈhaltn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: hält
+        wir: halten
+        du: hältst
+        ihr: haltet
+        sie: halten
+        ich: halte
+      preterite: hielt
+      participle: gehalten
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to hold, to stop
+    example:
+      de: Bitte **halten** Sie das Glas.
+      en: Please hold the glass.
+    story:
+      text: This word is a cognate with the English word hold.
+      wiktionary_quote: English hold
+  halt|adv|:
+    lemma: halt
+    pos: adv
+    ipa: /halt/
+    definition: simply, just, well
+    example:
+      de: Das ist **halt** so.
+      en: That's just the way it is.
+    make_prod: false
+  handeln|verb|insep:
+    lemma: handeln
+    pos: verb
+    ipa: /ˈhandəln/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: handelt
+        wir: handeln
+        du: handelst
+        ihr: handelt
+        sie: handeln
+        ich: handle
+      preterite: handelte
+      participle: gehandelt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Hand
+      role: promotable
+      ref: Hand|noun|f
+      gloss: hand
+    - text: -eln
+      role: affix
+    definition: to act, to trade
+    disambig_hint: 'to take action/trade · not: agieren'
+    example:
+      de: Wir müssen jetzt schnell **handeln**.
+      en: We must act quickly now.
+    story:
+      text: The word is built from Hand (hand) and the suffix -eln, reflecting how we use our hands to
+        handle goods or manage a situation.
+      wiktionary_quote: Hand + -eln
+  happy|adj|:
+    lemma: happy
+    pos: adj
+    ipa: /ˈhɛpi/
+    morphology:
+      comparative: happyer
+      superlative: am happysten
+    definition: glad, satisfied
+    disambig_hint: Anglicism; satisfied
+    example:
+      de: Ich bin heute sehr **happy**.
+      en: I am very happy today.
+    story:
+      text: This word was borrowed directly from English happy.
+      wiktionary_quote: Borrowed from English happy
+  harmlos|adj|:
+    lemma: harmlos
+    pos: adj
+    ipa: /ˈhaʁmloːs/
+    morphology:
+      comparative: harmloser
+      superlative: am harmlosesten
+    parts:
+    - text: Harm
+      role: excluded
+      reason: archaic
+      gloss: harm
+    - text: -los
+      role: affix
+    definition: harmless, inoffensive
+    example:
+      de: Keine Sorge, der kleine Hund ist völlig **harmlos**.
+      en: Don't worry, the little dog is completely harmless.
+    story:
+      text: Combines Harm (harm/pain) and -los (without), literally meaning 'without harm'.
+      wiktionary_quote: Harm + -los
+  hart|adj|:
+    lemma: hart
+    pos: adj
+    ipa: /hart/
+    morphology:
+      comparative: härter
+      superlative: am härtesten
+    definition: hard; severe, harsh
+    example:
+      de: Das Brot ist leider zu **hart**.
+      en: Unfortunately, the bread is too hard.
+  hassen|verb|insep:
+    lemma: hassen
+    pos: verb
+    ipa: /ˈhasn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: hasst
+        wir: hassen
+        du: hasst
+        ihr: hasst
+        sie: hassen
+        ich: hasse
+      preterite: hasste
+      participle: gehasst
+      auxiliaries:
+      - haben
+    definition: to hate
+    example:
+      de: Ich **hasse** es, wenn Leute im Kino laut reden.
+      en: I hate it when people talk loudly in the cinema.
+  hauen|verb|insep:
+    lemma: hauen
+    pos: verb
+    ipa: '[ˈhaʊ̯ən]'
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: haut
+        wir: hauen
+        du: haust
+        ihr: haut
+        sie: hauen
+        ich: haue
+      preterite: haute
+      participle: gehauen
+      auxiliaries:
+      - haben
+    definition: to hit, beat, or chop
+    disambig_hint: to hit/chop · colloquial
+    example:
+      de: Er muss das Holz mit der Axt **hauen**.
+      en: He has to chop the wood with the axe.
+    story:
+      text: This word is a cognate with the English word hew.
+      wiktionary_quote: Cognate with English hew
+  hauptsächlich|adj|:
+    lemma: hauptsächlich
+    pos: adj
+    ipa: /haʊ̯ptˈzɛçlɪç/
+    parts:
+    - text: Hauptsache
+      role: promotable
+      ref: Hauptsache|noun|f
+      gloss: main thing, most important thing
+    - text: -lich
+      role: affix
+    definition: main, primary
+    example:
+      de: Das ist **hauptsächlich** ein Problem für uns.
+      en: That is mainly a problem for us.
+    story:
+      text: Built from Haupt (chief) and Sache (matter), it literally describes something as the 'main
+        matter'. It is related to the word Hauptsache (the main thing).
+      wiktionary_quote: Hauptsache + -lich
+  ha|intj|:
+    lemma: ha
+    pos: intj
+    ipa: ''
+    definition: ha (laughter, triumph)
+    example:
+      de: '**Ha**! Ich habe es gewusst!'
+      en: Ha! I knew it!
+  heben|verb|insep:
+    lemma: heben
+    pos: verb
+    ipa: /ˈheːbən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: hebt
+        wir: heben
+        du: hebst
+        ihr: hebt
+        sie: heben
+        ich: hebe
+      preterite: hob
+      participle: gehoben
+      auxiliaries:
+      - haben
+    definition: to lift, to raise
+    example:
+      de: Kannst du mir bitte diesen schweren Koffer **heben**?
+      en: Can you please lift this heavy suitcase for me?
+    story:
+      text: This word is related to the English word heave. It also shares a root with Hefe (yeast), which
+        is named for its ability to make dough rise.
+      wiktionary_quote: English heave
+  heftig|adj|:
+    lemma: heftig
+    pos: adj
+    ipa: /ˈhɛftɪç/
+    morphology:
+      comparative: heftiger
+      superlative: am heftigsten
+    definition: fierce, heavy, severe
+    example:
+      de: Es gibt einen **heftigen** Regen.
+      en: There is heavy rain.
+  heilen|verb|insep:
+    lemma: heilen
+    pos: verb
+    ipa: /ˈhaɪ̯lən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: heilt
+        wir: heilen
+        du: heilst
+        ihr: heilt
+        sie: heilen
+        ich: heile
+      preterite: heilte
+      participle: geheilt
+      auxiliaries:
+      - haben
+      - sein
+    definition: to heal, cure
+    example:
+      de: Die Wunde wird langsam **heilen**.
+      en: The wound is healing slowly.
+    story:
+      text: This word comes from a root meaning to make whole or save. It is related to the modern German
+        word 'heil' (healthy/whole).
+      wiktionary_quote: to heal, make whole, save
+  heilig|adj|:
+    lemma: heilig
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: heiliger
+      superlative: am heiligsten
+    definition: holy; sacred
+    example:
+      de: Die Stadt Jerusalem ist für viele Menschen **heilig**.
+      en: The city of Jerusalem is holy to many people.
+    story:
+      text: This word shares a root with the English word holy.
+      wiktionary_quote: English holy
+  heimlich|adj|:
+    lemma: heimlich
+    pos: adj
+    ipa: /ˈhaɪ̯mlɪç/
+    morphology:
+      comparative: heimlicher
+      superlative: am heimlichsten
+    parts:
+    - text: Heim
+      role: promotable
+      ref: Heim|noun|n
+      gloss: home, one’s dwelling, the place where one is at home
+    - text: -lich
+      role: affix
+    definition: secret, clandestine
+    disambig_hint: 'stealthy/surreptitious · not: geheim'
+    example:
+      de: Sie hatten ein **heimliches** Treffen im Park.
+      en: They had a secret meeting in the park.
+    story:
+      text: Derived from Heim (home), it originally described things kept within the privacy of one's
+        own home, eventually evolving to mean anything done in secret.
+      wiktionary_quote: Equivalent to Heim + -lich
+    mnemonic: Think of something you only do at 'home' where no one can see you.
+  heiraten|verb|insep:
+    lemma: heiraten
+    pos: verb
+    ipa: /ˈhaɪ̯ˌraːtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: heiratet
+        wir: heiraten
+        du: heiratest
+        ihr: heiratet
+        sie: heiraten
+        ich: heirate
+      preterite: heiratete
+      participle: geheiratet
+      auxiliaries:
+      - haben
+    definition: to get married
+    example:
+      de: Meine Schwester möchte im Sommer **heiraten**.
+      en: My sister wants to get married in the summer.
+    story:
+      text: This verb is closely linked to the noun Heirat, meaning marriage.
+      wiktionary_quote: derived from Middle High German hirat
+  heizen|verb|insep:
+    lemma: heizen
+    pos: verb
+    ipa: /ˈhaɪ̯tsn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: heizt
+        wir: heizen
+        du: heizt
+        ihr: heizt
+        sie: heizen
+        ich: heize
+      preterite: heizte
+      participle: geheizt
+      auxiliaries:
+      - haben
+    definition: to heat
+    example:
+      de: Im Winter müssen wir die Wohnung kräftig **heizen**.
+      en: In winter, we have to heat the apartment well.
+  heißen|verb|insep:
+    lemma: heißen
+    pos: verb
+    ipa: /ˈhaɪ̯sən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: heißt
+        wir: heißen
+        du: heißt
+        ihr: heißt
+        sie: heißen
+        ich: heiße
+      preterite: hieß
+      participle: geheißen
+      auxiliaries:
+      - haben
+    definition: to be named; to be called
+    example:
+      de: Wie **heißen** Sie?
+      en: What is your name?
+    story:
+      text: This word is related to the English words hest and behest.
+      wiktionary_quote: English hest, behest
+  heiß|adj|:
+    lemma: heiß
+    pos: adj
+    ipa: /haɪ̯s/
+    morphology:
+      comparative: heißer
+      superlative: am heißesten
+    definition: hot
+    example:
+      de: Der Kaffee ist noch sehr **heiß**.
+      en: The coffee is still very hot.
+    story:
+      text: This word is a cognate of the English word hot.
+      wiktionary_quote: English hot
+  helfen|verb|insep:
+    lemma: helfen
+    pos: verb
+    ipa: /ˈhɛlfn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: hilft
+        wir: helfen
+        du: hilfst
+        ihr: helft
+        sie: helfen
+        ich: helfe
+      preterite: half
+      participle: geholfen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to help, assist
+    example:
+      de: Kannst du mir bitte **helfen**?
+      en: Can you please help me?
+  hell|adj|:
+    lemma: hell
+    pos: adj
+    ipa: /hɛl/
+    morphology:
+      comparative: heller
+      superlative: am hellsten
+    definition: bright, light
+    example:
+      de: Das Zimmer ist sehr **hell**.
+      en: The room is very bright.
+  heran|adv|:
+    lemma: heran
+    pos: adv
+    ipa: '[hɛˈʁan]'
+    definition: near, over to
+    disambig_hint: approaching/moving closer
+    example:
+      de: Komm bitte ein Stück **heran**!
+      en: Please come a bit closer!
+    story:
+      text: A combination of 'her' (towards the speaker) and 'an' (at/on), indicating movement toward
+        a person or object.
+      wiktionary_quote: From her + an
+  herausfinden|verb|sep:
+    lemma: herausfinden
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: heraus
+      sep_stem: finden
+      verb_class: strong
+      present:
+        er: findet heraus
+        wir: finden heraus
+        du: findest heraus
+        ihr: findet heraus
+        sie: finden heraus
+        ich: finde heraus
+      preterite: fand heraus
+      participle: herausgefunden
+      auxiliaries:
+      - haben
+    parts:
+    - text: heraus
+      role: promotable
+      ref: heraus|adv|
+      gloss: out of (in the direction of the speaker); out over here; out from there
+    - text: finden
+      role: promotable
+      ref: finden|verb|insep
+      gloss: to find; to discover
+    definition: to find out, figure out
+    disambig_hint: to figure out / discover
+    example:
+      de: Wir müssen **herausfinden**, warum der Zug Verspätung hat.
+      en: We need to find out why the train is delayed.
+    story:
+      text: A compound of heraus (out) and finden (to find), meaning to discover information.
+      wiktionary_quote: From heraus- + finden
+  herausfordern|verb|sep:
+    lemma: herausfordern
+    pos: verb
+    ipa: '[hɛˈʁausfɔʁdɐn]'
+    morphology:
+      separable: true
+      sep_prefix: heraus
+      sep_stem: fordern
+      verb_class: weak
+      present:
+        er: fordert heraus
+        wir: fordern heraus
+        du: forderst heraus
+        ihr: fordert heraus
+        sie: fordern heraus
+        ich: fordere heraus
+      preterite: forderte heraus
+      participle: herausgefordert
+      auxiliaries:
+      - haben
+    parts:
+    - text: heraus
+      role: promotable
+      ref: heraus|adv|
+      gloss: out of (in the direction of the speaker); out over here; out from there
+    - text: fordern
+      role: promotable
+      ref: fordern|verb|insep
+      gloss: to demand, ask
+    definition: to challenge
+    example:
+      de: Ich **fordere** dich zu einem Spiel **heraus**.
+      en: I challenge you to a game.
+    story:
+      text: A combination of heraus (out) and fordern (to demand), literally meaning to demand someone
+        come out to face you.
+      wiktionary_quote: heraus- + fordern
+  herausgeben|verb|sep:
+    lemma: herausgeben
+    pos: verb
+    ipa: /hɛˈʁaʊ̯sˌɡeːbn̩/
+    morphology:
+      separable: true
+      sep_prefix: heraus
+      sep_stem: geben
+      verb_class: strong
+      present:
+        er: gibt heraus
+        wir: geben heraus
+        du: gibst heraus
+        ihr: gebt heraus
+        sie: geben heraus
+        ich: gebe heraus
+      preterite: gab heraus
+      participle: herausgegeben
+      auxiliaries:
+      - haben
+    parts:
+    - text: heraus
+      role: promotable
+      ref: heraus|adv|
+      gloss: out of (in the direction of the speaker); out over here; out from there
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to publish, issue, or hand over
+    disambig_hint: issue as a publication; separable
+    example:
+      de: Der Verlag wird das Buch nächsten Monat **herausgeben**.
+      en: The publisher will release the book next month.
+    story:
+      text: A combination of 'heraus' (out) and 'geben' (to give), literally meaning to give something
+        out, such as publishing a book or handing over a document.
+      wiktionary_quote: heraus- + geben
+  herausgegeben|adj|:
+    lemma: herausgegeben
+    pos: adj
+    ipa: ''
+    definition: published, released
+    disambig_hint: issued by a publisher
+    example:
+      de: Das Buch wurde im letzten Jahr **herausgegeben**.
+      en: The book was published last year.
+  heraus|adv|:
+    lemma: heraus
+    pos: adv
+    ipa: '[hɛˈʁaus]'
+    definition: out (towards the speaker)
+    disambig_hint: towards speaker
+    example:
+      de: Komm bitte schnell **heraus**!
+      en: Please come out quickly!
+    story:
+      text: A combination of her- (meaning 'to here') and aus ('out'), describing movement from inside
+        to where the speaker is.
+      wiktionary_quote: her- ("to or over here; hither", prefix implying movement) + aus ("out")
+  herein|adv|:
+    lemma: herein
+    pos: adv
+    ipa: '[hɛˈʁaɪ̯n]'
+    definition: into here
+    example:
+      de: Kommen Sie bitte **herein**!
+      en: Please come inside!
+    story:
+      text: A combination of 'her' (towards the speaker) and 'ein' (into), meaning movement from outside
+        to inside where the speaker is.
+      wiktionary_quote: her + ein
+  hergestellt|adj|:
+    lemma: hergestellt
+    pos: adj
+    ipa: ''
+    definition: produced, manufactured
+    example:
+      de: Dieses Auto wurde in Deutschland **hergestellt**.
+      en: This car was manufactured in Germany.
+  herkommen|verb|sep:
+    lemma: herkommen
+    pos: verb
+    ipa: '[ˈheːɐ̯ˌkɔmən]'
+    morphology:
+      separable: true
+      sep_prefix: her
+      sep_stem: kommen
+      verb_class: strong
+      present:
+        er: kommt her
+        wir: kommen her
+        du: kommst her
+        ihr: kommt her
+        sie: kommen her
+        ich: komme her
+      preterite: kam her
+      participle: hergekommen
+      auxiliaries:
+      - sein
+    parts:
+    - text: her
+      role: promotable
+      ref: her|adv|
+      gloss: hither, to this place, to here, to me/us
+    - text: kommen
+      role: promotable
+      ref: kommen|verb|insep
+      gloss: to come; to arrive
+    definition: to come here, to originate
+    example:
+      de: Wo **kommst** du eigentlich **her**?
+      en: Where do you actually come from?
+    story:
+      text: The word combines her, meaning hither or to this place, with kommen, meaning to come.
+      wiktionary_quote: her + kommen
+  herrlich|adj|:
+    lemma: herrlich
+    pos: adj
+    ipa: /ˈhɛʁlɪç/
+    morphology:
+      comparative: herrlicher
+      superlative: am herrlichsten
+    parts:
+    - text: hehr
+      role: excluded
+      reason: low_freq
+      gloss: awe-inspiring, sublime
+    - text: -lich
+      role: affix
+    definition: wonderful, marvelous
+    disambig_hint: 'splendid/scenic · not: wunderbar'
+    example:
+      de: Das Wetter am Wochenende war einfach **herrlich**.
+      en: The weather over the weekend was simply wonderful.
+    story:
+      text: The root hehr meant gray or venerable, which evolved into meaning sublime. Adding the suffix
+        -lich turns this quality of nobility and grandeur into a word for something wonderful.
+      wiktionary_quote: equivalent to hehr ("sublime, noble") + -lich
+  herrschen|verb|insep:
+    lemma: herrschen
+    pos: verb
+    ipa: /ˈhɛʁʃən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: herrscht
+        wir: herrschen
+        du: herrschst
+        ihr: herrscht
+        sie: herrschen
+        ich: herrsche
+      preterite: herrschte
+      participle: geherrscht
+      auxiliaries:
+      - haben
+    definition: to rule, to prevail
+    example:
+      de: In der Stadt **herrscht** momentan eine große Ruhe.
+      en: A great calm currently prevails in the city.
+    story:
+      text: Derived from the root for 'holy' or 'sublime', this word is closely linked to Herr (lord/master)
+        and Herrschaft (rule/dominion).
+      wiktionary_quote: development in herrlich and Herrschaft
+  herstellen|verb|sep:
+    lemma: herstellen
+    pos: verb
+    ipa: '[ˈhɛɐ̯ʃtɛln̩]'
+    morphology:
+      separable: true
+      sep_prefix: her
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt her
+        wir: stellen her
+        du: stellst her
+        ihr: stellt her
+        sie: stellen her
+        ich: stelle her
+      preterite: stellte her
+      participle: hergestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: her
+      role: promotable
+      ref: her|adv|
+      gloss: hither, to this place, to here, to me/us
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to produce, manufacture
+    disambig_hint: 'to manufacture (common) · not: produzieren'
+    example:
+      de: Die Firma **stellt** hochwertige Möbel **her**.
+      en: The company produces high-quality furniture.
+    story:
+      text: Combines her (hither) and stellen (to place), literally meaning to bring something into a
+        standing position, which evolved into the idea of producing or establishing something.
+      wiktionary_quote: her- + stellen
+  herum|adv|:
+    lemma: herum
+    pos: adv
+    ipa: /hɛɐ̯ˈʁʊm/
+    definition: around, about
+    example:
+      de: Wir laufen **herum**.
+      en: We are walking around.
+    story:
+      text: A combination of her (hither) and um (about), describing movement in a circular or surrounding
+        direction.
+      wiktionary_quote: her ("hither") + um ("about")
+  herunterladen|verb|sep:
+    lemma: herunterladen
+    pos: verb
+    ipa: /hɛˈʁʊntɐˌlaːdən/
+    morphology:
+      separable: true
+      sep_prefix: herunter
+      sep_stem: laden
+      verb_class: strong
+      present:
+        er: lädt herunter
+        wir: laden herunter
+        du: lädst herunter
+        ihr: ladet herunter
+        sie: laden herunter
+        ich: lade herunter
+      preterite: lud herunter
+      participle: heruntergeladen
+      auxiliaries:
+      - haben
+    parts:
+    - text: herunter
+      role: promotable
+      ref: herunter|adv|
+      gloss: down, downwards (to the own location downwards)
+    - text: laden
+      role: promotable
+      ref: laden|verb|insep
+      gloss: to load (something) e.g. into a container or onto a vehicle, to load up
+    definition: to download
+    example:
+      de: Ich **lade** die Datei schnell **herunter**.
+      en: I am downloading the file quickly.
+    story:
+      text: This word is a literal translation of the English term download, combining herunter (down)
+        and laden (to load).
+      wiktionary_quote: calque of English download
+  herunter|adv|:
+    lemma: herunter
+    pos: adv
+    ipa: ''
+    definition: down, downwards
+    disambig_hint: formal
+    example:
+      de: Komm bitte schnell **herunter**!
+      en: Please come down quickly!
+    story:
+      text: A combination of 'her' (towards the speaker) and 'unter' (under/down), indicating movement
+        down toward where the speaker is.
+      wiktionary_quote: her + unter
+  hervorragend|adj|:
+    lemma: hervorragend
+    pos: adj
+    ipa: /hɛɐˈfoːɐraːɡənt/
+    morphology:
+      comparative: hervorragender
+      superlative: am hervorragendsten
+    definition: outstanding, superb
+    example:
+      de: Das Essen in diesem Restaurant ist wirklich **hervorragend**.
+      en: The food in this restaurant is truly outstanding.
+  hervor|adv|:
+    lemma: hervor
+    pos: adv
+    ipa: /hɛrˈfoːr/
+    definition: forth, forward
+    disambig_hint: out from behind/inside
+    example:
+      de: Er tritt **hervor**.
+      en: He steps forward.
+    story:
+      text: A combination of 'her' (hither/towards) and 'vor' (before/in front), describing movement toward
+        the speaker.
+      wiktionary_quote: her + vor
+  herzlich|adj|:
+    lemma: herzlich
+    pos: adj
+    ipa: /ˈhɛʁt͡s.lɪç/
+    morphology:
+      comparative: herzlicher
+      superlative: am herzlichsten
+    parts:
+    - text: Herz
+      role: promotable
+      ref: Herz|noun|n
+      gloss: heart
+    - text: -lich
+      role: affix
+    definition: warm, friendly, cordial
+    disambig_hint: emotional/cordial
+    example:
+      de: Vielen Dank für die **herzliche** Einladung!
+      en: Thank you very much for the warm invitation!
+    story:
+      text: Derived from Herz (heart), this word describes something coming from the heart, similar to
+        how we use 'heartfelt' in English.
+      wiktionary_quote: From Herz + -lich
+  her|adv|:
+    lemma: her
+    pos: adv
+    ipa: /heːr/
+    definition: to here, hither
+    example:
+      de: Komm bitte schnell **her**!
+      en: Please come here quickly!
+  heute|adv|:
+    lemma: heute
+    pos: adv
+    ipa: /ˈhɔʏ̯tə/
+    definition: today
+    example:
+      de: Ich habe **heute** keine Zeit.
+      en: I have no time today.
+    story:
+      text: It comes from a contraction of words meaning "on this day." It is related to the word heuer,
+        which means "this year."
+      wiktionary_quote: on this day
+  heutzutage|adv|:
+    lemma: heutzutage
+    pos: adv
+    ipa: /ˈhɔʏ̯.tsuˌtaːɡə/
+    definition: nowadays, these days
+    example:
+      de: '**Heutzutage** nutzen fast alle Menschen ein Smartphone.'
+      en: Nowadays, almost everyone uses a smartphone.
+    story:
+      text: A combination of heute (today), zu (to/at), and Tage (days).
+      wiktionary_quote: heute + zu + Tage
+  hierbei|adv|:
+    lemma: hierbei
+    pos: adv
+    ipa: /hiːɐ̯ˈbaɪ̯/
+    definition: hereby, in this case
+    disambig_hint: in this case / with this process
+    example:
+      de: Wir helfen Ihnen **hierbei** gerne.
+      en: We are happy to help you with this.
+    story:
+      text: A combination of hier (here) and bei (by), used to refer to a specific situation or action
+        currently being discussed.
+      wiktionary_quote: hier ("here") + bei ("by")
+  hierfür|adv|:
+    lemma: hierfür
+    pos: adv
+    ipa: '[ˈhiːɐ̯fyːɐ̯]'
+    definition: for this purpose, therefore
+    example:
+      de: Wir brauchen mehr Geld **hierfür**.
+      en: We need more money for this.
+    story:
+      text: A combination of 'hier' (here) and 'für' (for), used to refer back to a specific purpose or
+        reason mentioned previously.
+      wiktionary_quote: hier ("here") + für ("for")
+  hierher|adv|:
+    lemma: hierher
+    pos: adv
+    ipa: /hiːɐ̯ˈheːɐ̯/
+    definition: to this place
+    example:
+      de: Komm bitte schnell **hierher**!
+      en: Please come over here quickly!
+    story:
+      text: A combination of 'hier' (here) and 'her' (towards the speaker), emphasizing movement toward
+        the current location.
+      wiktionary_quote: hier + her
+  hiermit|adv|:
+    lemma: hiermit
+    pos: adv
+    ipa: /ˈhiːɐ̯mɪt/
+    definition: hereby
+    disambig_hint: by means of this / formal declaration
+    example:
+      de: Ich kündige **hiermit** meinen Arbeitsvertrag.
+      en: I hereby terminate my employment contract.
+    story:
+      text: A combination of hier (here) and mit (with), literally meaning 'with this'.
+      wiktionary_quote: hier ("here") + mit ("with")
+  hierzulande|adv|:
+    lemma: hierzulande
+    pos: adv
+    ipa: ''
+    definition: in this country
+    example:
+      de: Das ist **hierzulande** leider ganz normal.
+      en: Unfortunately, that is quite normal in this country.
+    mnemonic: Think of 'hier' (here) and 'Land' (country) to remember it means 'in this land'.
+  hierzu|adv|:
+    lemma: hierzu
+    pos: adv
+    ipa: ''
+    definition: to this, for this
+    example:
+      de: Ich habe **hierzu** keine Meinung.
+      en: I have no opinion on this.
+  hier|adv|:
+    lemma: hier
+    pos: adv
+    ipa: /hiːr/
+    definition: here, in this place
+    example:
+      de: Ich bin **hier**.
+      en: I am here.
+  high|adj|:
+    lemma: high
+    pos: adj
+    ipa: /haɪ̯/
+    morphology:
+      comparative: higher
+      superlative: am highsten
+    definition: high, intoxicated
+    disambig_hint: intoxicated
+    example:
+      de: Er ist völlig **high**.
+      en: He is completely high.
+    story:
+      text: This word was borrowed directly from English high, making it a doublet of the native German
+        word hoch.
+      wiktionary_quote: Borrowed from English high
+  hilfreich|adj|:
+    lemma: hilfreich
+    pos: adj
+    ipa: /ˈhɪlfʁaɪ̯ç/
+    morphology:
+      comparative: hilfreicher
+      superlative: am hilfreichsten
+    parts:
+    - text: Hilfe
+      role: promotable
+      ref: Hilfe|noun|f
+      gloss: the act of helping, assistance
+    - text: -reich
+      role: affix
+    definition: useful, helpful
+    disambig_hint: 'helpful (person/advice) · not: nützlich'
+    example:
+      de: Das Internet ist sehr **hilfreich** beim Lernen.
+      en: The internet is very helpful for learning.
+    story:
+      text: A combination of Hilfe (help) and -reich (rich/abundant), literally meaning 'rich in help'.
+      wiktionary_quote: Hilfe + -reich
+  hinauf|adv|:
+    lemma: hinauf
+    pos: adv
+    ipa: /hɪˈnaʊ̯f/
+    definition: upwards, up
+    example:
+      de: Komm bitte schnell die Treppe **hinauf**!
+      en: Please come up the stairs quickly!
+    story:
+      text: A combination of 'hin' (away from the speaker) and 'auf' (up), describing movement upward
+        and away.
+      wiktionary_quote: hin + auf
+  hinaus|adv|:
+    lemma: hinaus
+    pos: adv
+    ipa: /hɪˈnaʊ̯s/
+    definition: out (away from speaker)
+    disambig_hint: away from speaker
+    example:
+      de: Bitte geh jetzt **hinaus**!
+      en: Please go out now!
+    story:
+      text: A combination of 'hin' (indicating direction away from the speaker) and 'aus' (out).
+      wiktionary_quote: hin + aus
+  hindern|verb|insep:
+    lemma: hindern
+    pos: verb
+    ipa: /ˈhɪndɐn/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: hindert
+        wir: hindern
+        du: hinderst
+        ihr: hindert
+        sie: hindern
+        ich: hindere
+      preterite: hinderte
+      participle: gehindert
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Dat
+    parts:
+    - text: hinter
+      role: promotable
+      ref: hinter|prep|
+      gloss: behind, after
+    - text: -en
+      role: affix
+    definition: to hinder, prevent
+    disambig_hint: to prevent from doing something
+    example:
+      de: Regen kann uns **hindern**, spazieren zu gehen.
+      en: Rain can prevent us from going for a walk.
+    story:
+      text: The word is built from 'hinter' (behind), suggesting the act of pushing someone back or keeping
+        them behind to stop their progress.
+      wiktionary_quote: hinter + -en
+    mnemonic: Think of putting something 'behind' someone to block them.
+  hinein|adv|:
+    lemma: hinein
+    pos: adv
+    ipa: '[hɪˈnaɪ̯n]'
+    definition: into, inside
+    example:
+      de: Bitte gehen Sie **hinein**.
+      en: Please go inside.
+    story:
+      text: A combination of 'hin' (away from the speaker) and 'ein' (into).
+      wiktionary_quote: hin- + ein
+  hingegen|adv|:
+    lemma: hingegen
+    pos: adv
+    ipa: '[hɪnˈɡeːɡŋ̩]'
+    definition: on the other hand, however
+    disambig_hint: 'contrastive · not: andererseits'
+    example:
+      de: Ich mag Tee, er **hingegen** trinkt Kaffee.
+      en: I like tea, he on the other hand drinks coffee.
+  hingehen|verb|sep:
+    lemma: hingehen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: true
+      sep_prefix: hin
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht hin
+        wir: gehen hin
+        du: gehst hin
+        ihr: geht hin
+        sie: gehen hin
+        ich: gehe hin
+      preterite: ging hin
+      participle: hingegangen
+      auxiliaries:
+      - sein
+    parts:
+    - text: hin
+      role: promotable
+      ref: hin|adv|
+      gloss: there, thither; denotes direction towards a place that is not the speaker’s current location.
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to go there
+    example:
+      de: Die Party klingt toll, ich werde auch **hingehen**.
+      en: The party sounds great; I will go there too.
+    story:
+      text: The word combines hin, meaning there or thither, with gehen, meaning to go.
+      wiktionary_quote: Equivalent to hin- + gehen
+  hinnehmen|verb|sep:
+    lemma: hinnehmen
+    pos: verb
+    ipa: '[ˈhɪn.neː.mən]'
+    morphology:
+      separable: true
+      sep_prefix: hin
+      sep_stem: nehmen
+      verb_class: strong
+      present:
+        er: nimmt hin
+        wir: nehmen hin
+        du: nimmst hin
+        ihr: nehmt hin
+        sie: nehmen hin
+        ich: nehme hin
+      preterite: nahm hin
+      participle: hingenommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: hin
+      role: promotable
+      ref: hin|adv|
+      gloss: there, thither; denotes direction towards a place that is not the speaker’s current location.
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to accept reluctantly
+    example:
+      de: Ich kann diese Entscheidung nicht einfach so **hinnehmen**.
+      en: I cannot simply accept this decision.
+    story:
+      text: A compound of 'hin' (away/there) and 'nehmen' (to take), meaning to 'take it as it is' or
+        accept a situation without fighting it.
+      wiktionary_quote: hin- + nehmen
+  hinsichtlich|prep|:
+    lemma: hinsichtlich
+    pos: prep
+    ipa: ''
+    word_sub_hint: + Gen
+    definition: regarding, concerning
+    disambig_hint: with respect to / in terms of
+    example:
+      de: Ich habe Fragen **hinsichtlich** des neuen Projekts.
+      en: I have questions regarding the new project.
+    story:
+      text: Formed from 'Hinsicht' (regard/view) and the suffix '-lich'. It literally means looking toward
+        a specific point of view.
+      wiktionary_quote: Hinsicht + -lich
+  hinten|adv|:
+    lemma: hinten
+    pos: adv
+    ipa: /ˈhɪntən/
+    definition: in the back; behind
+    example:
+      de: Das Auto parkt **hinten**.
+      en: The car is parked in the back.
+  hinterher|adv|:
+    lemma: hinterher
+    pos: adv
+    ipa: /ˈhɪntɐˌhɛɐ̯/
+    definition: behind; afterwards
+    example:
+      de: Zuerst essen wir und **hinterher** gehen wir spazieren.
+      en: First we eat and afterwards we go for a walk.
+  hinterlassen|verb|insep:
+    lemma: hinterlassen
+    pos: verb
+    ipa: /hɪntɐˈlasn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: hinterlässt
+        wir: hinterlassen
+        du: hinterlässt
+        ihr: hinterlasst
+        sie: hinterlassen
+        ich: hinterlasse
+      preterite: hinterließ
+      participle: hinterlassen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: hinter
+      role: promotable
+      ref: hinter|prep|
+      gloss: behind, after
+    - text: lassen
+      role: promotable
+      ref: lassen|verb|insep
+      gloss: to allow; to permit; to let
+    definition: to leave behind
+    example:
+      de: Er hat seinen Freunden eine Nachricht **hinterlassen**.
+      en: He left a message for his friends.
+    story:
+      text: A compound of hinter (behind) and lassen (to let/leave), literally meaning to let something
+        stay behind.
+      wiktionary_quote: hinter- + lassen
+  hinter|prep|:
+    lemma: hinter
+    pos: prep
+    ipa: /ˈhɪntər/
+    word_sub_hint: + Dat
+    definition: behind, after
+    example:
+      de: Der Hund ist **hinter** dem Haus.
+      en: The dog is behind the house.
+  hinweg|adv|:
+    lemma: hinweg
+    pos: adv
+    ipa: /hɪnˈvɛk/
+    definition: away, over, across
+    disambig_hint: across or over to another place
+    example:
+      de: Die Zeit ist einfach **hinweg**.
+      en: The time has simply passed away.
+    story:
+      text: A combination of 'hin' (away/there) and 'weg' (way/gone), describing movement away from a
+        point.
+      wiktionary_quote: hin- + weg
+  hinweisen|verb|sep:
+    lemma: hinweisen
+    pos: verb
+    ipa: /ˈhɪnˌvaɪ̯zən/
+    morphology:
+      separable: true
+      sep_prefix: hin
+      sep_stem: weisen
+      verb_class: strong
+      present:
+        er: weist hin
+        wir: weisen hin
+        du: weist hin
+        ihr: weist hin
+        sie: weisen hin
+        ich: weise hin
+      preterite: wies hin
+      participle: hingewiesen
+      auxiliaries:
+      - haben
+    word_sub_hint: auf + Akk
+    parts:
+    - text: hin
+      role: promotable
+      ref: hin|adv|
+      gloss: there, thither; denotes direction towards a place that is not the speaker’s current location.
+    - text: weisen
+      role: promotable
+      ref: weisen|verb|insep
+      gloss: to indicate; to show
+    definition: to point out, indicate
+    disambig_hint: to alert to or refer to
+    example:
+      de: Ich **weise** Sie auf den Fehler **hin**.
+      en: I am pointing out the mistake to you.
+    story:
+      text: A compound of hin- (away/towards) and weisen (to point). It literally means to point towards
+        something to draw attention to it.
+      wiktionary_quote: hin- + weisen
+  hinzufügen|verb|sep:
+    lemma: hinzufügen
+    pos: verb
+    ipa: /hɪnˈtsuːfyːɡŋ̩/
+    morphology:
+      separable: true
+      sep_prefix: hinzu
+      sep_stem: fügen
+      verb_class: weak
+      present:
+        er: fügt hinzu
+        wir: fügen hinzu
+        du: fügst hinzu
+        ihr: fügt hinzu
+        sie: fügen hinzu
+        ich: füge hinzu
+      preterite: fügte hinzu
+      participle: hinzugefügt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: hinzu
+      role: promotable
+      ref: hinzu|adv|
+      gloss: in addition, besides
+    - text: fügen
+      role: promotable
+      ref: fügen|verb|insep
+      gloss: to join
+    definition: to add
+    example:
+      de: Ich möchte noch eine wichtige Information **hinzufügen**.
+      en: I would like to add one more important piece of information.
+    story:
+      text: The word combines hinzu, meaning in addition, and fügen, meaning to join. Together, they describe
+        the act of joining something extra to what is already there.
+      wiktionary_quote: From hinzu- + fügen
+  hinzu|adv|:
+    lemma: hinzu
+    pos: adv
+    ipa: '[hɪnˈt͡suː]'
+    definition: in addition, besides
+    disambig_hint: 'added to something · not: außerdem, dazu'
+    example:
+      de: Ich möchte noch einen Kaffee **hinzu** bestellen.
+      en: I would like to order another coffee in addition.
+    story:
+      text: A combination of 'hin' (away/there) and 'zu' (to), literally meaning moving toward something
+        already present.
+      wiktionary_quote: from hin + zu
+  hin|adv|:
+    lemma: hin
+    pos: adv
+    ipa: /hɪn/
+    definition: there, thither
+    disambig_hint: movement toward a place
+    example:
+      de: Geh bitte schnell **hin**!
+      en: Please go there quickly!
+    story:
+      text: The root hina meant away from the speaker, which is why hin describes movement toward a distant
+        place.
+      wiktionary_quote: Cognate with Dutch heen
+    mnemonic: Think of it as heading hin to a new spot.
+  historisch|adj|:
+    lemma: historisch
+    pos: adj
+    ipa: /hɪsˈtoːʁɪʃ/
+    morphology:
+      comparative: historischer
+      superlative: am historischsten
+    definition: historical, historic
+    example:
+      de: Das Gebäude ist **historisch** wertvoll.
+      en: The building is historically valuable.
+    story:
+      text: Derived from the Latin word for history combined with the common German adjective suffix -isch.
+      wiktionary_quote: Latin historicus
+  hi|intj|:
+    lemma: hi
+    pos: intj
+    ipa: /ˈhaɪ̯/
+    definition: hi
+    example:
+      de: '**Hi**, wie geht es dir heute?'
+      en: Hi, how are you doing today?
+    story:
+      text: This word was borrowed from English during the digitalization of the 1990s.
+      wiktionary_quote: Borrowed from English hi, from 1990s digitalization
+  hoch|adj|:
+    lemma: hoch
+    pos: adj
+    ipa: /hoːx/
+    morphology:
+      comparative: höher
+      superlative: am höchsten
+    definition: high, tall
+    disambig_hint: elevated or tall
+    example:
+      de: Das Haus ist sehr **hoch**.
+      en: The house is very tall.
+    story:
+      text: This word is a cognate of the English word high.
+      wiktionary_quote: English high
+  hoffentlich|adv|:
+    lemma: hoffentlich
+    pos: adv
+    ipa: /ˈhɔfn̩tlɪç/
+    definition: hopefully
+    example:
+      de: Das Wetter wird **hoffentlich** morgen besser.
+      en: Hopefully the weather will be better tomorrow.
+    story:
+      text: Formed from hoffen (to hope) and the adjective-forming suffix -lich.
+      wiktionary_quote: hoffen + -t- + -lich
+  hoffen|verb|insep:
+    lemma: hoffen
+    pos: verb
+    ipa: /ˈhɔfən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: hofft
+        wir: hoffen
+        du: hoffst
+        ihr: hofft
+        sie: hoffen
+        ich: hoffe
+      preterite: hoffte
+      participle: gehofft
+      auxiliaries:
+      - haben
+    definition: to hope
+    example:
+      de: Ich **hoffe**, dass das Wetter morgen gut wird.
+      en: I hope that the weather will be good tomorrow.
+    story:
+      text: This word is a cognate of the English word hope.
+      wiktionary_quote: See English hope for more.
+  hohl|adj|:
+    lemma: hohl
+    pos: adj
+    ipa: /hoːl/
+    morphology:
+      comparative: hohler
+      superlative: am hohlsten
+    definition: hollow, empty
+    example:
+      de: Das alte Rohr ist leider **hohl**.
+      en: The old pipe is unfortunately hollow.
+  holen|verb|insep:
+    lemma: holen
+    pos: verb
+    ipa: /ˈhoːlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: holt
+        wir: holen
+        du: holst
+        ihr: holt
+        sie: holen
+        ich: hole
+      preterite: holte
+      participle: geholt
+      auxiliaries:
+      - haben
+    definition: to fetch, to get
+    example:
+      de: Ich **hole** schnell ein Glas Wasser.
+      en: I'll quickly get a glass of water.
+    story:
+      text: This word is a cognate with the English word haul.
+      wiktionary_quote: Cognate with English haul
+  hundert|num|:
+    lemma: hundert
+    pos: num
+    ipa: /ˈhʊndɐt/
+    definition: one hundred
+    example:
+      de: Das Buch kostet genau **hundert** Euro.
+      en: The book costs exactly one hundred euros.
+  husten|verb|insep:
+    lemma: husten
+    pos: verb
+    ipa: /ˈhuːstən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: hustet
+        wir: husten
+        du: hustest
+        ihr: hustet
+        sie: husten
+        ich: huste
+      preterite: hustete
+      participle: gehustet
+      auxiliaries:
+      - haben
+    definition: to cough
+    example:
+      de: Er muss die ganze Nacht laut **husten**.
+      en: He has to cough loudly all night.
+    story:
+      text: The word comes from the root hwostona, which describes the sound of coughing.
+      wiktionary_quote: Proto-Germanic *hwostona
+  hängen|verb|insep:
+    lemma: hängen
+    pos: verb
+    ipa: /ˈhɛŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: hängt
+        wir: hängen
+        du: hängst
+        ihr: hängt
+        sie: hängen
+        ich: hänge
+      preterite: hing
+      participle: gehangen
+      auxiliaries:
+      - haben
+    definition: to hang, to suspend
+    example:
+      de: Ich **hänge** das Bild an die Wand.
+      en: I am hanging the picture on the wall.
+    story:
+      text: This word is a cognate to the English word hang.
+      wiktionary_quote: Cognate to Dutch hangen, English hang
+  hässlich|adj|:
+    lemma: hässlich
+    pos: adj
+    ipa: /ˈhɛslɪç/
+    morphology:
+      comparative: hässlicher
+      superlative: am hässlichsten
+    parts:
+    - text: Hass
+      role: promotable
+      ref: Hass|noun|m
+      gloss: hatred, hate
+    - text: -lich
+      role: affix
+    definition: ugly
+    example:
+      de: Das alte Haus sieht wirklich **hässlich** aus.
+      en: The old house looks really ugly.
+    story:
+      text: It comes from Hass, meaning hatred. Something so ugly it is worthy of hate.
+      wiktionary_quote: Equivalent to Hass + -lich
+    mnemonic: Think of something so hideous you feel a sense of Hass (hate) toward it.
+  häufen|verb|insep:
+    lemma: häufen
+    pos: verb
+    ipa: /ˈhɔʏ̯fən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: häuft
+        wir: häufen
+        du: häufst
+        ihr: häuft
+        sie: häufen
+        ich: häufe
+      preterite: häufte
+      participle: gehäuft
+      auxiliaries:
+      - haben
+    definition: to pile up, accumulate
+    example:
+      de: Sie **häufen** den Sand.
+      en: They pile up the sand.
+    story:
+      text: The root haupaz means a heap, which is where the modern German word and English heap come
+        from.
+      wiktionary_quote: from Proto-Germanic *haupaz, whence English heap
+  häufig|adj|:
+    lemma: häufig
+    pos: adj
+    ipa: '[ˈhɔɪ̯.fɪç]'
+    morphology:
+      comparative: häufiger
+      superlative: am häufigsten
+    parts:
+    - text: häufen
+      role: promotable
+      ref: häufen|verb|insep
+      gloss: to heap (up), to pile up
+    - text: -ig
+      role: affix
+    definition: frequent; common
+    example:
+      de: Regen ist im Herbst sehr **häufig**.
+      en: Rain is very frequent in autumn.
+    story:
+      text: Derived from häufen (to heap up). If something happens in 'heaps,' it occurs frequently.
+      wiktionary_quote: English heap
+    mnemonic: Think of a 'heap' of occurrences to remember häufig.
+  höchstens|adv|:
+    lemma: höchstens
+    pos: adv
+    ipa: /ˈhøːçstəns/
+    definition: at most
+    disambig_hint: maximum quantity/limit
+    example:
+      de: Das Ticket kostet **höchstens** zehn Euro.
+      en: The ticket costs ten euros at most.
+  hören|verb|insep:
+    lemma: hören
+    pos: verb
+    ipa: /ˈhøːrən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: hört
+        wir: hören
+        du: hörst
+        ihr: hört
+        sie: hören
+        ich: höre
+      preterite: hörte
+      participle: gehört
+      auxiliaries:
+      - haben
+    definition: to hear, to listen
+    example:
+      de: Ich **höre** die Musik.
+      en: I hear the music.
+    story:
+      text: This word is a cognate of the English word hear.
+      wiktionary_quote: English hear
+  hübsch|adj|:
+    lemma: hübsch
+    pos: adj
+    ipa: /hʏpʃ/
+    morphology:
+      comparative: hübscher
+      superlative: am hübschesten
+    definition: pretty, handsome
+    example:
+      de: Das Kleid sieht an dir wirklich **hübsch** aus.
+      en: That dress looks really pretty on you.
+    story:
+      text: Originally meaning 'courtly', this word comes from the root of Hof (court), suggesting someone
+        who fits in at a royal court. It evolved from describing high-society manners to general physical
+        beauty.
+      wiktionary_quote: root of modern Hof
