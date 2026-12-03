@@ -10,6 +10,7 @@ data/
 *.onnx.json
 *.mp3
 *.wav
+!assets/voices/qwen3_ref_b1_teacher.wav
 *.pt
 *.bin
 
@@ -22,6 +23,9 @@ build/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+coverage.json
 
 # macOS / editors
 .DS_Store

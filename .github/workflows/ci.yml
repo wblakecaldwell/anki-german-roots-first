@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install offline dev dependencies (no GPU/LLM extras)
+        run: uv sync --frozen --dev
+
+      - name: Lint and format check (ruff)
+        run: |
+          uv run ruff check src tests scripts
+          uv run ruff format --check src tests scripts
+
+      - name: Run offline unit, deck-invariant, and hygiene tests with REQ-CODE-06 coverage gates
+        run: |
+          uv run pytest --cov=src/anki_german --cov-report=term-missing --cov-report=json --cov-fail-under=85
+          uv run python scripts/check_coverage_gate.py coverage.json

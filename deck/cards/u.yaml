@@ -1,0 +1,3835 @@
+schema_version: 1
+cards:
+  U-Bahnhof|noun|m:
+    lemma: U-Bahnhof
+    pos: noun
+    ipa: /ˈuːˌbaːnhoːf/
+    morphology:
+      gender: m
+      genitive: U-Bahnhofs
+      plural: U-Bahnhöfe
+    definition: subway station
+    example:
+      de: Ich treffe dich morgen am **U-Bahnhof**.
+      en: I will meet you at the subway station tomorrow.
+    story:
+      text: This is a contraction of Untergrundbahnhof, where Untergrund means underground and Bahnhof
+        means station.
+      wiktionary_quote: Contraction of Untergrundbahnhof
+  U-Bahn|noun|f:
+    lemma: U-Bahn
+    pos: noun
+    ipa: /ˈʔuːbaːn/
+    morphology:
+      gender: f
+      genitive: U-Bahn
+      plural: U-Bahnen
+    definition: subway, underground railway
+    example:
+      de: Ich nehme die **U-Bahn** zur Arbeit.
+      en: I take the subway to work.
+    story:
+      text: It is a short form of Untergrundbahn, combining the word for underground with the word for
+        railway.
+      wiktionary_quote: Short for Untergrundbahn ("underground railway")
+  U-Boot|noun|n:
+    lemma: U-Boot
+    pos: noun
+    ipa: /ˈuːboːt/
+    morphology:
+      gender: n
+      genitive: U-Bootes
+      plural: U-Boote
+    definition: submarine
+    example:
+      de: Das **U-Boot** taucht tief in den Ozean ein.
+      en: The submarine dives deep into the ocean.
+    story:
+      text: This is a clipping of Unterseeboot, which literally means under-sea-boat.
+      wiktionary_quote: Clipping of Unterseeboot
+  US-Amerikaner|noun|m:
+    lemma: US-Amerikaner
+    pos: noun
+    ipa: '[uːˈʔɛsʔameʁiˌkaːnɐ]'
+    morphology:
+      gender: m
+      genitive: US-Amerikaners
+      plural: US-Amerikaner
+    parts:
+    - text: US
+      role: excluded
+      reason: low_freq
+      gloss: synonym of USA
+    - text: Amerikaner
+      role: promotable
+      ref: Amerikaner|noun|m
+      gloss: American (from America, the Americas, the American continent(s))
+    definition: American, U.S. American
+    example:
+      de: Mein bester Freund ist ein **US-Amerikaner**.
+      en: My best friend is an American.
+    story:
+      text: The word combines US, from the English name for the country, with Amerikaner, meaning someone
+        from the Americas.
+      wiktionary_quote: Compound of US + Amerikaner
+  US-Dollar|noun|m:
+    lemma: US-Dollar
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: US-Dollars
+      plural: US-Dollars
+    definition: US dollar
+    example:
+      de: Ein **US-Dollar** kostet fast einen Euro.
+      en: One US dollar costs almost one euro.
+  Ufer|noun|n:
+    lemma: Ufer
+    pos: noun
+    ipa: /ˈuːfəʁ/
+    morphology:
+      gender: n
+      genitive: Ufers
+      plural: Ufer
+    definition: shore, riverbank
+    example:
+      de: Wir spazieren am **Ufer** des Flusses.
+      en: We are walking along the riverbank.
+    story:
+      text: This word is a cognate with the English word over, which originally meant shore or riverbank.
+      wiktionary_quote: English over ("shore, riverbank")
+  Uhr|noun|f:
+    lemma: Uhr
+    pos: noun
+    ipa: /uːr/
+    morphology:
+      gender: f
+      genitive: Uhr
+      plural: Uhren
+    definition: clock, watch
+    example:
+      de: Wie spät ist es auf der **Uhr**?
+      en: What time is it on the clock?
+    story:
+      text: Originally meaning 'hour', this word evolved in German to also describe the device used to
+        measure time. It is a doublet of Jahr.
+      wiktionary_quote: developed the sense "timing device"
+  Umbau|noun|m:
+    lemma: Umbau
+    pos: noun
+    ipa: /ˈʊmbaʊ̯/
+    morphology:
+      gender: m
+      genitive: Umbaues
+      plural: Umbauten
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Bau
+      role: promotable
+      ref: Bau|noun|m
+      gloss: building, construction (the act of constructing)
+    definition: renovation, reconstruction
+    disambig_hint: 'structural change · not: Sanierung'
+    example:
+      de: Der **Umbau** des Hauses dauert drei Monate.
+      en: The renovation of the house takes three months.
+    story:
+      text: A compound of 'um-' (around/over) and 'Bau' (building), referring to the act of reconstructing
+        or remodeling a structure.
+      wiktionary_quote: um- + Bau
+  Umfang|noun|m:
+    lemma: Umfang
+    pos: noun
+    ipa: /ˈʊmfaŋ/
+    morphology:
+      gender: m
+      genitive: Umfanges
+      plural: Umfänge
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Fang
+      role: excluded
+      reason: opaque
+      gloss: catch, capture
+    definition: circumference, scope, extent
+    example:
+      de: Der **Umfang** des Projekts ist sehr groß.
+      en: The scope of the project is very large.
+    story:
+      text: Combines 'um' (around) and 'Fang' (catch/capture), literally describing the distance needed
+        to wrap around or capture something.
+      wiktionary_quote: um- + Fang
+  Umfeld|noun|n:
+    lemma: Umfeld
+    pos: noun
+    ipa: /ˈʔʊmfɛlt/
+    morphology:
+      gender: n
+      genitive: Umfeldes
+      plural: Umfelder
+    definition: social or political environment
+    example:
+      de: Ein positives **Umfeld** ist wichtig für den Erfolg.
+      en: A positive environment is important for success.
+  Umfrage|noun|f:
+    lemma: Umfrage
+    pos: noun
+    ipa: /ˈʊmˌfʁaːɡə/
+    morphology:
+      gender: f
+      genitive: Umfrage
+      plural: Umfragen
+    definition: survey, poll
+    disambig_hint: 'poll / public opinion · not: Befragung'
+    example:
+      de: Die **Umfrage** zeigt ein interessantes Ergebnis.
+      en: The survey shows an interesting result.
+  Umgang|noun|m:
+    lemma: Umgang
+    pos: noun
+    ipa: /ˈʊmɡaŋ/
+    morphology:
+      gender: m
+      genitive: Umganges
+      plural: Umgänge
+    word_sub_hint: mit + Dat
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Gang
+      role: promotable
+      ref: Gang|noun|m
+      gloss: motion, movement, progress, way, going
+    definition: social interaction, dealings
+    example:
+      de: Sein **Umgang** mit Kollegen ist sehr freundlich.
+      en: His interaction with colleagues is very friendly.
+    story:
+      text: Combines 'um' (around) and 'Gang' (going/way). It literally describes the way one moves around
+        others, evolving into the general concept of social interaction.
+      wiktionary_quote: um- + Gang
+  Umgebung|noun|f:
+    lemma: Umgebung
+    pos: noun
+    ipa: /ʊmˈɡeːbʊŋ/
+    morphology:
+      gender: f
+      genitive: Umgebung
+      plural: Umgebungen
+    parts:
+    - text: umgeben
+      role: promotable
+      ref: umgeben|verb|insep
+      gloss: to surround (to encircle or simultaneously extend on all sides of something)
+    - text: -ung
+      role: affix
+    definition: environment, surroundings
+    disambig_hint: surroundings, local area
+    example:
+      de: Die **Umgebung** ist hier sehr ruhig.
+      en: The surroundings are very quiet here.
+    story:
+      text: Formed from umgeben (to surround) and the suffix -ung, which turns verbs into nouns. It literally
+        describes the area that surrounds you.
+      wiktionary_quote: From umgeben + -ung
+  Umsatz|noun|m:
+    lemma: Umsatz
+    pos: noun
+    ipa: '[ˈʔʊmzats]'
+    morphology:
+      gender: m
+      genitive: Umsatzes
+      plural: Umsätze
+    definition: turnover, revenue
+    example:
+      de: Die Firma hat einen hohen **Umsatz** gemacht.
+      en: The company made a high turnover.
+    story:
+      text: Derived from the verb umsetzen (to set/turn over), referring to the total amount of money
+        'turned over' in business transactions.
+      wiktionary_quote: from the verb ummesetten
+  Umsetzung|noun|f:
+    lemma: Umsetzung
+    pos: noun
+    ipa: /ˈʊmˌzɛtsʊŋ/
+    morphology:
+      gender: f
+      genitive: Umsetzung
+      plural: Umsetzungen
+    parts:
+    - text: umsetzen
+      role: promotable
+      ref: umsetzen|verb|sep
+      gloss: to implement, to realize
+    - text: -ung
+      role: affix
+    definition: implementation, execution
+    disambig_hint: 'putting into practice · not: Durchführung'
+    example:
+      de: Die **Umsetzung** des Plans dauert zwei Wochen.
+      en: The implementation of the plan takes two weeks.
+    story:
+      text: Formed from umsetzen (to implement) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: From umsetzen + -ung
+  Umstand|noun|m:
+    lemma: Umstand
+    pos: noun
+    ipa: /ˈʊmʃtant/
+    morphology:
+      gender: m
+      genitive: Umstandes
+      plural: Umstände
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: circumstance, situation
+    example:
+      de: Unter diesen **Umständen** können wir das Projekt nicht beenden.
+      en: Under these circumstances, we cannot finish the project.
+    story:
+      text: The word is formed from um- (around) and Stand (standing), literally describing the things
+        'standing around' a person or event. It is a direct translation of the Latin root for circumstance.
+      wiktionary_quote: literally "a standing around; an umb-stand"
+  Umstellung|noun|f:
+    lemma: Umstellung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Umstellung
+      plural: Umstellungen
+    parts:
+    - text: umstellen
+      role: promotable
+      ref: umstellen|verb|sep
+      gloss: to rearrange
+    - text: -ung
+      role: affix
+    definition: conversion, switch, reorganization
+    example:
+      de: Die **Umstellung** auf das neue System dauert zwei Wochen.
+      en: The switch to the new system takes two weeks.
+    story:
+      text: Built from umstellen (to rearrange/change) and the suffix -ung, which turns verbs into nouns.
+        It describes the process of shifting from one state or system to another.
+      wiktionary_quote: umstellen + -ung
+  Umweltschutz|noun|m:
+    lemma: Umweltschutz
+    pos: noun
+    ipa: /ˈʊmvɛltʃʊts/
+    morphology:
+      gender: m
+      genitive: Umweltschutzes
+      uncountable: true
+    parts:
+    - text: Umwelt
+      role: promotable
+      ref: Umwelt|noun|f
+      gloss: environment; milieu; surroundings
+    - text: Schutz
+      role: promotable
+      ref: Schutz|noun|m
+      gloss: protection
+    definition: environmental protection
+    example:
+      de: Wir müssen mehr für den **Umweltschutz** tun.
+      en: We must do more for environmental protection.
+    story:
+      text: A compound of Umwelt (environment) and Schutz (protection).
+      wiktionary_quote: Umwelt + Schutz
+  Umwelt|noun|f:
+    lemma: Umwelt
+    pos: noun
+    ipa: /ˈʊmvɛlt/
+    morphology:
+      gender: f
+      genitive: Umwelt
+      plural: Umwelten
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Welt
+      role: promotable
+      ref: Welt|noun|f
+      gloss: world
+    definition: environment, ecosystem
+    disambig_hint: nature, ecosystem
+    example:
+      de: Wir müssen die **Umwelt** schützen.
+      en: We must protect the environment.
+    story:
+      text: A compound of um (around) and Welt (world), literally meaning the world around us.
+      wiktionary_quote: um- + Welt
+  Umzug|noun|m:
+    lemma: Umzug
+    pos: noun
+    ipa: /ˈʔʊmt͡suːk/
+    morphology:
+      gender: m
+      genitive: Umzuges
+      plural: Umzüge
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: Zug
+      role: promotable
+      ref: Zug|noun|m
+      gloss: train (multiple vehicles one behind the other, particularly traveling on rails)
+    definition: move, relocation
+    example:
+      de: Unser **Umzug** in die neue Wohnung war sehr stressig.
+      en: Our move to the new apartment was very stressful.
+    story:
+      text: Combines 'um' (around/change) and 'Zug' (procession/train), describing the act of moving your
+        belongings from one place to another.
+      wiktionary_quote: um- + Zug
+  Unabhängigkeit|noun|f:
+    lemma: Unabhängigkeit
+    pos: noun
+    ipa: /ˈʊnʔaphɛŋɪçkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Unabhängigkeit
+      plural: Unabhängigkeiten
+    parts:
+    - text: un-
+      role: affix
+    - text: Abhängigkeit
+      role: promotable
+      ref: Abhängigkeit|noun|f
+      gloss: dependence
+    definition: independence
+    example:
+      de: Das Land kämpfte lange für seine **Unabhängigkeit**.
+      en: The country fought for its independence for a long time.
+    story:
+      text: Built from 'un-' (not) and 'Abhängigkeit' (dependence), literally meaning the state of not
+        being dependent.
+      wiktionary_quote: un- + Abhängigkeit
+  Unentschieden|noun|n:
+    lemma: Unentschieden
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Unentschiedens
+      plural: Unentschieden
+    definition: draw, tie
+    example:
+      de: Das Spiel endete mit einem **Unentschieden**.
+      en: The game ended in a draw.
+  Unfall|noun|m:
+    lemma: Unfall
+    pos: noun
+    ipa: /ˈʊnˌfal/
+    morphology:
+      gender: m
+      genitive: Unfalles
+      plural: Unfälle
+    parts:
+    - text: un-
+      role: affix
+    - text: Fall
+      role: promotable
+      ref: Fall|noun|m
+      gloss: fall, drop (the act of falling or an instance thereof)
+    definition: accident
+    example:
+      de: Er hatte einen schweren **Unfall**.
+      en: He had a serious accident.
+    story:
+      text: Combines un- (meaning bad or grave) and Fall (case or situation), describing a 'bad case'
+        of events. It is related to the word Fall.
+      wiktionary_quote: un- ("bad, grave") + Fall ("case, situation")
+  Unglück|noun|n:
+    lemma: Unglück
+    pos: noun
+    ipa: /ˈʊnˌɡlʏk/
+    morphology:
+      gender: n
+      genitive: Unglückes
+      plural: Unglücke
+    parts:
+    - text: un-
+      role: affix
+    - text: Glück
+      role: promotable
+      ref: Glück|noun|n
+      gloss: happiness, joy, bliss (state or emotion)
+    definition: misfortune, bad luck, accident
+    example:
+      de: Das war ein großes **Unglück** für die ganze Familie.
+      en: That was a great misfortune for the whole family.
+    story:
+      text: It is formed from un- (not) and Glück (luck/happiness), literally meaning the absence of luck.
+      wiktionary_quote: un- + Glück ("luck")
+  Union|noun|f:
+    lemma: Union
+    pos: noun
+    ipa: '[ʔuˈn̪joːn̪]'
+    morphology:
+      gender: f
+      genitive: Union
+      plural: Unionen
+    definition: union
+    example:
+      de: Die Europäische **Union** ist sehr wichtig.
+      en: The European Union is very important.
+    story:
+      text: Derived from the Latin word for "one," reflecting the idea of multiple parts becoming a single
+        entity.
+      wiktionary_quote: from Latin unus ("one")
+  Universität|noun|f:
+    lemma: Universität
+    pos: noun
+    ipa: /ˌuni.vɛʁ.ziˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Universität
+      plural: Universitäten
+    parts:
+    - text: universitär
+      role: excluded
+      reason: opaque
+      gloss: varsity
+    - text: -ität
+      role: affix
+    definition: university
+    disambig_hint: formal/full term
+    example:
+      de: Ich studiere an einer **Universität** in Berlin.
+      en: I study at a university in Berlin.
+    story:
+      text: The word is built from the root universitär, meaning varsity or universal. It combines this
+        with the suffix -ität to describe a whole community of learning.
+      wiktionary_quote: universitär (varsity)
+  Universum|noun|n:
+    lemma: Universum
+    pos: noun
+    ipa: /uniˈvɛʁzʊm/
+    morphology:
+      gender: n
+      genitive: Universums
+      plural: Universen
+    definition: the universe
+    example:
+      de: Das **Universum** ist voller Geheimnisse.
+      en: The universe is full of mysteries.
+    story:
+      text: Borrowed from Latin universum, referring to the whole or everything.
+      wiktionary_quote: Borrowed from Latin universum
+  Uni|noun|f:
+    lemma: Uni
+    pos: noun
+    ipa: /ˈʊni/
+    morphology:
+      gender: f
+      genitive: Uni
+      plural: Unis
+    definition: university
+    disambig_hint: colloquial/short form
+    example:
+      de: Ich studiere Medizin an der **Uni**.
+      en: I am studying medicine at the university.
+    story:
+      text: A short clipping of Universität.
+      wiktionary_quote: Clipping of Universität
+  Unrecht|noun|n:
+    lemma: Unrecht
+    pos: noun
+    ipa: /ˈʊnʁɛçt/
+    morphology:
+      gender: n
+      genitive: Unrechtes
+      uncountable: true
+    parts:
+    - text: un-
+      role: affix
+    - text: Recht
+      role: promotable
+      ref: Recht|noun|n
+      gloss: right, privilege
+    definition: injustice; wrongdoing
+    example:
+      de: Wir müssen gemeinsam gegen dieses **Unrecht** kämpfen.
+      en: We must fight against this injustice together.
+    story:
+      text: Formed from the prefix un- (not) and Recht (right/law). It literally describes that which
+        is not right.
+      wiktionary_quote: From un- + Recht
+  Unruhe|noun|f:
+    lemma: Unruhe
+    pos: noun
+    ipa: '[ˈʊnˌruːə]'
+    morphology:
+      gender: f
+      genitive: Unruhe
+      plural: Unruhen
+    parts:
+    - text: un-
+      role: affix
+    - text: Ruhe
+      role: promotable
+      ref: Ruhe|noun|f
+      gloss: calm, relative quietness (absence of loud sounds)
+    definition: restlessness, turmoil, unrest
+    example:
+      de: Die politische **Unruhe** im Land wächst stetig.
+      en: The political unrest in the country is steadily growing.
+    story:
+      text: This word combines the prefix un- (not) with Ruhe (calm/quiet), literally meaning a lack of
+        peace.
+      wiktionary_quote: From un- + Ruhe
+  Unsicherheit|noun|f:
+    lemma: Unsicherheit
+    pos: noun
+    ipa: /ˈʊnˌzɪçɐhaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Unsicherheit
+      plural: Unsicherheiten
+    definition: uncertainty, insecurity
+    example:
+      de: Die wirtschaftliche **Unsicherheit** macht viele Menschen nervös.
+      en: Economic uncertainty is making many people nervous.
+  Unsinn|noun|m:
+    lemma: Unsinn
+    pos: noun
+    ipa: /ˈʊnzɪn/
+    morphology:
+      gender: m
+      genitive: Unsinnes
+      uncountable: true
+    parts:
+    - text: un-
+      role: affix
+    - text: Sinn
+      role: promotable
+      ref: Sinn|noun|m
+      gloss: sense
+    definition: nonsense
+    disambig_hint: 'general/standard · not: Quatsch'
+    example:
+      de: Hör auf mit diesem **Unsinn**!
+      en: Stop with this nonsense!
+    story:
+      text: Formed from the prefix un- (not) and Sinn (sense), literally meaning 'without sense'.
+      wiktionary_quote: equivalent to un- + Sinn
+  Untergang|noun|m:
+    lemma: Untergang
+    pos: noun
+    ipa: /ˈʔʊntɐɡaŋ/
+    morphology:
+      gender: m
+      genitive: Unterganges
+      plural: Untergänge
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: Gang
+      role: promotable
+      ref: Gang|noun|m
+      gloss: motion, movement, progress, way, going
+    definition: downfall, sinking, or setting
+    example:
+      de: Wir beobachteten gemeinsam den **Untergang** der Sonne.
+      en: We watched the sunset together.
+    story:
+      text: A compound of 'unter' (under) and 'Gang' (going/walk), literally describing the act of going
+        under, whether it is a ship sinking or the sun setting.
+      wiktionary_quote: unter + Gang
+  Untergrund|noun|m:
+    lemma: Untergrund
+    pos: noun
+    ipa: /ˈʔʊntɐˌɡʁʊnt/
+    morphology:
+      gender: m
+      genitive: Untergrundes
+      plural: Untergründe
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    definition: subsurface, underground
+    example:
+      de: Die Wurzeln dringen tief in den **Untergrund** ein.
+      en: The roots penetrate deep into the subsurface.
+    story:
+      text: A compound of unter (under) and Grund (ground), literally referring to the layer beneath the
+        surface.
+      wiktionary_quote: unter- + Grund
+  Unterhaltung|noun|f:
+    lemma: Unterhaltung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Unterhaltung
+      plural: Unterhaltungen
+    parts:
+    - text: unterhalten
+      role: promotable
+      ref: unterhalten|verb|insep
+      gloss: to maintain
+    - text: -ung
+      role: affix
+    definition: conversation; entertainment
+    disambig_hint: casual chat or entertainment
+    example:
+      de: Wir hatten eine sehr interessante **Unterhaltung** über das neue Projekt.
+      en: We had a very interesting conversation about the new project.
+    story:
+      text: Built from unterhalten (to maintain/entertain) and the suffix -ung. It describes the act of
+        'maintaining' a social interaction or providing amusement.
+      wiktionary_quote: From unterhalten + -ung
+  Unterkunft|noun|f:
+    lemma: Unterkunft
+    pos: noun
+    ipa: /ˈʊntɐˌkʊnft/
+    morphology:
+      gender: f
+      genitive: Unterkunft
+      plural: Unterkünfte
+    definition: accommodation, lodging
+    example:
+      de: Wir suchen eine günstige **Unterkunft** für unseren Urlaub.
+      en: We are looking for cheap accommodation for our vacation.
+    story:
+      text: Derived from the verb unterkommen, meaning to find shelter or a place to stay.
+      wiktionary_quote: verb unterkommen ("to find a place, find shelter")
+  Unternehmen|noun|n:
+    lemma: Unternehmen
+    pos: noun
+    ipa: /ˌʊntɐˈneːmən/
+    morphology:
+      gender: n
+      genitive: Unternehmens
+      plural: Unternehmen
+    definition: company, business
+    disambig_hint: general business entity / enterprise
+    example:
+      de: Das **Unternehmen** ist sehr erfolgreich.
+      en: The company is very successful.
+    story:
+      text: Derived from the verb unternehmen (to undertake), referring to a business as a large project
+        or venture one takes on.
+      wiktionary_quote: Derived from unternehmen
+  Unternehmer|noun|m:
+    lemma: Unternehmer
+    pos: noun
+    ipa: /ʊntɐˈneːmɐ/
+    morphology:
+      gender: m
+      genitive: Unternehmers
+      plural: Unternehmer
+    parts:
+    - text: unternehmen
+      role: promotable
+      ref: unternehmen|verb|insep
+      gloss: to undertake
+    - text: -er
+      role: affix
+    definition: entrepreneur, business owner
+    example:
+      de: Der **Unternehmer** gründete vor zwei Jahren eine eigene Firma.
+      en: The entrepreneur started his own company two years ago.
+    story:
+      text: Built from unternehmen (to undertake) and the person-suffix -er, it literally describes someone
+        who 'undertakes' a business venture.
+      wiktionary_quote: From unternehmen + -er
+  Unterricht|noun|m:
+    lemma: Unterricht
+    pos: noun
+    ipa: /ˈʊntɐˌʁɪçt/
+    morphology:
+      gender: m
+      genitive: Unterrichtes
+      plural: Unterrichte
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: richten
+      role: promotable
+      ref: richten|verb|insep
+      gloss: to direct, to point
+    definition: lesson, class
+    example:
+      de: Der **Unterricht** beginnt heute um acht Uhr.
+      en: The lesson starts today at eight o'clock.
+    story:
+      text: Built from 'unter' (under) and 'richten' (to direct), it literally means to guide someone
+        through a subject. It is the noun form of the verb 'unterrichten' (to teach).
+      wiktionary_quote: unter- + richten
+  Unterschied|noun|m:
+    lemma: Unterschied
+    pos: noun
+    ipa: /ˈʔʊntɐˌʃiːt/
+    morphology:
+      gender: m
+      genitive: Unterschiedes
+      plural: Unterschiede
+    definition: difference
+    disambig_hint: distinction or contrast
+    example:
+      de: Es gibt einen großen **Unterschied**.
+      en: There is a big difference.
+    story:
+      text: This noun is derived from the verb unterscheiden, which means to distinguish or differentiate.
+      wiktionary_quote: derived synchronically from unterscheiden
+  Unterschrift|noun|f:
+    lemma: Unterschrift
+    pos: noun
+    ipa: /ˈʊntɐˌʃʁɪft/
+    morphology:
+      gender: f
+      genitive: Unterschrift
+      plural: Unterschriften
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: Schrift
+      role: promotable
+      ref: Schrift|noun|f
+      gloss: writing, script
+    definition: signature, caption
+    example:
+      de: Bitte setzen Sie hier Ihre **Unterschrift**.
+      en: Please put your signature here.
+    story:
+      text: A compound of unter (under) and Schrift (writing), literally meaning the writing placed under
+        a document.
+      wiktionary_quote: literally "underwrit"
+  Unterstützung|noun|f:
+    lemma: Unterstützung
+    pos: noun
+    ipa: /ʊntɐˈʃtʏt͡sʊŋ/
+    morphology:
+      gender: f
+      genitive: Unterstützung
+      plural: Unterstützungen
+    parts:
+    - text: unterstützen
+      role: promotable
+      ref: unterstützen|verb|insep
+      gloss: to support, to assist, to help, to aid
+    - text: -ung
+      role: affix
+    definition: support, assistance
+    disambig_hint: assistance (general)
+    example:
+      de: Vielen Dank für Ihre **Unterstützung**.
+      en: Thank you very much for your support.
+    story:
+      text: Formed from the verb unterstützen (to support) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: unterstützen + -ung
+  Untersuchung|noun|f:
+    lemma: Untersuchung
+    pos: noun
+    ipa: /ʊntɐˈzuːxʊŋ/
+    morphology:
+      gender: f
+      genitive: Untersuchung
+      plural: Untersuchungen
+    parts:
+    - text: untersuchen
+      role: promotable
+      ref: untersuchen|verb|insep
+      gloss: to examine, investigate (inspect or study carefully in order to reach a conclusion)
+    - text: -ung
+      role: affix
+    definition: examination, investigation
+    example:
+      de: Die **Untersuchung** im Krankenhaus dauert lange.
+      en: The examination at the hospital takes a long time.
+    story:
+      text: Created from the verb untersuchen (to examine) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: untersuchen + -ung
+  Update|noun|n:
+    lemma: Update
+    pos: noun
+    ipa: /ˈapˌdɛɪ̯t/
+    morphology:
+      gender: n
+      genitive: Updates
+      plural: Updates
+    definition: software update
+    example:
+      de: Mein Handy braucht ein neues **Update**.
+      en: My phone needs a new update.
+  Urkunde|noun|f:
+    lemma: Urkunde
+    pos: noun
+    ipa: /ˈuːɐ̯kʊndə/
+    morphology:
+      gender: f
+      genitive: Urkunde
+      plural: Urkunden
+    parts:
+    - text: ur-
+      role: affix
+    - text: Kunde
+      role: excluded
+      reason: opaque
+      gloss: tidings, news
+    definition: document, certificate
+    disambig_hint: official certificate / deed
+    example:
+      de: Die **Urkunde** liegt sicher im Tresor.
+      en: The document is safely stored in the safe.
+    story:
+      text: The word combines ur- (original/ancient) with Kunde (knowledge/news), referring to an original
+        piece of evidence or official knowledge.
+      wiktionary_quote: from the same roots as, though not directly a compound, of ur- + Kunde
+  Urlaub|noun|m:
+    lemma: Urlaub
+    pos: noun
+    ipa: /ˈuːɐ̯ˌlaʊ̯p/
+    morphology:
+      gender: m
+      genitive: Urlaubes
+      plural: Urlaube
+    definition: vacation, holiday
+    disambig_hint: employment-related leave
+    example:
+      de: Ich mache im Sommer einen **Urlaub**.
+      en: I am taking a vacation in the summer.
+    story:
+      text: The word comes from a root meaning permission. It is related to the English word leave, as
+        in taking leave from work.
+      wiktionary_quote: Cognate with English leave
+  Ursache|noun|f:
+    lemma: Ursache
+    pos: noun
+    ipa: /ˈuːɐ̯ˌzaxə/
+    morphology:
+      gender: f
+      genitive: Ursache
+      plural: Ursachen
+    word_sub_hint: für + Akk
+    parts:
+    - text: ur-
+      role: affix
+    - text: Sache
+      role: promotable
+      ref: Sache|noun|f
+      gloss: matter, affair, case, question, issue
+    definition: cause, reason
+    disambig_hint: root reason / origin
+    example:
+      de: Was ist die **Ursache** für den Unfall?
+      en: What is the cause of the accident?
+    story:
+      text: Built from ur- (original/primeval) and Sache (matter/thing), it literally refers to the 'original
+        matter' that started something. It is part of the same family as Sache.
+      wiktionary_quote: ur- + Sache
+  Ursprung|noun|m:
+    lemma: Ursprung
+    pos: noun
+    ipa: /ˈuːrʃprʊŋ/
+    morphology:
+      gender: m
+      genitive: Ursprunges
+      plural: Ursprünge
+    parts:
+    - text: ur-
+      role: affix
+    - text: Sprung
+      role: promotable
+      ref: Sprung|noun|m
+      gloss: jump, leap
+    definition: origin, source
+    disambig_hint: 'starting point/source · not: Herkunft'
+    example:
+      de: Was ist der **Ursprung** dieser Tradition?
+      en: What is the origin of this tradition?
+    story:
+      text: The word is formed from ur- (original/primeval) and Sprung (jump/leap), suggesting the point
+        where something first 'sprang' into existence.
+      wiktionary_quote: ur- + Sprung
+  Urteil|noun|n:
+    lemma: Urteil
+    pos: noun
+    ipa: /ˈʊʁtaɪ̯l/
+    morphology:
+      gender: n
+      genitive: Urteiles
+      plural: Urteile
+    definition: judgment, verdict
+    example:
+      de: Das **Urteil** des Gerichts war sehr überraschend.
+      en: The court's verdict was very surprising.
+    story:
+      text: This word is a cognate with the English word ordeal, which originally referred to a trial
+        or judgment.
+      wiktionary_quote: Cognate with Dutch oordeel and English ordeal
+  umbringen|verb|sep:
+    lemma: umbringen
+    pos: verb
+    ipa: /ˈʔʊmˌbʁɪŋən/
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: bringen
+      verb_class: weak
+      present:
+        er: bringt um
+        wir: bringen um
+        du: bringst um
+        ihr: bringt um
+        sie: bringen um
+        ich: bringe um
+      preterite: brachte um
+      participle: umgebracht
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: bringen
+      role: promotable
+      ref: bringen|verb|insep
+      gloss: to bring, to fetch, to take, to convey, to bear
+    definition: to kill, to murder
+    disambig_hint: 'to murder (colloquial) · not: töten'
+    example:
+      de: Der Bösewicht will den Helden im Film **umbringen**.
+      en: The villain wants to kill the hero in the movie.
+    story:
+      text: The root um means about or around, and bringen means to bring. Together they create a phrase
+        meaning to bring someone around to their end.
+      wiktionary_quote: um- + bringen
+  umfangreich|adj|:
+    lemma: umfangreich
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: umfangreicher
+      superlative: am umfangreichsten
+    parts:
+    - text: Umfang
+      role: promotable
+      ref: Umfang|noun|m
+      gloss: perimeter, circumference
+    - text: reich
+      role: promotable
+      ref: reich|adj|
+      gloss: rich, wealthy (having a lot of money and possessions)
+    definition: extensive, comprehensive
+    disambig_hint: comprehensive, voluminous
+    example:
+      de: Das Buch bietet eine **umfangreiche** Analyse der Geschichte.
+      en: The book offers a comprehensive analysis of history.
+    story:
+      text: Combines Umfang (circumference/extent) and reich (rich), literally meaning 'rich in extent'.
+      wiktionary_quote: Umfang ("extent") + reich ("rich")
+  umfassend|adj|:
+    lemma: umfassend
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: umfassender
+      superlative: am umfassendsten
+    definition: comprehensive
+    example:
+      de: Das Buch bietet eine **umfassende** Analyse der Geschichte.
+      en: The book offers a comprehensive analysis of history.
+  umfassen|verb|insep:
+    lemma: umfassen
+    pos: verb
+    ipa: /ʔʊmˈfasn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: umfasst
+        wir: umfassen
+        du: umfasst
+        ihr: umfasst
+        sie: umfassen
+        ich: umfasse
+      preterite: umfasste
+      participle: umfasst
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: fassen
+      role: promotable
+      ref: fassen|verb|insep
+      gloss: to gird, to surround, to confine into a form
+    definition: to encompass, to comprise
+    example:
+      de: Das Buch **umfasst** insgesamt fünfhundert Seiten.
+      en: The book comprises five hundred pages in total.
+    story:
+      text: Built from 'um' (around) and 'fassen' (to grasp or hold), it literally means to wrap around
+        something, which is why it describes what a total amount includes.
+      wiktionary_quote: um- + fassen
+  umfasst|adj|:
+    lemma: umfasst
+    pos: adj
+    ipa: ''
+    definition: encompassed, spanned
+    example:
+      de: Das Projekt **umfasst** drei verschiedene Bereiche.
+      en: The project encompasses three different areas.
+  umgebaut|adj|:
+    lemma: umgebaut
+    pos: adj
+    ipa: ''
+    definition: rebuilt, converted
+    example:
+      de: Das alte Lagerhaus wurde in ein modernes Loft **umgebaut**.
+      en: The old warehouse was converted into a modern loft.
+  umgeben|verb|insep:
+    lemma: umgeben
+    pos: verb
+    ipa: '[ʔʊmˈɡeːbm̩]'
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: umgibt
+        wir: umgeben
+        du: umgibst
+        ihr: umgebt
+        sie: umgeben
+        ich: umgebe
+      preterite: umgab
+      participle: umgeben
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to surround
+    disambig_hint: 'to be all around · not: umstellen'
+    example:
+      de: Hohe Berge **umgeben** das kleine Dorf.
+      en: High mountains surround the small village.
+    story:
+      text: Combining 'um' (around) and 'geben' (to give/place), this word literally describes placing
+        something all around an object.
+      wiktionary_quote: um- + geben
+  umgehen|verb|insep:
+    lemma: umgehen
+    pos: verb
+    ipa: /ʊmˈɡeːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: umgeht
+        wir: umgehen
+        du: umgehst
+        ihr: umgeht
+        sie: umgehen
+        ich: umgehe
+      preterite: umging
+      participle: umgangen
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: gehen
+      role: promotable
+      ref: gehen|verb|insep
+      gloss: to go, to walk
+    definition: to avoid, bypass
+    disambig_hint: to bypass / circumvent
+    example:
+      de: Wir müssen den Stau **umgehen**.
+      en: We have to bypass the traffic jam.
+    story:
+      text: A combination of um (around) and gehen (to go), literally meaning to walk around something
+        to avoid it.
+      wiktionary_quote: um- + gehen
+  umgehen|verb|sep:
+    lemma: umgehen
+    pos: verb
+    ipa: /ˈʊmɡeːən/
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: gehen
+      verb_class: strong
+      present:
+        er: geht um
+        wir: gehen um
+        du: gehst um
+        ihr: geht um
+        sie: gehen um
+        ich: gehe um
+      preterite: ging um
+      participle: umgegangen
+      auxiliaries:
+      - sein
+    word_sub_hint: mit + Dat
+    definition: to handle, to deal with
+    example:
+      de: Wir müssen gut mit diesem Problem **umgehen**.
+      en: We have to deal with this problem well.
+    mnemonic: Think of walking around an obstacle to handle it safely.
+  umgekehrt|adj|:
+    lemma: umgekehrt
+    pos: adj
+    ipa: '[ˈʊmɡəˌkeːɐ̯t]'
+    definition: reverse, opposite
+    example:
+      de: Das ist genau **umgekehrt**.
+      en: That is exactly the opposite.
+  umsetzen|verb|sep:
+    lemma: umsetzen
+    pos: verb
+    ipa: '[ˈʔʊmˌzɛtsn̩]'
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: setzen
+      verb_class: weak
+      present:
+        er: setzt um
+        wir: setzen um
+        du: setzt um
+        ihr: setzt um
+        sie: setzen um
+        ich: setze um
+      preterite: setzte um
+      participle: umgesetzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to implement, to realize
+    example:
+      de: Wir müssen den Plan jetzt **umsetzen**.
+      en: We have to implement the plan now.
+    story:
+      text: Combining 'um' (around/change) and 'setzen' (to set), this word literally means to 'set something
+        differently,' which evolved into the idea of putting a plan into action.
+      wiktionary_quote: um- + setzen
+  umsonst|adv|:
+    lemma: umsonst
+    pos: adv
+    ipa: /ʊmˈzɔnst/
+    definition: free of charge; in vain
+    example:
+      de: Ich habe lange gewartet, aber es war leider alles **umsonst**.
+      en: I waited for a long time, but unfortunately it was all in vain.
+    story:
+      text: A combination of 'um' (around/about) and 'sonst' (otherwise), evolving from the idea of something
+        being 'extra' or 'without further purpose'.
+      wiktionary_quote: um + sonst
+    mnemonic: Think of 'umsonst' as something that happened 'for nothing'—either no cost or no result.
+  umso|conj|:
+    lemma: umso
+    pos: conj
+    ipa: '[ˈʊmzoː]'
+    definition: all the more
+    example:
+      de: Je mehr ich lerne, **umso** besser verstehe ich alles.
+      en: The more I learn, the better I understand everything.
+  umsteigen|verb|sep:
+    lemma: umsteigen
+    pos: verb
+    ipa: /ˈʔʊmʃtaɪ̯ɡŋ̩/
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: steigen
+      verb_class: strong
+      present:
+        er: steigt um
+        wir: steigen um
+        du: steigst um
+        ihr: steigt um
+        sie: steigen um
+        ich: steige um
+      preterite: stieg um
+      participle: umgestiegen
+      auxiliaries:
+      - sein
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: steigen
+      role: promotable
+      ref: steigen|verb|insep
+      gloss: to ascend, to climb, to rise
+    definition: to change trains or buses
+    example:
+      de: Ich muss in Berlin in den nächsten Zug **umsteigen**.
+      en: I have to change to the next train in Berlin.
+    story:
+      text: The word combines um, meaning about or around, and steigen, meaning to climb. It literally
+        describes climbing from one vehicle into another.
+      wiktionary_quote: From um- + steigen
+  umstellen|verb|insep:
+    lemma: umstellen
+    pos: verb
+    ipa: /ʊmˈʃtɛlən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: umstellt
+        wir: umstellen
+        du: umstellst
+        ihr: umstellt
+        sie: umstellen
+        ich: umstelle
+      preterite: umstellte
+      participle: umstellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to surround
+    disambig_hint: 'to encircle/block · not: umgeben'
+    example:
+      de: Die Polizei **umstellt** das Gebäude.
+      en: The police are surrounding the building.
+    story:
+      text: A combination of 'um-' (around) and 'stellen' (to place), meaning to place something all around
+        an object.
+      wiktionary_quote: um- + stellen
+  umstellen|verb|sep:
+    lemma: umstellen
+    pos: verb
+    ipa: /ˈʊmˌʃtɛlən/
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: stellen
+      verb_class: weak
+      present:
+        er: stellt um
+        wir: stellen um
+        du: stellst um
+        ihr: stellt um
+        sie: stellen um
+        ich: stelle um
+      preterite: stellte um
+      participle: umgestellt
+      auxiliaries:
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: stellen
+      role: promotable
+      ref: stellen|verb|insep
+      gloss: 'causative of stehen: to put, place, position (someone or something) such that it stands
+        upright'
+    definition: to rearrange; to readjust
+    example:
+      de: Ich **stelle** die Möbel im Wohnzimmer komplett **um**.
+      en: I am completely rearranging the furniture in the living room.
+    story:
+      text: The word combines um, meaning about or around, with stellen, meaning to place. Together, they
+        describe placing things in a different order or position.
+      wiktionary_quote: um + stellen
+  umstritten|adj|:
+    lemma: umstritten
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: umstrittener
+      superlative: am umstrittensten
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: streiten
+      role: promotable
+      ref: streiten|verb|insep
+      gloss: to argue; to fight; to quarrel
+    definition: controversial, disputed
+    example:
+      de: Das neue Gesetz ist sehr **umstritten**.
+      en: The new law is very controversial.
+    story:
+      text: It combines um, meaning about, and streiten, meaning to argue. Literally, it describes something
+        people are arguing about.
+      wiktionary_quote: um- + stritten
+  umziehen|verb|sep:
+    lemma: umziehen
+    pos: verb
+    ipa: '[ˈʊmˌt͡siːən]'
+    morphology:
+      separable: true
+      sep_prefix: um
+      sep_stem: ziehen
+      verb_class: strong
+      present:
+        er: zieht um
+        wir: ziehen um
+        du: ziehst um
+        ihr: zieht um
+        sie: ziehen um
+        ich: ziehe um
+      preterite: zog um
+      participle: umgezogen
+      auxiliaries:
+      - sein
+      - haben
+    parts:
+    - text: um
+      role: promotable
+      ref: um|prep|
+      gloss: about
+    - text: ziehen
+      role: promotable
+      ref: ziehen|verb|insep
+      gloss: to pull; to drag
+    definition: to move house; to change clothes
+    example:
+      de: Ich muss mich vor der Party noch schnell **umziehen**.
+      en: I still need to change my clothes quickly before the party.
+    story:
+      text: Combines 'um' (around/about) and 'ziehen' (to pull). It describes the act of pulling something
+        new around yourself, whether it is a different set of clothes or moving into a new home.
+      wiktionary_quote: um- + ziehen
+  um|prep|:
+    lemma: um
+    pos: prep
+    ipa: /ʊm/
+    word_sub_hint: + Akk
+    definition: around; about
+    example:
+      de: Wir gehen **um** das Haus.
+      en: We are walking around the house.
+  unabhängig|adj|:
+    lemma: unabhängig
+    pos: adj
+    ipa: /ˈʊn.apˌhɛŋɪç/
+    morphology:
+      comparative: unabhängiger
+      superlative: am unabhängigsten
+    parts:
+    - text: un-
+      role: affix
+    - text: abhängig
+      role: promotable
+      ref: abhängig|adj|
+      gloss: dependent
+    definition: independent
+    disambig_hint: 'not reliant on others · not: selbstständig'
+    example:
+      de: Sie ist jetzt finanziell **unabhängig**.
+      en: She is now financially independent.
+    story:
+      text: Built from 'un-' (not) and 'abhängig' (dependent). It literally means not hanging off of something
+        else.
+      wiktionary_quote: un- + abhängig
+  unangenehm|adj|:
+    lemma: unangenehm
+    pos: adj
+    ipa: /ˈʊn.anɡəˌneːm/
+    morphology:
+      comparative: unangenehmer
+      superlative: am unangenehmsten
+    parts:
+    - text: un-
+      role: affix
+    - text: angenehm
+      role: promotable
+      ref: angenehm|adj|
+      gloss: pleasant, pleasing
+    definition: unpleasant
+    example:
+      de: Die Situation war für alle Beteiligten sehr **unangenehm**.
+      en: The situation was very unpleasant for everyone involved.
+    story:
+      text: This word is formed by adding the negative prefix un- to angenehm (pleasant). The root comes
+        from nehmen (to take), suggesting something that is 'taken' or accepted favorably.
+      wiktionary_quote: un- + angenehm
+  unbedingt|adv|:
+    lemma: unbedingt
+    pos: adv
+    ipa: /ˈʊnbəˌdɪŋt/
+    definition: absolutely, definitely
+    disambig_hint: at all costs, no matter what
+    example:
+      de: Ich muss **unbedingt** mit dir sprechen.
+      en: I absolutely must speak with you.
+    story:
+      text: It combines un- meaning not and bedingt meaning conditioned, literally meaning without conditions.
+      wiktionary_quote: un- + bedingt
+  unbekannt|adj|:
+    lemma: unbekannt
+    pos: adj
+    ipa: /ˈʊnbəkant/
+    morphology:
+      comparative: unbekannter
+      superlative: am unbekanntesten
+    parts:
+    - text: un-
+      role: affix
+    - text: bekannt
+      role: promotable
+      ref: bekannt|adj|
+      gloss: known, familiar
+    definition: unknown, unfamiliar
+    example:
+      de: Die Adresse ist mir leider völlig **unbekannt**.
+      en: Unfortunately, the address is completely unknown to me.
+    story:
+      text: This word is formed by adding the negative prefix un- to bekannt (known).
+      wiktionary_quote: un- + bekannt
+  und|conj|:
+    lemma: und
+    pos: conj
+    ipa: /ʊnt/
+    definition: and
+    example:
+      de: Kaffee **und** Tee.
+      en: Coffee and tea.
+    story:
+      text: A direct cognate of the English word and.
+      wiktionary_quote: English and
+  unendlich|adj|:
+    lemma: unendlich
+    pos: adj
+    ipa: /ʊnˈʔɛntlɪç/
+    parts:
+    - text: un-
+      role: affix
+    - text: endlich
+      role: promotable
+      ref: endlich|adv|
+      gloss: eventually, at last, finally
+    definition: infinite, endless
+    example:
+      de: Das Universum scheint **unendlich** zu sein.
+      en: The universe seems to be infinite.
+    story:
+      text: Built from 'un-' (not) and 'endlich' (finite), which comes from 'Ende' (end). It literally
+        describes something that has no end.
+      wiktionary_quote: Ende ("end") + -lich ("-ly")
+  unerwartet|adj|:
+    lemma: unerwartet
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: unerwarteter
+      superlative: am unerwartetsten
+    parts:
+    - text: un-
+      role: affix
+    - text: erwarten
+      role: promotable
+      ref: erwarten|verb|insep
+      gloss: to expect, to consider likely
+    definition: unexpected
+    example:
+      de: Das war eine **unerwartete** Wendung der Geschichte.
+      en: That was an unexpected twist in the story.
+    story:
+      text: Formed from un- (not) and erwarten (to expect). It describes something that was not considered
+        likely to happen.
+      wiktionary_quote: un- + erwartet ("expected")
+  unfassbar|adj|:
+    lemma: unfassbar
+    pos: adj
+    ipa: '[ʊnˈfasbaːɐ̯]'
+    morphology:
+      comparative: unfassbarer
+      superlative: am unfassbarsten
+    parts:
+    - text: un-
+      role: affix
+    - text: fassbar
+      role: excluded
+      reason: low_freq
+      gloss: tangible
+    definition: incomprehensible, inconceivable
+    example:
+      de: Die Größe des Universums ist einfach **unfassbar**.
+      en: The size of the universe is simply inconceivable.
+    story:
+      text: Built from 'un-' (not) and 'fassbar' (graspable). It literally means something you cannot
+        grasp, whether physically or mentally.
+      wiktionary_quote: fassen + -bar
+    mnemonic: Think of something so wild you can't 'grasp' it with your mind.
+  ungefähr|adj|:
+    lemma: ungefähr
+    pos: adj
+    ipa: /ˈʊnɡəfɛːɐ̯/
+    definition: approximate, roughly
+    example:
+      de: Die Fahrt dauert **ungefähr** zwei Stunden.
+      en: The trip takes approximately two hours.
+    story:
+      text: Originally combined 'without' (ohne) and 'danger' (Gefahr), meaning something was done without
+        deceit or risk, eventually evolving into a word for estimation.
+      wiktionary_quote: without evil intention, without deceit
+    mnemonic: Think of it as 'un-dangerously' close to the truth.
+  ungewöhnlich|adj|:
+    lemma: ungewöhnlich
+    pos: adj
+    ipa: /ˈʊnɡəˌvøːnlɪç/
+    morphology:
+      comparative: ungewöhnlicher
+      superlative: am ungewöhnlichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: gewöhnlich
+      role: promotable
+      ref: gewöhnlich|adj|
+      gloss: usual, normal, ordinary, everyday
+    definition: unusual, uncommon
+    example:
+      de: Das ist ein sehr **ungewöhnlicher** Name.
+      en: That is a very unusual name.
+    story:
+      text: Built from the prefix un- (not) and gewöhnlich (usual/ordinary). It is related to the verb
+        gewöhnen, meaning to get used to something.
+      wiktionary_quote: un- + gewöhnlich
+  unglaublich|adj|:
+    lemma: unglaublich
+    pos: adj
+    ipa: /ʊnˈɡlau̯plɪç/
+    morphology:
+      comparative: unglaublicher
+      superlative: am unglaublichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: glauben
+      role: promotable
+      ref: glauben|verb|insep
+      gloss: to believe something (to consider true)
+    - text: -lich
+      role: affix
+    definition: unbelievable, incredible
+    example:
+      de: Das Wetter heute ist einfach **unglaublich**!
+      en: The weather today is simply incredible!
+    story:
+      text: Built from un- (not), glauben (to believe), and -lich (suffix making it an adjective). It
+        literally means 'not believable'.
+      wiktionary_quote: un- + glauben + -lich
+  unglücklich|adj|:
+    lemma: unglücklich
+    pos: adj
+    ipa: /ˈʊnˌɡlʏklɪç/
+    morphology:
+      comparative: unglücklicher
+      superlative: am unglücklichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: glücklich
+      role: promotable
+      ref: glücklich|adj|
+      gloss: happy; both momentarily and generally in life
+    definition: unhappy, unlucky
+    example:
+      de: Er war nach dem verlorenen Spiel sehr **unglücklich**.
+      en: He was very unhappy after the lost game.
+    story:
+      text: This word is formed by adding the negative prefix un- to glücklich (happy).
+      wiktionary_quote: un- + glücklich
+  unheimlich|adj|:
+    lemma: unheimlich
+    pos: adj
+    ipa: /ˈʊnˌhaɪ̯m.lɪç/
+    morphology:
+      comparative: unheimlicher
+      superlative: am unheimlichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: heimlich
+      role: promotable
+      ref: heimlich|adj|
+      gloss: secret, clandestine (done or kept in secret)
+    definition: uncanny, creepy, eerie
+    example:
+      de: Das alte Haus im Wald wirkt absolut **unheimlich**.
+      en: The old house in the forest seems absolutely creepy.
+    story:
+      text: It combines un- (not) and heimlich (familiar/homely). Something is 'unheimlich' when it feels
+        unsettling because it is no longer familiar or safe.
+      wiktionary_quote: un- + heimlich ("familiar")
+    mnemonic: Think of 'un-home-ly'; something that makes you feel like you aren't at home.
+  unklar|adj|:
+    lemma: unklar
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: unklarer
+      superlative: am unklarsten
+    parts:
+    - text: un-
+      role: affix
+    - text: klar
+      role: promotable
+      ref: klar|adj|
+      gloss: clear; transparent; bright
+    definition: unclear
+    example:
+      de: Die Antwort auf die Frage ist leider immer noch **unklar**.
+      en: Unfortunately, the answer to the question is still unclear.
+    story:
+      text: Formed from the prefix un- (not) and klar (clear). It is part of the same word family as the
+        adjective klar.
+      wiktionary_quote: From un- + klar
+  unmittelbar|adj|:
+    lemma: unmittelbar
+    pos: adj
+    ipa: /ˈʊnmɪtəlˌbaː(ɐ̯)/
+    morphology:
+      comparative: unmittelbarer
+      superlative: am unmittelbarsten
+    parts:
+    - text: un-
+      role: affix
+    - text: Mittel
+      role: promotable
+      ref: Mittel|noun|n
+      gloss: agent, appliance
+    - text: -bar
+      role: affix
+    definition: immediate, direct
+    example:
+      de: Wir haben einen **unmittelbaren** Kontakt zum Chef.
+      en: We have direct contact with the boss.
+    story:
+      text: Built from un- (not) and Mittel (means/medium), it literally describes something that happens
+        without any intervening means or medium.
+      wiktionary_quote: Mittel ("means, medium")
+    mnemonic: 'Think of ''un-middle-able'': there is no middleman involved.'
+  unmöglich|adj|:
+    lemma: unmöglich
+    pos: adj
+    ipa: /ʔʊn.ˈmøː.klɪç/
+    morphology:
+      comparative: unmöglicher
+      superlative: am unmöglichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: möglich
+      role: promotable
+      ref: möglich|adj|
+      gloss: possible (what can be done or achieved)
+    definition: impossible; ridiculous
+    example:
+      de: Das ist einfach **unmöglich**!
+      en: That is simply impossible!
+    story:
+      text: Formed by adding the negative prefix un- to möglich (possible).
+      wiktionary_quote: un- + möglich
+  unnötig|adj|:
+    lemma: unnötig
+    pos: adj
+    ipa: /ˈʊnøːtɪç/
+    morphology:
+      comparative: unnötiger
+      superlative: am unnötigsten
+    parts:
+    - text: un-
+      role: affix
+    - text: nötig
+      role: promotable
+      ref: nötig|adj|
+      gloss: necessary
+    definition: unnecessary
+    example:
+      de: Das ist ein völlig **unnötiger** Kauf.
+      en: That is a completely unnecessary purchase.
+    story:
+      text: Formed from the prefix un- (not) and nötig (necessary). It is related to the word Not (distress/need)
+        and English needy.
+      wiktionary_quote: English needy
+  unser|det|:
+    lemma: unser
+    pos: det
+    ipa: /ˈʔʊnzɐ/
+    definition: our
+    example:
+      de: Das ist **unser** Haus.
+      en: That is our house.
+  unsicher|adj|:
+    lemma: unsicher
+    pos: adj
+    ipa: /ˈʊnˌzɪçɐ/
+    morphology:
+      comparative: unsicherer
+      superlative: am unsichersten
+    parts:
+    - text: un-
+      role: affix
+    - text: sicher
+      role: promotable
+      ref: sicher|adj|
+      gloss: safe, secure (not dangerous or in danger)
+    definition: uncertain, unsafe, insecure
+    example:
+      de: Ich bin mir **unsicher**, ob das die richtige Entscheidung ist.
+      en: I am uncertain whether that is the right decision.
+    story:
+      text: The word is formed by adding the negative prefix un- to sicher (safe/sure). It describes a
+        lack of security or certainty.
+      wiktionary_quote: un- + sicher
+  unten|adv|:
+    lemma: unten
+    pos: adv
+    ipa: /ˈʊntn̩/
+    definition: below, down
+    example:
+      de: Das Buch liegt **unten** im Regal.
+      en: The book is at the bottom of the shelf.
+    story:
+      text: This word is closely related to the preposition unter (under).
+      wiktionary_quote: Related to unter
+  unterbrechen|verb|insep:
+    lemma: unterbrechen
+    pos: verb
+    ipa: /ʊntərˈbrɛçən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unterbricht
+        wir: unterbrechen
+        du: unterbrichst
+        ihr: unterbrecht
+        sie: unterbrechen
+        ich: unterbreche
+      preterite: unterbrach
+      participle: unterbrochen
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: brechen
+      role: promotable
+      ref: brechen|verb|insep
+      gloss: to break
+    definition: to interrupt
+    example:
+      de: Bitte **unterbrechen** Sie mich nicht, während ich spreche.
+      en: Please do not interrupt me while I am speaking.
+    story:
+      text: This word is formed from unter- (under/between) and brechen (to break), literally meaning
+        to 'break into' a conversation or process. It is a direct translation of the Latin word interrumpere.
+      wiktionary_quote: calque of Latin interrumpere
+  unterbringen|verb|sep:
+    lemma: unterbringen
+    pos: verb
+    ipa: '[ˈʔʊntɐˌbʁɪŋən]'
+    morphology:
+      separable: true
+      sep_prefix: unter
+      sep_stem: bringen
+      verb_class: weak
+      present:
+        er: bringt unter
+        wir: bringen unter
+        du: bringst unter
+        ihr: bringt unter
+        sie: bringen unter
+        ich: bringe unter
+      preterite: brachte unter
+      participle: untergebracht
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: bringen
+      role: promotable
+      ref: bringen|verb|insep
+      gloss: to bring, to fetch, to take, to convey, to bear
+    definition: to accommodate, to host
+    example:
+      de: Wir können dich für eine Nacht in unserem Gästezimmer **unterbringen**.
+      en: We can accommodate you in our guest room for one night.
+    story:
+      text: A compound of unter (under) and bringen (to bring), literally meaning to 'bring under' a roof
+        or into a space.
+      wiktionary_quote: unter- + bringen
+  unterdessen|adv|:
+    lemma: unterdessen
+    pos: adv
+    ipa: '[ʊntɐˈdɛsn̩]'
+    definition: meanwhile, in the meantime
+    disambig_hint: more formal / written style
+    example:
+      de: Ich koche das Essen, **unterdessen** kannst du den Tisch decken.
+      en: I'll cook the meal; meanwhile, you can set the table.
+    story:
+      text: A combination of 'unter' (under/among) and 'dessen' (of that), literally referring to the
+        time occurring within a specific period.
+      wiktionary_quote: unter- + dessen
+  untereinander|adv|:
+    lemma: untereinander
+    pos: adv
+    ipa: /ʊntəʁaɪ̯nandəʁ/
+    definition: among each other
+    example:
+      de: Die Kollegen sprechen oft **untereinander** über die Arbeit.
+      en: The colleagues often talk among themselves about work.
+    story:
+      text: A combination of 'unter' (under/among) and 'einander' (each other).
+      wiktionary_quote: unter- + einander
+  unterhalb|prep|:
+    lemma: unterhalb
+    pos: prep
+    ipa: /ˈʊntɐhalp/
+    word_sub_hint: + Gen
+    definition: below
+    example:
+      de: Das Hotel liegt direkt **unterhalb** des Berges.
+      en: The hotel is located directly below the mountain.
+    story:
+      text: A compound of 'unter' (under) and 'halb' (side/half), literally meaning on the side underneath.
+      wiktionary_quote: unter- + halb
+  unterhalten|verb|insep:
+    lemma: unterhalten
+    pos: verb
+    ipa: /ˌʊntəʁˈhaltən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unterhält
+        wir: unterhalten
+        du: unterhältst
+        ihr: unterhaltet
+        sie: unterhalten
+        ich: unterhalte
+      preterite: unterhielt
+      participle: unterhalten
+      auxiliaries:
+      - haben
+    word_sub_hint: reflexive
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    definition: to entertain, to converse
+    example:
+      de: Wir **unterhalten** uns über den neuen Film.
+      en: We are chatting about the new movie.
+    story:
+      text: Combining 'unter' (under/among) and 'halten' (to hold), it literally means to keep something
+        going, which evolved into keeping a conversation or someone's interest.
+      wiktionary_quote: calque of French entretenir
+    mnemonic: Think of 'holding' (halten) a conversation 'under' your breath or among friends.
+  unterliegen|verb|insep:
+    lemma: unterliegen
+    pos: verb
+    ipa: /ˌʊntɐˈliːɡən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unterliegt
+        wir: unterliegen
+        du: unterliegst
+        ihr: unterliegt
+        sie: unterliegen
+        ich: unterliege
+      preterite: unterlag
+      participle: unterlegen
+      auxiliaries:
+      - sein
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: liegen
+      role: promotable
+      ref: liegen|verb|insep
+      gloss: to lie (to be in a horizontal position)
+    definition: to be defeated or subject to
+    example:
+      de: Alle Bürger **unterliegen** den Gesetzen des Landes.
+      en: All citizens are subject to the laws of the country.
+    story:
+      text: Combines unter (under) and liegen (to lie). Literally 'lying under' something, it describes
+        being beneath the power or influence of another.
+      wiktionary_quote: to lie beneath
+    mnemonic: Think of 'lying under' a heavy rule or a stronger opponent.
+  unternehmen|verb|insep:
+    lemma: unternehmen
+    pos: verb
+    ipa: /ˌʊntɐˈneːmən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unternimmt
+        wir: unternehmen
+        du: unternimmst
+        ihr: unternehmt
+        sie: unternehmen
+        ich: unternehme
+      preterite: unternahm
+      participle: unternommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to undertake, to attempt
+    example:
+      de: Wir sollten gemeinsam etwas **unternehmen**.
+      en: We should do something together.
+    story:
+      text: A compound of unter (under) and nehmen (to take). It literally means to 'take under' or take
+        on a task, similar to how you undertake a project.
+      wiktionary_quote: unter- + nehmen
+  unterrichten|verb|insep:
+    lemma: unterrichten
+    pos: verb
+    ipa: '[ˌʊntɐˈʁɪçtn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: unterrichtet
+        wir: unterrichten
+        du: unterrichtest
+        ihr: unterrichtet
+        sie: unterrichten
+        ich: unterrichte
+      preterite: unterrichtete
+      participle: unterrichtet
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: richten
+      role: promotable
+      ref: richten|verb|insep
+      gloss: to direct, to point
+    definition: to teach, to inform
+    disambig_hint: 'to instruct in a class · not: lehren'
+    example:
+      de: Die Lehrerin **unterrichtet** die Schüler in Mathematik.
+      en: The teacher teaches the students mathematics.
+    story:
+      text: A compound of unter (under) and richten (to direct). It literally means to 'direct' someone
+        under a certain subject or set of facts, leading to the meaning of teaching.
+      wiktionary_quote: unter- + richten
+  unterscheiden|verb|insep:
+    lemma: unterscheiden
+    pos: verb
+    ipa: /ʊntərˈʃaɪ̯dən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unterscheidet
+        wir: unterscheiden
+        du: unterscheidest
+        ihr: unterscheidet
+        sie: unterscheiden
+        ich: unterscheide
+      preterite: unterschied
+      participle: unterschieden
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: scheiden
+      role: excluded
+      reason: opaque
+      gloss: to dissolve (a marriage); to divorce (a couple)
+    definition: to distinguish, differentiate
+    disambig_hint: 'to differentiate · not: auszeichnen'
+    example:
+      de: Ich kann die Farben kaum **unterscheiden**.
+      en: I can hardly distinguish the colors.
+    story:
+      text: Built from unter- (under/between) and scheiden (to separate). It literally means to 'separate'
+        things into different categories to tell them apart.
+      wiktionary_quote: equivalent to unter- + scheiden
+    mnemonic: Think of 'separating' (scheiden) things into different piles to tell them apart.
+  unterschiedlich|adj|:
+    lemma: unterschiedlich
+    pos: adj
+    ipa: /ˈʊntɐˌʃiːtlɪç/
+    morphology:
+      comparative: unterschiedlicher
+      superlative: am unterschiedlichsten
+    parts:
+    - text: Unterschied
+      role: promotable
+      ref: Unterschied|noun|m
+      gloss: difference
+    - text: -lich
+      role: affix
+    definition: different, varying
+    disambig_hint: 'distinct / varying · not: verschieden'
+    example:
+      de: Die beiden Autos sind sehr **unterschiedlich**.
+      en: The two cars are very different.
+    story:
+      text: Built from Unterschied (difference) and the suffix -lich, meaning 'characterized by difference'.
+        It is closely related to the verb unterscheiden (to distinguish).
+      wiktionary_quote: From Unterschied + -lich
+  unterschreiben|verb|insep:
+    lemma: unterschreiben
+    pos: verb
+    ipa: /ˌʊntəʁˈʃʁaɪ̯bən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: unterschreibt
+        wir: unterschreiben
+        du: unterschreibst
+        ihr: unterschreibt
+        sie: unterschreiben
+        ich: unterschreibe
+      preterite: unterschrieb
+      participle: unterschrieben
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: schreiben
+      role: promotable
+      ref: schreiben|verb|insep
+      gloss: to write, to write out (use letters to make words and texts)
+    definition: to sign
+    disambig_hint: to sign (common)
+    example:
+      de: Bitte **unterschreiben** Sie den Vertrag hier.
+      en: Please sign the contract here.
+    story:
+      text: A compound of unter- ("under") and schreiben ("write"), literally meaning to write under a
+        text. It is a direct translation of the Latin word subscribere.
+      wiktionary_quote: unter- ("under") + schreiben ("write")
+  unterschätzen|verb|insep:
+    lemma: unterschätzen
+    pos: verb
+    ipa: /ˌʊntɐˈʃɛtsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: unterschätzt
+        wir: unterschätzen
+        du: unterschätzt
+        ihr: unterschätzt
+        sie: unterschätzen
+        ich: unterschätze
+      preterite: unterschätzte
+      participle: unterschätzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: schätzen
+      role: promotable
+      ref: schätzen|verb|insep
+      gloss: to estimate; to guess; to suppose; to assume
+    definition: to underestimate
+    example:
+      de: Du solltest deinen Gegner niemals **unterschätzen**.
+      en: You should never underestimate your opponent.
+    story:
+      text: A compound of unter (under) and schätzen (to estimate), meaning to value something lower than
+        it actually is.
+      wiktionary_quote: unter- + schätzen
+  unterstellt|adj|:
+    lemma: unterstellt
+    pos: adj
+    ipa: ''
+    definition: insinuated, assumed
+    example:
+      de: Das war eine völlig **unterstellte** Behauptung.
+      en: That was a completely unfounded assumption.
+  unterstützen|verb|insep:
+    lemma: unterstützen
+    pos: verb
+    ipa: /ʊntɐˈʃtʏt͡sən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: unterstützt
+        wir: unterstützen
+        du: unterstützt
+        ihr: unterstützt
+        sie: unterstützen
+        ich: unterstütze
+      preterite: unterstützte
+      participle: unterstützt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: stützen
+      role: promotable
+      ref: stützen|verb|insep
+      gloss: to support, to underpin (to keep from falling)
+    definition: to support, to help
+    disambig_hint: provide help or assistance
+    example:
+      de: Meine Freunde **unterstützen** mich sehr.
+      en: My friends support me a lot.
+    story:
+      text: A compound of unter (under) and stützen (to prop up). It literally means to place something
+        underneath to keep it from falling, which evolved into providing general help or backing.
+      wiktionary_quote: unter- + stützen
+  untersuchen|verb|insep:
+    lemma: untersuchen
+    pos: verb
+    ipa: /ʊntərˈzuːxən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: untersucht
+        wir: untersuchen
+        du: untersuchst
+        ihr: untersucht
+        sie: untersuchen
+        ich: untersuche
+      preterite: untersuchte
+      participle: untersucht
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: suchen
+      role: promotable
+      ref: suchen|verb|insep
+      gloss: to search, to look for
+    definition: to examine, investigate
+    example:
+      de: Der Arzt muss die Wunde genau **untersuchen**.
+      en: The doctor must examine the wound carefully.
+    story:
+      text: A combination of unter (under) and suchen (to search), meaning to look under the surface to
+        find a conclusion. It is related to the verb suchen.
+      wiktionary_quote: literally "to search under or between"
+  unterwegs|adv|:
+    lemma: unterwegs
+    pos: adv
+    ipa: /ʊntərˈveːks/
+    definition: on the way, en route
+    example:
+      de: Ich bin gerade **unterwegs** nach Hause.
+      en: I am currently on my way home.
+    story:
+      text: This word combines unter- (under) and Weg (way), meaning you are 'under' or along a path.
+        It is related to the English word underway.
+      wiktionary_quote: unter- ("under") + Weg ("way")
+  unterzeichnen|verb|insep:
+    lemma: unterzeichnen
+    pos: verb
+    ipa: '[ˌʔʊntɐˈtsaɪ̯çnən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: unterzeichnet
+        wir: unterzeichnen
+        du: unterzeichnest
+        ihr: unterzeichnet
+        sie: unterzeichnen
+        ich: unterzeichne
+      preterite: unterzeichnete
+      participle: unterzeichnet
+      auxiliaries:
+      - haben
+    parts:
+    - text: unter
+      role: promotable
+      ref: unter|prep|
+      gloss: under
+    - text: zeichnen
+      role: promotable
+      ref: zeichnen|verb|insep
+      gloss: to draw, to sketch
+    definition: to sign (a document)
+    disambig_hint: to sign (formal/official)
+    example:
+      de: Bitte **unterzeichnen** Sie den Vertrag hier.
+      en: Please sign the contract here.
+    story:
+      text: A compound of unter (under) and zeichnen (to draw/sketch), referring to placing one's signature
+        under a text.
+      wiktionary_quote: unter- + zeichnen
+  unter|prep|:
+    lemma: unter
+    pos: prep
+    ipa: /ˈʊntɐ/
+    definition: under; below
+    example:
+      de: Die Katze schläft **unter** dem Tisch.
+      en: The cat is sleeping under the table.
+    story:
+      text: This word is a cognate of the English word under.
+      wiktionary_quote: English under
+  unverändert|adj|:
+    lemma: unverändert
+    pos: adj
+    ipa: /ˈʊnfɛɐ̯ˌʔɛndɐt/
+    parts:
+    - text: un-
+      role: affix
+    - text: verändern
+      role: promotable
+      ref: verändern|verb|insep
+      gloss: to alter, to change
+    definition: unchanged, unaltered
+    example:
+      de: Die Preise bleiben im nächsten Monat **unverändert**.
+      en: The prices will remain unchanged next month.
+    story:
+      text: Built from the verb verändern (to change) with the prefix un- meaning 'not'.
+      wiktionary_quote: un- + verändert
+  unwahrscheinlich|adj|:
+    lemma: unwahrscheinlich
+    pos: adj
+    ipa: /ˈʊnva(ːɐ̯)ˌʃaɪ̯nlɪç/
+    morphology:
+      comparative: unwahrscheinlicher
+      superlative: am unwahrscheinlichsten
+    parts:
+    - text: un-
+      role: affix
+    - text: wahrscheinlich
+      role: promotable
+      ref: wahrscheinlich|adj|
+      gloss: likely, probable, plausible
+    definition: unlikely, improbable
+    example:
+      de: Es ist **unwahrscheinlich**, dass es heute noch regnet.
+      en: It is unlikely that it will rain today.
+    story:
+      text: Built from 'un-' (not) and 'wahrscheinlich' (likely). The root comes from 'wahr' (true) and
+        'scheinen' (to seem), meaning something that doesn't seem true.
+      wiktionary_quote: wahr ("true") + scheinen ("to seem")
+  unzufrieden|adj|:
+    lemma: unzufrieden
+    pos: adj
+    ipa: '[ˈʔʊntsuˌfʁiːdn̩]'
+    morphology:
+      comparative: unzufriedener
+      superlative: am unzufriedensten
+    word_sub_hint: mit + Dat
+    parts:
+    - text: un-
+      role: affix
+    - text: zufrieden
+      role: promotable
+      ref: zufrieden|adj|
+      gloss: satisfied, content, happy (with something)
+    definition: dissatisfied, discontent
+    example:
+      de: Ich bin mit meinem neuen Job sehr **unzufrieden**.
+      en: I am very dissatisfied with my new job.
+    story:
+      text: It combines the prefix un- (not) with zufrieden, which literally means "at peace" (zu + Frieden).
+      wiktionary_quote: univerbation of zu + Frieden
+  ursprünglich|adj|:
+    lemma: ursprünglich
+    pos: adj
+    ipa: /ˈuːʁʃpʁʏŋlɪç/
+    morphology:
+      comparative: ursprünglicher
+      superlative: am ursprünglichsten
+    parts:
+    - text: Ursprung
+      role: promotable
+      ref: Ursprung|noun|m
+      gloss: origin
+    - text: -lich
+      role: affix
+    definition: original, initial
+    example:
+      de: Das Haus war **ursprünglich** weiß.
+      en: The house was originally white.
+    story:
+      text: Built from Ursprung (origin) and the suffix -lich, it describes something in its starting
+        state.
+      wiktionary_quote: Equivalent to Ursprung + -lich
+  urteilen|verb|insep:
+    lemma: urteilen
+    pos: verb
+    ipa: /ˈʊʁtaɪ̯lən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: urteilt
+        wir: urteilen
+        du: urteilst
+        ihr: urteilt
+        sie: urteilen
+        ich: urteile
+      preterite: urteilte
+      participle: geurteilt
+      auxiliaries:
+      - haben
+    word_sub_hint: über + Akk
+    parts:
+    - text: Urteil
+      role: promotable
+      ref: Urteil|noun|n
+      gloss: judgment (the preferred spelling in a legal context), verdict, sentence (court decision)
+    - text: -en
+      role: affix
+    definition: to judge
+    disambig_hint: to pass judgment / reach a verdict
+    example:
+      de: Es ist schwierig, über andere Menschen zu **urteilen**.
+      en: It is difficult to judge other people.
+    story:
+      text: This verb is formed from Urteil (judgment) plus the verb ending -en.
+      wiktionary_quote: denominative from Urteil + -en
+  Überblick|noun|m:
+    lemma: Überblick
+    pos: noun
+    ipa: /ˈyːbɐˌblɪk/
+    morphology:
+      gender: m
+      genitive: Überblickes
+      plural: Überblicke
+    word_sub_hint: über + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: Blick
+      role: promotable
+      ref: Blick|noun|m
+      gloss: glance, look
+    definition: overview, big picture
+    disambig_hint: 'big picture · not: Übersicht'
+    example:
+      de: Ich brauche erst einen **Überblick** über das Projekt.
+      en: First, I need an overview of the project.
+    story:
+      text: A combination of über (over) and Blick (glance), literally meaning a look from above to see
+        the whole situation.
+      wiktionary_quote: über ("over") + Blick ("glance")
+  Überfall|noun|m:
+    lemma: Überfall
+    pos: noun
+    ipa: /ˈyːbərˌfal/
+    morphology:
+      gender: m
+      genitive: Überfalls
+      plural: Überfälle
+    definition: robbery, raid
+    example:
+      de: Die Polizei untersucht den **Überfall** auf die Bank.
+      en: The police are investigating the robbery of the bank.
+    story:
+      text: This noun comes from the verb überfallen, combining 'über' (over) and 'fallen' (to fall),
+        describing the act of falling upon someone suddenly.
+      wiktionary_quote: Deverbal from überfallen
+  Übergabe|noun|f:
+    lemma: Übergabe
+    pos: noun
+    ipa: /ˈyːbɐˌɡaːbə/
+    morphology:
+      gender: f
+      genitive: Übergabe
+      plural: Übergaben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: Gabe
+      role: promotable
+      ref: Gabe|noun|f
+      gloss: gift, present, donation, alms
+    definition: handover, transfer
+    example:
+      de: Die **Übergabe** der Dokumente erfolgt morgen.
+      en: The handover of the documents will take place tomorrow.
+    story:
+      text: A combination of über (over) and Gabe (gift), literally describing the act of giving something
+        over to someone else.
+      wiktionary_quote: über- + Gabe
+  Übergang|noun|m:
+    lemma: Übergang
+    pos: noun
+    ipa: /ˈyːbɐˌɡaŋ/
+    morphology:
+      gender: m
+      genitive: Überganges
+      plural: Übergänge
+    definition: crossing, transition
+    example:
+      de: Der **Übergang** zur neuen Software war sehr einfach.
+      en: The transition to the new software was very easy.
+    story:
+      text: A compound of über (over) and Gang (walk/passage), literally describing the act of passing
+        over from one state or place to another.
+      wiktionary_quote: ubargang
+  Überleben|noun|n:
+    lemma: Überleben
+    pos: noun
+    ipa: /ˌʔyːbɐˈleːbm̩/
+    morphology:
+      gender: n
+      genitive: Überlebens
+      uncountable: true
+    definition: survival
+    example:
+      de: Das **Überleben** in der Wildnis erfordert viel Erfahrung.
+      en: Survival in the wild requires a lot of experience.
+    story:
+      text: This is the noun form of the verb überleben, combining 'über' (over/beyond) and 'leben' (to
+        live).
+      wiktionary_quote: Nominalisation of the verb überleben
+  Überlegung|noun|f:
+    lemma: Überlegung
+    pos: noun
+    ipa: /ybɐˈleːɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Überlegung
+      plural: Überlegungen
+    parts:
+    - text: überlegen
+      role: promotable
+      ref: überlegen|verb|insep
+      gloss: to think about, to think over
+    - text: -ung
+      role: affix
+    definition: consideration, reflection
+    disambig_hint: reflection / thinking it over
+    example:
+      de: Nach langer **Überlegung** habe ich mich für diesen Job entschieden.
+      en: After long consideration, I decided on this job.
+    story:
+      text: Formed from the verb überlegen (to think over) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: From überlegen + -ung
+  Übernahme|noun|f:
+    lemma: Übernahme
+    pos: noun
+    ipa: /ˈyːbɐˌnaːmə/
+    morphology:
+      gender: f
+      genitive: Übernahme
+      plural: Übernahmen
+    definition: takeover, acquisition
+    example:
+      de: Die **Übernahme** der kleinen Firma dauerte zwei Monate.
+      en: The takeover of the small company took two months.
+    story:
+      text: Derived from the verb übernehmen, combining über- (over) and nehmen (to take), literally meaning
+        to take something over.
+      wiktionary_quote: From übernehmen
+  Überprüfung|noun|f:
+    lemma: Überprüfung
+    pos: noun
+    ipa: '[yːbɐˈpʁyːfʊŋ]'
+    morphology:
+      gender: f
+      genitive: Überprüfung
+      plural: Überprüfungen
+    parts:
+    - text: überprüfen
+      role: promotable
+      ref: überprüfen|verb|insep
+      gloss: to check, to verify
+    - text: -ung
+      role: affix
+    definition: check, inspection
+    example:
+      de: Die **Überprüfung** der Dokumente dauert etwa eine Stunde.
+      en: The check of the documents takes about one hour.
+    story:
+      text: Formed from überprüfen (to check) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: überprüfen + -ung
+  Überraschung|noun|f:
+    lemma: Überraschung
+    pos: noun
+    ipa: /yːbɐˈʁaʃʊŋ/
+    morphology:
+      gender: f
+      genitive: Überraschung
+      plural: Überraschungen
+    parts:
+    - text: überraschen
+      role: promotable
+      ref: überraschen|verb|insep
+      gloss: to surprise
+    - text: -ung
+      role: affix
+    definition: surprise
+    example:
+      de: Das Geschenk war eine große **Überraschung**.
+      en: The gift was a big surprise.
+    story:
+      text: Formed from the verb überraschen (to surprise) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: überraschen + -ung
+  Übersetzung|noun|f:
+    lemma: Übersetzung
+    pos: noun
+    ipa: /ˌyːbɐˈzɛtsʊŋ(k)/
+    morphology:
+      gender: f
+      genitive: Übersetzung
+      plural: Übersetzungen
+    parts:
+    - text: übersetzen
+      role: promotable
+      ref: übersetzen|verb|insep
+      gloss: to translate, to interpret
+    - text: -ung
+      role: affix
+    definition: translation
+    example:
+      de: Die **Übersetzung** des Buches ist sehr gut.
+      en: The translation of the book is very good.
+    story:
+      text: Formed from the verb übersetzen (to translate) and the suffix -ung, which turns verbs into
+        nouns.
+      wiktionary_quote: From the verb übersetzen + -ung
+  Übersicht|noun|f:
+    lemma: Übersicht
+    pos: noun
+    ipa: /ˈyːbɐˌzɪçt/
+    morphology:
+      gender: f
+      genitive: Übersicht
+      plural: Übersichten
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: Sicht
+      role: promotable
+      ref: Sicht|noun|f
+      gloss: view
+    definition: overview, summary
+    disambig_hint: 'summary/table · not: Überblick'
+    example:
+      de: Ich brauche eine kurze **Übersicht** über das Projekt.
+      en: I need a brief overview of the project.
+    story:
+      text: A combination of über (over) and Sicht (view), literally meaning a view from above to see
+        the big picture.
+      wiktionary_quote: über ("over") + Sicht ("view, sight")
+  Übertragung|noun|f:
+    lemma: Übertragung
+    pos: noun
+    ipa: /ˌyːbɐˈtʁaː.ɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Übertragung
+      plural: Übertragungen
+    parts:
+    - text: übertragen
+      role: promotable
+      ref: übertragen|verb|insep
+      gloss: to transfer, transmit
+    - text: -ung
+      role: affix
+    definition: transmission; transfer; translation
+    example:
+      de: Die **Übertragung** des Spiels war sehr schlecht.
+      en: The broadcast of the game was very poor.
+    story:
+      text: Built from übertragen (to transfer/transmit) and the suffix -ung, which turns verbs into nouns.
+        It literally means the act of 'carrying over' something from one place or medium to another.
+      wiktionary_quote: über- ("over") + tragen ("to carry")
+  Überwachung|noun|f:
+    lemma: Überwachung
+    pos: noun
+    ipa: /ˌyːbəʁˈvaχʊŋ/
+    morphology:
+      gender: f
+      genitive: Überwachung
+      plural: Überwachungen
+    parts:
+    - text: überwachen
+      role: promotable
+      ref: überwachen|verb|insep
+      gloss: to control, to monitor, to supervise
+    - text: -ung
+      role: affix
+    definition: surveillance, monitoring
+    example:
+      de: Die **Überwachung** im Stadtzentrum ist sehr streng.
+      en: The surveillance in the city center is very strict.
+    story:
+      text: Formed from überwachen (to monitor) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: From überwachen + -ung
+  Überzeugung|noun|f:
+    lemma: Überzeugung
+    pos: noun
+    ipa: /ˌyːbəʁˈtsɔʏ̯ɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Überzeugung
+      plural: Überzeugungen
+    parts:
+    - text: überzeugen
+      role: promotable
+      ref: überzeugen|verb|insep
+      gloss: to convince
+    - text: -ung
+      role: affix
+    definition: conviction, belief
+    disambig_hint: firm belief
+    example:
+      de: Sie hat die feste **Überzeugung**, dass wir gewinnen werden.
+      en: She has the firm conviction that we will win.
+    story:
+      text: Formed from überzeugen (to convince) and the suffix -ung, which turns a verb into a noun describing
+        the result of an action.
+      wiktionary_quote: überzeugen ("to convince") + -ung ("-ing")
+  Übung|noun|f:
+    lemma: Übung
+    pos: noun
+    ipa: /ˈyːbʊŋ/
+    morphology:
+      gender: f
+      genitive: Übung
+      plural: Übungen
+    parts:
+    - text: üben
+      role: promotable
+      ref: üben|verb|insep
+      gloss: to practice, to drill, to train
+    - text: -ung
+      role: affix
+    definition: exercise, practice, training
+    example:
+      de: Diese **Übung** ist sehr wichtig für den Kurs.
+      en: This exercise is very important for the course.
+    story:
+      text: Formed from the verb üben (to practice) and the suffix -ung, which turns verbs into nouns
+        describing a process or result.
+      wiktionary_quote: Equivalent to üben + -ung
+  übel|adj|:
+    lemma: übel
+    pos: adj
+    ipa: /ˈyːbəl/
+    morphology:
+      comparative: übler
+      superlative: am übelsten
+    definition: bad, evil, or nauseous
+    disambig_hint: 'evil or nauseous · not: schlecht, schlimm'
+    example:
+      de: Mir ist heute sehr **übel**.
+      en: I feel very nauseous today.
+    story:
+      text: This word describes both moral badness and physical sickness. It is related to the English
+        word evil.
+      wiktionary_quote: English evil
+  üben|verb|insep:
+    lemma: üben
+    pos: verb
+    ipa: /ˈyːbən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: übt
+        wir: üben
+        du: übst
+        ihr: übt
+        sie: üben
+        ich: übe
+      preterite: übte
+      participle: geübt
+      auxiliaries:
+      - haben
+    definition: to practice, to train
+    disambig_hint: to rehearse or drill
+    example:
+      de: Ich **übe** jeden Tag Klavier.
+      en: I practice the piano every day.
+  überall|adv|:
+    lemma: überall
+    pos: adv
+    ipa: /ˌyːbɐˈʔal/
+    definition: everywhere
+    example:
+      de: Ich habe **überall** gesucht.
+      en: I searched everywhere.
+    story:
+      text: A combination of über (over) and all (all), meaning 'over everything'.
+      wiktionary_quote: über + all
+  überarbeitet|adj|:
+    lemma: überarbeitet
+    pos: adj
+    ipa: ''
+    definition: edited; overworked
+    example:
+      de: Der Text ist bereits gründlich **überarbeitet**.
+      en: The text has already been thoroughly edited.
+  überaus|adv|:
+    lemma: überaus
+    pos: adv
+    ipa: /ˈyːbɐʔaʊ̯s/
+    definition: extremely
+    example:
+      de: Das Essen in diesem Restaurant ist **überaus** lecker.
+      en: The food in this restaurant is extremely delicious.
+  überfallen|verb|insep:
+    lemma: überfallen
+    pos: verb
+    ipa: /ˌʔyːbɐˈfalən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überfällt
+        wir: überfallen
+        du: überfällst
+        ihr: überfallt
+        sie: überfallen
+        ich: überfalle
+      preterite: überfiel
+      participle: überfallen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: fallen
+      role: promotable
+      ref: fallen|verb|insep
+      gloss: to fall, to drop
+    definition: to attack, to raid
+    disambig_hint: to raid/ambush
+    example:
+      de: Die Diebe **überfielen** die kleine Bank am Morgen.
+      en: The thieves raided the small bank in the morning.
+    story:
+      text: A combination of über (over) and fallen (to fall), literally describing the act of 'falling
+        over' or pouncing on someone. It is related to the word fallen.
+      wiktionary_quote: equivalent to über- + fallen
+    mnemonic: Imagine a soldier 'falling' over a wall to attack a city.
+  überflüssig|adj|:
+    lemma: überflüssig
+    pos: adj
+    ipa: /ˈyːbɐˌflʏsɪç/
+    morphology:
+      comparative: überflüssiger
+      superlative: am überflüssigsten
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: flüssig
+      role: promotable
+      ref: flüssig|adj|
+      gloss: fluid, liquid, molten
+    definition: superfluous, redundant
+    example:
+      de: Diese Information ist für den Bericht völlig **überflüssig**.
+      en: This information is completely redundant for the report.
+    story:
+      text: A literal translation of the Latin word for 'overflowing,' combining über (over) and flüssig
+        (liquid/fluid).
+      wiktionary_quote: Calque of Late Latin superfluus
+    mnemonic: Think of a glass overflowing with liquid; the extra part is 'über-flüssig' (over-fluid)
+      and therefore unnecessary.
+  übergeben|verb|insep:
+    lemma: übergeben
+    pos: verb
+    ipa: /ˌyːbɐˈɡeːbən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: übergibt
+        wir: übergeben
+        du: übergibst
+        ihr: übergebt
+        sie: übergeben
+        ich: übergebe
+      preterite: übergab
+      participle: übergeben
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: to hand over; to vomit
+    example:
+      de: Ich muss mich leider **übergeben**.
+      en: Unfortunately, I have to throw up.
+    story:
+      text: A compound of über (over) and geben (to give). While it literally means to 'give over' something,
+        in a reflexive sense, it refers to the body giving back its contents.
+      wiktionary_quote: über- + geben
+    mnemonic: Think of 'giving' something 'over' the side of your mouth.
+  überhaupt|adv|:
+    lemma: überhaupt
+    pos: adv
+    ipa: /ˌyːbɐˈhaʊ̯pt/
+    definition: at all, in general
+    disambig_hint: in general / as a whole
+    example:
+      de: Ich habe **überhaupt** keine Zeit.
+      en: I have no time at all.
+    story:
+      text: Built from über- (over) and Haupt (head), literally meaning 'above the head' or 'overall'.
+      wiktionary_quote: über- + Haupt
+  überlassen|verb|insep:
+    lemma: überlassen
+    pos: verb
+    ipa: /yːbərˈlasən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überlässt
+        wir: überlassen
+        du: überlässt
+        ihr: überlasst
+        sie: überlassen
+        ich: überlasse
+      preterite: überließ
+      participle: überlassen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: lassen
+      role: promotable
+      ref: lassen|verb|insep
+      gloss: to allow; to permit; to let
+    definition: to leave something to someone
+    example:
+      de: Ich **überlasse** dir die Entscheidung.
+      en: I leave the decision to you.
+    story:
+      text: Combines über (over) and lassen (to let/leave), meaning to 'let' something pass 'over' to
+        another person.
+      wiktionary_quote: über- + lassen
+  überleben|verb|insep:
+    lemma: überleben
+    pos: verb
+    ipa: /ˌʔyːbɐˈleːbm̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überlebt
+        wir: überleben
+        du: überlebst
+        ihr: überlebt
+        sie: überleben
+        ich: überlebe
+      preterite: überlebte
+      participle: überlebt
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: leben
+      role: promotable
+      ref: leben|verb|insep
+      gloss: to live, to be alive
+    definition: to survive, to outlive
+    disambig_hint: 'to outlive / stay alive · not: überstehen'
+    example:
+      de: Nur wenige Menschen konnten die Katastrophe **überleben**.
+      en: Only a few people were able to survive the catastrophe.
+    story:
+      text: A combination of über (over) and leben (to live), meaning to live beyond a certain event or
+        person.
+      wiktionary_quote: calque of Latin supervivo
+  überlebt|adj|:
+    lemma: überlebt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: überlebter
+      superlative: am überlebtesten
+    definition: outdated
+    example:
+      de: Diese Mode ist leider schon völlig **überlebt**.
+      en: Unfortunately, this fashion is already completely outdated.
+  überlegen|verb|insep:
+    lemma: überlegen
+    pos: verb
+    ipa: /ˌʔyːbɐˈleːɡŋ̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überlegt
+        wir: überlegen
+        du: überlegst
+        ihr: überlegt
+        sie: überlegen
+        ich: überlege
+      preterite: überlegte
+      participle: überlegt
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: legen
+      role: promotable
+      ref: legen|verb|insep
+      gloss: 'causative of liegen: to lay; to put, place, position (someone or something) such that it
+        afterwards lies'
+    definition: to think about, consider
+    example:
+      de: Ich muss **mir** das Angebot erst **überlegen**.
+      en: I have to think about the offer first.
+    story:
+      text: A compound of über (over) and legen (to lay). It literally means to 'lay something over' another
+        thought, as in weighing options or reflecting on a problem.
+      wiktionary_quote: über- + legen
+  überlegen|verb|sep:
+    lemma: überlegen
+    pos: verb
+    ipa: /ˈʔyːbɐˌleːɡŋ̩/
+    morphology:
+      separable: true
+      sep_prefix: über
+      sep_stem: legen
+      verb_class: weak
+      present:
+        er: legt über
+        wir: legen über
+        du: legst über
+        ihr: legt über
+        sie: legen über
+        ich: lege über
+      preterite: legte über
+      participle: übergelegt
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: legen
+      role: promotable
+      ref: legen|verb|insep
+      gloss: 'causative of liegen: to lay; to put, place, position (someone or something) such that it
+        afterwards lies'
+    definition: to cover, to lay over
+    disambig_hint: lay something over
+    example:
+      de: Ich **lege** mir eine warme Decke **über**.
+      en: I am putting a warm blanket over me.
+    story:
+      text: A compound of über (over) and legen (to lay), literally meaning to place something on top
+        of another thing.
+      wiktionary_quote: über- + legen
+  überlegt|adj|:
+    lemma: überlegt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: überlegter
+      superlative: am überlegtesten
+    definition: considerate, thoughtful
+    example:
+      de: Er ist ein sehr **überlegter** Mensch.
+      en: He is a very considerate person.
+  übermorgen|adv|:
+    lemma: übermorgen
+    pos: adv
+    ipa: /ˈyːbɐˌmɔʁɡn̩/
+    definition: the day after tomorrow
+    example:
+      de: Wir sehen uns **übermorgen** im Kino.
+      en: We will see each other the day after tomorrow at the movie theater.
+    story:
+      text: The word combines über, meaning over, and morgen, meaning tomorrow, to describe the day that
+        comes after tomorrow.
+      wiktionary_quote: über- ("over, above") + morgen ("tomorrow")
+  übernachten|verb|insep:
+    lemma: übernachten
+    pos: verb
+    ipa: /yːbəʁˈnaxtən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: übernachtet
+        wir: übernachten
+        du: übernachtest
+        ihr: übernachtet
+        sie: übernachten
+        ich: übernachte
+      preterite: übernachtete
+      participle: übernachtet
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: Nacht
+      role: promotable
+      ref: Nacht|noun|f
+      gloss: night
+    - text: -en
+      role: affix
+    definition: to stay overnight
+    example:
+      de: Wir **übernachten** heute in einem kleinen Hotel.
+      en: We are staying overnight in a small hotel today.
+    story:
+      text: This word combines über, meaning over, and Nacht, meaning night, to describe the act of staying
+        through the night.
+      wiktionary_quote: über- + Nacht + -en
+  übernehmen|verb|insep:
+    lemma: übernehmen
+    pos: verb
+    ipa: /ˌʔyːbɐˈneːmən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: übernimmt
+        wir: übernehmen
+        du: übernimmst
+        ihr: übernehmt
+        sie: übernehmen
+        ich: übernehme
+      preterite: übernahm
+      participle: übernommen
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: nehmen
+      role: promotable
+      ref: nehmen|verb|insep
+      gloss: to take (something into one's possession or on one's body)
+    definition: to take over, assume
+    example:
+      de: Ich **übernehme** die Kosten für das Ticket.
+      en: I will take over the costs for the ticket.
+    story:
+      text: A compound of über (over) and nehmen (to take), meaning to 'take over' a task or responsibility.
+      wiktionary_quote: über- + nehmen
+  überprüfen|verb|insep:
+    lemma: überprüfen
+    pos: verb
+    ipa: '[yːbɐˈpʁyːfn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überprüft
+        wir: überprüfen
+        du: überprüfst
+        ihr: überprüft
+        sie: überprüfen
+        ich: überprüfe
+      preterite: überprüfte
+      participle: überprüft
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: prüfen
+      role: promotable
+      ref: prüfen|verb|insep
+      gloss: to subject (something) to an inspection or review
+    definition: to check, to verify
+    disambig_hint: verify for accuracy
+    example:
+      de: Bitte **überprüfen** Sie Ihre E-Mail-Adresse.
+      en: Please verify your email address.
+    story:
+      text: A compound of über (over) and prüfen (to test/inspect), meaning to look over something carefully
+        to ensure it is correct. It belongs to the same family as prüfen.
+      wiktionary_quote: über- + prüfen
+  überraschend|adj|:
+    lemma: überraschend
+    pos: adj
+    ipa: /yːbɐˈʁaʃənt/
+    morphology:
+      comparative: überraschender
+      superlative: am überraschendsten
+    definition: surprising
+    example:
+      de: Das Ergebnis des Spiels war sehr **überraschend**.
+      en: The result of the game was very surprising.
+  überraschen|verb|insep:
+    lemma: überraschen
+    pos: verb
+    ipa: /ˌyːbɐˈʁaʃn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überrascht
+        wir: überraschen
+        du: überraschst
+        ihr: überrascht
+        sie: überraschen
+        ich: überrasche
+      preterite: überraschte
+      participle: überrascht
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: rasch
+      role: promotable
+      ref: rasch|adj|
+      gloss: quick, rapid, swift
+    definition: to surprise
+    disambig_hint: to astonish/catch off guard
+    example:
+      de: Ich möchte meine Mutter mit einem Geschenk **überraschen**.
+      en: I want to surprise my mother with a gift.
+    story:
+      text: A combination of über (over) and rasch (quick), suggesting a sudden, rapid action that catches
+        someone off guard. It is related to the English word rush.
+      wiktionary_quote: über- + raschen
+  überrascht|adj|:
+    lemma: überrascht
+    pos: adj
+    ipa: /yːbɐˈʁaʃt/
+    definition: surprised
+    example:
+      de: Ich bin sehr **überrascht**!
+      en: I am very surprised!
+  überschreiten|verb|insep:
+    lemma: überschreiten
+    pos: verb
+    ipa: /ˌyːbəʁˈʃʁaɪ̯tən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überschreitet
+        wir: überschreiten
+        du: überschreitest
+        ihr: überschreitet
+        sie: überschreiten
+        ich: überschreite
+      preterite: überschritt
+      participle: überschritten
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: schreiten
+      role: promotable
+      ref: schreiten|verb|insep
+      gloss: to stride; to step, to proceed
+    definition: to exceed; to cross
+    example:
+      de: Bitte **überschreiten** Sie nicht die Geschwindigkeitsbegrenzung.
+      en: Please do not exceed the speed limit.
+    story:
+      text: A combination of über (over) and schreiten (to stride), literally meaning to step over a boundary
+        or limit.
+      wiktionary_quote: über- + schreiten
+  übersehen|verb|insep:
+    lemma: übersehen
+    pos: verb
+    ipa: /ˌybəʁˈzeːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: übersieht
+        wir: übersehen
+        du: übersiehst
+        ihr: überseht
+        sie: übersehen
+        ich: übersehe
+      preterite: übersah
+      participle: übersehen
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: sehen
+      role: promotable
+      ref: sehen|verb|insep
+      gloss: to see; to have sight
+    definition: to overlook, ignore
+    example:
+      de: Ich habe den Fehler im Text leider **übersehen**.
+      en: Unfortunately, I overlooked the mistake in the text.
+    story:
+      text: Combining über (over) and sehen (to see), it literally means to look over something, but in
+        practice, you look so far 'over' it that you miss it entirely.
+      wiktionary_quote: über- + sehen
+  übersetzen|verb|insep:
+    lemma: übersetzen
+    pos: verb
+    ipa: /ˌyːbərˈzɛtsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: übersetzt
+        wir: übersetzen
+        du: übersetzt
+        ihr: übersetzt
+        sie: übersetzen
+        ich: übersetze
+      preterite: übersetzte
+      participle: übersetzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to translate
+    example:
+      de: Können Sie diesen Text bitte ins Deutsche **übersetzen**?
+      en: Could you please translate this text into German?
+    story:
+      text: A compound of über- (over) and setzen (to set), meaning to 'set over' a text from one language
+        to another, modeled on the Latin word traducere.
+      wiktionary_quote: from über- ("over") + setzen ("to set")
+  übersetzen|verb|sep:
+    lemma: übersetzen
+    pos: verb
+    ipa: /ˈyːbərˌzɛtsən/
+    morphology:
+      separable: true
+      sep_prefix: über
+      sep_stem: setzen
+      verb_class: weak
+      present:
+        er: setzt über
+        wir: setzen über
+        du: setzt über
+        ihr: setzt über
+        sie: setzen über
+        ich: setze über
+      preterite: setzte über
+      participle: übergesetzt
+      auxiliaries:
+      - sein
+      - haben
+    word_sub_hint: über + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: setzen
+      role: promotable
+      ref: setzen|verb|insep
+      gloss: 'causative of sitzen: to set; to put'
+    definition: to cross, to ferry over
+    disambig_hint: ferry over · separable verb
+    example:
+      de: Die kleine Fähre **setzt** die Passagiere über den Fluss **über**.
+      en: The small ferry carries the passengers across the river.
+    story:
+      text: The word combines über, meaning over, and setzen, meaning to set or put. Together, they describe
+        the act of putting someone or something across a body of water.
+      wiktionary_quote: Equivalent to über- + setzen
+  übersetzt|adj|:
+    lemma: übersetzt
+    pos: adj
+    ipa: ''
+    definition: inflated, excessive
+    example:
+      de: Die Preise in diesem Hotel sind völlig **übersetzt**.
+      en: The prices in this hotel are completely inflated.
+  überstehen|verb|insep:
+    lemma: überstehen
+    pos: verb
+    ipa: /yːbɐˈʃteːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: übersteht
+        wir: überstehen
+        du: überstehst
+        ihr: übersteht
+        sie: überstehen
+        ich: überstehe
+      preterite: überstand
+      participle: überstanden
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: stehen
+      role: promotable
+      ref: stehen|verb|insep
+      gloss: to stand (to be upright, support oneself in an erect position)
+    definition: to survive, to endure
+    disambig_hint: 'to endure a crisis · not: überleben'
+    example:
+      de: Sie hat die schwere Krankheit glücklicherweise **überstanden**.
+      en: Fortunately, she survived the severe illness.
+    story:
+      text: Combining über (over) and stehen (to stand), it literally means to 'stand over' or remain
+        standing after a crisis has passed. It is related to the verb stehen.
+      wiktionary_quote: über- + stehen
+  übertragen|verb|insep:
+    lemma: übertragen
+    pos: verb
+    ipa: /ˌyːbərˈtraːɡən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überträgt
+        wir: übertragen
+        du: überträgst
+        ihr: übertragt
+        sie: übertragen
+        ich: übertrage
+      preterite: übertrug
+      participle: übertragen
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: tragen
+      role: promotable
+      ref: tragen|verb|insep
+      gloss: to carry, to bear (something on one's person)
+    definition: to transfer or broadcast
+    example:
+      de: Das Spiel wird live im Fernsehen **übertragen**.
+      en: The game is being broadcast live on television.
+    story:
+      text: Combining über- (over) and tragen (to carry), it literally means to 'carry over' something,
+        whether it is a signal or a responsibility. It shares the same root as tragen.
+      wiktionary_quote: über- ("over") + tragen ("to carry")
+    mnemonic: Think of 'carrying' a signal 'over' the airwaves to broadcast it.
+  übertrieben|adj|:
+    lemma: übertrieben
+    pos: adj
+    ipa: /ˌyːbɐˈtʁiːbn̩/
+    morphology:
+      comparative: übertriebener
+      superlative: am übertriebensten
+    definition: exaggerated
+    example:
+      de: Das ist ein völlig **übertriebener** Preis für dieses Auto.
+      en: That is a completely exaggerated price for this car.
+  überwachen|verb|insep:
+    lemma: überwachen
+    pos: verb
+    ipa: /ˌyːbəʁˈvaχən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überwacht
+        wir: überwachen
+        du: überwachst
+        ihr: überwacht
+        sie: überwachen
+        ich: überwache
+      preterite: überwachte
+      participle: überwacht
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: wachen
+      role: promotable
+      ref: wachen|verb|insep
+      gloss: to be awake
+    definition: to monitor, to supervise
+    example:
+      de: Die Sicherheitskameras **überwachen** den gesamten Eingangsbereich.
+      en: The security cameras monitor the entire entrance area.
+    story:
+      text: Combines über (over) and wachen (to be awake), literally meaning to stay awake over something
+        to keep it safe or controlled. It is related to the word wach (awake).
+      wiktionary_quote: über- + wachen
+  überweisen|verb|insep:
+    lemma: überweisen
+    pos: verb
+    ipa: /ˌyːbəʁˈvaɪ̯zən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überweist
+        wir: überweisen
+        du: überweist
+        ihr: überweist
+        sie: überweisen
+        ich: überweise
+      preterite: überwies
+      participle: überwiesen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: weisen
+      role: promotable
+      ref: weisen|verb|insep
+      gloss: to indicate; to show
+    definition: to transfer, to wire
+    example:
+      de: Ich muss dir das Geld für das Abendessen **überweisen**.
+      en: I need to transfer the money for dinner to you.
+    story:
+      text: The word combines über, meaning over, and weisen, meaning to show or direct. Together, they
+        describe directing funds over from one account to another.
+      wiktionary_quote: From über- + weisen
+  überwiegend|adj|:
+    lemma: überwiegend
+    pos: adj
+    ipa: /ˈyːbɐˌviːɡn̩t/
+    definition: predominant, prevalent
+    example:
+      de: Das Wetter im Oktober ist **überwiegend** bewölkt.
+      en: The weather in October is predominantly cloudy.
+  überwinden|verb|insep:
+    lemma: überwinden
+    pos: verb
+    ipa: /ˌyːbərˈvɪndən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: überwindet
+        wir: überwinden
+        du: überwindest
+        ihr: überwindet
+        sie: überwinden
+        ich: überwinde
+      preterite: überwand
+      participle: überwunden
+      auxiliaries:
+      - haben
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: winden
+      role: excluded
+      reason: opaque
+      gloss: to wind, twist
+    definition: to overcome
+    disambig_hint: to get over a hurdle/fear
+    example:
+      de: Sie muss ihre Angst vor Spinnen **überwinden**.
+      en: She has to overcome her fear of spiders.
+    story:
+      text: The root winden means to wind or twist. To overcome something is metaphorically like twisting
+        it out of the way or winding past an obstacle.
+      wiktionary_quote: to wind, twist
+  überzeugend|adj|:
+    lemma: überzeugend
+    pos: adj
+    ipa: /yːbɐˈt͡sɔɪ̯ɡn̩t/
+    morphology:
+      comparative: überzeugender
+      superlative: am überzeugendsten
+    definition: convincing
+    example:
+      de: Seine Argumente waren sehr **überzeugend**.
+      en: His arguments were very convincing.
+  überzeugen|verb|insep:
+    lemma: überzeugen
+    pos: verb
+    ipa: /ˌyːbəʁˈtsɔʏ̯ɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: überzeugt
+        wir: überzeugen
+        du: überzeugst
+        ihr: überzeugt
+        sie: überzeugen
+        ich: überzeuge
+      preterite: überzeugte
+      participle: überzeugt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: zeugen
+      role: promotable
+      ref: zeugen|verb|insep
+      gloss: to beget, father, procreate
+    definition: to convince
+    example:
+      de: Deine Argumente **überzeugen** mich.
+      en: Your arguments convince me.
+    story:
+      text: A compound of über (over) and zeugen (to beget/father). It literally suggests 'over-proving'
+        or bringing a point to life so strongly that others are won over.
+      wiktionary_quote: From über- + zeugen
+    mnemonic: Think of 'over-powering' someone's doubts to convince them.
+  überzeugt|adj|:
+    lemma: überzeugt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: überzeugter
+      superlative: am überzeugtesten
+    word_sub_hint: von + Dat
+    definition: convinced, staunch
+    example:
+      de: Ich bin davon **überzeugt**.
+      en: I am convinced of that.
+  über|prep|:
+    lemma: über
+    pos: prep
+    ipa: /ˈyːbɐ/
+    word_sub_hint: + Dat/Akk
+    definition: above, over, about
+    disambig_hint: general/metaphorical
+    example:
+      de: Das Bild hängt **über** dem Tisch.
+      en: The picture hangs above the table.
+    story:
+      text: This word is a cognate with the English word over.
+      wiktionary_quote: English over
+  üblicherweise|adv|:
+    lemma: üblicherweise
+    pos: adv
+    ipa: /ˈyːplɪçɐˌvaɪ̯zə/
+    definition: usually, normally
+    example:
+      de: Ich trinke **üblicherweise** morgens einen Kaffee.
+      en: I usually drink a coffee in the morning.
+    story:
+      text: Formed from 'üblich' (usual) and the suffix '-weise' (meaning 'in a manner'), creating an
+        adverb for things that happen normally.
+      wiktionary_quote: üblich + -er- + -weise
+  üblich|adj|:
+    lemma: üblich
+    pos: adj
+    ipa: '[ˈyːplɪç]'
+    morphology:
+      comparative: üblicher
+      superlative: am üblichsten
+    parts:
+    - text: üben
+      role: promotable
+      ref: üben|verb|insep
+      gloss: to practice, to drill, to train
+    - text: -lich
+      role: affix
+    definition: usual, common
+    disambig_hint: 'common/customary · not: gewöhnlich'
+    example:
+      de: Das ist hier eine **übliche** Praxis.
+      en: That is a common practice here.
+    story:
+      text: Derived from üben (to practice), this word describes something that happens often enough to
+        become a habit or standard.
+      wiktionary_quote: üben + -lich
+  übrigens|adv|:
+    lemma: übrigens
+    pos: adv
+    ipa: /ˈyːbʁɪɡəns/
+    definition: by the way
+    disambig_hint: 'incidental remark · not: nebenbei'
+    example:
+      de: Ich gehe jetzt, **übrigens** ist es schon spät.
+      en: I'm leaving now; by the way, it's already late.
+    story:
+      text: Formed from übrig (remaining/left over) and the suffix -ens, literally referring to what remains
+        to be said.
+      wiktionary_quote: übrig + -ens
+    mnemonic: Think of it as the 'remaining' piece of information you forgot to mention.
+  übrig|adj|:
+    lemma: übrig
+    pos: adj
+    ipa: /ˈyːbʁɪç/
+    parts:
+    - text: über
+      role: promotable
+      ref: über|prep|
+      gloss: '[with accusative or dative] above, over (spatially)'
+    - text: -ig
+      role: affix
+    definition: remaining, left over
+    example:
+      de: Habe ich noch etwas Geld **übrig**?
+      en: Do I have any money left?
+    story:
+      text: Formed from über (over) and the adjective suffix -ig; it describes what remains 'over' after
+        everything else is gone.
+      wiktionary_quote: über + -ig

@@ -1,0 +1,793 @@
+schema_version: 1
+cards:
+  Jacke|noun|f:
+    lemma: Jacke
+    pos: noun
+    ipa: /ˈjakə/
+    morphology:
+      gender: f
+      genitive: Jacke
+      plural: Jacken
+    definition: jacket
+    example:
+      de: Zieh bitte deine **Jacke** an, es ist kalt draußen.
+      en: Please put on your jacket; it is cold outside.
+    story:
+      text: The word comes from the French name Jacques, which was once a typical peasant's name and thus
+        became associated with simple peasant garments.
+      wiktionary_quote: originally a peasant garment
+  Jagd|noun|f:
+    lemma: Jagd
+    pos: noun
+    ipa: /jaːkt/
+    morphology:
+      gender: f
+      genitive: Jagd
+      plural: Jagden
+    definition: hunt, hunting
+    example:
+      de: Die **Jagd** beginnt im frühen Morgengrauen.
+      en: The hunt begins in the early dawn.
+    story:
+      text: This word is a doublet of Jacht, referring to the act of chasing or hunting.
+      wiktionary_quote: Doublet of Jacht
+  Jahresende|noun|n:
+    lemma: Jahresende
+    pos: noun
+    ipa: /ˈjaːʁəsˌ(ʔ)ɛndə/
+    morphology:
+      gender: n
+      genitive: Jahresendes
+      plural: Jahresenden
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: Ende
+      role: promotable
+      ref: Ende|noun|n
+      gloss: end, finish
+    definition: end of the year
+    example:
+      de: Wir planen eine große Party für das **Jahresende**.
+      en: We are planning a big party for the end of the year.
+    story:
+      text: A compound of Jahr (year) and Ende (end), linked by the connecting -s-.
+      wiktionary_quote: Jahr ("year") + -es- + Ende ("end")
+  Jahreszeit|noun|f:
+    lemma: Jahreszeit
+    pos: noun
+    ipa: /ˈjaːʁəsˌt͡saɪ̯t/
+    morphology:
+      gender: f
+      genitive: Jahreszeit
+      plural: Jahreszeiten
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    definition: season, time of year
+    disambig_hint: time of year (spring, summer, etc.)
+    example:
+      de: Welche **Jahreszeit** magst du am liebsten?
+      en: Which season do you like the most?
+    story:
+      text: A compound of Jahr (year) and Zeit (time), literally meaning the 'time of the year'.
+      wiktionary_quote: Jahr + -es- + Zeit
+  Jahrgang|noun|m:
+    lemma: Jahrgang
+    pos: noun
+    ipa: /ˈjaːɐ̯ˌɡaŋ/
+    morphology:
+      gender: m
+      genitive: Jahrganges
+      plural: Jahrgänge
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: Gang
+      role: promotable
+      ref: Gang|noun|m
+      gloss: motion, movement, progress, way, going
+    definition: vintage, year of birth
+    example:
+      de: Mein Bruder und ich sind aus demselben **Jahrgang**.
+      en: My brother and I were born in the same year.
+    story:
+      text: A compound of Jahr (year) and Gang (progress/way), referring to the specific 'course' or batch
+        of a particular year.
+      wiktionary_quote: From Jahr + Gang
+  Jahrhundert|noun|n:
+    lemma: Jahrhundert
+    pos: noun
+    ipa: /jaːɐ̯ˈhʊndɐt/
+    morphology:
+      gender: n
+      genitive: Jahrhunderts
+      plural: Jahrhunderte
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: hundert
+      role: promotable
+      ref: hundert|num|
+      gloss: one hundred
+    definition: a century
+    example:
+      de: Das **Jahrhundert** neigt sich dem Ende zu.
+      en: The century is coming to an end.
+    story:
+      text: A compound of Jahr (year) and hundert (hundred), literally meaning 'a hundred years'.
+      wiktionary_quote: Jahr ("year") + hundert ("hundred")
+  Jahrzehnt|noun|n:
+    lemma: Jahrzehnt
+    pos: noun
+    ipa: /ja(ːɐ̯)ˈtseːnt/
+    morphology:
+      gender: n
+      genitive: Jahrzehntes
+      plural: Jahrzehnte
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: zehn
+      role: promotable
+      ref: zehn|num|
+      gloss: ten (numerical value represented in Arabic numerals as 10)
+    definition: decade
+    example:
+      de: Das letzte **Jahrzehnt** war sehr aufregend.
+      en: The last decade was very exciting.
+    story:
+      text: A compound of Jahr (year) and zehn (ten), meaning a ten-year period. It is related to Jahrhundert
+        (century).
+      wiktionary_quote: Jahr ("year") + zehn ("ten")
+  Jahr|noun|n:
+    lemma: Jahr
+    pos: noun
+    ipa: /jaːr/
+    morphology:
+      gender: n
+      genitive: Jahres
+      plural: Jahre
+    definition: year
+    example:
+      de: Das **Jahr** hat zwölf Monate.
+      en: The year has twelve months.
+    story:
+      text: This word is a cognate of the English word year.
+      wiktionary_quote: English year
+  Januar|noun|m:
+    lemma: Januar
+    pos: noun
+    ipa: /ˈjanuaːr/
+    morphology:
+      gender: m
+      genitive: Januars
+      plural: Januare
+    definition: January
+    example:
+      de: Im **Januar** ist es kalt.
+      en: It is cold in January.
+    story:
+      text: This word is a learned borrowing from Latin Ianuarius.
+      wiktionary_quote: borrowing from Latin Ianuarius
+  Japaner|noun|m:
+    lemma: Japaner
+    pos: noun
+    ipa: /jaˈpaːnɐ/
+    morphology:
+      gender: m
+      genitive: Japaners
+      plural: Japaner
+    parts:
+    - text: Japan
+      role: excluded
+      reason: low_freq
+      gloss: Japan (a country in East Asia)
+    - text: -er
+      role: affix
+    definition: Japanese person
+    example:
+      de: Mein Kollege ist ein **Japaner** aus Tokio.
+      en: My colleague is a Japanese person from Tokyo.
+    story:
+      text: This word is formed by adding the suffix -er (used to denote a person's origin or profession)
+        to Japan.
+      wiktionary_quote: Japan (Japan (a country in East Asia))
+  Jazz|noun|m:
+    lemma: Jazz
+    pos: noun
+    ipa: /d͡ʒɛ(ː)s/
+    morphology:
+      gender: m
+      genitive: Jazz
+      uncountable: true
+    definition: jazz music
+    example:
+      de: Ich höre am liebsten **Jazz**.
+      en: I love listening to jazz the most.
+  Jeans|noun|f:
+    lemma: Jeans
+    pos: noun
+    ipa: /(d)ʒiːns/
+    morphology:
+      gender: f
+      genitive: Jeans
+      plural: Jeans
+    definition: jeans, denim pants
+    example:
+      de: Ich kaufe mir eine neue **Jeans**.
+      en: I am buying myself a new pair of jeans.
+  Job|noun|m:
+    lemma: Job
+    pos: noun
+    ipa: /dʒɔp/
+    morphology:
+      gender: m
+      genitive: Jobs
+      plural: Jobs
+    definition: job, employment
+    disambig_hint: colloquial / specific task
+    example:
+      de: Ich suche einen neuen **Job**.
+      en: I am looking for a new job.
+  Journalismus|noun|m:
+    lemma: Journalismus
+    pos: noun
+    ipa: '[ˌʒʊʁnaˈlɪsmʊs]'
+    morphology:
+      gender: m
+      genitive: Journalismus
+      uncountable: true
+    definition: journalism
+    example:
+      de: Ein guter **Journalismus** muss objektiv und ehrlich sein.
+      en: Good journalism must be objective and honest.
+  Journalist|noun|m:
+    lemma: Journalist
+    pos: noun
+    ipa: /ˌʒɔʁnaˈlɪst/
+    morphology:
+      gender: m
+      genitive: Journalisten
+      plural: Journalisten
+      weak_masc: true
+    definition: journalist
+    example:
+      de: Der **Journalist** schreibt einen Artikel über die Politik.
+      en: The journalist is writing an article about politics.
+    story:
+      text: Borrowed from the French word journaliste.
+      wiktionary_quote: Borrowed from French journaliste
+  Journal|noun|n:
+    lemma: Journal
+    pos: noun
+    ipa: /ʒʊrˈnaːl/
+    morphology:
+      gender: n
+      genitive: Journals
+      plural: Journale
+    definition: magazine, news program
+    disambig_hint: news program/academic publication
+    example:
+      de: Ich lese jeden Monat dieses **Journal** über Mode.
+      en: I read this fashion magazine every month.
+    story:
+      text: The word comes from the French journal, which refers to a daily record or publication.
+      wiktionary_quote: from French journal
+  Jubiläum|noun|n:
+    lemma: Jubiläum
+    pos: noun
+    ipa: /jubiˈlɛːʊm/
+    morphology:
+      gender: n
+      genitive: Jubiläums
+      plural: Jubiläen
+    definition: anniversary, jubilee
+    example:
+      de: Wir feiern heute das 25-jährige **Jubiläum** der Firma.
+      en: We are celebrating the company's 25th anniversary today.
+  Jude|noun|m:
+    lemma: Jude
+    pos: noun
+    ipa: /ˈjuːdə/
+    morphology:
+      gender: m
+      genitive: Juden
+      plural: Juden
+      weak_masc: true
+    definition: Jew
+    example:
+      de: Mein bester Freund ist ein **Jude**.
+      en: My best friend is a Jew.
+    story:
+      text: The word comes from the Latin iudaeus, which was derived from the Hebrew name Judah.
+      wiktionary_quote: from Latin iudaeus ("Judaean, Jew")
+  Jugendherberge|noun|f:
+    lemma: Jugendherberge
+    pos: noun
+    ipa: '[ˈjuːɡənthɛʁbɛʁɡə]'
+    morphology:
+      gender: f
+      genitive: Jugendherberge
+      plural: Jugendherbergen
+    parts:
+    - text: Jugend
+      role: promotable
+      ref: Jugend|noun|f
+      gloss: youth (quality or state of being young; part of life following childhood)
+    - text: Herberge
+      role: promotable
+      ref: Herberge|noun|f
+      gloss: hostel, inn (accommodation for travelers, often serving breakfast and cold supper, but typically
+        no hot food)
+    definition: youth hostel
+    example:
+      de: Wir übernachten in einer günstigen **Jugendherberge** in Berlin.
+      en: We are staying at an inexpensive youth hostel in Berlin.
+    story:
+      text: This is a compound of Jugend, meaning youth, and Herberge, meaning hostel or inn.
+      wiktionary_quote: Jugend + Herberge
+  Jugendlicher|noun|m:
+    lemma: Jugendlicher
+    pos: noun
+    ipa: /ˈjuːɡəntlɪçɐ/
+    morphology:
+      gender: m
+      genitive: Jugendlichen
+      plural: Jugendlichen
+      definite_pl: die Jugendlichen
+      adjectival: true
+      definite_nom: der Jugendliche
+    definition: teenager, youth
+    disambig_hint: general term for youth
+    example:
+      de: Der **Jugendliche** spielt gerne Videospiele.
+      en: The teenager likes to play video games.
+    story:
+      text: This word is a substantivization of jugendlich, which means youthful.
+      wiktionary_quote: Substantivization of jugendlich ("youthful")
+  Jugend|noun|f:
+    lemma: Jugend
+    pos: noun
+    ipa: /ˈjuːɡənt/
+    morphology:
+      gender: f
+      genitive: Jugend
+      uncountable: true
+    definition: youth, young people
+    example:
+      de: Die **Jugend** von heute nutzt viele Apps.
+      en: Today's youth use many apps.
+    story:
+      text: This word refers to both the state of being young and the collective group of young people.
+        It is akin to the English word youth.
+      wiktionary_quote: English youth
+  Juli|noun|m:
+    lemma: Juli
+    pos: noun
+    ipa: /ˈjuːli/
+    morphology:
+      gender: m
+      genitive: Julis
+      plural: Julis
+    definition: July
+    example:
+      de: Im **Juli** ist es heiß.
+      en: It is hot in July.
+    story:
+      text: Borrowed from the Latin name Iulius.
+      wiktionary_quote: borrowing from Latin Iulius
+  Junge|noun|m:
+    lemma: Junge
+    pos: noun
+    ipa: /ˈjʊŋə/
+    morphology:
+      gender: m
+      genitive: Jungen
+      plural: Jungen
+      weak_masc: true
+    definition: boy
+    disambig_hint: standard term
+    example:
+      de: Der **Junge** spielt im Garten.
+      en: The boy is playing in the garden.
+    story:
+      text: This word comes from the adjective for "young" and is a cognate with the English word young.
+      wiktionary_quote: Cognate with English young (noun)
+  Junior|noun|m:
+    lemma: Junior
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Juniors
+      plural: Junioren
+    definition: junior
+    example:
+      de: Der **Junior** übernimmt bald die Firma seines Vaters.
+      en: The junior will soon take over his father's company.
+  Juni|noun|m:
+    lemma: Juni
+    pos: noun
+    ipa: /ˈjuːni/
+    morphology:
+      gender: m
+      genitive: Junis
+      plural: Junis
+    definition: June
+    example:
+      de: Im **Juni** ist es warm.
+      en: It is warm in June.
+    story:
+      text: Derived from the Latin word for June.
+      wiktionary_quote: From the Latin (mēnsis) Iūnius
+  Jurist|noun|m:
+    lemma: Jurist
+    pos: noun
+    ipa: /ju.ˈʁɪst/
+    morphology:
+      gender: m
+      genitive: Juristen
+      plural: Juristen
+      weak_masc: true
+    definition: lawyer, legal expert
+    disambig_hint: legal expert / law graduate
+    example:
+      de: Mein Bruder arbeitet als **Jurist** in einer großen Kanzlei.
+      en: My brother works as a lawyer in a large law firm.
+    story:
+      text: Borrowed from Latin jurista, this word refers to anyone trained in law. It is the root for
+        other legal terms like Justiz (justice).
+      wiktionary_quote: borrowed from Medieval Latin jurista
+  Jury|noun|f:
+    lemma: Jury
+    pos: noun
+    ipa: /ˈʒyːʁi/
+    morphology:
+      gender: f
+      genitive: Jury
+      plural: Jurys
+    definition: panel of judges
+    example:
+      de: Die **Jury** hat den Gewinner des Wettbewerbs bereits gewählt.
+      en: The jury has already chosen the winner of the competition.
+    story:
+      text: This word was borrowed from English via French, which is why it has a distinct pronunciation
+        in German.
+      wiktionary_quote: from English jury, chiefly through French jury
+  Justiz|noun|f:
+    lemma: Justiz
+    pos: noun
+    ipa: /jʊsˈtiːts/
+    morphology:
+      gender: f
+      genitive: Justiz
+      uncountable: true
+    definition: the judicial system
+    example:
+      de: Die **Justiz** muss unabhängig von der Politik arbeiten.
+      en: The judiciary must work independently of politics.
+    story:
+      text: Derived from the Latin word for justice, this term refers specifically to the legal system
+        and authorities rather than the abstract concept of fairness.
+      wiktionary_quote: Medieval Latin iustitia
+  Jäger|noun|m:
+    lemma: Jäger
+    pos: noun
+    ipa: /ˈjɛːɡɐ/
+    morphology:
+      gender: m
+      genitive: Jägers
+      plural: Jäger
+    parts:
+    - text: jagen
+      role: promotable
+      ref: jagen|verb|insep
+      gloss: to hunt (game)
+    - text: -er
+      role: affix
+    definition: hunter
+    example:
+      de: Der **Jäger** geht im Wald auf die Suche nach Wild.
+      en: The hunter goes into the forest to look for game.
+    story:
+      text: Derived from the verb jagen (to hunt/chase) plus the suffix -er, which denotes a person who
+        performs an action.
+      wiktionary_quote: From jagen + -er
+  jagen|verb|insep:
+    lemma: jagen
+    pos: verb
+    ipa: /ˈjaːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: jagt
+        wir: jagen
+        du: jagst
+        ihr: jagt
+        sie: jagen
+        ich: jage
+      preterite: jagte
+      participle: gejagt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to hunt or chase
+    example:
+      de: Die Hunde **jagen** den Hasen durch den Wald.
+      en: The dogs are chasing the hare through the forest.
+  jahrelang|adj|:
+    lemma: jahrelang
+    pos: adj
+    ipa: ''
+    definition: lasting for years
+    example:
+      de: Sie haben **jahrelang** in Berlin gewohnt.
+      en: They lived in Berlin for years.
+  japanisch|adj|:
+    lemma: japanisch
+    pos: adj
+    ipa: /jaˈpaːnɪʃ/
+    morphology:
+      comparative: japanischer
+      superlative: am japanischsten
+    parts:
+    - text: Japan
+      role: excluded
+      reason: low_freq
+      gloss: Japan (a country in East Asia)
+    - text: -isch
+      role: affix
+    definition: Japanese
+    example:
+      de: Ich lese gerne ein **japanisches** Buch über die Geschichte Tokios.
+      en: I enjoy reading a Japanese book about the history of Tokyo.
+    story:
+      text: The root Japan comes from a term meaning sun origin, which is then combined with the suffix
+        -isch to describe things related to that country.
+      wiktionary_quote: literally "sun origin"
+  ja|intj|:
+    lemma: ja
+    pos: intj
+    ipa: '[jäː]'
+    definition: 'yes'
+    example:
+      de: „Kommst du mit?“ „**Ja**!“
+      en: '"Are you coming along?" "Yes!"'
+  jedenfalls|adv|:
+    lemma: jedenfalls
+    pos: adv
+    ipa: /ˈjeːdənˈfals/
+    definition: in any case, definitely
+    example:
+      de: Ich komme **jedenfalls** zur Party.
+      en: I'm coming to the party in any case.
+    story:
+      text: A compound of jeder (every) and falls (case/event), literally meaning 'in every case'.
+      wiktionary_quote: jeder + -en- + -falls
+  jederzeit|adv|:
+    lemma: jederzeit
+    pos: adv
+    ipa: /ˈjeːdɐˌt͡saɪ̯t/
+    definition: anytime
+    example:
+      de: Du kannst mich **jederzeit** anrufen.
+      en: You can call me anytime.
+    story:
+      text: A compound of jeder (every) and Zeit (time), literally meaning 'at every time'.
+      wiktionary_quote: jeder + Zeit
+  jeder|det|:
+    lemma: jeder
+    pos: det
+    ipa: /ˈjeːdɐ/
+    definition: each, every
+    example:
+      de: '**Jeder** Mensch braucht Liebe.'
+      en: Every person needs love.
+    story:
+      text: This word is related to the English word either.
+      wiktionary_quote: Compare English either
+  jedoch|conj|:
+    lemma: jedoch
+    pos: conj
+    ipa: /jeːˈdɔx/
+    definition: but
+    disambig_hint: more formal
+    example:
+      de: Es regnet, **jedoch** ist es warm.
+      en: It is raining, however it is warm.
+    story:
+      text: The word combines je, meaning ever, and doch, meaning yet or still, to create a contrast.
+      wiktionary_quote: Equivalent to je + doch
+  jeglicher|det|:
+    lemma: jeglicher
+    pos: det
+    ipa: /ˈjeːklɪçɐ/
+    definition: any, each, every
+    example:
+      de: Wir müssen **jeglichen** Versuch unternehmen, um das Problem zu lösen.
+      en: We must make every effort to solve the problem.
+    story:
+      text: This word is formed from 'je' (ever) and 'gleich' (same/equal), suggesting something that
+        applies equally to every single instance.
+      wiktionary_quote: je + gleich
+  jemals|adv|:
+    lemma: jemals
+    pos: adv
+    ipa: ''
+    definition: ever
+    disambig_hint: at any time (absolute)
+    example:
+      de: Warst du **jemals** in Berlin?
+      en: Have you ever been to Berlin?
+    story:
+      text: A combination of je (every) and -mals (times), literally meaning 'every time' or 'at any time'.
+      wiktionary_quote: je ("every") + -mals ("times")
+  jemand|pron|:
+    lemma: jemand
+    pos: pron
+    ipa: /ˈjeːmant/
+    definition: someone, somebody
+    example:
+      de: '**Jemand** hat angerufen.'
+      en: Someone called.
+    story:
+      text: This word is formed from the combination of je (ever) and man (person), essentially meaning
+        'any person'.
+      wiktionary_quote: equivalent to je + man
+  jener|pron|:
+    lemma: jener
+    pos: pron
+    ipa: /ˈjeːnɐ/
+    definition: that, that one
+    example:
+      de: Dieser Apfel ist süß, aber **jener** dort ist sauer.
+      en: This apple is sweet, but that one over there is sour.
+    story:
+      text: This word is a cognate with the English word yon.
+      wiktionary_quote: Cognate with English yon
+  jenseits|prep|:
+    lemma: jenseits
+    pos: prep
+    ipa: /ˈjeːnzaɪ̯t͡s/
+    word_sub_hint: + Gen
+    definition: beyond, on the other side of
+    example:
+      de: Das Dorf liegt **jenseits** des Flusses.
+      en: The village is on the other side of the river.
+    story:
+      text: This word combines jene ("that") and Seite ("side"), literally meaning "on that side."
+      wiktionary_quote: jene ("that") + Seite ("side")
+  jetzt|adv|:
+    lemma: jetzt
+    pos: adv
+    ipa: /jɛtst/
+    definition: now, right now
+    disambig_hint: right now
+    example:
+      de: Ich muss **jetzt** gehen.
+      en: I have to go now.
+    story:
+      text: This word is equivalent to the English word yet, though its meaning shifted from 'straightaway'
+        to the current moment.
+      wiktionary_quote: equivalent to je + zu
+  jeweils|adv|:
+    lemma: jeweils
+    pos: adv
+    ipa: /ˈjeːvaɪ̯ls/
+    definition: in each case; each
+    example:
+      de: Die Tickets kosten **jeweils** zehn Euro.
+      en: The tickets cost ten euros each.
+  je|adv|:
+    lemma: je
+    pos: adv
+    ipa: /jeː/
+    definition: ever; per
+    disambig_hint: often used in comparisons/questions
+    example:
+      de: Warst du **je** in Berlin?
+      en: Have you ever been to Berlin?
+  joggen|verb|insep:
+    lemma: joggen
+    pos: verb
+    ipa: /ˈd͡ʒɔɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: joggt
+        wir: joggen
+        du: joggst
+        ihr: joggt
+        sie: joggen
+        ich: jogge
+      preterite: joggte
+      participle: gejoggt
+      auxiliaries:
+      - haben
+      - sein
+    definition: to jog
+    example:
+      de: Ich **jogge** jeden Morgen im Park.
+      en: I jog in the park every morning.
+  jung|adj|:
+    lemma: jung
+    pos: adj
+    ipa: /jʊŋ(k)/
+    morphology:
+      comparative: jünger
+      superlative: am jüngsten
+    definition: young
+    example:
+      de: Mein Bruder ist noch sehr **jung**.
+      en: My brother is still very young.
+    story:
+      text: This word is a cognate of the English word young.
+      wiktionary_quote: English young
+  juristisch|adj|:
+    lemma: juristisch
+    pos: adj
+    ipa: /juˈʁɪstɪʃ/
+    parts:
+    - text: Jurist
+      role: promotable
+      ref: Jurist|noun|m
+      gloss: jurist
+    - text: -isch
+      role: affix
+    definition: legal, juridical
+    disambig_hint: relating to the legal profession/courts
+    example:
+      de: Wir brauchen für diesen Vertrag eine **juristische** Beratung.
+      en: We need legal advice for this contract.
+    story:
+      text: This word is formed from Jurist (lawyer) and the suffix -isch, which turns nouns into adjectives.
+      wiktionary_quote: borrowed from Medieval Latin jurista
+  just|adv|:
+    lemma: just
+    pos: adv
+    ipa: /jʊst/
+    definition: just, fair
+    disambig_hint: fair and impartial
+    example:
+      de: Das ist einfach nicht **just**.
+      en: That is simply not fair.
+    story:
+      text: The word comes from the Latin iustus, meaning just or fair, and likely entered German through
+        Middle Dutch.
+      wiktionary_quote: Derived from Latin iuste, iustus
+  jährlich|adj|:
+    lemma: jährlich
+    pos: adj
+    ipa: /ˈjɛːɐ̯lɪç/
+    parts:
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    - text: -lich
+      role: affix
+    definition: annual, yearly
+    example:
+      de: Wir machen einen **jährlichen** Urlaub.
+      en: We take an annual vacation.
+    story:
+      text: Formed from Jahr (year) and the suffix -lich, which turns nouns into adjectives meaning 'like'
+        or 'every'.
+      wiktionary_quote: Jahr + -lich

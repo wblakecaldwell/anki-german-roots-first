@@ -17,7 +17,7 @@ Every data element in the compiled **German 5000: Roots First** Anki deck (`germ
 
 - **Author & Citation:** Robyn Speer (2022). *rspeer/wordfreq: v3.0* (v3.0.2). Zenodo. <https://doi.org/10.5281/zenodo.7199437> · <https://github.com/rspeer/wordfreq>
 - **License:** Code under Apache License 2.0; included frequency data files under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>.
-- **Modifications made:** Combined `wordfreq` German Zipf frequencies with case-preserving Leipzig Corpora counts to rank the top 5,000 modern German lemmas and gate compound prerequisite promotion (`Zipf >= 3.0`).
+- **Modifications made:** Combined `wordfreq` German Zipf frequencies with case-preserving Leipzig Corpora counts to rank the top 5,000 modern German lemmas and gate compound prerequisite promotion (case-preserving folded lemma rank `<= 15,000`).
 
 ### Upstream `wordfreq` License & Data Notices (from `wordfreq==3.1.1` / `rspeer/wordfreq`)
 
@@ -48,7 +48,7 @@ Every data element in the compiled **German 5000: Roots First** Anki deck (`germ
 >
 > These terms are similar to the Creative Commons Attribution-ShareAlike license.
 >
-> Some additional data was collected by a custom application that watches the streaming Twitter API, in accordance with Twitter's Developer Agreement & Policy. This software gives statistics about words that are commonly used on Twitter; it does not display or republish any Twitter content.
+> Some additional data was collected by a custom application that watches the streaming Twitter API, in accordance with Twitter's Developer Agreement & Policy. This software gives statistics about words that are commonly used on Twitter; it does not display or republish any Twitter content, and does not contain any content from after Twitter's sale.
 
 *SUBTLEX-DE citation:* Brysbaert, M., Buchmeier, M., Conrad, M., Jacobs, A. M., Bölte, J., & Böhl, A. (2011). The word frequency effect: A review of recent developments and implications for the choice of frequency estimates in German. *Experimental Psychology*, 58, 412–424.
 
@@ -74,18 +74,6 @@ Every data element in the compiled **German 5000: Roots First** Anki deck (`germ
 - **Reference Voice Clip:** Synthesized natively via `VoiceDesign` (zero third-party speaker recordings), locked to `qwen3_ref_b1_teacher.wav` (SHA-256: `a30dc755fc6e20afe0a75aa260d9b1806f8dedee46a258a673553627a0037dda`) for consistent speaker timbre across all bundled clips.
 - **Model License:** Apache License 2.0 (<https://www.apache.org/licenses/LICENSE-2.0>). Bundled MP3 files are distributed as part of the deck under **CC BY-SA 4.0**.
 - **Synthesis & Post-Processing:** `mlx-audio==0.6.9` (MIT License) + `ffmpeg` (invoked as external subprocess; single-pass pitch-preserving `atempo=0.80` learner pace, fixed calibrated gain `+1.4 dB`, limiter `0.95`, 40 ms lead-in, 150 ms trailing pad, 22.05 kHz mono 32 kbps MP3).
-
-### Optional CPU Fallback Voice — Thorsten-Voice Piper-Scratch (CC0 1.0 Voice / Optional GPL-3.0+ Runtime)
-
-- **Voice Model:** `Thorsten-Voice/Piper-Scratch` — `de_DE-thorsten_scratch-medium` (supported via optional `uv sync --extra piper` and `uv run --extra piper anki-german generate-audio --backend piper` for fast CPU-only rebuilds; **not** used in the shipped Qwen3 release deck).
-- **Training Lineage:** Trained 100% from scratch on Thorsten Müller's CC0 German voice dataset (no non-commercial checkpoint lineage).
-- **HuggingFace Repository:** <https://huggingface.co/Thorsten-Voice/Piper-Scratch>
-- **Pinned Commit Hash:** `d3a970797980dbc61b50bba8852a1728426d46bc`
-- **File SHA-256 Checksums:**
-  - `de_DE-thorsten_scratch-medium.onnx`: `96704e8b515096e84662182599e6c955eb3c5a10341b15619c18eff92ef83f75`
-  - `de_DE-thorsten_scratch-medium.onnx.json`: `d5909431612ff35daa899ed89c26fffa0de037a64559a9e4aecd80c7fddb9c41`
-- **Voice License:** Creative Commons Zero v1.0 Universal (CC0 1.0 Public Domain Dedication), <https://creativecommons.org/publicdomain/zero/1.0/>.
-- **Optional Synthesis Runtime:** `piper-tts>=1.8.0` (`OHF-Voice/piper1-gpl`, **GPL-3.0-or-later**, embeds `espeak-ng` GPL-3.0+; installed only when opting into `--extra piper`; synthesized MP3 audio outputs are not subject to GPL) + `ffmpeg` (fixed calibrated gain `-1.9 dB`, limiter `0.95`, 22.05 kHz mono 32 kbps MP3).
 
 ---
 

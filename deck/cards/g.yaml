@@ -1,0 +1,5184 @@
+schema_version: 1
+cards:
+  Gabel|noun|f:
+    lemma: Gabel
+    pos: noun
+    ipa: /ˈɡaːbəl/
+    morphology:
+      gender: f
+      genitive: Gabel
+      plural: Gabeln
+    definition: fork
+    example:
+      de: Ich brauche eine **Gabel** für den Salat.
+      en: I need a fork for the salad.
+  Gabe|noun|f:
+    lemma: Gabe
+    pos: noun
+    ipa: /ˈɡaːbə/
+    morphology:
+      gender: f
+      genitive: Gabe
+      plural: Gaben
+    definition: gift, present
+    disambig_hint: 'natural talent · not: Geschenk'
+    example:
+      de: Das ist eine schöne **Gabe**.
+      en: That is a beautiful gift.
+    story:
+      text: The word comes from the root gebana, meaning gift or giving, which is also where the English
+        word give originates.
+      wiktionary_quote: from *gebana whence English give
+  Galerie|noun|f:
+    lemma: Galerie
+    pos: noun
+    ipa: /ɡaləˈʁiː/
+    morphology:
+      gender: f
+      genitive: Galerie
+      plural: Galerien
+    definition: art gallery, exhibition hall
+    example:
+      de: Wir besuchen heute eine moderne **Galerie** in Berlin.
+      en: We are visiting a modern gallery in Berlin today.
+    story:
+      text: Borrowed from the Italian word galleria, which refers to a long room or porch.
+      wiktionary_quote: from Italian galleria
+  Game|noun|n:
+    lemma: Game
+    pos: noun
+    ipa: /ɡɛɪ̯m/
+    morphology:
+      gender: n
+      genitive: Games
+      plural: Games
+    definition: video game
+    example:
+      de: Welches **Game** spielst du am liebsten?
+      en: Which video game do you like playing most?
+    story:
+      text: This is a direct borrowing from English, specifically as a shortened version of 'video game'.
+      wiktionary_quote: borrowing from English game
+  Gang|noun|m:
+    lemma: Gang
+    pos: noun
+    ipa: /ɡaŋ/
+    morphology:
+      gender: m
+      genitive: Ganges
+      plural: Gänge
+    definition: hallway, corridor
+    example:
+      de: Ich gehe durch den **Gang**.
+      en: I am walking through the hallway.
+    story:
+      text: This word comes from a root meaning to walk or go, and is related to the English word gang.
+      wiktionary_quote: Cognate with English gang
+  Garage|noun|f:
+    lemma: Garage
+    pos: noun
+    ipa: /ɡaˈʁaːʒə/
+    morphology:
+      gender: f
+      genitive: Garage
+      plural: Garagen
+    definition: garage, parking garage
+    example:
+      de: Ich parke mein Auto in der **Garage**.
+      en: I park my car in the garage.
+    story:
+      text: Borrowed from French, this word refers to the building used for storing vehicles.
+      wiktionary_quote: Borrowed from French garage
+  Garantie|noun|f:
+    lemma: Garantie
+    pos: noun
+    ipa: /ɡa.ʁanˈtiː/
+    morphology:
+      gender: f
+      genitive: Garantie
+      plural: Garantien
+    definition: guarantee, warranty
+    disambig_hint: 'commercial warranty · not: Gewähr'
+    example:
+      de: Das Handy hat zwei Jahre **Garantie**.
+      en: The phone has a two-year warranty.
+    story:
+      text: Borrowed from French, this word refers to a formal promise or assurance of quality.
+      wiktionary_quote: Borrowed from French garantie
+  Garten|noun|m:
+    lemma: Garten
+    pos: noun
+    ipa: /ˈɡaʁ.tən/
+    morphology:
+      gender: m
+      genitive: Gartens
+      plural: Gärten
+    definition: garden, yard
+    example:
+      de: Ich arbeite heute in meinem **Garten**.
+      en: I am working in my garden today.
+    story:
+      text: This word is a cognate with the English words yard and garden.
+      wiktionary_quote: Cognate with Dutch gaarde, English yard
+  Gastgeber|noun|m:
+    lemma: Gastgeber
+    pos: noun
+    ipa: /ˈɡastˌɡeːbɐ/
+    morphology:
+      gender: m
+      genitive: Gastgebers
+      plural: Gastgeber
+    parts:
+    - text: Gast
+      role: promotable
+      ref: Gast|noun|m
+      gloss: guest
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: host
+    disambig_hint: 'of a party/guest · not: Moderator'
+    example:
+      de: Der **Gastgeber** hat uns sehr freundlich empfangen.
+      en: The host welcomed us very warmly.
+    story:
+      text: A compound of Gast (guest) and geben (to give). Literally, it is the person who 'gives' or
+        provides hospitality to a guest.
+      wiktionary_quote: Gast + Geber
+  Gastronomie|noun|f:
+    lemma: Gastronomie
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Gastronomie
+      uncountable: true
+    definition: food service industry, catering
+    example:
+      de: Er arbeitet seit zehn Jahren in der **Gastronomie**.
+      en: He has been working in the catering industry for ten years.
+    story:
+      text: Borrowed from French, this word refers to both the art of cooking and the professional business
+        of food service.
+      wiktionary_quote: Borrowed from French gastronomie
+  Gast|noun|m:
+    lemma: Gast
+    pos: noun
+    ipa: '[ɡast]'
+    morphology:
+      gender: m
+      genitive: Gastes
+      plural: Gäste
+    definition: guest
+    example:
+      de: Wir haben heute einen **Gast** zum Essen.
+      en: We have a guest for dinner today.
+  Gas|noun|n:
+    lemma: Gas
+    pos: noun
+    ipa: /ɡaːs/
+    morphology:
+      gender: n
+      genitive: Gases
+      plural: Gase
+    definition: gas
+    example:
+      de: Das Auto verbraucht zu viel **Gas**.
+      en: The car uses too much gas.
+    story:
+      text: This word entered German from Dutch, and is a doublet of the word Chaos.
+      wiktionary_quote: From Dutch gas
+  Gattung|noun|f:
+    lemma: Gattung
+    pos: noun
+    ipa: /ˈɡatʊŋ/
+    morphology:
+      gender: f
+      genitive: Gattung
+      plural: Gattungen
+    definition: type, kind, genre
+    example:
+      de: Welche **Gattung** von Musik hörst du am liebsten?
+      en: What genre of music do you like listening to most?
+    story:
+      text: Derived from the verb gaten, meaning 'to come together' or 'to fit,' describing things that
+        belong in the same group.
+      wiktionary_quote: to come together, to fit
+  Gebet|noun|n:
+    lemma: Gebet
+    pos: noun
+    ipa: /ɡəˈbeːt/
+    morphology:
+      gender: n
+      genitive: Gebetes
+      plural: Gebete
+    definition: prayer
+    example:
+      de: Sie spricht jeden Abend ein kurzes **Gebet**.
+      en: She says a short prayer every evening.
+  Gebiet|noun|n:
+    lemma: Gebiet
+    pos: noun
+    ipa: /ɡəˈbiːt/
+    morphology:
+      gender: n
+      genitive: Gebietes
+      plural: Gebiete
+    definition: area, region
+    disambig_hint: 'region, territory · not: Gegend'
+    example:
+      de: Das **Gebiet** ist sehr bergig.
+      en: The region is very mountainous.
+    story:
+      text: Derived from gebieten (to command), it originally referred to a jurisdiction or area under
+        someone's command.
+      wiktionary_quote: area of command
+  Gebot|noun|n:
+    lemma: Gebot
+    pos: noun
+    ipa: /ɡəˈboːt/
+    morphology:
+      gender: n
+      genitive: Gebotes
+      plural: Gebote
+    definition: commandment, order
+    example:
+      de: Die zehn **Gebote** sind für viele Menschen sehr wichtig.
+      en: The ten commandments are very important for many people.
+  Gebrauch|noun|m:
+    lemma: Gebrauch
+    pos: noun
+    ipa: /ɡəˈbʁaʊ̯x/
+    morphology:
+      gender: m
+      genitive: Gebrauchs
+      plural: Gebräuche
+    definition: use, usage
+    disambig_hint: general custom or habitual use
+    example:
+      de: Der **Gebrauch** von Plastik nimmt ab.
+      en: The use of plastic is decreasing.
+    story:
+      text: This noun comes from the verb gebrauchen (to use). It refers to both the act of using something
+        and established customs.
+      wiktionary_quote: Derived synchronically from gebrauchen
+  Geburtsjahr|noun|n:
+    lemma: Geburtsjahr
+    pos: noun
+    ipa: /ɡəˈbuːɐ̯t͡sjaːɐ̯/
+    morphology:
+      gender: n
+      genitive: Geburtsjahres
+      plural: Geburtsjahre
+    parts:
+    - text: Geburt
+      role: promotable
+      ref: Geburt|noun|f
+      gloss: birth
+    - text: Jahr
+      role: promotable
+      ref: Jahr|noun|n
+      gloss: year (solar year, the time it takes the Earth to complete one orbit of the Sun)
+    definition: year of birth
+    example:
+      de: Können Sie bitte Ihr **Geburtsjahr** in das Formular eintragen?
+      en: Could you please enter your year of birth into the form?
+  Geburtsort|noun|m:
+    lemma: Geburtsort
+    pos: noun
+    ipa: /ɡəˈbuːɐ̯t͡sˌʔɔʁt/
+    morphology:
+      gender: m
+      genitive: Geburtsortes
+      plural: Geburtsorte
+    parts:
+    - text: Geburt
+      role: promotable
+      ref: Geburt|noun|f
+      gloss: birth
+    - text: Ort
+      role: promotable
+      ref: Ort|noun|m
+      gloss: place, location, point, position
+    definition: birthplace
+    example:
+      de: Welcher Ort ist dein **Geburtsort**?
+      en: Which place is your birthplace?
+  Geburtstag|noun|m:
+    lemma: Geburtstag
+    pos: noun
+    ipa: /ɡəˈbuːɐ̯t͡sˌtaːk/
+    morphology:
+      gender: m
+      genitive: Geburtstages
+      plural: Geburtstage
+    parts:
+    - text: Geburt
+      role: promotable
+      ref: Geburt|noun|f
+      gloss: birth
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: birthday
+    example:
+      de: Alles Gute zum **Geburtstag**!
+      en: Happy birthday!
+    story:
+      text: A compound of Geburt (birth) and Tag (day), literally the day of one's birth.
+      wiktionary_quote: Geburt ("birth") + -s- + Tag ("day")
+  Geburt|noun|f:
+    lemma: Geburt
+    pos: noun
+    ipa: '[ɡəˈbuːɐ̯t]'
+    morphology:
+      gender: f
+      genitive: Geburt
+      plural: Geburten
+    definition: birth
+    example:
+      de: Die **Geburt** des Babys war sehr schnell.
+      en: The baby's birth was very quick.
+    story:
+      text: The word comes from the root burthiz, which means birth.
+      wiktionary_quote: '*burthiz'
+  Gebäude|noun|n:
+    lemma: Gebäude
+    pos: noun
+    ipa: /ɡəˈbɔɪ̯də/
+    morphology:
+      gender: n
+      genitive: Gebäudes
+      plural: Gebäude
+    parts:
+    - text: ge-
+      role: affix
+    - text: Bau
+      role: promotable
+      ref: Bau|noun|m
+      gloss: building, construction (the act of constructing)
+    - text: -de
+      role: affix
+    definition: building, structure
+    disambig_hint: 'physical structure · not: Bau'
+    example:
+      de: Das **Gebäude** ist sehr modern.
+      en: The building is very modern.
+    story:
+      text: Formed from the prefix ge- and the verb bauen (to build), referring to something that has
+        been built. It is part of the same word family as Bau (construction).
+      wiktionary_quote: collective noun to bauen
+  Gebühr|noun|f:
+    lemma: Gebühr
+    pos: noun
+    ipa: /ɡəˈbyːɐ̯/
+    morphology:
+      gender: f
+      genitive: Gebühr
+      plural: Gebühren
+    definition: fee
+    disambig_hint: 'administrative charge · not: Tarif'
+    example:
+      de: Wie hoch ist die **Gebühr** für den Reisepass?
+      en: How high is the fee for the passport?
+    story:
+      text: This noun is derived from the verb gebühren, which originally meant to be owed or appropriate.
+      wiktionary_quote: Deverbal from gebühren
+  Gedanke|noun|m:
+    lemma: Gedanke
+    pos: noun
+    ipa: /ɡəˈdaŋkə/
+    morphology:
+      gender: m
+      genitive: Gedankens
+      plural: Gedanken
+      weak_masc: true
+    word_sub_hint: an + Akk
+    definition: a thought, idea
+    example:
+      de: Ich habe einen **Gedanken** an dich.
+      en: I have a thought of you.
+  Gedicht|noun|n:
+    lemma: Gedicht
+    pos: noun
+    ipa: /ɡəˈdɪçt/
+    morphology:
+      gender: n
+      genitive: Gedichtes
+      plural: Gedichte
+    definition: poem
+    example:
+      de: Sie liest ein wunderschönes **Gedicht** vor.
+      en: She is reading a beautiful poem aloud.
+    story:
+      text: This word comes from the verb dichten, which means to write poetry or create a fictional story.
+      wiktionary_quote: from tihten. See dichten for more
+  Geduld|noun|f:
+    lemma: Geduld
+    pos: noun
+    ipa: /ɡəˈdʊlt/
+    morphology:
+      gender: f
+      genitive: Geduld
+      uncountable: true
+    definition: patience
+    example:
+      de: Du musst mit den Kindern viel **Geduld** haben.
+      en: You have to have a lot of patience with the children.
+    story:
+      text: This noun is closely related to the verb dulden, meaning to tolerate or endure.
+      wiktionary_quote: See dulden for more
+  Gedächtnis|noun|n:
+    lemma: Gedächtnis
+    pos: noun
+    ipa: /ɡəˈdɛç(t).nɪs/
+    morphology:
+      gender: n
+      genitive: Gedächtnisses
+      plural: Gedächtnisse
+    parts:
+    - text: denken
+      role: promotable
+      ref: denken|verb|insep
+      gloss: not to forget; to remember
+    - text: -nis
+      role: affix
+    definition: memory, remembrance
+    disambig_hint: 'the faculty of remembering · not: Erinnerung'
+    example:
+      de: Mein **Gedächtnis** ist leider nicht mehr so gut wie früher.
+      en: Unfortunately, my memory is no longer as good as it used to be.
+    story:
+      text: This word is formed from the verb 'gedenken' (to remember/think of) and the suffix '-nis',
+        which turns verbs into abstract nouns.
+      wiktionary_quote: gedacht + -nis
+  Gefahr|noun|f:
+    lemma: Gefahr
+    pos: noun
+    ipa: /ɡəˈfaːɐ̯/
+    morphology:
+      gender: f
+      genitive: Gefahr
+      plural: Gefahren
+    definition: danger, risk
+    example:
+      de: Das Feuer ist eine große **Gefahr**.
+      en: The fire is a great danger.
+    story:
+      text: This word is a cognate with the English word fear.
+      wiktionary_quote: Cognate with English fear
+  Gefecht|noun|n:
+    lemma: Gefecht
+    pos: noun
+    ipa: /ɡəˈfɛçt/
+    morphology:
+      gender: n
+      genitive: Gefechts
+      plural: Gefechte
+    parts:
+    - text: ge-
+      role: affix
+    - text: fechten
+      role: excluded
+      reason: opaque
+      gloss: to fence
+    definition: combat, fight, skirmish
+    disambig_hint: a military engagement or skirmish
+    example:
+      de: Die Soldaten überlebten das heftige **Gefecht** im Wald.
+      en: The soldiers survived the fierce fight in the forest.
+    story:
+      text: Derived from fechten (to fence/fight) with the prefix ge-, which turns the action of fighting
+        into a noun representing the event itself.
+      wiktionary_quote: from the verb *fehtana ("to struggle with")
+  Gefängnis|noun|n:
+    lemma: Gefängnis
+    pos: noun
+    ipa: /ɡəˈfɛŋnɪs/
+    morphology:
+      gender: n
+      genitive: Gefängnisses
+      plural: Gefängnisse
+    parts:
+    - text: fangen
+      role: promotable
+      ref: fangen|verb|insep
+      gloss: to catch (grab something flying in the air)
+    - text: -nis
+      role: affix
+    definition: prison, jail
+    example:
+      de: Der Dieb muss zwei Jahre im **Gefängnis** bleiben.
+      en: The thief must stay in prison for two years.
+    story:
+      text: Built from fangen (to catch) and the suffix -nis, it literally describes a state of being
+        caught or captivity.
+      wiktionary_quote: equivalent to gefangen ("caught") + -nis
+    mnemonic: Think of someone being 'caught' (fangen) and kept in a building.
+  Gefühl|noun|n:
+    lemma: Gefühl
+    pos: noun
+    ipa: /ɡəˈfyːl/
+    morphology:
+      gender: n
+      genitive: Gefühls
+      plural: Gefühle
+    parts:
+    - text: ge-
+      role: affix
+    - text: fühlen
+      role: promotable
+      ref: fühlen|verb|insep
+      gloss: to feel (a thing, sensation, emotion - a noun)
+    definition: feeling, emotion
+    example:
+      de: Ich habe ein schlechtes **Gefühl** dabei.
+      en: I have a bad feeling about this.
+    story:
+      text: Formed from the verb fühlen (to feel) with the prefix ge-, which often turns verbs into nouns
+        describing a state or result. It belongs to the same family as Gesicht (sight) and Gehör (hearing).
+      wiktionary_quote: Derived from ge- + fühlen
+  Gegend|noun|f:
+    lemma: Gegend
+    pos: noun
+    ipa: /ˈɡeːɡənt/
+    morphology:
+      gender: f
+      genitive: Gegend
+      plural: Gegenden
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: -de
+      role: affix
+    definition: area, region
+    disambig_hint: 'neighborhood, vicinity · not: Gebiet'
+    example:
+      de: Die **Gegend** hier ist sehr schön und ruhig.
+      en: The area around here is very beautiful and quiet.
+    story:
+      text: Derived from gegen (against) and an old suffix, this word was shaped by the influence of the
+        French word for country.
+      wiktionary_quote: after Old French contree, whence also English country
+    mnemonic: Think of a 'general' area; both start with the same sound and describe a broad region.
+  Gegensatz|noun|m:
+    lemma: Gegensatz
+    pos: noun
+    ipa: /ˈɡeːɡn̩zats/
+    morphology:
+      gender: m
+      genitive: Gegensatzes
+      plural: Gegensätze
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: Satz
+      role: excluded
+      reason: opaque
+      gloss: set
+    definition: opposite, contradiction
+    disambig_hint: 'contradiction · not: Gegenteil'
+    example:
+      de: Das ist der komplette **Gegensatz** zu meiner Idee.
+      en: That is the complete opposite of my idea.
+    story:
+      text: Built from gegen (against) and Satz (set/placement), it literally describes something 'set
+        against' another. It is related to the verb setzen (to set/place).
+      wiktionary_quote: gegen- + Satz ("set")
+  Gegenseite|noun|f:
+    lemma: Gegenseite
+    pos: noun
+    ipa: /ˈɡeːɡn̩ˌzaɪ̯tə/
+    morphology:
+      gender: f
+      genitive: Gegenseite
+      plural: Gegenseiten
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: Seite
+      role: promotable
+      ref: Seite|noun|f
+      gloss: side (a bounding straight edge of a two-dimensional shape)
+    definition: opposite side, opposing party
+    example:
+      de: Wir müssen mit der **Gegenseite** verhandeln.
+      en: We have to negotiate with the opposing party.
+    story:
+      text: A compound of gegen- (against/opposite) and Seite (side).
+      wiktionary_quote: gegen- + Seite
+  Gegenstand|noun|m:
+    lemma: Gegenstand
+    pos: noun
+    ipa: '[ˈɡeːɡŋ̩ʃtant]'
+    morphology:
+      gender: m
+      genitive: Gegenstandes
+      plural: Gegenstände
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: Stand
+      role: promotable
+      ref: Stand|noun|m
+      gloss: standing, state, status, position, situation
+    definition: object, item, topic
+    disambig_hint: 'tangible item or topic · not: Objekt'
+    example:
+      de: Was ist der **Gegenstand** deiner Forschung?
+      en: What is the subject of your research?
+    story:
+      text: A compound of gegen- (against) and Stand (standing). It was created as a direct translation
+        of the Latin word 'obiectum' to describe something placed opposite or before someone.
+      wiktionary_quote: Calque of Latin obiectum
+    mnemonic: Imagine an object 'standing against' you in your field of vision.
+  Gegenteil|noun|n:
+    lemma: Gegenteil
+    pos: noun
+    ipa: /ˈɡeːɡn̩taɪ̯l/
+    morphology:
+      gender: n
+      genitive: Gegenteiles
+      plural: Gegenteile
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    definition: the opposite
+    disambig_hint: 'the reverse / contrary · not: Gegensatz'
+    example:
+      de: Das ist genau das **Gegenteil** von meinem Plan.
+      en: That is exactly the opposite of my plan.
+    story:
+      text: A compound of gegen (against) and Teil (part), literally meaning the 'against-part' or opposing
+        piece.
+      wiktionary_quote: gegen- + Teil
+  Gegenwart|noun|f:
+    lemma: Gegenwart
+    pos: noun
+    ipa: /ˈɡeːɡn̩ˌvaʁt/
+    morphology:
+      gender: f
+      genitive: Gegenwart
+      uncountable: true
+    definition: the present; presence
+    example:
+      de: Wir müssen uns auf die **Gegenwart** konzentrieren.
+      en: We must concentrate on the present.
+    story:
+      text: Built from 'gegen' (against/opposite) and the root of 'werden' (to become), it literally describes
+        being opposite or present to someone.
+      wiktionary_quote: component wart is cognate with Old High German werdan
+    mnemonic: Think of 'gegen' (against/opposite) and being 'present' in the moment.
+  Gegenzug|noun|m:
+    lemma: Gegenzug
+    pos: noun
+    ipa: /ˈɡeːɡŋ̩ˌtsuːk/
+    morphology:
+      gender: m
+      genitive: Gegenzuges
+      plural: Gegenzüge
+    parts:
+    - text: gegen
+      role: promotable
+      ref: gegen|prep|
+      gloss: against
+    - text: Zug
+      role: promotable
+      ref: Zug|noun|m
+      gloss: train (multiple vehicles one behind the other, particularly traveling on rails)
+    definition: countermove, exchange
+    example:
+      de: Ich helfe dir, aber als **Gegenzug** musst du den Abwasch machen.
+      en: I'll help you, but in exchange you have to do the dishes.
+    story:
+      text: A combination of 'gegen' (against) and 'Zug' (move/pull). While it can mean a train coming
+        from the opposite direction, in daily life it usually refers to a reciprocal action or trade.
+      wiktionary_quote: gegen- + Zug
+  Gegner|noun|m:
+    lemma: Gegner
+    pos: noun
+    ipa: /ˈɡeːɡnɐ/
+    morphology:
+      gender: m
+      genitive: Gegners
+      plural: Gegner
+    definition: opponent, adversary
+    example:
+      de: Mein **Gegner** im Tennisspiel ist sehr stark.
+      en: My opponent in the tennis match is very strong.
+    story:
+      text: Derived from gegen (against), it describes someone who stands against you. It is related to
+        the verb begegnen (to encounter).
+      wiktionary_quote: pertaining to gegen ("against")
+  Gehalt|noun|m:
+    lemma: Gehalt
+    pos: noun
+    ipa: /ɡəˈhalt/
+    morphology:
+      gender: m
+      genitive: Gehalts
+      plural: Gehalte
+    definition: content, amount
+    disambig_hint: 'substance / concentration · not: Inhalt'
+    example:
+      de: Dieser Saft hat einen hohen **Gehalt** an Vitamin C.
+      en: This juice has a high vitamin C content.
+    story:
+      text: Derived from halten (to hold), it originally referred to what is 'held' or kept within something,
+        such as the purity of a metal alloy.
+      wiktionary_quote: deverbal from gehalten
+  Gehalt|noun|n:
+    lemma: Gehalt
+    pos: noun
+    ipa: /ɡəˈhalt/
+    morphology:
+      gender: n
+      genitive: Gehalts
+      plural: Gehälter
+    parts:
+    - text: ge-
+      role: affix
+    - text: halten
+      role: promotable
+      ref: halten|verb|insep
+      gloss: to hold (an object in one's hands)
+    definition: salary, pay
+    example:
+      de: Mein neues **Gehalt** ist viel höher als früher.
+      en: My new salary is much higher than before.
+    story:
+      text: The prefix ge- combines with halten, meaning to maintain or support. It describes the money
+        used to keep a person supported financially.
+      wiktionary_quote: to maintain, keep, support
+  Geheimnis|noun|n:
+    lemma: Geheimnis
+    pos: noun
+    ipa: /ɡəˈhaɪmnɪs/
+    morphology:
+      gender: n
+      genitive: Geheimnisses
+      plural: Geheimnisse
+    parts:
+    - text: geheim
+      role: promotable
+      ref: geheim|adj|
+      gloss: secret, clandestine
+    - text: -nis
+      role: affix
+    definition: secret; mystery
+    example:
+      de: Kannst du mein **Geheimnis** bewahren?
+      en: Can you keep my secret?
+    story:
+      text: Formed from geheim (secret) and the suffix -nis, which turns adjectives into abstract nouns.
+      wiktionary_quote: From geheim + -nis
+  Gehirn|noun|n:
+    lemma: Gehirn
+    pos: noun
+    ipa: /ɡəˈhɪʁn/
+    morphology:
+      gender: n
+      genitive: Gehirnes
+      plural: Gehirne
+    parts:
+    - text: ge-
+      role: affix
+    - text: Hirn
+      role: promotable
+      ref: Hirn|noun|n
+      gloss: brain (organ)
+    definition: brain
+    disambig_hint: standard term for the organ
+    example:
+      de: Das **Gehirn** steuert alle Funktionen unseres Körpers.
+      en: The brain controls all functions of our body.
+    story:
+      text: This word is formed by adding the prefix ge- to Hirn (brain). While both refer to the organ,
+        Gehirn is the standard term for the brain as a whole.
+      wiktionary_quote: equivalent to ge- + Hirn
+  Gehäuse|noun|n:
+    lemma: Gehäuse
+    pos: noun
+    ipa: /ɡəˈhɔʏ̯zə/
+    morphology:
+      gender: n
+      genitive: Gehäuses
+      plural: Gehäuse
+    definition: casing, housing, shell
+    example:
+      de: Das **Gehäuse** des Computers ist aus Aluminium.
+      en: The computer's casing is made of aluminum.
+    story:
+      text: It comes from the word for 'house' (Haus), acting as a protective house or shell for an object.
+      wiktionary_quote: collective of Middle High German hus ("house")
+  Geisel|noun|f:
+    lemma: Geisel
+    pos: noun
+    ipa: /ˈɡaɪ̯zəl/
+    morphology:
+      gender: f
+      genitive: Geisel
+      plural: Geiseln
+    definition: hostage
+    example:
+      de: Die Terroristen hielten eine **Geisel** gefangen.
+      en: The terrorists held a hostage captive.
+  Geist|noun|m:
+    lemma: Geist
+    pos: noun
+    ipa: /ɡaɪ̯st/
+    morphology:
+      gender: m
+      genitive: Geistes
+      plural: Geister
+    definition: spirit, ghost, mind
+    example:
+      de: Er hat einen sehr wachen **Geist**.
+      en: He has a very sharp mind.
+    story:
+      text: Originally meaning 'anger' or 'agitation', the word evolved to describe the non-physical essence
+        of a person, such as their mind or a ghost. It is a cognate with the English word ghost.
+      wiktionary_quote: English ghost
+  Gelb|noun|n:
+    lemma: Gelb
+    pos: noun
+    ipa: /ɡɛlp/
+    morphology:
+      gender: n
+      genitive: Gelbs
+      plural: Gelbs
+    definition: the color yellow
+    example:
+      de: Meine Lieblingsfarbe ist **Gelb**.
+      en: My favorite color is yellow.
+    story:
+      text: This noun is a nominalization of the adjective gelb (yellow).
+      wiktionary_quote: Nominalization of gelb
+  Geldbörse|noun|f:
+    lemma: Geldbörse
+    pos: noun
+    ipa: /ˈɡɛltˌbœʁzə/
+    morphology:
+      gender: f
+      genitive: Geldbörse
+      plural: Geldbörsen
+    definition: wallet, purse
+    example:
+      de: Ich habe meine **Geldbörse** in der Jackentasche vergessen.
+      en: I forgot my wallet in my jacket pocket.
+    story:
+      text: This word is a compound of Geld, meaning money, and Borse, meaning purse.
+      wiktionary_quote: Geld ("money") + Börse ("purse, wallet")
+  Geldstrafe|noun|f:
+    lemma: Geldstrafe
+    pos: noun
+    ipa: /ˈɡɛltˌʃtʁaːfə/
+    morphology:
+      gender: f
+      genitive: Geldstrafe
+      plural: Geldstrafen
+    parts:
+    - text: Geld
+      role: promotable
+      ref: Geld|noun|n
+      gloss: money
+    - text: Strafe
+      role: promotable
+      ref: Strafe|noun|f
+      gloss: punishment
+    definition: criminal fine
+    example:
+      de: Der Fahrer musste eine hohe **Geldstrafe** bezahlen.
+      en: The driver had to pay a high fine.
+    story:
+      text: A compound of Geld (money) and Strafe (punishment), literally meaning a punishment paid in
+        money.
+      wiktionary_quote: Geld ("money") + Strafe ("punishment")
+  Geld|noun|n:
+    lemma: Geld
+    pos: noun
+    ipa: /ɡɛlt/
+    morphology:
+      gender: n
+      genitive: Geldes
+      plural: Gelder
+    definition: money
+    example:
+      de: Ich habe kein **Geld**.
+      en: I have no money.
+    story:
+      text: The word is related to the English words yield and geld.
+      wiktionary_quote: English geld, yield
+  Gelegenheit|noun|f:
+    lemma: Gelegenheit
+    pos: noun
+    ipa: '[ɡəˈleːɡŋ̩haɪ̯t]'
+    morphology:
+      gender: f
+      genitive: Gelegenheit
+      plural: Gelegenheiten
+    parts:
+    - text: gelegen
+      role: promotable
+      ref: gelegen|adj|
+      gloss: situated
+    - text: -heit
+      role: affix
+    definition: opportunity, chance
+    example:
+      de: Ich nutze die **Gelegenheit**, um Deutsch zu lernen.
+      en: I am taking the opportunity to learn German.
+    story:
+      text: Built from 'gelegen' (situated/lying) and the suffix '-heit' (forming abstract nouns), it
+        literally describes a state of being 'well-situated' for something to happen.
+      wiktionary_quote: gelegen + -heit
+  Gelände|noun|n:
+    lemma: Gelände
+    pos: noun
+    ipa: /ɡəˈlɛndə/
+    morphology:
+      gender: n
+      genitive: Geländes
+      plural: Gelände
+    parts:
+    - text: ge-
+      role: affix
+    - text: Land
+      role: promotable
+      ref: Land|noun|n
+      gloss: country (territory of a nation)
+    definition: area, terrain, grounds
+    disambig_hint: terrain, grounds
+    example:
+      de: Das **Gelände** der Universität ist sehr groß.
+      en: The university campus is very large.
+    story:
+      text: Formed from the prefix ge- (which creates collective nouns) and Land, referring to a specific
+        piece of land or territory.
+      wiktionary_quote: collective noun equivalent to ge- + Land
+  Gemeinderat|noun|m:
+    lemma: Gemeinderat
+    pos: noun
+    ipa: /ɡəˈmaɪ̯ndəˌʁaːt/
+    morphology:
+      gender: m
+      genitive: Gemeinderates
+      plural: Gemeinderäte
+    parts:
+    - text: Gemeinde
+      role: promotable
+      ref: Gemeinde|noun|f
+      gloss: municipality
+    - text: Rat
+      role: promotable
+      ref: Rat|noun|m
+      gloss: advice, counsel
+    definition: local council, council member
+    example:
+      de: Der **Gemeinderat** entscheidet über den Bau des neuen Parks.
+      en: The local council decides on the construction of the new park.
+    story:
+      text: A compound of Gemeinde (municipality) and Rat (council/advice), referring to the governing
+        body of a local community.
+      wiktionary_quote: Gemeinde + Rat
+  Gemeinde|noun|f:
+    lemma: Gemeinde
+    pos: noun
+    ipa: /ɡəˈmaɪ̯ndə/
+    morphology:
+      gender: f
+      genitive: Gemeinde
+      plural: Gemeinden
+    parts:
+    - text: gemein
+      role: excluded
+      reason: opaque
+      gloss: common
+    - text: -de
+      role: affix
+    definition: community, municipality
+    disambig_hint: municipality / local administrative unit
+    example:
+      de: Ich wohne in einer kleinen **Gemeinde**.
+      en: I live in a small community.
+    story:
+      text: Derived from the root for 'common' or 'shared'. While modern 'gemein' often means mean or
+        nasty, in this context it refers to things held in common by a group.
+      wiktionary_quote: gemein (“common”)
+    mnemonic: Think of a 'common' area where the community meets.
+  Gemeinschaft|noun|f:
+    lemma: Gemeinschaft
+    pos: noun
+    ipa: /ɡəˈmaɪ̯nʃaft/
+    morphology:
+      gender: f
+      genitive: Gemeinschaft
+      plural: Gemeinschaften
+    parts:
+    - text: gemein
+      role: excluded
+      reason: opaque
+      gloss: mean, nasty, wicked
+    - text: -schaft
+      role: affix
+    definition: community, collective
+    disambig_hint: social group / collective
+    example:
+      de: Wir leben in einer sehr freundlichen **Gemeinschaft**.
+      en: We live in a very friendly community.
+    story:
+      text: Derived from 'gemein' (common/shared) and the suffix '-schaft'. While 'gemein' now often means
+        'mean', its original sense of being shared creates the idea of a collective group.
+      wiktionary_quote: From gemein + -schaft
+  Gemälde|noun|n:
+    lemma: Gemälde
+    pos: noun
+    ipa: /ɡəˈmɛːldə/
+    morphology:
+      gender: n
+      genitive: Gemäldes
+      plural: Gemälde
+    parts:
+    - text: ge-
+      role: affix
+    - text: malen
+      role: promotable
+      ref: malen|verb|insep
+      gloss: to paint (do paintwork)
+    - text: -de
+      role: affix
+    definition: painting
+    disambig_hint: a specific piece of art
+    example:
+      de: Dieses **Gemälde** hängt seit Jahren im Wohnzimmer.
+      en: This painting has been hanging in the living room for years.
+    story:
+      text: 'Derived from malen (to paint), the prefix ge- and suffix -de turn the action of painting
+        into a collective result: the finished artwork.'
+      wiktionary_quote: ge- + malen + -de
+  Gemüse|noun|n:
+    lemma: Gemüse
+    pos: noun
+    ipa: /ɡəˈmyːzə/
+    morphology:
+      gender: n
+      genitive: Gemüses
+      uncountable: true
+    parts:
+    - text: ge-
+      role: affix
+    - text: Mus
+      role: excluded
+      reason: low_freq
+      gloss: mush, mash (food of a pulpy consistency, chiefly made out of fruit and vegetables)
+    - text: -e
+      role: affix
+    definition: vegetable, vegetables
+    example:
+      de: Ich kaufe frisches **Gemüse** auf dem Markt.
+      en: I am buying fresh vegetables at the market.
+    story:
+      text: Originally derived from a word for porridge or food, it now refers specifically to vegetables.
+        It is possibly related to the English word mush.
+      wiktionary_quote: possibly English mush
+  Genehmigung|noun|f:
+    lemma: Genehmigung
+    pos: noun
+    ipa: /ɡəˈneːmiɡʊŋ/
+    morphology:
+      gender: f
+      genitive: Genehmigung
+      plural: Genehmigungen
+    parts:
+    - text: genehmigen
+      role: promotable
+      ref: genehmigen|verb|insep
+      gloss: to permit, to sanction, to approve
+    - text: -ung
+      role: affix
+    definition: permit, official approval
+    example:
+      de: Ich brauche eine **Genehmigung** für den Bau.
+      en: I need a permit for the construction.
+    story:
+      text: This noun is formed from the verb genehmigen (to approve) and the suffix -ung, which turns
+        verbs into nouns of action or result.
+      wiktionary_quote: genehmigen ("to permit") + -ung
+  Generalsekretär|noun|m:
+    lemma: Generalsekretär
+    pos: noun
+    ipa: /ɡenəˈʁaːlzekʁeˌtɛːɐ̯/
+    morphology:
+      gender: m
+      genitive: Generalsekretärs
+      plural: Generalsekretäre
+    parts:
+    - text: general-
+      role: affix
+    - text: Sekretär
+      role: excluded
+      reason: low_freq
+      gloss: secretary (male or unspecified sex)
+    definition: secretary general
+    example:
+      de: Der **Generalsekretär** der UN hält eine wichtige Rede.
+      en: The UN Secretary General is giving an important speech.
+    story:
+      text: A compound of 'General' (meaning overall or high-ranking) and 'Sekretär' (secretary), referring
+        to the top administrative official of an organization.
+      wiktionary_quote: general- + Sekretär
+  General|noun|m:
+    lemma: General
+    pos: noun
+    ipa: /ˌɡe(ː).nəˈʁaːl/
+    morphology:
+      gender: m
+      genitive: Generales
+      plural: Generäle
+    definition: general (military officer)
+    example:
+      de: Der **General** gibt den Soldaten einen neuen Befehl.
+      en: The general gives the soldiers a new order.
+    story:
+      text: Derived from Latin generalis, referring to someone who has authority over the whole (general)
+        army.
+      wiktionary_quote: from Latin generalis
+  Generation|noun|f:
+    lemma: Generation
+    pos: noun
+    ipa: /ˌɡeːnəʁaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Generation
+      plural: Generationen
+    definition: generation
+    example:
+      de: Die neue **Generation** nutzt viele Apps.
+      en: The new generation uses many apps.
+  Genuss|noun|m:
+    lemma: Genuss
+    pos: noun
+    ipa: /ɡəˈnʊs/
+    morphology:
+      gender: m
+      genitive: Genusses
+      plural: Genüsse
+    definition: enjoyment, pleasure
+    example:
+      de: Das gute Essen war ein wahrer **Genuss**.
+      en: The good food was a true pleasure.
+    story:
+      text: This noun is derived from the verb genießen, meaning to enjoy or consume.
+      wiktionary_quote: See genießen ("to enjoy")
+  Gen|noun|n:
+    lemma: Gen
+    pos: noun
+    ipa: /ˈɡeːn/
+    morphology:
+      gender: n
+      genitive: Gens
+      plural: Gene
+    definition: gene
+    example:
+      de: Jedes **Gen** spielt eine wichtige Rolle bei der Vererbung.
+      en: Every gene plays an important role in inheritance.
+    story:
+      text: This word was coined from the Greek word for "generation" or "descent" to describe the unit
+        of heredity.
+      wiktionary_quote: generation, descent
+  Geografie|noun|f:
+    lemma: Geografie
+    pos: noun
+    ipa: /ˌɡe(ː).o.ɡʁaˈfiː/
+    morphology:
+      gender: f
+      genitive: Geografie
+      plural: Geografien
+    definition: geography
+    example:
+      de: In der Schule lernen wir viel über die **Geografie** von Europa.
+      en: In school, we learn a lot about the geography of Europe.
+  Gepäck|noun|n:
+    lemma: Gepäck
+    pos: noun
+    ipa: /ɡəˈpɛk/
+    morphology:
+      gender: n
+      genitive: Gepäcks
+      plural: Gepäcke
+    definition: luggage, baggage
+    example:
+      de: Ich habe mein **Gepäck** schon am Flughafen abgegeben.
+      en: I have already checked my luggage at the airport.
+    story:
+      text: This is a collective noun formed from 'Pack' (package or bundle), referring to all your bags
+        as one group.
+      wiktionary_quote: collective nominal formation from Pack
+  Gerechtigkeit|noun|f:
+    lemma: Gerechtigkeit
+    pos: noun
+    ipa: /ɡəˈʁɛçtɪçkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Gerechtigkeit
+      plural: Gerechtigkeiten
+    parts:
+    - text: gerecht
+      role: promotable
+      ref: gerecht|adj|
+      gloss: just, fair
+    - text: -igkeit
+      role: affix
+    definition: justice
+    example:
+      de: Alle Menschen kämpfen für mehr **Gerechtigkeit** in der Welt.
+      en: All people fight for more justice in the world.
+    story:
+      text: Formed from 'gerecht' (just, fair) and the suffix '-igkeit', which turns adjectives into abstract
+        nouns.
+      wiktionary_quote: From gerecht + -igkeit
+  Gerichtshof|noun|m:
+    lemma: Gerichtshof
+    pos: noun
+    ipa: /ɡəˈʁɪçt͡sˌhoːf/
+    morphology:
+      gender: m
+      genitive: Gerichtshofes
+      plural: Gerichtshöfe
+    definition: law court, court of justice
+    example:
+      de: Der **Gerichtshof** entscheidet morgen über den Fall.
+      en: The court of justice will decide on the case tomorrow.
+  Gericht|noun|n:
+    lemma: Gericht
+    pos: noun
+    ipa: /ɡəˈʁɪçt/
+    morphology:
+      gender: n
+      genitive: Gerichtes
+      plural: Gerichte
+    definition: court, judgment
+    example:
+      de: Das **Gericht** hat das Urteil verkündet.
+      en: The court has announced the verdict.
+    story:
+      text: This word is related to 'gerecht' (just/fair), as a court is the place where justice is administered.
+      wiktionary_quote: Related to gerecht
+  Geruch|noun|m:
+    lemma: Geruch
+    pos: noun
+    ipa: /ɡəˈʁʊχ/
+    morphology:
+      gender: m
+      genitive: Geruches
+      plural: Gerüche
+    definition: smell, odor
+    example:
+      de: Der **Geruch** von frischem Kaffee weckt mich jeden Morgen.
+      en: The smell of fresh coffee wakes me up every morning.
+    story:
+      text: The word comes from the root ruk, which refers to the act of smelling or a scent.
+      wiktionary_quote: original *ruk
+  Gerät|noun|n:
+    lemma: Gerät
+    pos: noun
+    ipa: /ɡəˈrɛːt/
+    morphology:
+      gender: n
+      genitive: Gerätes
+      plural: Geräte
+    parts:
+    - text: ge-
+      role: affix
+    - text: Rat
+      role: excluded
+      reason: opaque
+      gloss: advice, counsel
+    definition: device, tool, appliance
+    disambig_hint: appliance or tool
+    example:
+      de: Dieses **Gerät** ist sehr einfach zu bedienen.
+      en: This device is very easy to use.
+    story:
+      text: Originally linked to the word for advice or council (Rat), it evolved through 'precaution'
+        into meaning 'equipment'. It is related to the modern word bereit (ready).
+      wiktionary_quote: derived from rat ("advice, council")
+  Geräusch|noun|n:
+    lemma: Geräusch
+    pos: noun
+    ipa: /ɡəˈʁɔʏ̯ʃ/
+    morphology:
+      gender: n
+      genitive: Geräusches
+      plural: Geräusche
+    parts:
+    - text: ge-
+      role: affix
+    - text: rauschen
+      role: promotable
+      ref: rauschen|verb|insep
+      gloss: to rustle, crackle, whiz, fizz (make a continuous sound, e.g. of foliage in the wind, waves
+        at shore, a radio without reception)
+    definition: noise, sound
+    disambig_hint: single sound or general noise
+    example:
+      de: Ich höre ein komisches **Geräusch** im Keller.
+      en: I hear a strange noise in the basement.
+    story:
+      text: Built from ge- and rauschen (to rustle), it describes the general result of making a sound.
+      wiktionary_quote: ge- + rausch(en)
+  Gerücht|noun|n:
+    lemma: Gerücht
+    pos: noun
+    ipa: /ɡəˈʁʏçt/
+    morphology:
+      gender: n
+      genitive: Gerüchtes
+      plural: Gerüchte
+    definition: rumor
+    example:
+      de: Hast du das **Gerücht** über den neuen Chef schon gehört?
+      en: Have you already heard the rumor about the new boss?
+    story:
+      text: This word is based on the verb rufen (to call), as a rumor is something 'called out' or shouted
+        around. It is part of the same family as rufen.
+      wiktionary_quote: pertains to the verb rufen ("to call")
+  Gesang|noun|m:
+    lemma: Gesang
+    pos: noun
+    ipa: /ɡəˈzaŋ/
+    morphology:
+      gender: m
+      genitive: Gesanges
+      plural: Gesänge
+    parts:
+    - text: ge-
+      role: affix
+    - text: singen
+      role: promotable
+      ref: singen|verb|insep
+      gloss: to sing
+    definition: singing, vocals
+    example:
+      de: Der **Gesang** des Chores war wunderschön.
+      en: The singing of the choir was beautiful.
+    story:
+      text: Formed from singen (to sing) with the prefix ge-, which turns the action of singing into a
+        noun representing the overall activity or result.
+      wiktionary_quote: ge- + singen
+  Geschehen|noun|n:
+    lemma: Geschehen
+    pos: noun
+    ipa: /ɡəˈʃeːən/
+    morphology:
+      gender: n
+      genitive: Geschehens
+      plural: Geschehen
+    definition: events, happenings
+    example:
+      de: Niemand weiß genau, was bei dem **Geschehen** passiert ist.
+      en: Nobody knows exactly what happened during the events.
+  Geschenk|noun|n:
+    lemma: Geschenk
+    pos: noun
+    ipa: /ɡəˈʃɛŋk/
+    morphology:
+      gender: n
+      genitive: Geschenkes
+      plural: Geschenke
+    parts:
+    - text: ge-
+      role: affix
+    - text: schenken
+      role: promotable
+      ref: schenken|verb|insep
+      gloss: to give as a present, to gift
+    definition: gift, present
+    disambig_hint: 'wrapped present · not: Gabe'
+    example:
+      de: Ich habe ein schönes **Geschenk** für dich gekauft.
+      en: I bought a beautiful gift for you.
+    story:
+      text: This word is formed from the verb schenken (to give a gift) with the prefix ge-, which turns
+        the action into a noun.
+      wiktionary_quote: ge- + schenken
+  Geschichte|noun|f:
+    lemma: Geschichte
+    pos: noun
+    ipa: /ɡəˈʃɪçtə/
+    morphology:
+      gender: f
+      genitive: Geschichte
+      plural: Geschichten
+    definition: history, story
+    example:
+      de: Ich erzähle eine **Geschichte**.
+      en: I am telling a story.
+    story:
+      text: Derived from the verb geschehen (to happen), referring to things that have occurred.
+      wiktionary_quote: from the verb Proto-Germanic *skehaną, whence German geschehen
+  Geschirr|noun|n:
+    lemma: Geschirr
+    pos: noun
+    ipa: /ɡəˈʃɪʁ/
+    morphology:
+      gender: n
+      genitive: Geschirres
+      plural: Geschirre
+    definition: dishes, dishware
+    example:
+      de: Ich muss nach dem Abendessen noch das **Geschirr** spülen.
+      en: I still have to wash the dishes after dinner.
+    story:
+      text: The root skeran means to shear or cut. It originally referred to trimmed gear or harnesses
+        before evolving into the general term for household dishware.
+      wiktionary_quote: literally "the trimmed (thing)"
+    mnemonic: Think of cutting (shearing) a piece of ceramic from a slab to make dishware.
+  Geschlecht|noun|n:
+    lemma: Geschlecht
+    pos: noun
+    ipa: /ɡəˈʃlɛçt/
+    morphology:
+      gender: n
+      genitive: Geschlechts
+      plural: Geschlechter
+    definition: gender, sex
+    example:
+      de: Bitte geben Sie Ihr **Geschlecht** im Formular an.
+      en: Please state your gender on the form.
+    story:
+      text: Originally related to 'Schlag' (strike), referring to a 'strike of coinage' to describe groups
+        with common traits. It is the root for words like schlagen (to strike).
+      wiktionary_quote: strike of coinage
+  Geschmack|noun|m:
+    lemma: Geschmack
+    pos: noun
+    ipa: /ɡəˈʃmak/
+    morphology:
+      gender: m
+      genitive: Geschmacks
+      plural: Geschmäcker
+    definition: taste, flavor
+    example:
+      de: Das Eis hat einen sehr süßen **Geschmack**.
+      en: The ice cream has a very sweet taste.
+    story:
+      text: The word comes from the root smak, meaning taste. It is related to the English word smack.
+      wiktionary_quote: Cognate with Dutch smaak, English smack
+  Geschoss|noun|n:
+    lemma: Geschoss
+    pos: noun
+    ipa: /ɡəˈʃɔs/
+    morphology:
+      gender: n
+      genitive: Geschosses
+      plural: Geschosse
+    definition: story, floor
+    example:
+      de: Mein Büro befindet sich im ersten **Geschoss**.
+      en: My office is on the first floor.
+    story:
+      text: The root schießen means to shoot. A projectile is shot, and the word evolved from shooting
+        upward to describe levels of height in a building.
+      wiktionary_quote: derivation of the equivalent of schießen ("to shoot")
+    mnemonic: Think of a rocket shooting up through the floors of a skyscraper.
+  Geschwindigkeit|noun|f:
+    lemma: Geschwindigkeit
+    pos: noun
+    ipa: /ɡəˈʃvɪndɪçkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Geschwindigkeit
+      plural: Geschwindigkeiten
+    parts:
+    - text: geschwind
+      role: excluded
+      reason: archaic
+      gloss: quickly
+    - text: -igkeit
+      role: affix
+    definition: speed, velocity
+    disambig_hint: physical velocity
+    example:
+      de: Das Auto fährt mit einer sehr hohen **Geschwindigkeit**.
+      en: The car is driving at a very high speed.
+    story:
+      text: This word is formed from geschwind (quick, fast) and the suffix -igkeit, which turns adjectives
+        into abstract nouns.
+      wiktionary_quote: From geschwind ("quickly") + -igkeit
+  Geschwister|noun|n:
+    lemma: Geschwister
+    pos: noun
+    ipa: /ɡəˈʃvɪstər/
+    morphology:
+      gender: n
+      genitive: Geschwisters
+      plural: Geschwister
+    parts:
+    - text: ge-
+      role: affix
+    - text: Schwester
+      role: promotable
+      ref: Schwester|noun|f
+      gloss: sister
+    definition: sibling
+    example:
+      de: Hast du **Geschwister**?
+      en: Do you have siblings?
+    story:
+      text: This word is formed by adding the collective prefix ge- to Schwester (sister), creating a
+        gender-neutral term for siblings.
+      wiktionary_quote: ge- + Schwester
+  Geschäftsführer|noun|m:
+    lemma: Geschäftsführer
+    pos: noun
+    ipa: /ɡəˈʃɛft͡sˌfyːʁɐ/
+    morphology:
+      gender: m
+      genitive: Geschäftsführers
+      plural: Geschäftsführer
+    parts:
+    - text: Geschäft
+      role: promotable
+      ref: Geschäft|noun|n
+      gloss: shop, store (establishment that sells goods or services to the public; originally only a
+        physical location, but now a virtual establishment as well)
+    - text: Führer
+      role: promotable
+      ref: Führer|noun|m
+      gloss: guide (person who assists people by providing information, giving directions, etc.)
+    definition: managing director, CEO
+    example:
+      de: Der **Geschäftsführer** leitet die gesamte Firma.
+      en: The managing director leads the entire company.
+    story:
+      text: A compound of Geschäft (business) and Führer (leader/guide), describing the person who leads
+        the business operations.
+      wiktionary_quote: Geschäft + -s- + Führer
+  Geschäftsführung|noun|f:
+    lemma: Geschäftsführung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Geschäftsführung
+      plural: Geschäftsführungen
+    parts:
+    - text: Geschäft
+      role: promotable
+      ref: Geschäft|noun|n
+      gloss: shop, store (establishment that sells goods or services to the public; originally only a
+        physical location, but now a virtual establishment as well)
+    - text: Führung
+      role: promotable
+      ref: Führung|noun|f
+      gloss: lead
+    definition: company management
+    example:
+      de: Die **Geschäftsführung** plant eine neue Strategie für das nächste Jahr.
+      en: The company management is planning a new strategy for next year.
+    story:
+      text: A compound of Geschäft (business) and Führung (leadership/guidance), referring to the act
+        of leading a business.
+      wiktionary_quote: Geschäft + -s- + Führung
+  Geschäft|noun|n:
+    lemma: Geschäft
+    pos: noun
+    ipa: /ɡəˈʃɛft/
+    morphology:
+      gender: n
+      genitive: Geschäftes
+      plural: Geschäfte
+    definition: shop, store; business
+    disambig_hint: store/business · formal
+    example:
+      de: Ich gehe in das **Geschäft**.
+      en: I am going into the shop.
+  Gesellschaft|noun|f:
+    lemma: Gesellschaft
+    pos: noun
+    ipa: /ɡəˈzɛlʃaft/
+    morphology:
+      gender: f
+      genitive: Gesellschaft
+      plural: Gesellschaften
+    parts:
+    - text: Geselle
+      role: excluded
+      reason: opaque
+      gloss: journeyman
+    - text: -schaft
+      role: affix
+    definition: society, company, corporation
+    example:
+      de: Ich genieße seine **Gesellschaft**.
+      en: I enjoy his company.
+    story:
+      text: Built from Geselle (journeyman/companion) and the suffix -schaft, it describes a group of
+        people associated together.
+      wiktionary_quote: Equivalent to Geselle + -schaft
+  Gesetzgeber|noun|m:
+    lemma: Gesetzgeber
+    pos: noun
+    ipa: /ɡəˈzɛtsˌɡeːbɐ/
+    morphology:
+      gender: m
+      genitive: Gesetzgebers
+      plural: Gesetzgeber
+    parts:
+    - text: Gesetz
+      role: promotable
+      ref: Gesetz|noun|n
+      gloss: a bill by the parliamentary legislator according to the procedures devised in the state’s
+        constitution
+    - text: geben
+      role: promotable
+      ref: geben|verb|insep
+      gloss: to give (changing ownership)
+    definition: legislator
+    example:
+      de: Der **Gesetzgeber** muss die neuen Regeln schnell verabschieden.
+      en: The legislator must pass the new rules quickly.
+    story:
+      text: A compound of Gesetz (law) and geben (to give), literally meaning 'the law-giver'.
+      wiktionary_quote: Gesetz + Geber
+  Gesetz|noun|n:
+    lemma: Gesetz
+    pos: noun
+    ipa: /ɡəˈzɛt͡s/
+    morphology:
+      gender: n
+      genitive: Gesetzes
+      plural: Gesetze
+    definition: law, legal regulation
+    disambig_hint: 'statute / enacted regulation · not: Recht'
+    example:
+      de: Jeder muss das **Gesetz** befolgen.
+      en: Everyone must follow the law.
+    story:
+      text: Derived from the verb setzen (to set/put), it literally refers to something that has been
+        'set' or fixed as a rule. It is the root for words like gesetzlich (legal).
+      wiktionary_quote: from sezzen (“to make sit, set, put”)
+  Gesicht|noun|n:
+    lemma: Gesicht
+    pos: noun
+    ipa: /ɡəˈzɪçt/
+    morphology:
+      gender: n
+      genitive: Gesichtes
+      plural: Gesichter
+    parts:
+    - text: ge-
+      role: affix
+    - text: Sicht
+      role: promotable
+      ref: Sicht|noun|f
+      gloss: view
+    definition: face, facial expression
+    disambig_hint: common term for facial features
+    example:
+      de: Sie hat ein sehr freundliches **Gesicht**.
+      en: She has a very friendly face.
+    story:
+      text: The word is formed from ge- + Sicht (sight/view), literally meaning 'that which is seen' or
+        the outward appearance of a person. It is closely related to the verb sehen (to see).
+      wiktionary_quote: ge- + Sicht
+  Gespräch|noun|n:
+    lemma: Gespräch
+    pos: noun
+    ipa: /ɡəˈʃpʁɛːç/
+    morphology:
+      gender: n
+      genitive: Gespräches
+      plural: Gespräche
+    definition: conversation, chat
+    disambig_hint: 'focused discussion · not: Unterhaltung'
+    example:
+      de: Wir führen ein langes **Gespräch**.
+      en: We are having a long conversation.
+  Gestaltung|noun|f:
+    lemma: Gestaltung
+    pos: noun
+    ipa: /ɡəˈʃtaltʊŋ/
+    morphology:
+      gender: f
+      genitive: Gestaltung
+      plural: Gestaltungen
+    parts:
+    - text: gestalten
+      role: promotable
+      ref: gestalten|verb|insep
+      gloss: to form, to shape, to create
+    - text: -ung
+      role: affix
+    definition: design, styling
+    disambig_hint: 'general shaping/styling · not: Design'
+    example:
+      de: Die **Gestaltung** der Webseite ist sehr modern.
+      en: The design of the website is very modern.
+    story:
+      text: Formed from gestalten (to shape) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: gestalt(en) ("to form, shape") + -ung
+  Gestalt|noun|f:
+    lemma: Gestalt
+    pos: noun
+    ipa: /ɡəˈʃtalt/
+    morphology:
+      gender: f
+      genitive: Gestalt
+      plural: Gestalten
+    definition: shape, figure, form
+    disambig_hint: overall figure or appearance
+    example:
+      de: In der Dunkelheit sah ich nur eine dunkle **Gestalt**.
+      en: In the dark, I only saw a dark figure.
+    story:
+      text: This word comes from the past participle of 'stellen' (to place/set), essentially meaning
+        something that has been 'set' or 'shaped'. It is related to the modern verb 'stellen'.
+      wiktionary_quote: past participle of stellen
+  Geste|noun|f:
+    lemma: Geste
+    pos: noun
+    ipa: /ˈɡeːstə/
+    morphology:
+      gender: f
+      genitive: Geste
+      plural: Gesten
+    definition: gesture
+    example:
+      de: Eine freundliche **Geste** kann viel bewirken.
+      en: A friendly gesture can achieve a lot.
+    story:
+      text: Derived from the Latin word for gesture.
+      wiktionary_quote: From Latin gestus.
+  Gesundheit|noun|f:
+    lemma: Gesundheit
+    pos: noun
+    ipa: /ɡəˈzʊnthaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Gesundheit
+      uncountable: true
+    parts:
+    - text: gesund
+      role: promotable
+      ref: gesund|adj|
+      gloss: healthy (enjoying health)
+    - text: -heit
+      role: affix
+    definition: health
+    example:
+      de: Sport ist gut für die **Gesundheit**.
+      en: Sports are good for your health.
+    story:
+      text: Formed from gesund (healthy) and the suffix -heit, which functions like the English -ness
+        or -hood.
+      wiktionary_quote: gesund ("healthy") + -heit ("-ness, -hood")
+  Getränk|noun|n:
+    lemma: Getränk
+    pos: noun
+    ipa: /ɡəˈtʁɛŋk/
+    morphology:
+      gender: n
+      genitive: Getränkes
+      plural: Getränke
+    parts:
+    - text: ge-
+      role: affix
+    - text: Trank
+      role: excluded
+      reason: low_freq
+      gloss: a drink, generally mixed of several ingredients, and often for medical or magical effect;
+        a potion
+    definition: drink, beverage
+    example:
+      de: Welches **Getränk** möchtest du bestellen?
+      en: Which drink would you like to order?
+    story:
+      text: Built from the prefix ge- and Trank (potion/drink). While Trank once meant a drink, Getränk
+        became the standard word for any beverage around 1750.
+      wiktionary_quote: collective noun equivalent to ge- + Trank
+  Gewalt|noun|f:
+    lemma: Gewalt
+    pos: noun
+    ipa: /ɡəˈvalt/
+    morphology:
+      gender: f
+      genitive: Gewalt
+      plural: Gewalten
+    definition: violence; power; authority
+    example:
+      de: Die Polizei setzte **Gewalt** ein.
+      en: The police used force.
+    story:
+      text: Derived from a root meaning power or authority. It describes both the legal power of the state
+        and physical violence.
+      wiktionary_quote: power, authority
+    mnemonic: Think of 'vault'—something locked tight under strong power or control.
+  Gewerbe|noun|n:
+    lemma: Gewerbe
+    pos: noun
+    ipa: '[ɡəˈvɛʁbə]'
+    morphology:
+      gender: n
+      genitive: Gewerbes
+      plural: Gewerbe
+    definition: business, trade, industry
+    disambig_hint: 'trade/industry · not: Business'
+    example:
+      de: Er möchte ein eigenes **Gewerbe** anmelden.
+      en: He wants to register his own business.
+    story:
+      text: Derived from the verb werben, which originally meant to strive for or acquire something.
+      wiktionary_quote: from werben (German werben)
+  Gewerkschaft|noun|f:
+    lemma: Gewerkschaft
+    pos: noun
+    ipa: /ɡəˈvɛʁkʃaft/
+    morphology:
+      gender: f
+      genitive: Gewerkschaft
+      plural: Gewerkschaften
+    parts:
+    - text: Gewerk
+      role: excluded
+      reason: low_freq
+      gloss: trade, craft
+    - text: -schaft
+      role: affix
+    definition: labor union, trade union
+    example:
+      de: Die **Gewerkschaft** kämpft für bessere Löhne.
+      en: The labor union is fighting for better wages.
+    story:
+      text: Combines Gewerk (trade/craft) with -schaft (a suffix denoting a group or collective), referring
+        to the organization of skilled tradespeople.
+      wiktionary_quote: From Gewerk + -schaft
+  Gewicht|noun|n:
+    lemma: Gewicht
+    pos: noun
+    ipa: /ɡəˈvɪçt/
+    morphology:
+      gender: n
+      genitive: Gewichtes
+      plural: Gewichte
+    definition: weight; importance
+    example:
+      de: Wie hoch ist das **Gewicht** dieses Pakets?
+      en: What is the weight of this package?
+    story:
+      text: This word is a cognate of the English word weight.
+      wiktionary_quote: English weight
+  Gewinner|noun|m:
+    lemma: Gewinner
+    pos: noun
+    ipa: /ɡəˈvɪnɐ/
+    morphology:
+      gender: m
+      genitive: Gewinners
+      plural: Gewinner
+    parts:
+    - text: gewinnen
+      role: promotable
+      ref: gewinnen|verb|insep
+      gloss: to win; to be victorious
+    - text: -er
+      role: affix
+    definition: winner
+    disambig_hint: prize winner / lottery winner
+    example:
+      de: Wer ist der **Gewinner** des Spiels?
+      en: Who is the winner of the game?
+    story:
+      text: Formed from gewinnen (to win) and the suffix -er, which denotes a person who performs an action.
+      wiktionary_quote: gewinnen + -er
+  Gewinn|noun|m:
+    lemma: Gewinn
+    pos: noun
+    ipa: /ɡəˈvɪn/
+    morphology:
+      gender: m
+      genitive: Gewinnes
+      plural: Gewinne
+    definition: profit, gain
+    example:
+      de: Die Firma macht dieses Jahr einen hohen **Gewinn**.
+      en: The company is making a high profit this year.
+    story:
+      text: This noun is derived from the verb gewinnen (to win), referring to what you get when you win
+        or earn a profit.
+      wiktionary_quote: See gewinnen ("to win")
+  Gewissen|noun|n:
+    lemma: Gewissen
+    pos: noun
+    ipa: /ɡəˈvɪsən/
+    morphology:
+      gender: n
+      genitive: Gewissens
+      plural: Gewissen
+    parts:
+    - text: ge-
+      role: affix
+    - text: wissen
+      role: promotable
+      ref: wissen|verb|insep
+      gloss: to know; to be aware of (a fact)
+    definition: conscience
+    example:
+      de: Mein **Gewissen** sagt mir, dass das falsch ist.
+      en: My conscience tells me that this is wrong.
+    story:
+      text: Built from the prefix ge- and wissen (to know), it literally refers to a state of 'knowing'
+        or awareness regarding one's own moral actions.
+      wiktionary_quote: equivalent to ge- + wissen
+    mnemonic: Think of it as the inner 'knowing' (wissen) that guides your morals.
+  Gewitter|noun|n:
+    lemma: Gewitter
+    pos: noun
+    ipa: /ɡəˈvɪtɐ/
+    morphology:
+      gender: n
+      genitive: Gewitters
+      plural: Gewitter
+    parts:
+    - text: ge-
+      role: affix
+    - text: Wetter
+      role: promotable
+      ref: Wetter|noun|n
+      gloss: weather
+    definition: thunderstorm
+    example:
+      de: Das starke **Gewitter** hat gestern viele Bäume im Park umgeweht.
+      en: The strong thunderstorm knocked over many trees in the park yesterday.
+    story:
+      text: This word is formed from the prefix ge- and Wetter (weather), describing a specific, intense
+        type of weather.
+      wiktionary_quote: equivalent to ge- + Wetter
+  Gewähr|noun|f:
+    lemma: Gewähr
+    pos: noun
+    ipa: /ɡəˈvɛːɐ̯/
+    morphology:
+      gender: f
+      genitive: Gewähr
+      uncountable: true
+    definition: guarantee, warranty
+    disambig_hint: 'legal/formal warranty · not: Garantie'
+    example:
+      de: Die **Gewähr** für dieses Gerät läuft in zwei Monaten ab.
+      en: The warranty for this device expires in two months.
+  Gewässer|noun|n:
+    lemma: Gewässer
+    pos: noun
+    ipa: /ɡəˈvɛsɐ/
+    morphology:
+      gender: n
+      genitive: Gewässers
+      plural: Gewässer
+    parts:
+    - text: ge-
+      role: affix
+    - text: Wasser
+      role: promotable
+      ref: Wasser|noun|n
+      gloss: water (H₂O)
+    definition: body of water
+    example:
+      de: Das Schiff fährt durch ein tiefes **Gewässer**.
+      en: The ship is sailing through a deep body of water.
+    story:
+      text: The prefix ge- is used here to turn the substance 'Wasser' (water) into a collective noun
+        referring to a specific body of water, like a lake or river.
+      wiktionary_quote: ge- + Wasser
+  Gier|noun|f:
+    lemma: Gier
+    pos: noun
+    ipa: /ɡiːr/
+    morphology:
+      gender: f
+      genitive: Gier
+      uncountable: true
+    definition: greed
+    example:
+      de: Seine **Gier** nach Geld kennt keine Grenzen.
+      en: His greed for money knows no bounds.
+  Gift|noun|n:
+    lemma: Gift
+    pos: noun
+    ipa: /ɡɪft/
+    morphology:
+      gender: n
+      genitive: Giftes
+      plural: Gifte
+    definition: poison, toxin
+    example:
+      de: Diese Beere enthält ein gefährliches **Gift**.
+      en: This berry contains a dangerous poison.
+    story:
+      text: Originally meaning 'gift' (like the English word gift), it became a euphemism for poison,
+        likely influenced by the Latin word for 'dose'. You can still see the original meaning in words
+        like Mitgift (dowry).
+      wiktionary_quote: Cognate with English gift
+    mnemonic: Think of a 'poisoned gift' to remember that Gift means poison in German.
+  Gipfel|noun|m:
+    lemma: Gipfel
+    pos: noun
+    ipa: /ˈɡɪp͡fl̩/
+    morphology:
+      gender: m
+      genitive: Gipfels
+      plural: Gipfel
+    definition: mountain peak, summit
+    example:
+      de: Wir haben endlich den **Gipfel** des Berges erreicht.
+      en: We finally reached the summit of the mountain.
+    story:
+      text: This word refers to the highest point and is related to Wipfel (treetop).
+      wiktionary_quote: highest point
+  Girl|noun|n:
+    lemma: Girl
+    pos: noun
+    ipa: /ɡœʁl/
+    morphology:
+      gender: n
+      genitive: Girls
+      plural: Girls
+    definition: girl, young woman
+    disambig_hint: modern anglicism / young woman
+    example:
+      de: Sie ist ein sehr talentiertes **Girl** in der Musikindustrie.
+      en: She is a very talented girl in the music industry.
+    story:
+      text: Borrowed from English girl.
+      wiktionary_quote: Borrowed from English girl
+  Gitarre|noun|f:
+    lemma: Gitarre
+    pos: noun
+    ipa: '[ɡiˈtaʁə]'
+    morphology:
+      gender: f
+      genitive: Gitarre
+      plural: Gitarren
+    definition: guitar
+    example:
+      de: Sie spielt jeden Abend **Gitarre**.
+      en: She plays the guitar every evening.
+    story:
+      text: Borrowed from Spanish guitarra, this word is part of a family of string instruments including
+        the Zither.
+      wiktionary_quote: Borrowed from Spanish guitarra
+  Glanz|noun|m:
+    lemma: Glanz
+    pos: noun
+    ipa: /ɡlants/
+    morphology:
+      gender: m
+      genitive: Glanzes
+      uncountable: true
+    definition: gleam, sparkle, splendor
+    example:
+      de: Der **Glanz** der Sonne auf dem Wasser ist wunderschön.
+      en: The gleam of the sun on the water is beautiful.
+  Glas|noun|n:
+    lemma: Glas
+    pos: noun
+    ipa: /ɡlaːs/
+    morphology:
+      gender: n
+      genitive: Glases
+      plural: Gläser
+    definition: glass; jar
+    example:
+      de: Ich trinke ein **Glas** Wasser.
+      en: I am drinking a glass of water.
+    story:
+      text: The word comes from a root meaning to shine, glimmer, or glow, reflecting the material's transparency.
+      wiktionary_quote: to shine, glimmer, glow
+  Glaube|noun|m:
+    lemma: Glaube
+    pos: noun
+    ipa: /ˈɡlaʊ̯bə/
+    morphology:
+      gender: m
+      genitive: Glaubens
+      uncountable: true
+      weak_masc: true
+    definition: belief, faith
+    example:
+      de: Sein **Glaube** gibt ihm viel Kraft.
+      en: His faith gives him a lot of strength.
+    story:
+      text: This noun is derived from the verb glauben (to believe).
+      wiktionary_quote: More at glauben ("to believe")
+  Gleiches|noun|n:
+    lemma: Gleiches
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Gleichen
+      plural: Gleichen
+      definite_pl: die Gleichen
+      adjectival: true
+      definite_nom: das Gleiche
+    definition: the same thing
+    example:
+      de: Wir essen heute wieder das **Gleiche** wie gestern.
+      en: We are eating the same thing today as yesterday.
+  Gleichgewicht|noun|n:
+    lemma: Gleichgewicht
+    pos: noun
+    ipa: /ˈɡlaɪ̯çɡəˌvɪçt/
+    morphology:
+      gender: n
+      genitive: Gleichgewichtes
+      plural: Gleichgewichte
+    definition: balance, equilibrium
+    example:
+      de: Yoga hilft mir, mein inneres **Gleichgewicht** zu finden.
+      en: Yoga helps me find my inner balance.
+    story:
+      text: A compound of 'gleich' (equal) and 'Gewicht' (weight), literally meaning equal weight.
+      wiktionary_quote: gleich + Gewicht
+  Gleis|noun|n:
+    lemma: Gleis
+    pos: noun
+    ipa: /ɡlaɪ̯s/
+    morphology:
+      gender: n
+      genitive: Gleises
+      plural: Gleise
+    definition: railway track
+    example:
+      de: Der Zug fährt auf **Gleis** vier ein.
+      en: The train is arriving on platform four.
+  Globalisierung|noun|f:
+    lemma: Globalisierung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Globalisierung
+      uncountable: true
+    parts:
+    - text: globalisieren
+      role: promotable
+      ref: globalisieren|verb|insep
+      gloss: to globalize, to globalise
+    - text: -ung
+      role: affix
+    definition: globalization
+    example:
+      de: Die **Globalisierung** beeinflusst die weltweite Wirtschaft sehr stark.
+      en: Globalization strongly influences the global economy.
+    story:
+      text: This word is formed from the verb globalisieren (to globalize) and the suffix -ung, which
+        turns verbs into nouns describing a process.
+      wiktionary_quote: globalisieren + -ung
+  Globus|noun|m:
+    lemma: Globus
+    pos: noun
+    ipa: /ˈɡloːbʊs/
+    morphology:
+      gender: m
+      genitive: Globus
+      plural: Globen
+    definition: globe
+    example:
+      de: Wir schauen uns die Länder auf dem **Globus** an.
+      en: We are looking at the countries on the globe.
+    story:
+      text: Borrowed from Latin globus.
+      wiktionary_quote: Borrowed from Latin globus
+  Glückwunsch|noun|m:
+    lemma: Glückwunsch
+    pos: noun
+    ipa: /ˈɡlʏkˌvʊnʃ/
+    morphology:
+      gender: m
+      genitive: Glückwunsches
+      plural: Glückwünsche
+    parts:
+    - text: Glück
+      role: promotable
+      ref: Glück|noun|n
+      gloss: happiness, joy, bliss (state or emotion)
+    - text: Wunsch
+      role: promotable
+      ref: Wunsch|noun|m
+      gloss: wish (an act of wishing)
+    definition: congratulation
+    example:
+      de: Herzlichen **Glückwunsch** zum Geburtstag!
+      en: Happy birthday!
+    story:
+      text: A compound of Glück (luck/happiness) and Wunsch (wish), literally wishing someone happiness.
+      wiktionary_quote: Glück ("luck") + Wunsch ("wish")
+  Glück|noun|n:
+    lemma: Glück
+    pos: noun
+    ipa: /ɡlʏk/
+    morphology:
+      gender: n
+      genitive: Glückes
+      uncountable: true
+    definition: happiness, luck
+    example:
+      de: Ich wünsche dir viel **Glück**!
+      en: I wish you much luck!
+    story:
+      text: This word covers both the feeling of happiness and the concept of random luck. It is related
+        to the German verb gelingen (to succeed).
+      wiktionary_quote: Compare English luck for more
+    mnemonic: Sounds like 'luck' and means exactly that.
+  Gnade|noun|f:
+    lemma: Gnade
+    pos: noun
+    ipa: /ˈɡnaːdə/
+    morphology:
+      gender: f
+      genitive: Gnade
+      plural: Gnaden
+    definition: mercy, grace
+    example:
+      de: Der König zeigte **Gnade** und verschonte den Gefangenen.
+      en: The king showed mercy and spared the prisoner.
+  Gold|noun|n:
+    lemma: Gold
+    pos: noun
+    ipa: /ɡɔlt/
+    morphology:
+      gender: n
+      genitive: Goldes
+      uncountable: true
+    definition: gold
+    example:
+      de: Der Ring ist aus **Gold**.
+      en: The ring is made of gold.
+  Golf|noun|n:
+    lemma: Golf
+    pos: noun
+    ipa: /ɡɔlf/
+    morphology:
+      gender: n
+      genitive: Golfs
+      uncountable: true
+    definition: golf
+    example:
+      de: Mein Vater spielt jeden Samstag **Golf**.
+      en: My father plays golf every Saturday.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: Borrowed from English golf
+  Gottesdienst|noun|m:
+    lemma: Gottesdienst
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Gottesdienstes
+      plural: Gottesdienste
+    parts:
+    - text: Gott
+      role: promotable
+      ref: Gott|noun|m
+      gloss: god
+    - text: Dienst
+      role: promotable
+      ref: Dienst|noun|m
+      gloss: service
+    definition: church service, worship
+    example:
+      de: Wir besuchen am Sonntag den **Gottesdienst**.
+      en: We attend the church service on Sunday.
+    story:
+      text: A compound of Gott (God) and Dienst (service), literally meaning 'service to God'.
+      wiktionary_quote: Gott ("God") + -es- + Dienst ("service")
+  Gott|noun|m:
+    lemma: Gott
+    pos: noun
+    ipa: /ɡɔt/
+    morphology:
+      gender: m
+      genitive: Gottes
+      plural: Götter
+    word_sub_hint: an + Akk
+    definition: god
+    example:
+      de: Er glaubt an einen **Gott**.
+      en: He believes in a god.
+  Gouverneur|noun|m:
+    lemma: Gouverneur
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: m
+      genitive: Gouverneurs
+      plural: Gouverneure
+    definition: governor
+    example:
+      de: Der **Gouverneur** der Zentralbank spricht heute über die Inflation.
+      en: The governor of the central bank is speaking about inflation today.
+    story:
+      text: Borrowed from French gouverneur.
+      wiktionary_quote: Borrowed from French gouverneur
+  Go|noun|n:
+    lemma: Go
+    pos: noun
+    ipa: /ɡoː/
+    morphology:
+      gender: n
+      genitive: Gos
+    definition: the board game Go
+    example:
+      de: Mein Bruder spielt sehr gerne **Go**.
+      en: My brother loves playing Go.
+  Graben|noun|m:
+    lemma: Graben
+    pos: noun
+    ipa: /ˈɡʁaːbn̩/
+    morphology:
+      gender: m
+      genitive: Grabens
+      plural: Gräben
+    definition: ditch, trench
+    example:
+      de: Die Arbeiter haben einen tiefen **Graben** im Garten ausgehoben.
+      en: The workers dug a deep ditch in the garden.
+    story:
+      text: This word is closely related to the verb graben, meaning 'to dig'.
+      wiktionary_quote: Middle High German grabe
+  Grab|noun|n:
+    lemma: Grab
+    pos: noun
+    ipa: /ɡʁaːp/
+    morphology:
+      gender: n
+      genitive: Grabes
+      plural: Gräber
+    definition: grave, tomb
+    example:
+      de: Wir besuchen das **Grab** meiner Großmutter.
+      en: We are visiting my grandmother's grave.
+    story:
+      text: This word is related to the German verb graben, meaning 'to dig'.
+      wiktionary_quote: Related to graben ("to dig")
+  Grad|noun|m:
+    lemma: Grad
+    pos: noun
+    ipa: /ɡʁaːt/
+    morphology:
+      gender: m
+      genitive: Grades
+      plural: Grade
+    definition: degree
+    example:
+      de: Es ist heute ein **Grad** kälter.
+      en: It is one degree colder today.
+    story:
+      text: Borrowed from French grade, which comes from the Latin word for "a step."
+      wiktionary_quote: Borrowed from French grade
+  Grafik|noun|f:
+    lemma: Grafik
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Grafik
+      plural: Grafiken
+    definition: chart, diagram, graphic
+    example:
+      de: Die **Grafik** zeigt die aktuellen Verkaufszahlen.
+      en: The chart shows the current sales figures.
+  Graf|noun|m:
+    lemma: Graf
+    pos: noun
+    ipa: /ɡraːf/
+    morphology:
+      gender: m
+      genitive: Grafen
+      plural: Grafen
+      weak_masc: true
+    definition: count, earl
+    example:
+      de: Der **Graf** lebt in einem großen Schloss.
+      en: The count lives in a large castle.
+  Gramm|noun|n:
+    lemma: Gramm
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Gramms
+      plural: Gramme
+    definition: gram (unit of mass)
+    example:
+      de: Ich brauche nur ein **Gramm** Salz für die Suppe.
+      en: I only need one gram of salt for the soup.
+    story:
+      text: Borrowed from French gramme.
+      wiktionary_quote: Borrowed from French gramme
+  Gras|noun|n:
+    lemma: Gras
+    pos: noun
+    ipa: /ɡʁaːs/
+    morphology:
+      gender: n
+      genitive: Grases
+      plural: Gräser
+    definition: grass
+    example:
+      de: Das **Gras** im Garten ist sehr hoch.
+      en: The grass in the garden is very tall.
+  Green|noun|n:
+    lemma: Green
+    pos: noun
+    ipa: /ɡʁiːn/
+    morphology:
+      gender: n
+      genitive: Greens
+      plural: Greens
+    definition: putting green
+    example:
+      de: Der Ball liegt direkt auf dem **Green**.
+      en: The ball is lying right on the green.
+    story:
+      text: This word is borrowed directly from English to describe the specific area of a golf course.
+      wiktionary_quote: Borrowed from English green
+  Gremium|noun|n:
+    lemma: Gremium
+    pos: noun
+    ipa: /ˈɡʁeː.mi̯ʊm/
+    morphology:
+      gender: n
+      genitive: Gremiums
+      plural: Gremien
+    definition: committee, commission, panel
+    disambig_hint: 'formal body/panel · not: Ausschuss'
+    example:
+      de: Das **Gremium** trifft heute eine wichtige Entscheidung.
+      en: The committee is making an important decision today.
+    story:
+      text: Originally from the Latin word for 'lap,' it evolved to describe a small, close-knit circle
+        of people gathered together.
+      wiktionary_quote: Borrowed from Latin gremium
+    mnemonic: Imagine a committee sitting so close they are practically in each other's laps.
+  Grenze|noun|f:
+    lemma: Grenze
+    pos: noun
+    ipa: /ˈɡrɛn.t͡sə/
+    morphology:
+      gender: f
+      genitive: Grenze
+      plural: Grenzen
+    definition: border, limit
+    example:
+      de: Wir überqueren morgen die **Grenze**.
+      en: We are crossing the border tomorrow.
+    story:
+      text: This word was borrowed from Polish and spread through Germany in the 15th century, eventually
+        becoming a standard term for boundaries.
+      wiktionary_quote: borrowed from Old Polish granica
+  Grieche|noun|m:
+    lemma: Grieche
+    pos: noun
+    ipa: /ˈɡriːçə/
+    morphology:
+      gender: m
+      genitive: Griechen
+      plural: Griechen
+      weak_masc: true
+    definition: a Greek person
+    example:
+      de: Mein bester Freund ist ein **Grieche**.
+      en: My best friend is a Greek.
+    story:
+      text: The root Kreko meant Greeks and evolved into the modern word through various High German stages.
+      wiktionary_quote: Proto-West Germanic *Kreko ("Greeks")
+  Griff|noun|m:
+    lemma: Griff
+    pos: noun
+    ipa: /ɡʁɪf/
+    morphology:
+      gender: m
+      genitive: Griffes
+      plural: Griffe
+    definition: handle, grip
+    example:
+      de: Der **Griff** der Tür ist kaputt.
+      en: The door handle is broken.
+  Grippe|noun|f:
+    lemma: Grippe
+    pos: noun
+    ipa: /ˈɡʁɪpə/
+    morphology:
+      gender: f
+      genitive: Grippe
+      plural: Grippen
+    definition: flu, influenza
+    example:
+      de: Ich kann heute nicht kommen, weil ich eine starke **Grippe** habe.
+      en: I cannot come today because I have a bad flu.
+    story:
+      text: The word comes from the French grippe, which is based on gripper meaning to seize. This describes
+        how the flu suddenly seizes or grabs a person.
+      wiktionary_quote: gripper ("to seize, snatch")
+    mnemonic: Think of the flu as something that has a grip on your health.
+  Großeltern|noun|pl:
+    lemma: Großeltern
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: pl
+      pluralia_tantum: true
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: Eltern
+      role: promotable
+      ref: Eltern|noun|pl
+      gloss: parents
+    definition: grandparents
+    example:
+      de: Meine **Großeltern** besuchen uns dieses Wochenende.
+      en: My grandparents are visiting us this weekend.
+    story:
+      text: This compound combines groß, meaning great or grand, with Eltern, which refers to parents.
+      wiktionary_quote: groß ("great") + Eltern ("parents")
+  Großer|noun|m:
+    lemma: Großer
+    pos: noun
+    ipa: /ˈɡʁoːsɐ/
+    morphology:
+      gender: m
+      genitive: Großen
+      plural: Großen
+      definite_pl: die Großen
+      adjectival: true
+      definite_nom: der Große
+    definition: a great man
+    example:
+      de: Alexander der **Große** war ein berühmter König.
+      en: Alexander the Great was a famous king.
+  Großmutter|noun|f:
+    lemma: Großmutter
+    pos: noun
+    ipa: /ˈɡʁoːsˌmʊtɐ/
+    morphology:
+      gender: f
+      genitive: Großmutter
+      plural: Großmütter
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: Mutter
+      role: promotable
+      ref: Mutter|noun|f
+      gloss: mother
+    definition: grandmother
+    example:
+      de: Meine **Großmutter** backt den besten Apfelkuchen der Welt.
+      en: My grandmother bakes the best apple cake in the world.
+    story:
+      text: The word combines groß, meaning big or great, and Mutter, meaning mother, to describe the
+        matriarch of a family.
+      wiktionary_quote: From groß + Mutter
+  Großstadt|noun|f:
+    lemma: Großstadt
+    pos: noun
+    ipa: /ˈɡʁoːsʃtat/
+    morphology:
+      gender: f
+      genitive: Großstadt
+      plural: Großstädte
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: Stadt
+      role: promotable
+      ref: Stadt|noun|f
+      gloss: city (a large settlement)
+    definition: large city, big city
+    example:
+      de: Ich möchte lieber in einer **Großstadt** wohnen als auf dem Land.
+      en: I would rather live in a big city than in the countryside.
+    story:
+      text: A transparent compound of groß (big) and Stadt (city).
+      wiktionary_quote: groß + Stadt
+  Großteil|noun|m:
+    lemma: Großteil
+    pos: noun
+    ipa: '[ˈɡʁoːsˌtaɪ̯l]'
+    morphology:
+      gender: m
+      genitive: Großteiles
+      plural: Großteile
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: Teil
+      role: promotable
+      ref: Teil|noun|m
+      gloss: part, piece (of a whole, often in relation to living things or an abstract concept)
+    definition: majority, major part
+    disambig_hint: 'the bulk/major part · not: Mehrheit'
+    example:
+      de: Der **Großteil** der Gäste ist schon da.
+      en: The majority of the guests are already here.
+    story:
+      text: A compound of groß (big) and Teil (part), literally meaning the 'big part' of something.
+      wiktionary_quote: groß + Teil
+  Großvater|noun|m:
+    lemma: Großvater
+    pos: noun
+    ipa: /ˈɡʁoːsfatɐ/
+    morphology:
+      gender: m
+      genitive: Großvaters
+      plural: Großväter
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: Vater
+      role: promotable
+      ref: Vater|noun|m
+      gloss: father
+    definition: grandfather
+    example:
+      de: Mein **Großvater** erzählt oft Geschichten aus seiner Jugend.
+      en: My grandfather often tells stories from his youth.
+    story:
+      text: A compound of groß (big/great) and Vater (father). It describes the 'greater' father in the
+        family hierarchy.
+      wiktionary_quote: From groß + Vater
+  Grundgesetz|noun|n:
+    lemma: Grundgesetz
+    pos: noun
+    ipa: /ˈɡʁʊntɡəˌzɛts/
+    morphology:
+      gender: n
+      genitive: Grundgesetzes
+      plural: Grundgesetze
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: Gesetz
+      role: promotable
+      ref: Gesetz|noun|n
+      gloss: a bill by the parliamentary legislator according to the procedures devised in the state’s
+        constitution
+    definition: constitution, basic law
+    disambig_hint: specifically the 'Basic Law'
+    example:
+      de: Das **Grundgesetz** ist die wichtigste Grundlage für das deutsche Recht.
+      en: The Basic Law is the most important foundation for German law.
+    story:
+      text: A compound of Grund (basic/fundamental) and Gesetz (law), literally meaning the 'basic law'
+        that forms the foundation of the state.
+      wiktionary_quote: grund- ("basic, fundamental") + Gesetz ("law")
+  Grundlage|noun|f:
+    lemma: Grundlage
+    pos: noun
+    ipa: /ˈɡʁʊntˌlaːɡə/
+    morphology:
+      gender: f
+      genitive: Grundlage
+      plural: Grundlagen
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: Lage
+      role: promotable
+      ref: Lage|noun|f
+      gloss: location, position
+    definition: foundation, basis
+    disambig_hint: basis or principle
+    example:
+      de: Das ist die **Grundlage** für unseren Erfolg.
+      en: That is the foundation for our success.
+    story:
+      text: A compound of Grund (ground) and Lage (position), referring to the base layer upon which something
+        is built.
+      wiktionary_quote: Grund + Lage
+  Grundsatz|noun|m:
+    lemma: Grundsatz
+    pos: noun
+    ipa: /ˈɡʁʊntˌzat͡s/
+    morphology:
+      gender: m
+      genitive: Grundsatzes
+      plural: Grundsätze
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: Satz
+      role: excluded
+      reason: opaque
+      gloss: sentence
+    definition: principle, tenet
+    disambig_hint: tenet, fundamental rule
+    example:
+      de: Ehrlichkeit ist ein wichtiger **Grundsatz** in unserer Firma.
+      en: Honesty is an important principle in our company.
+    story:
+      text: A combination of Grund (ground/basis) and Satz (sentence/statement), referring to a fundamental
+        rule that serves as the basis for a system.
+      wiktionary_quote: From grund- + Satz
+  Grundschule|noun|f:
+    lemma: Grundschule
+    pos: noun
+    ipa: /ˈɡʁʊntˌʃuːlə/
+    morphology:
+      gender: f
+      genitive: Grundschule
+      plural: Grundschulen
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: Schule
+      role: promotable
+      ref: Schule|noun|f
+      gloss: school (an institution dedicated to teaching and learning (especially before university);
+        department/institute at a college or university; art movement; followers of a particular doctrine)
+    definition: elementary school
+    example:
+      de: Mein Sohn geht in die **Grundschule**.
+      en: My son goes to elementary school.
+    story:
+      text: A compound of Grund (basic) and Schule (school), referring to the basic education level.
+      wiktionary_quote: grund- ("basic/elementary") + Schule ("school")
+  Grundstück|noun|n:
+    lemma: Grundstück
+    pos: noun
+    ipa: /ˈɡʁʊntˌʃtʏk/
+    morphology:
+      gender: n
+      genitive: Grundstückes
+      plural: Grundstücke
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: Stück
+      role: promotable
+      ref: Stück|noun|n
+      gloss: one, item, piece, unit(of something countable; often untranslated in English)
+    definition: piece of land, plot
+    example:
+      de: Wir kaufen ein kleines **Grundstück** am See.
+      en: We are buying a small plot of land by the lake.
+    story:
+      text: A compound of Grund (ground/land) and Stück (piece), literally meaning a 'piece of ground'.
+      wiktionary_quote: Grund + Stück
+  Grund|noun|m:
+    lemma: Grund
+    pos: noun
+    ipa: /ɡʁʊnt/
+    morphology:
+      gender: m
+      genitive: Grundes
+      plural: Gründe
+    definition: reason, cause; ground, bottom
+    disambig_hint: 'cause or motive · not: Vernunft'
+    example:
+      de: Was ist der **Grund** dafür?
+      en: What is the reason for that?
+    story:
+      text: This word refers to the base or foundation of something, whether it is physical land or the
+        logical basis for an action. It is a cognate with English ground.
+      wiktionary_quote: English ground
+  Gruppe|noun|f:
+    lemma: Gruppe
+    pos: noun
+    ipa: /ˈɡʁʊpə/
+    morphology:
+      gender: f
+      genitive: Gruppe
+      plural: Gruppen
+    definition: group
+    example:
+      de: Die **Gruppe** ist sehr groß.
+      en: The group is very large.
+    story:
+      text: This word comes from the idea of a 'lump' or something bunched together. It is related to
+        the German word Kropf.
+      wiktionary_quote: lump, group, body, crop
+  Gruß|noun|m:
+    lemma: Gruß
+    pos: noun
+    ipa: /ɡʁuːs/
+    morphology:
+      gender: m
+      genitive: Grußes
+      plural: Grüße
+    definition: greeting, salute
+    example:
+      de: Viele **Grüße** an deine Familie!
+      en: Many greetings to your family!
+    story:
+      text: This noun is the base for the common verb grüßen (to greet).
+      wiktionary_quote: German grüßen
+  Größe|noun|f:
+    lemma: Größe
+    pos: noun
+    ipa: /ˈɡʁøːsə/
+    morphology:
+      gender: f
+      genitive: Größe
+      plural: Größen
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: -e
+      role: affix
+    definition: size, height
+    example:
+      de: Welche **Größe** hat das T-Shirt?
+      en: What size is the T-shirt?
+    story:
+      text: Derived from groß (big), this noun turns the adjective into a quality.
+      wiktionary_quote: Analysable as groß + -e
+  Gründer|noun|m:
+    lemma: Gründer
+    pos: noun
+    ipa: /ˈɡʁʏndɐ/
+    morphology:
+      gender: m
+      genitive: Gründers
+      plural: Gründer
+    parts:
+    - text: gründen
+      role: promotable
+      ref: gründen|verb|insep
+      gloss: to found, to establish (a community, settlement, organization, company, etc.)
+    - text: -er
+      role: affix
+    definition: founder
+    example:
+      de: Der **Gründer** der Firma ist sehr erfolgreich.
+      en: The founder of the company is very successful.
+    story:
+      text: This word comes from 'gründen' (to found/establish), which is built from 'Grund' meaning ground
+        or foundation. It describes someone who lays the groundwork for an organization.
+      wiktionary_quote: Analyzable as Grund + -en
+  Gründung|noun|f:
+    lemma: Gründung
+    pos: noun
+    ipa: /ˈɡʁʏndʊŋ/
+    morphology:
+      gender: f
+      genitive: Gründung
+      plural: Gründungen
+    parts:
+    - text: gründen
+      role: promotable
+      ref: gründen|verb|insep
+      gloss: to found, to establish (a community, settlement, organization, company, etc.)
+    - text: -ung
+      role: affix
+    definition: foundation, establishment
+    disambig_hint: act of establishing
+    example:
+      de: Die **Gründung** der Firma war ein großer Erfolg.
+      en: The founding of the company was a great success.
+    story:
+      text: This word is formed from gründen (to found) and the suffix -ung, which turns verbs into nouns.
+        It is based on Grund (ground/basis), as in laying the ground for something new.
+      wiktionary_quote: Analyzable as Grund + -en
+  Grüne|noun|f:
+    lemma: Grüne
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Grüne
+      plural: Grünen
+    parts:
+    - text: grün
+      role: promotable
+      ref: grün|adj|
+      gloss: green (in color)
+    - text: -e
+      role: affix
+    definition: greenness
+    example:
+      de: Die **Grüne** des Grases ist wunderschön.
+      en: The greenness of the grass is beautiful.
+    story:
+      text: This word is formed by adding the suffix -e to grün (green) to turn the adjective into a noun
+        meaning 'the quality of being green'.
+      wiktionary_quote: equivalent to grün + -e ("ness")
+  Grün|noun|n:
+    lemma: Grün
+    pos: noun
+    ipa: '[ɡryːn]'
+    morphology:
+      gender: n
+      genitive: Grüns
+      plural: Grüns
+    definition: the color green
+    example:
+      de: Das **Grün** des Waldes ist sehr beruhigend.
+      en: The green of the forest is very calming.
+    story:
+      text: This noun is derived from the adjective grün (green).
+      wiktionary_quote: See grün
+  Gurke|noun|f:
+    lemma: Gurke
+    pos: noun
+    ipa: /ˈɡʊrkə/
+    morphology:
+      gender: f
+      genitive: Gurke
+      plural: Gurken
+    definition: cucumber
+    example:
+      de: Ich esse gerne eine frische **Gurke** im Sommer.
+      en: I like to eat a fresh cucumber in the summer.
+    story:
+      text: The word comes from the Polish ogorek, which was borrowed from a Greek term meaning cucumber.
+      wiktionary_quote: Borrowed from Old Polish ogorek, from Medieval Greek aggoyrion
+    mnemonic: Think of a gherkin, which is just a small pickled Gurke.
+  Gutachten|noun|n:
+    lemma: Gutachten
+    pos: noun
+    ipa: '[ˈɡuːtˌʔaχtn̩]'
+    morphology:
+      gender: n
+      genitive: Gutachtens
+      plural: Gutachten
+    parts:
+    - text: gut
+      role: promotable
+      ref: gut|adj|
+      gloss: good (acting in the interest of what is beneficial, ethical, or moral)
+    - text: achten
+      role: promotable
+      ref: achten|verb|insep
+      gloss: to care about, to pay attention to
+    definition: expert report, professional opinion
+    example:
+      de: Der Arzt schreibt ein **Gutachten** über den Patienten.
+      en: The doctor is writing an expert report about the patient.
+    story:
+      text: Combining 'gut' (good) and 'achten' (to pay attention to), it originally meant a positive
+        opinion before becoming a general term for any professional assessment.
+      wiktionary_quote: positive opinion, then generalized to any type of (expert) opinion
+  Guter|noun|m:
+    lemma: Guter
+    pos: noun
+    ipa: /ˈɡuːtɐ/
+    morphology:
+      gender: m
+      genitive: Guten
+      plural: Guten
+      definite_pl: die Guten
+      adjectival: true
+      definite_nom: der Gute
+    definition: the good person
+    example:
+      de: Ein **Guter** hilft immer anderen Menschen.
+      en: A good person always helps other people.
+  Gutschein|noun|m:
+    lemma: Gutschein
+    pos: noun
+    ipa: /ˈɡuːt.ʃaɪ̯n/
+    morphology:
+      gender: m
+      genitive: Gutscheins
+      plural: Gutscheine
+    parts:
+    - text: Gut
+      role: excluded
+      reason: opaque
+      gloss: property, possession, good, chattel
+    - text: Schein
+      role: promotable
+      ref: Schein|noun|m
+      gloss: shine, gleam, flash
+    definition: voucher, gift certificate
+    example:
+      de: Ich habe einen **Gutschein** für dieses Restaurant bekommen.
+      en: I received a voucher for this restaurant.
+    story:
+      text: Combines 'Gut' (goods/property) and 'Schein' (certificate/document), literally a document
+        proving value.
+      wiktionary_quote: Gut + Schein
+  Gymnasium|noun|n:
+    lemma: Gymnasium
+    pos: noun
+    ipa: /ɡʏmˈnaːziʊm/
+    morphology:
+      gender: n
+      genitive: Gymnasiums
+      plural: Gymnasien
+    definition: college-prep high school
+    example:
+      de: Mein Bruder besucht ein **Gymnasium** in Berlin.
+      en: My brother attends a college-prep high school in Berlin.
+    story:
+      text: The word comes from the Greek root gymnos, meaning naked, because ancient athletes exercised
+        without clothes in a gymnasion.
+      wiktionary_quote: gymnos (gumnos, "naked")
+    mnemonic: Think of a gym where you exercise your brain to get into college.
+  Güte|noun|f:
+    lemma: Güte
+    pos: noun
+    ipa: /ˈɡyːtə/
+    morphology:
+      gender: f
+      genitive: Güte
+      uncountable: true
+    parts:
+    - text: gut
+      role: promotable
+      ref: gut|adj|
+      gloss: good (acting in the interest of what is beneficial, ethical, or moral)
+    - text: -e
+      role: affix
+    definition: kindness, goodness
+    example:
+      de: Sie ist bekannt für ihre große **Güte**.
+      en: She is known for her great kindness.
+    story:
+      text: Derived from 'gut' (good), this noun transforms the adjective into a quality of character.
+      wiktionary_quote: analysable as gut + -e
+  ganz|adj|:
+    lemma: ganz
+    pos: adj
+    ipa: /ɡan(t)s/
+    definition: whole, entire
+    example:
+      de: Ich esse den **ganzen** Apfel.
+      en: I am eating the whole apple.
+  garantieren|verb|insep:
+    lemma: garantieren
+    pos: verb
+    ipa: /ɡaʁanˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: garantiert
+        wir: garantieren
+        du: garantierst
+        ihr: garantiert
+        sie: garantieren
+        ich: garantiere
+      preterite: garantierte
+      participle: garantiert
+      auxiliaries:
+      - haben
+    word_sub_hint: für + Akk
+    definition: to guarantee
+    example:
+      de: Die Firma **garantiert** für zwei Jahre auf das Gerät.
+      en: The company guarantees the device for two years.
+    story:
+      text: This word is derived from the French word garantir.
+      wiktionary_quote: From French garantir
+  gar|adv|:
+    lemma: gar
+    pos: adv
+    ipa: /ɡaːr/
+    definition: at all
+    disambig_hint: used with negatives for emphasis
+    example:
+      de: Das ist **gar** nicht wahr.
+      en: That is not true at all.
+    story:
+      text: The root garwaz meant ready or ripe. Over time, it shifted from meaning fully prepared to
+        emphasizing a total state, like being completely or not at all something.
+      wiktionary_quote: Proto-Germanic *garwaz
+    mnemonic: Think of a steak that is gar (cooked through) as being completely done.
+  geben|verb|insep:
+    lemma: geben
+    pos: verb
+    ipa: '[ˈɡeːbm̩]'
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gibt
+        wir: geben
+        du: gibst
+        ihr: gebt
+        sie: geben
+        ich: gebe
+      preterite: gab
+      participle: gegeben
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat + Akk
+    definition: to give, to hand
+    example:
+      de: Ich **gebe** dir das Buch.
+      en: I give you the book.
+  gebrauchen|verb|insep:
+    lemma: gebrauchen
+    pos: verb
+    ipa: '[ɡəˈbʁaʊ̯xn̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gebraucht
+        wir: gebrauchen
+        du: gebrauchst
+        ihr: gebraucht
+        sie: gebrauchen
+        ich: gebrauche
+      preterite: gebrauchte
+      participle: gebraucht
+      auxiliaries:
+      - haben
+    parts:
+    - text: ge-
+      role: affix
+    - text: brauchen
+      role: promotable
+      ref: brauchen|verb|insep
+      gloss: to need, to be in need of, to require
+    definition: to use
+    disambig_hint: to make use of something available
+    example:
+      de: Welches Werkzeug kann ich hier **gebrauchen**?
+      en: Which tool can I use here?
+    story:
+      text: Built from the prefix ge- and brauchen (to need), it shifts the meaning from simply needing
+        something to actually putting it to use. It is part of the same family as the common verb brauchen.
+      wiktionary_quote: Derived synchronically from ge- + brauchen
+  gebraucht|adj|:
+    lemma: gebraucht
+    pos: adj
+    ipa: '[ɡəˈbʁaʊ̯xt]'
+    morphology:
+      comparative: gebrauchter
+      superlative: am gebrauchtesten
+    definition: used, secondhand
+    disambig_hint: secondhand
+    example:
+      de: Ich kaufe ein **gebrauchtes** Auto.
+      en: I am buying a used car.
+  gebrochen|adj|:
+    lemma: gebrochen
+    pos: adj
+    ipa: /ɡəˈbʁɔxn̩/
+    morphology:
+      comparative: gebrochener
+      superlative: am gebrochensten
+    definition: broken
+    disambig_hint: fractured (e.g., bone)
+    example:
+      de: Mein Handy ist leider **gebrochen**.
+      en: Unfortunately, my phone is broken.
+  gebunden|adj|:
+    lemma: gebunden
+    pos: adj
+    ipa: /ɡəˈbʊndn̩/
+    word_sub_hint: an + Akk
+    definition: bound, committed
+    example:
+      de: Ich bin leider schon an einen anderen Termin **gebunden**.
+      en: Unfortunately, I am already committed to another appointment.
+  gedeckt|adj|:
+    lemma: gedeckt
+    pos: adj
+    ipa: /ɡəˈdɛkt/
+    morphology:
+      comparative: gedeckter
+      superlative: am gedecktesten
+    definition: covered; laid (of a table)
+    disambig_hint: laid (of a table)
+    example:
+      de: Der Tisch ist bereits für das Abendessen **gedeckt**.
+      en: The table is already set for dinner.
+  geeignet|adj|:
+    lemma: geeignet
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: geeigneter
+      superlative: am geeignetsten
+    word_sub_hint: für + Akk
+    definition: suitable, appropriate
+    disambig_hint: qualified or appropriate for a purpose
+    example:
+      de: Dieses Kleid ist für die Party **geeignet**.
+      en: This dress is suitable for the party.
+  gefallen|verb|insep:
+    lemma: gefallen
+    pos: verb
+    ipa: /ɡəˈfalən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gefällt
+        wir: gefallen
+        du: gefällst
+        ihr: gefallt
+        sie: gefallen
+        ich: gefalle
+      preterite: gefiel
+      participle: gefallen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: ge-
+      role: affix
+    - text: fallen
+      role: promotable
+      ref: fallen|verb|insep
+      gloss: to fall, to drop
+    definition: to please, to appeal to
+    disambig_hint: to appeal to / be liked by
+    example:
+      de: Das neue Auto **gefällt** mir sehr.
+      en: I really like the new car.
+    story:
+      text: Built from ge- and fallen (to fall). It literally describes something 'falling' into someone's
+        taste or favor.
+      wiktionary_quote: ge- (expressing the terminative aspect) + fallen
+    mnemonic: Think of something 'falling' right into your lap as a perfect fit for your taste.
+  gefasst|adj|:
+    lemma: gefasst
+    pos: adj
+    ipa: '[ɡəˈfast]'
+    morphology:
+      comparative: gefasster
+      superlative: am gefasstesten
+    definition: composed, cool
+    example:
+      de: Trotz des Stresses blieb sie völlig **gefasst**.
+      en: Despite the stress, she remained completely composed.
+  gefährden|verb|insep:
+    lemma: gefährden
+    pos: verb
+    ipa: /ˌɡəˈfɛːɐ̯dn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gefährdet
+        wir: gefährden
+        du: gefährdest
+        ihr: gefährdet
+        sie: gefährden
+        ich: gefährde
+      preterite: gefährdete
+      participle: gefährdet
+      auxiliaries:
+      - haben
+    definition: to endanger, compromise
+    example:
+      de: Rauchen kann die Gesundheit **gefährden**.
+      en: Smoking can endanger your health.
+  gefährdet|adj|:
+    lemma: gefährdet
+    pos: adj
+    ipa: ''
+    definition: at risk, endangered
+    example:
+      de: Viele Tierarten sind heute stark **gefährdet**.
+      en: Many animal species are seriously endangered today.
+  gefährlich|adj|:
+    lemma: gefährlich
+    pos: adj
+    ipa: /ɡəˈfɛːɐ̯lɪç/
+    morphology:
+      comparative: gefährlicher
+      superlative: am gefährlichsten
+    parts:
+    - text: Gefahr
+      role: promotable
+      ref: Gefahr|noun|f
+      gloss: danger, hazard, peril, risk
+    - text: -lich
+      role: affix
+    definition: dangerous, hazardous
+    example:
+      de: Das ist eine **gefährliche** Straße.
+      en: That is a dangerous road.
+    story:
+      text: Formed from Gefahr (danger) and the suffix -lich. It is a cognate with English fear.
+      wiktionary_quote: Cognate with English fear
+  gegebenenfalls|adv|:
+    lemma: gegebenenfalls
+    pos: adv
+    ipa: /ɡəˈɡeː.bə.nənˌfals/
+    definition: if necessary, possibly
+    example:
+      de: Wir werden **gegebenenfalls** den Termin verschieben.
+      en: We will postpone the appointment if necessary.
+    story:
+      text: A combination of 'gegebenen' (given) and 'Falls' (case), literally meaning 'in the given case'.
+        It is related to 'andernfalls' (otherwise).
+      wiktionary_quote: gegebenen ("given") + Falls ("case")
+    mnemonic: Think of it as 'given the case' that something happens.
+  gegeneinander|adv|:
+    lemma: gegeneinander
+    pos: adv
+    ipa: ''
+    definition: against each other
+    example:
+      de: Die beiden Mannschaften spielen heute **gegeneinander**.
+      en: The two teams are playing against each other today.
+    story:
+      text: A combination of 'gegen' (against) and 'einander' (one another).
+      wiktionary_quote: gegen- + einander
+  gegenseitig|adj|:
+    lemma: gegenseitig
+    pos: adj
+    ipa: /ˈɡeːɡn̩ˌzaɪ̯tɪç/
+    parts:
+    - text: Gegenseite
+      role: promotable
+      ref: Gegenseite|noun|f
+      gloss: opposite side
+    - text: -ig
+      role: affix
+    definition: mutual, reciprocal
+    example:
+      de: Wir haben **gegenseitigen** Respekt.
+      en: We have mutual respect.
+    story:
+      text: Built from Gegenseite (opposite side), it describes something that goes back and forth between
+        two opposite sides.
+      wiktionary_quote: opposite side
+  gegenwärtig|adj|:
+    lemma: gegenwärtig
+    pos: adj
+    ipa: /ˈɡeːɡənˌvɛʁtɪç/
+    parts:
+    - text: Gegenwart
+      role: promotable
+      ref: Gegenwart|noun|f
+      gloss: the present
+    - text: -ig
+      role: affix
+    definition: current, present
+    disambig_hint: 'present-day · not: aktuell'
+    example:
+      de: Die **gegenwärtige** Situation ist sehr schwierig.
+      en: The current situation is very difficult.
+    story:
+      text: Formed from Gegenwart (the present) and the adjective suffix -ig. It literally describes something
+        that is 'present-like' or existing right now.
+      wiktionary_quote: Gegenwart ("present") + -ig ("-y")
+  gegen|prep|:
+    lemma: gegen
+    pos: prep
+    ipa: /ˈɡe.ɡən/
+    word_sub_hint: + Akk
+    definition: against; toward
+    disambig_hint: common / opposite to
+    example:
+      de: Er spielt **gegen** mich.
+      en: He is playing against me.
+    story:
+      text: This word is a cognate with the English word against.
+      wiktionary_quote: English against
+  gegenüber|prep|:
+    lemma: gegenüber
+    pos: prep
+    ipa: '[ɡeːɡŋ̍ˈʔyːbɐ]'
+    word_sub_hint: + Dat
+    definition: opposite; across from
+    example:
+      de: Die Bank ist **gegenüber**.
+      en: The bank is opposite.
+    story:
+      text: A combination of 'gegen' (against/towards) and 'über' (over), describing something positioned
+        across from you.
+      wiktionary_quote: gegen + über
+  gegründet|adj|:
+    lemma: gegründet
+    pos: adj
+    ipa: /ɡəˈɡʁʏndət/
+    definition: founded, established
+    example:
+      de: Die Firma wurde 1920 **gegründet**.
+      en: The company was founded in 1920.
+  geheim|adj|:
+    lemma: geheim
+    pos: adj
+    ipa: /ɡəˈhaɪ̯m/
+    morphology:
+      comparative: geheimer
+      superlative: am geheimsten
+    parts:
+    - text: ge-
+      role: affix
+    - text: Heim
+      role: promotable
+      ref: Heim|noun|n
+      gloss: home, one’s dwelling, the place where one is at home
+    definition: secret, clandestine
+    disambig_hint: 'hidden/classified · not: heimlich'
+    example:
+      de: Ich habe ein **geheimes** Rezept für diesen Kuchen.
+      en: I have a secret recipe for this cake.
+    story:
+      text: Derived from Heim (home), suggesting something kept private within the home. It is related
+        to the word heimlich.
+      wiktionary_quote: From ge- + Heim ("home")
+  gehen|verb|insep:
+    lemma: gehen
+    pos: verb
+    ipa: /ˈɡeːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: geht
+        wir: gehen
+        du: gehst
+        ihr: geht
+        sie: gehen
+        ich: gehe
+      preterite: ging
+      participle: gegangen
+      auxiliaries:
+      - sein
+    definition: to go, to walk
+    disambig_hint: to walk / general movement
+    example:
+      de: Ich **gehe** jetzt nach Hause.
+      en: I am going home now.
+    story:
+      text: This word is a cognate with the English word go.
+      wiktionary_quote: Cognate with Dutch gaan, Low German gaan, gahn, English go
+  gehören|verb|insep:
+    lemma: gehören
+    pos: verb
+    ipa: /ɡəˈhøːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gehört
+        wir: gehören
+        du: gehörst
+        ihr: gehört
+        sie: gehören
+        ich: gehöre
+      preterite: gehörte
+      participle: gehört
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    parts:
+    - text: ge-
+      role: affix
+    - text: hören
+      role: promotable
+      ref: hören|verb|insep
+      gloss: to hear (to perceive sounds (or a sound) through the ear)
+    definition: to belong to
+    disambig_hint: ownership
+    example:
+      de: Das Buch **gehört** mir.
+      en: The book belongs to me.
+    story:
+      text: Originally meaning 'to listen to' or 'obey,' the word evolved into the idea of belonging.
+        It is related to the modern German word hören (to hear).
+      wiktionary_quote: from Middle High German gehœren (“listen to, obey”)
+    mnemonic: Think of something that 'hears' your voice and obeys you—it belongs to you.
+  geistig|adj|:
+    lemma: geistig
+    pos: adj
+    ipa: /ˈɡaɪ̯stɪç/
+    definition: mental, intellectual, spiritual
+    disambig_hint: intellectual, spiritual
+    example:
+      de: Das ist eine große **geistige** Leistung.
+      en: That is a great intellectual achievement.
+    story:
+      text: Derived from Geist (spirit/mind), this adjective describes things relating to the mind or
+        spirit.
+      wiktionary_quote: From Geist
+  gekennzeichnet|adj|:
+    lemma: gekennzeichnet
+    pos: adj
+    ipa: ''
+    word_sub_hint: durch + Akk
+    definition: marked, characterized
+    example:
+      de: Das Produkt ist durch ein grünes Logo **gekennzeichnet**.
+      en: The product is marked with a green logo.
+  gelangen|verb|insep:
+    lemma: gelangen
+    pos: verb
+    ipa: '[ɡəˈlaŋən]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gelangt
+        wir: gelangen
+        du: gelangst
+        ihr: gelangt
+        sie: gelangen
+        ich: gelange
+      preterite: gelangte
+      participle: gelangt
+      auxiliaries:
+      - sein
+    word_sub_hint: zu + Dat
+    definition: to reach, get to
+    disambig_hint: arrive at a destination
+    example:
+      de: Wie **gelangen** wir zum Bahnhof?
+      en: How do we get to the train station?
+    story:
+      text: This word is related to gelingen (to succeed), as reaching a destination is seen as successfully
+        arriving there.
+      wiktionary_quote: ablaut formation from gelingen
+  gelb|adj|:
+    lemma: gelb
+    pos: adj
+    ipa: /ɡɛlp/
+    morphology:
+      comparative: gelber
+      superlative: am gelbsten
+    definition: yellow
+    example:
+      de: Die Sonne scheint heute **gelb** am Himmel.
+      en: The sun is shining yellow in the sky today.
+    story:
+      text: This word is a cognate with the English word yellow.
+      wiktionary_quote: Cognate with Dutch geel, Low German geel, English yellow
+  gelegentlich|prep|:
+    lemma: gelegentlich
+    pos: prep
+    ipa: /ɡəˈleːɡəntlɪç/
+    word_sub_hint: + Gen
+    definition: during, on the occasion of
+    disambig_hint: on the occasion of
+    example:
+      de: Ich treffe ihn **gelegentlich** meines Besuchs in Berlin.
+      en: I will meet him during my visit to Berlin.
+    story:
+      text: It combines gelegen, meaning situated or convenient, with the suffix -lich to describe something
+        happening at a specific opportunity.
+      wiktionary_quote: gelegen + -lich
+  gelegen|adj|:
+    lemma: gelegen
+    pos: adj
+    ipa: '[ɡəˈleːɡŋ̩]'
+    morphology:
+      comparative: gelegener
+      superlative: am gelegensten
+    definition: situated, convenient
+    example:
+      de: Das Hotel ist sehr zentral **gelegen**.
+      en: The hotel is very centrally located.
+    story:
+      text: It comes from the root liegen, meaning to lie. It describes something that lies in a specific
+        place or position.
+      wiktionary_quote: from liegen
+  geliebt|adj|:
+    lemma: geliebt
+    pos: adj
+    ipa: /ɡəˈliːpt/
+    morphology:
+      comparative: geliebter
+      superlative: am geliebtesten
+    definition: loved
+    example:
+      de: Sie ist ein sehr **geliebtes** Mitglied der Familie.
+      en: She is a very loved member of the family.
+  gelingen|verb|insep:
+    lemma: gelingen
+    pos: verb
+    ipa: /ɡəˈlɪŋən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gelingt
+        wir: gelingen
+        du: gelingst
+        ihr: gelingt
+        sie: gelingen
+        ich: gelinge
+      preterite: gelang
+      participle: gelungen
+      auxiliaries:
+      - sein
+    word_sub_hint: + Dat
+    definition: to succeed, to work out
+    example:
+      de: Der Kuchen ist mir endlich **gelungen**.
+      en: I finally succeeded in making the cake.
+    mnemonic: Think of 'gelingen' as the opposite of failing; it's when things finally click into place.
+  gelten|verb|insep:
+    lemma: gelten
+    pos: verb
+    ipa: /ˈɡɛltn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gilt
+        wir: gelten
+        du: giltst
+        ihr: geltet
+        sie: gelten
+        ich: gelte
+      preterite: galt
+      participle: gegolten
+      auxiliaries:
+      - haben
+    definition: to be valid, to count
+    example:
+      de: Das Ticket **gilt** nur heute.
+      en: The ticket is only valid today.
+    story:
+      text: This word shares a root with the English word yield.
+      wiktionary_quote: English yield
+  gelungen|adj|:
+    lemma: gelungen
+    pos: adj
+    ipa: /ɡəˈlʊŋən/
+    morphology:
+      comparative: gelungener
+      superlative: am gelungensten
+    definition: successful, well done
+    disambig_hint: well-executed/turned out well
+    example:
+      de: Der Kuchen ist wirklich **gelungen**.
+      en: The cake turned out really well.
+  gemeinsam|adj|:
+    lemma: gemeinsam
+    pos: adj
+    ipa: /ɡəˈmaɪnza(ː)m/
+    parts:
+    - text: gemein
+      role: excluded
+      reason: opaque
+      gloss: mean, nasty, wicked
+    - text: -sam
+      role: affix
+    definition: shared, mutual
+    example:
+      de: Wir haben **gemeinsam** ein Hobby.
+      en: We have a shared hobby.
+    story:
+      text: Built from the root gemein (common) and the suffix -sam. While 'gemein' now often means 'mean'
+        or 'nasty', its original sense was about things held in common.
+      wiktionary_quote: Equivalent to gemein + -sam
+  gemein|adj|:
+    lemma: gemein
+    pos: adj
+    ipa: /ɡəˈmaɪ̯n/
+    morphology:
+      comparative: gemeiner
+      superlative: am gemeinsten
+    definition: mean, nasty
+    example:
+      de: Das war ein wirklich **gemeiner** Trick!
+      en: That was a really mean trick!
+    story:
+      text: This word is a cognate with the English word mean.
+      wiktionary_quote: English mean
+  gemischt|adj|:
+    lemma: gemischt
+    pos: adj
+    ipa: /ɡəˈmɪʃt/
+    morphology:
+      comparative: gemischter
+      superlative: am gemischtesten
+    definition: mixed, blended
+    example:
+      de: Ich esse am liebsten einen **gemischten** Salat.
+      en: I prefer eating a mixed salad.
+  gemäß|prep|:
+    lemma: gemäß
+    pos: prep
+    ipa: /ɡəˈmɛːs/
+    word_sub_hint: + Dat
+    definition: according to
+    disambig_hint: according to rules or laws
+    example:
+      de: Wir handeln **gemäß** den neuen Regeln.
+      en: We are acting according to the new rules.
+    story:
+      text: The word comes from messen, meaning to measure. It describes something that fits the measurement
+        or standard of a rule.
+      wiktionary_quote: From messen. Cognate to Old English gemaete (whence English meet).
+    mnemonic: Think of measuring (messen) something to make sure it fits the rules.
+  gemütlich|adj|:
+    lemma: gemütlich
+    pos: adj
+    ipa: /ɡəˈmyːtlɪç/
+    morphology:
+      comparative: gemütlicher
+      superlative: am gemütlichsten
+    parts:
+    - text: Gemüt
+      role: excluded
+      reason: archaic
+      gloss: feeling; heart; soul; mind
+    - text: -lich
+      role: affix
+    definition: cozy, comfortable
+    example:
+      de: Das Wohnzimmer ist im Winter sehr **gemütlich**.
+      en: The living room is very cozy in the winter.
+    story:
+      text: The root Gemut means heart or mind. Something is gemütlich when it makes your heart and mind
+        feel at ease.
+      wiktionary_quote: feeling; heart; soul; mind
+  genauso|adv|:
+    lemma: genauso
+    pos: adv
+    ipa: /ɡəˈnaʊ̯zoː/
+    definition: just as, exactly the same
+    example:
+      de: Ich denke **genauso**.
+      en: I think exactly the same way.
+    story:
+      text: A combination of genau (exact/just) and so (thus/like that).
+      wiktionary_quote: genau ("just") + so ("that way, as")
+  genau|adj|:
+    lemma: genau
+    pos: adj
+    ipa: /ɡəˈnaʊ̯/
+    morphology:
+      comparative: genauer
+      superlative: am genauesten
+    definition: exact, precise
+    disambig_hint: common/general usage
+    example:
+      de: Das ist **genau** richtig.
+      en: That is exactly right.
+    story:
+      text: Originally meaning 'narrow' or 'close,' the word evolved to describe something that fits perfectly
+        or is precise. It is related to the modern German word 'eng' (narrow).
+      wiktionary_quote: narrow, close, exact
+  genehmigen|verb|insep:
+    lemma: genehmigen
+    pos: verb
+    ipa: /ɡəˈneːmɪɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: genehmigt
+        wir: genehmigen
+        du: genehmigst
+        ihr: genehmigt
+        sie: genehmigen
+        ich: genehmige
+      preterite: genehmigte
+      participle: genehmigt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    parts:
+    - text: genehm
+      role: excluded
+      reason: archaic
+      gloss: convenient, agreeable
+    - text: -igen
+      role: affix
+    definition: to approve, to permit
+    disambig_hint: 'official permission · not: billigen'
+    example:
+      de: Der Chef muss den Urlaub erst **genehmigen**.
+      en: The boss must approve the vacation first.
+    story:
+      text: Built from genehm (agreeable) and the suffix -igen, it literally means to make something agreeable
+        or acceptable.
+      wiktionary_quote: taking the place of earlier für genehm halten
+  generell|adj|:
+    lemma: generell
+    pos: adj
+    ipa: '[ɡenəˈʁɛl]'
+    definition: general
+    disambig_hint: 'as a rule · not: allgemein'
+    example:
+      de: Das ist **generell** ein sehr schwieriges Thema.
+      en: That is generally a very difficult topic.
+  genial|adj|:
+    lemma: genial
+    pos: adj
+    ipa: /ɡeˈni̯aːl/
+    morphology:
+      comparative: genialer
+      superlative: am genialsten
+    definition: genius, ingenious, excellent
+    example:
+      de: Das ist eine **geniale** Idee!
+      en: That is a genius idea!
+    story:
+      text: This word is a shortened version of the longer German adjective 'genialisch'.
+      wiktionary_quote: Clipping of earlier genialisch
+  genießen|verb|insep:
+    lemma: genießen
+    pos: verb
+    ipa: /ɡəˈniːsn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: genießt
+        wir: genießen
+        du: genießt
+        ihr: genießt
+        sie: genießen
+        ich: genieße
+      preterite: genoss
+      participle: genossen
+      auxiliaries:
+      - haben
+    parts:
+    - text: ge-
+      role: affix
+    - text: nießen
+      role: excluded
+      reason: archaic
+      gloss: to use
+    definition: to enjoy, to savor
+    example:
+      de: Wir **genießen** den schönen Abend.
+      en: We are enjoying the beautiful evening.
+    story:
+      text: Built from ge- and nießen (to use), it describes the act of using something to its fullest
+        for pleasure.
+      wiktionary_quote: ge- + nießen
+  genug|adv|:
+    lemma: genug
+    pos: adv
+    ipa: /ɡəˈnuːk/
+    definition: enough, sufficiently
+    example:
+      de: Ich habe **genug** Geld.
+      en: I have enough money.
+    story:
+      text: The word is a cognate with the English word enough.
+      wiktionary_quote: English enough
+  genügen|verb|insep:
+    lemma: genügen
+    pos: verb
+    ipa: /ɡəˈnyː.ɡn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: genügt
+        wir: genügen
+        du: genügst
+        ihr: genügt
+        sie: genügen
+        ich: genüge
+      preterite: genügte
+      participle: genügt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to be enough, suffice
+    disambig_hint: 'more formal · not: ausreichen'
+    example:
+      de: Das kleine Zimmer **genügt** mir völlig.
+      en: The small room is completely sufficient for me.
+  gepflegt|adj|:
+    lemma: gepflegt
+    pos: adj
+    ipa: '[ɡəˈpfleːkt]'
+    morphology:
+      comparative: gepflegter
+      superlative: am gepflegtesten
+    definition: neat, well-groomed
+    example:
+      de: Er hat einen sehr **gepflegten** Bart.
+      en: He has a very well-groomed beard.
+  geplant|adj|:
+    lemma: geplant
+    pos: adj
+    ipa: /ɡəˈplaːnt/
+    morphology:
+      comparative: geplanter
+      superlative: am geplantesten
+    definition: planned, scheduled
+    disambig_hint: intentionally arranged
+    example:
+      de: Die Reise ist für Juli **geplant**.
+      en: The trip is planned for July.
+  geprägt|adj|:
+    lemma: geprägt
+    pos: adj
+    ipa: ''
+    definition: shaped, characterized
+    example:
+      de: Die Region ist durch eine starke Tradition **geprägt**.
+      en: The region is characterized by a strong tradition.
+  geradeaus|adv|:
+    lemma: geradeaus
+    pos: adv
+    ipa: /ɡəˌʁaːdəˈʔaʊ̯s/
+    definition: straight ahead
+    example:
+      de: Gehen Sie an der Ampel einfach **geradeaus**.
+      en: Just go straight ahead at the traffic light.
+    story:
+      text: This word is a combination of gerade, meaning straight, and aus, meaning out.
+      wiktionary_quote: gerade + aus
+  geradezu|adv|:
+    lemma: geradezu
+    pos: adv
+    ipa: '[ɡəʁaːdəˈt͡suː]'
+    definition: downright, almost
+    example:
+      de: Das ist **geradezu** unglaublich!
+      en: That is downright unbelievable!
+  gerade|adv|:
+    lemma: gerade
+    pos: adv
+    ipa: /ɡəˈraːdə/
+    definition: now, just now
+    disambig_hint: just now / at this very second
+    example:
+      de: Ich esse **gerade** ein Brot.
+      en: I am eating a piece of bread right now.
+    story:
+      text: The root Rad means wheel. Something that is straight or aligned like a wheel's axle became
+        the basis for this word meaning right now.
+      wiktionary_quote: the root of Rad ("wheel")
+    mnemonic: Think of a straight line moving forward to the present moment.
+  geraten|verb|insep:
+    lemma: geraten
+    pos: verb
+    ipa: /ɡəˈʁaːtn̩/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gerät
+        wir: geraten
+        du: gerätst
+        ihr: geratet
+        sie: geraten
+        ich: gerate
+      preterite: geriet
+      participle: geraten
+      auxiliaries:
+      - sein
+    parts:
+    - text: ge-
+      role: affix
+    - text: raten
+      role: promotable
+      ref: raten|verb|insep
+      gloss: to advise; to recommend
+    definition: to turn out; to end up
+    example:
+      de: Der Kuchen ist leider nicht gut **geraten**.
+      en: Unfortunately, the cake didn't turn out well.
+    story:
+      text: Based on raten (to advise/plan), this word describes how something 'turns out' or fits a certain
+        plan or expectation.
+      wiktionary_quote: ge- + raten
+    mnemonic: Think of it as something 'rating' (raten) a certain way in the end.
+  gerechtfertigt|adj|:
+    lemma: gerechtfertigt
+    pos: adj
+    ipa: /ɡəˈʁɛçtˌfɛʁtɪçt/
+    morphology:
+      comparative: gerechtfertigter
+      superlative: am gerechtfertigtsten
+    definition: justified
+    disambig_hint: morally or legally right
+    example:
+      de: Seine Entscheidung war in dieser Situation absolut **gerechtfertigt**.
+      en: His decision was absolutely justified in this situation.
+  gerecht|adj|:
+    lemma: gerecht
+    pos: adj
+    ipa: /ɡəˈʁɛçt/
+    morphology:
+      comparative: gerechter
+      superlative: am gerechtesten
+    definition: just, fair
+    disambig_hint: 'morally right · not: fair'
+    example:
+      de: Das ist eine **gerechte** Entscheidung.
+      en: That is a fair decision.
+    story:
+      text: This word is a doublet of the modern German word 'korrekt'.
+      wiktionary_quote: Doublet of korrekt
+  gering|adj|:
+    lemma: gering
+    pos: adj
+    ipa: /ɡəˈʁɪŋ/
+    morphology:
+      comparative: geringer
+      superlative: am geringsten
+    definition: small, low
+    disambig_hint: 'amount or value · not: klein'
+    example:
+      de: Das Risiko ist sehr **gering**.
+      en: The risk is very low.
+    story:
+      text: This word describes something small or insignificant. It is related to the idea of being 'light'
+        or 'easy'.
+      wiktionary_quote: low, plain, simple, light, easy
+    mnemonic: Think of a 'ring'—it is small and circular, just as something gering is small in amount.
+  gerne|adv|:
+    lemma: gerne
+    pos: adv
+    ipa: /ˈɡɛrnə/
+    definition: gladly, with pleasure
+    disambig_hint: standard form
+    example:
+      de: Ich esse **gerne** Pizza.
+      en: I like eating pizza.
+  gern|adv|:
+    lemma: gern
+    pos: adv
+    ipa: /ɡɛrn/
+    morphology:
+      comparative: lieber
+      superlative: am liebsten
+    definition: gladly, with pleasure
+    disambig_hint: shortened form
+    example:
+      de: Ich esse **gern** Pizza.
+      en: I like eating pizza.
+    story:
+      text: This word is related to the English word yern.
+      wiktionary_quote: English yern
+  gesamt|adj|:
+    lemma: gesamt
+    pos: adj
+    ipa: '[ɡəˈzamt]'
+    definition: total, whole, entire
+    example:
+      de: Die **gesamte** Gruppe kommt morgen mit dem Bus.
+      en: The entire group is coming by bus tomorrow.
+    story:
+      text: Derived from the root meaning 'to gather' or 'collect', referring to everything brought together
+        into one whole.
+      wiktionary_quote: to gather, collect
+  geschehen|verb|insep:
+    lemma: geschehen
+    pos: verb
+    ipa: /ɡəˈʃeːən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: geschieht
+        wir: geschehen
+        du: geschiehst
+        ihr: gescheht
+        sie: geschehen
+        ich: geschehe
+      preterite: geschah
+      participle: geschehen
+      auxiliaries:
+      - sein
+    definition: to happen, to occur
+    disambig_hint: literary or solemn tone
+    example:
+      de: Was ist gestern **geschehen**?
+      en: What happened yesterday?
+  geschieden|adj|:
+    lemma: geschieden
+    pos: adj
+    ipa: /ɡəˈʃidən/
+    definition: divorced
+    example:
+      de: Meine Eltern sind seit zehn Jahren **geschieden**.
+      en: My parents have been divorced for ten years.
+    story:
+      text: The word comes from the root scheiden, meaning to separate. Being divorced is the state of
+        having been separated legally.
+      wiktionary_quote: to separate
+  geschlossen|adj|:
+    lemma: geschlossen
+    pos: adj
+    ipa: /ɡəˈʃlɔ.sn̩/
+    morphology:
+      comparative: geschlossener
+      superlative: am geschlossensten
+    definition: closed, shut
+    example:
+      de: Die Tür ist **geschlossen**.
+      en: The door is closed.
+  geschützt|adj|:
+    lemma: geschützt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: geschützter
+      superlative: am geschütztesten
+    definition: protected, sheltered
+    example:
+      de: Dieser Wald ist ein **geschütztes** Gebiet.
+      en: This forest is a protected area.
+  gesellschaftlich|adj|:
+    lemma: gesellschaftlich
+    pos: adj
+    ipa: ''
+    parts:
+    - text: Gesellschaft
+      role: promotable
+      ref: Gesellschaft|noun|f
+      gloss: company (presence of other people in general)
+    - text: -lich
+      role: affix
+    definition: social, relating to society
+    disambig_hint: 'relating to society · not: sozial'
+    example:
+      de: Das ist ein wichtiges **gesellschaftliches** Thema.
+      en: That is an important social issue.
+    story:
+      text: Built from Gesellschaft (society/company) and the adjective suffix -lich. It describes things
+        pertaining to the structure or behavior of society.
+      wiktionary_quote: From Gesellschaft + -lich
+  gesetzlich|adj|:
+    lemma: gesetzlich
+    pos: adj
+    ipa: /ɡəˈzɛt͡slɪç/
+    parts:
+    - text: Gesetz
+      role: promotable
+      ref: Gesetz|noun|n
+      gloss: a bill by the parliamentary legislator according to the procedures devised in the state’s
+        constitution
+    - text: -lich
+      role: affix
+    definition: legal, lawful
+    disambig_hint: 'stipulated by law · not: rechtlich'
+    example:
+      de: Das ist eine **gesetzliche** Pflicht.
+      en: That is a legal obligation.
+    story:
+      text: Built from Gesetz (law) and the suffix -lich, it describes something that is based on or required
+        by law. It comes from the root meaning 'to set' or 'put down', as in establishing a rule.
+      wiktionary_quote: From Middle High German gesetze
+  gespannt|adj|:
+    lemma: gespannt
+    pos: adj
+    ipa: '[ɡəˈʃpant]'
+    morphology:
+      comparative: gespannter
+      superlative: am gespanntesten
+    word_sub_hint: auf + Akk
+    definition: curious, excited, or tense
+    disambig_hint: eager/tense anticipation
+    example:
+      de: Ich bin schon sehr **gespannt** auf das Ergebnis.
+      en: I am already very excited about the result.
+    mnemonic: Think of a rubber band being stretched tight (tension) when you are waiting for news.
+  gespeichert|adj|:
+    lemma: gespeichert
+    pos: adj
+    ipa: ''
+    definition: stored, saved
+    example:
+      de: Die Datei ist sicher auf der Festplatte **gespeichert**.
+      en: The file is safely stored on the hard drive.
+  gestalten|verb|insep:
+    lemma: gestalten
+    pos: verb
+    ipa: /ɡəˈʃtaltən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gestaltet
+        wir: gestalten
+        du: gestaltest
+        ihr: gestaltet
+        sie: gestalten
+        ich: gestalte
+      preterite: gestaltete
+      participle: gestaltet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Gestalt
+      role: promotable
+      ref: Gestalt|noun|f
+      gloss: shape, form, figure, outline
+    - text: -en
+      role: affix
+    definition: to shape, to create
+    disambig_hint: to design or arrange
+    example:
+      de: Wir **gestalten** gemeinsam den Garten.
+      en: We are designing the garden together.
+    story:
+      text: This verb comes from Gestalt (shape/form), which itself originates from the past participle
+        of stellen (to place). It describes the act of giving something a specific form or structure.
+      wiktionary_quote: past participle of stellen
+  gestern|adv|:
+    lemma: gestern
+    pos: adv
+    ipa: /ˈɡɛstərn/
+    definition: yesterday
+    example:
+      de: Ich habe **gestern** viel gearbeitet.
+      en: I worked a lot yesterday.
+    story:
+      text: This word is a cognate with the English word yester.
+      wiktionary_quote: Cognate with English yester
+  gesund|adj|:
+    lemma: gesund
+    pos: adj
+    ipa: /ɡəˈzʊnt/
+    morphology:
+      comparative: gesünder
+      superlative: am gesündesten
+    definition: healthy
+    disambig_hint: 'general health · not: fit'
+    example:
+      de: Obst und Gemüse sind sehr **gesund**.
+      en: Fruit and vegetables are very healthy.
+    story:
+      text: This word is related to the English word sound, in the sense of being 'sound' or whole.
+      wiktionary_quote: English sound
+  getrennt|adj|:
+    lemma: getrennt
+    pos: adj
+    ipa: ''
+    definition: separate, apart
+    disambig_hint: not joined · apart
+    example:
+      de: Die beiden Kinder schlafen in **getrennten** Zimmern.
+      en: The two children sleep in separate rooms.
+  gewaltig|adj|:
+    lemma: gewaltig
+    pos: adj
+    ipa: /ɡəˈvaltɪç/
+    morphology:
+      comparative: gewaltiger
+      superlative: am gewaltigsten
+    parts:
+    - text: Gewalt
+      role: promotable
+      ref: Gewalt|noun|f
+      gloss: strong or violent force
+    - text: -ig
+      role: affix
+    definition: enormous, huge
+    disambig_hint: 'powerful/mighty · not: enorm'
+    example:
+      de: Das neue Stadion ist wirklich **gewaltig**.
+      en: The new stadium is truly enormous.
+    story:
+      text: Derived from Gewalt (force/power), this word describes something so large or powerful that
+        it feels overwhelming.
+      wiktionary_quote: equivalent to Gewalt + -ig
+  gewinnen|verb|insep:
+    lemma: gewinnen
+    pos: verb
+    ipa: /ɡəˈvɪnən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gewinnt
+        wir: gewinnen
+        du: gewinnst
+        ihr: gewinnt
+        sie: gewinnen
+        ich: gewinne
+      preterite: gewann
+      participle: gewonnen
+      auxiliaries:
+      - haben
+    definition: to win
+    disambig_hint: 'general use (lottery, game) · not: siegen'
+    example:
+      de: Wir **gewinnen** das Spiel!
+      en: We are winning the game!
+    story:
+      text: This word is a cognate with the English word win.
+      wiktionary_quote: English win
+  gewiss|adj|:
+    lemma: gewiss
+    pos: adj
+    ipa: /ɡəˈvɪs/
+    morphology:
+      comparative: gewisser
+      superlative: am gewissesten
+    definition: certain
+    disambig_hint: sure, without doubt
+    example:
+      de: Ich bin mir **gewiss**, dass er heute kommt.
+      en: I am certain that he is coming today.
+    story:
+      text: This word shares a root with the English word iwis.
+      wiktionary_quote: English iwis
+  gewohnt|adj|:
+    lemma: gewohnt
+    pos: adj
+    ipa: '[ɡəˈvoːnt]'
+    word_sub_hint: + Akk
+    definition: used to, familiar
+    example:
+      de: Ich bin das kalte Wetter hier schon **gewohnt**.
+      en: I am already used to the cold weather here.
+    story:
+      text: This word is related to the noun Gewohnheit (habit) and the adjective gewöhnlich (usual).
+        It shares a root with the English word wont.
+      wiktionary_quote: related with English wont
+  gewähren|verb|insep:
+    lemma: gewähren
+    pos: verb
+    ipa: /ɡəˈvɛːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gewährt
+        wir: gewähren
+        du: gewährst
+        ihr: gewährt
+        sie: gewähren
+        ich: gewähre
+      preterite: gewährte
+      participle: gewährt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to grant, to allow
+    disambig_hint: 'to allow/concede · not: erteilen'
+    example:
+      de: Die Bank **gewährt** ihm einen Kredit.
+      en: The bank grants him a loan.
+    story:
+      text: Originally meaning 'to defend or ward off,' it evolved into the sense of providing a guarantee
+        or granting a request. It is related to English words like guarantee and warrant.
+      wiktionary_quote: Compare English guarantee and warrant
+  gewährleisten|verb|insep:
+    lemma: gewährleisten
+    pos: verb
+    ipa: /ɡəˈvɛːʁˌlaɪ̯stən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gewährleistet
+        wir: gewährleisten
+        du: gewährleistest
+        ihr: gewährleistet
+        sie: gewährleisten
+        ich: gewährleiste
+      preterite: gewährleistete
+      participle: gewährleistet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Gewähr
+      role: promotable
+      ref: Gewähr|noun|f
+      gloss: guarantee, warranty
+    - text: leisten
+      role: promotable
+      ref: leisten|verb|insep
+      gloss: to perform (a task, work), to accomplish (a task), to achieve (a goal)
+    definition: to ensure, to guarantee
+    disambig_hint: to guarantee/warrant
+    example:
+      de: Wir **gewährleisten** eine schnelle Lieferung.
+      en: We guarantee fast delivery.
+    story:
+      text: A compound of Gewähr (guarantee) and leisten (to perform/achieve), meaning to provide a guarantee.
+      wiktionary_quote: Gewähr + leisten
+  gewöhnen|verb|insep:
+    lemma: gewöhnen
+    pos: verb
+    ipa: /ɡəˈvøːnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gewöhnt
+        wir: gewöhnen
+        du: gewöhnst
+        ihr: gewöhnt
+        sie: gewöhnen
+        ich: gewöhne
+      preterite: gewöhnte
+      participle: gewöhnt
+      auxiliaries:
+      - haben
+    word_sub_hint: an + Akk
+    definition: to get used to
+    example:
+      de: Ich muss **mich** erst an das kalte Wetter **gewöhnen**.
+      en: I first have to get used to the cold weather.
+    story:
+      text: This word is related to the English word wean, as both describe the process of becoming accustomed
+        to something new.
+      wiktionary_quote: Cognate with Dutch (ge)wennen, English wean
+  gewöhnlich|adj|:
+    lemma: gewöhnlich
+    pos: adj
+    ipa: /ɡəˈvøːnlɪç/
+    morphology:
+      comparative: gewöhnlicher
+      superlative: am gewöhnlichsten
+    parts:
+    - text: gewohn
+      role: excluded
+      reason: archaic
+      gloss: common, usual
+    - text: -lich
+      role: affix
+    definition: usual, normal, ordinary
+    disambig_hint: 'ordinary/normal · not: üblich'
+    example:
+      de: Das ist ein **gewöhnlicher** Arbeitstag für mich.
+      en: That is an ordinary workday for me.
+    story:
+      text: Built from the root gewohn (common) and the suffix -lich. It is closely related to the verb
+        gewöhnen, meaning 'to get used to' something.
+      wiktionary_quote: related gewöhnen
+  gezielt|adj|:
+    lemma: gezielt
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: gezielter
+      superlative: am gezieltesten
+    definition: targeted, aimed
+    example:
+      de: Wir brauchen eine **gezielte** Strategie für das Projekt.
+      en: We need a targeted strategy for the project.
+  geöffnet|adj|:
+    lemma: geöffnet
+    pos: adj
+    ipa: /ɡəˈʔœfnət/
+    definition: open
+    disambig_hint: business hours; not closed
+    example:
+      de: Das Geschäft ist heute **geöffnet**.
+      en: The shop is open today.
+  gierig|adj|:
+    lemma: gierig
+    pos: adj
+    ipa: /ˈɡiːʁɪç/
+    morphology:
+      comparative: gieriger
+      superlative: am gierigsten
+    parts:
+    - text: Gier
+      role: promotable
+      ref: Gier|noun|f
+      gloss: greed
+    - text: -ig
+      role: affix
+    definition: greedy, eager
+    example:
+      de: Das kleine Kind ist sehr **gierig** nach Süßigkeiten.
+      en: The little child is very greedy for candy.
+  gießen|verb|insep:
+    lemma: gießen
+    pos: verb
+    ipa: /ˈɡiːsən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gießt
+        wir: gießen
+        du: gießt
+        ihr: gießt
+        sie: gießen
+        ich: gieße
+      preterite: goss
+      participle: gegossen
+      auxiliaries:
+      - haben
+    definition: to pour or water
+    example:
+      de: Ich muss die Blumen im Garten **gießen**.
+      en: I have to water the flowers in the garden.
+    story:
+      text: This word describes the act of pouring liquids, which extends to watering plants or casting
+        molten metal. It is related to the English word gush.
+      wiktionary_quote: Compare English gush
+  glatt|adj|:
+    lemma: glatt
+    pos: adj
+    ipa: '[ɡlat]'
+    morphology:
+      comparative: glatter
+      superlative: am glattesten
+    definition: smooth, slippery
+    example:
+      de: Vorsicht! Die Straße ist heute sehr **glatt**.
+      en: Careful! The road is very slippery today.
+  glauben|verb|insep:
+    lemma: glauben
+    pos: verb
+    ipa: /ˈɡlaʊ̯bən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: glaubt
+        wir: glauben
+        du: glaubst
+        ihr: glaubt
+        sie: glauben
+        ich: glaube
+      preterite: glaubte
+      participle: geglaubt
+      auxiliaries:
+      - haben
+    definition: to believe
+    example:
+      de: Ich **glaube** dir.
+      en: I believe you.
+    story:
+      text: This word is related to the English word believe and shares a root with nouns like Glaube
+        (faith) and adjectives like gläubig.
+      wiktionary_quote: related with English believe
+  gleichen|verb|insep:
+    lemma: gleichen
+    pos: verb
+    ipa: /ˈɡlaɪ̯çən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gleicht
+        wir: gleichen
+        du: gleichst
+        ihr: gleicht
+        sie: gleichen
+        ich: gleiche
+      preterite: glich
+      participle: geglichen
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to resemble, to be like
+    example:
+      de: Er **gleicht** seinem Vater sehr.
+      en: He resembles his father very much.
+  gleichermaßen|adv|:
+    lemma: gleichermaßen
+    pos: adv
+    ipa: ''
+    definition: equally
+    disambig_hint: 'in equal measure · not: ebenso'
+    example:
+      de: Das Gesetz gilt für alle Bürger **gleichermaßen**.
+      en: The law applies equally to all citizens.
+  gleichwohl|adv|:
+    lemma: gleichwohl
+    pos: adv
+    ipa: /ˌɡlaɪ̯çˈvoːl/
+    definition: nevertheless
+    disambig_hint: formal/literary
+    example:
+      de: Es regnet stark, **gleichwohl** gehen wir spazieren.
+      en: It is raining hard; nevertheless, we are going for a walk.
+  gleichzeitig|adj|:
+    lemma: gleichzeitig
+    pos: adj
+    ipa: '[ˈɡlaɪ̯çˌtsaɪ̯tɪç]'
+    parts:
+    - text: gleich
+      role: promotable
+      ref: gleich|adj|
+      gloss: equal
+    - text: Zeit
+      role: promotable
+      ref: Zeit|noun|f
+      gloss: time (as a concept)
+    - text: -ig
+      role: affix
+    definition: simultaneous, at the same time
+    example:
+      de: Wir können nicht **gleichzeitig** sprechen.
+      en: We cannot speak at the same time.
+    story:
+      text: A compound of gleich (equal) and Zeit (time), literally meaning 'equal-timed'.
+      wiktionary_quote: gleich + Zeit + -ig
+  gleich|adj|:
+    lemma: gleich
+    pos: adj
+    ipa: /ɡlaɪ̯ç/
+    definition: same, equal
+    example:
+      de: Wir sind **gleich** alt.
+      en: We are the same age.
+  globalisieren|verb|insep:
+    lemma: globalisieren
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: globalisiert
+        wir: globalisieren
+        du: globalisierst
+        ihr: globalisiert
+        sie: globalisieren
+        ich: globalisiere
+      preterite: globalisierte
+      participle: globalisiert
+      auxiliaries:
+      - haben
+    definition: to globalize
+    example:
+      de: Viele Firmen versuchen, ihre Produkte weltweit zu **globalisieren**.
+      en: Many companies are trying to globalize their products worldwide.
+  global|adj|:
+    lemma: global
+    pos: adj
+    ipa: /ɡloˈbaːl/
+    parts:
+    - text: Globus
+      role: promotable
+      ref: Globus|noun|m
+      gloss: globe
+    - text: -al
+      role: affix
+    definition: worldwide
+    disambig_hint: 'systemic/planetary · not: weltweit'
+    example:
+      de: Der Klimawandel ist ein **globales** Problem.
+      en: Climate change is a global problem.
+    story:
+      text: Derived from Globus (globe), referring to the entire earth.
+      wiktionary_quote: Borrowed from Latin globus
+  glücklicherweise|adv|:
+    lemma: glücklicherweise
+    pos: adv
+    ipa: /ˈɡlʏklɪçɐˌvaɪ̯zə/
+    definition: fortunately, luckily
+    example:
+      de: '**Glücklicherweise** hat der Zug heute keine Verspätung.'
+      en: Fortunately, the train is not delayed today.
+    story:
+      text: A combination of glücklich (happy/lucky) and the suffix -erweise, which turns adjectives into
+        adverbs meaning 'in a ... manner'.
+      wiktionary_quote: glücklich + -erweise
+  glücklich|adj|:
+    lemma: glücklich
+    pos: adj
+    ipa: /ˈɡlʏklɪç/
+    morphology:
+      comparative: glücklicher
+      superlative: am glücklichsten
+    parts:
+    - text: Glück
+      role: promotable
+      ref: Glück|noun|n
+      gloss: happiness, joy, bliss (state or emotion)
+    - text: -lich
+      role: affix
+    definition: happy, lucky
+    example:
+      de: Ich bin sehr **glücklich** über das Geschenk.
+      en: I am very happy about the gift.
+    story:
+      text: Formed from Glück (luck/happiness) and the suffix -lich, which turns nouns into adjectives.
+      wiktionary_quote: From Glück + -lich
+  golden|adj|:
+    lemma: golden
+    pos: adj
+    ipa: /ˈɡɔl.dən/
+    morphology:
+      comparative: goldener
+      superlative: am goldensten
+    parts:
+    - text: Gold
+      role: promotable
+      ref: Gold|noun|n
+      gloss: gold (chemical element, Au)
+    - text: -en
+      role: affix
+    definition: golden; gold-colored
+    example:
+      de: Sie trägt einen **goldenen** Ring an ihrem Finger.
+      en: She is wearing a golden ring on her finger.
+    story:
+      text: This word is formed by adding the suffix -en to Gold. It is a cognate with the English word
+        golden.
+      wiktionary_quote: Cognate with Dutch gulden, gouden, English golden
+  graben|verb|insep:
+    lemma: graben
+    pos: verb
+    ipa: /ˈɡʁaːbən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: gräbt
+        wir: graben
+        du: gräbst
+        ihr: grabt
+        sie: graben
+        ich: grabe
+      preterite: grub
+      participle: gegraben
+      auxiliaries:
+      - haben
+    definition: to dig
+    example:
+      de: Der Hund **gräbt** ein Loch im Garten.
+      en: The dog is digging a hole in the garden.
+    story:
+      text: This word is related to Grab (grave) and gravieren (to engrave), as all involve cutting or
+        digging into a surface. It is also cognate with the English word grave.
+      wiktionary_quote: Cognate with English grave
+  gratis|adv|:
+    lemma: gratis
+    pos: adv
+    ipa: /ˈɡʁaːtɪs/
+    definition: free, without charge
+    example:
+      de: Das Wasser im Restaurant ist **gratis**.
+      en: The water in the restaurant is free.
+    story:
+      text: Borrowed from Latin gratis.
+      wiktionary_quote: Borrowed from Latin gratis
+  grau|adj|:
+    lemma: grau
+    pos: adj
+    ipa: /ɡʁaʊ̯/
+    morphology:
+      comparative: grauer
+      superlative: am grauesten
+    definition: gray
+    example:
+      de: Der Himmel ist heute sehr **grau**.
+      en: The sky is very gray today.
+  greifen|verb|insep:
+    lemma: greifen
+    pos: verb
+    ipa: /ˈɡʁaɪ̯fən/
+    morphology:
+      separable: false
+      verb_class: strong
+      present:
+        er: greift
+        wir: greifen
+        du: greifst
+        ihr: greift
+        sie: greifen
+        ich: greife
+      preterite: griff
+      participle: gegriffen
+      auxiliaries:
+      - haben
+    word_sub_hint: nach + Dat
+    definition: to grab, to grasp
+    disambig_hint: to grasp or seize
+    example:
+      de: Er **greift** nach dem Apfel.
+      en: He reaches for the apple.
+    mnemonic: Think of a 'grip' to remember greifen.
+  griechisch|adj|:
+    lemma: griechisch
+    pos: adj
+    ipa: '[ˈɡʁiːçɪʃ]'
+    morphology:
+      comparative: griechischer
+      superlative: am griechischsten
+    parts:
+    - text: Grieche
+      role: promotable
+      ref: Grieche|noun|m
+      gloss: a Greek (person)
+    - text: -isch
+      role: affix
+    definition: Greek, from Greece
+    example:
+      de: Ich interessiere mich sehr für die **griechische** Kultur.
+      en: I am very interested in Greek culture.
+    story:
+      text: Formed from Grieche (Greek person) and the suffix -isch, which creates adjectives of origin
+        or quality.
+      wiktionary_quote: Grieche + -isch
+  grillen|verb|insep:
+    lemma: grillen
+    pos: verb
+    ipa: ''
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: grillt
+        wir: grillen
+        du: grillst
+        ihr: grillt
+        sie: grillen
+        ich: grille
+      preterite: grillte
+      participle: gegrillt
+      auxiliaries:
+      - haben
+    definition: to grill
+    example:
+      de: Wir **grillen** heute Abend im Garten.
+      en: We are grilling in the garden tonight.
+    story:
+      text: This word was borrowed directly from the English word grill.
+      wiktionary_quote: Borrowed from English grill
+  grob|adj|:
+    lemma: grob
+    pos: adj
+    ipa: /ɡʁoːp/
+    morphology:
+      comparative: gröber
+      superlative: am gröbsten
+    definition: rough, coarse, or rude
+    example:
+      de: Sein Ton war gestern wirklich sehr **grob**.
+      en: His tone was really very rude yesterday.
+    story:
+      text: This word describes both physical textures and social behavior. It is related to the English
+        word gruff.
+      wiktionary_quote: English gruff
+  großartig|adj|:
+    lemma: großartig
+    pos: adj
+    ipa: /ˈɡʁoːsˌʔaːɐ̯tɪç/
+    morphology:
+      comparative: großartiger
+      superlative: am großartigsten
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: artig
+      role: excluded
+      reason: low_freq
+      gloss: well-behaved, good
+    definition: terrific, superb
+    example:
+      de: Das Konzert gestern war einfach **großartig**!
+      en: The concert yesterday was simply terrific!
+    story:
+      text: Combines groß (big) and artig (well-behaved/good), literally describing something of a 'great
+        kind' or quality.
+      wiktionary_quote: From groß + artig
+  großzügig|adj|:
+    lemma: großzügig
+    pos: adj
+    ipa: /ˈɡʁoːsˌt͡syːɡɪç/
+    morphology:
+      comparative: großzügiger
+      superlative: am großzügigsten
+    parts:
+    - text: groß
+      role: promotable
+      ref: groß|adj|
+      gloss: big, large, large-scale
+    - text: zügig
+      role: excluded
+      reason: opaque
+      gloss: quick, swift (lit. "pulling")
+    definition: generous, open-minded
+    example:
+      de: Mein Onkel ist sehr **großzügig** und gibt uns oft Geld.
+      en: My uncle is very generous and often gives us money.
+    story:
+      text: It combines groß, meaning large, and zügig, which originally meant pulling or swift. Together,
+        they describe someone with a large, sweeping spirit who gives freely.
+      wiktionary_quote: groß ("large, grand") + zügig ("quick, swift (lit. "pulling")")
+    mnemonic: Think of someone with a big (groß) heart pulling (zügig) out their wallet to help.
+  groß|adj|:
+    lemma: groß
+    pos: adj
+    ipa: /ɡʁoːs/
+    morphology:
+      comparative: größer
+      superlative: am größten
+    definition: big, large, tall
+    example:
+      de: Das Haus ist sehr **groß**.
+      en: The house is very big.
+    story:
+      text: This word describes size or height and is related to the English word great.
+      wiktionary_quote: English great
+  grundlegend|adj|:
+    lemma: grundlegend
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: grundlegender
+      superlative: am grundlegendsten
+    definition: fundamental, basic
+    disambig_hint: foundational · as a basis for something
+    example:
+      de: Das ist ein **grundlegender** Fehler in der Planung.
+      en: That is a fundamental error in the planning.
+  grundsätzlich|adj|:
+    lemma: grundsätzlich
+    pos: adj
+    ipa: /ɡʁʊntˈzɛtslɪç/
+    morphology:
+      comparative: grundsätzlicher
+      superlative: am grundsätzlichsten
+    parts:
+    - text: Grundsatz
+      role: promotable
+      ref: Grundsatz|noun|m
+      gloss: principle, tenet
+    - text: -lich
+      role: affix
+    definition: fundamental, basic
+    disambig_hint: basic, essential
+    example:
+      de: Das ist **grundsätzlich** eine gute Idee.
+      en: That is fundamentally a good idea.
+    story:
+      text: Built from Grundsatz (principle), it describes something based on a core rule or basic tenet.
+      wiktionary_quote: Grundsatz + -lich
+  größtenteils|adv|:
+    lemma: größtenteils
+    pos: adv
+    ipa: /ˈɡʁøːstəntaɪ̯ls/
+    definition: mostly, largely
+    disambig_hint: largely / for the most part
+    example:
+      de: Das Projekt ist **größtenteils** fertig.
+      en: The project is mostly finished.
+    story:
+      text: This word combines 'größten' (greatest) and 'Teils' (of the part), literally meaning 'of the
+        greatest part'. It is related to the noun 'Teil' (part/piece).
+      wiktionary_quote: Univerbation of größten + Teils
+  gründen|verb|insep:
+    lemma: gründen
+    pos: verb
+    ipa: /ˈɡʁʏndn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: gründet
+        wir: gründen
+        du: gründest
+        ihr: gründet
+        sie: gründen
+        ich: gründe
+      preterite: gründete
+      participle: gegründet
+      auxiliaries:
+      - haben
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: -en
+      role: affix
+    definition: to found, to establish
+    example:
+      de: Sie wollen eine eigene Firma **gründen**.
+      en: They want to start their own company.
+    story:
+      text: Derived from Grund (ground), meaning to lay the ground or foundation for something.
+      wiktionary_quote: Analyzable as Grund + -en
+  gründlich|adj|:
+    lemma: gründlich
+    pos: adj
+    ipa: /ˈɡrʏntlɪç/
+    morphology:
+      comparative: gründlicher
+      superlative: am gründlichsten
+    parts:
+    - text: Grund
+      role: promotable
+      ref: Grund|noun|m
+      gloss: ground, land (usually as someone's property)
+    - text: -lich
+      role: affix
+    definition: thorough, in-depth
+    example:
+      de: Wir müssen das Problem **gründlich** analysieren.
+      en: We need to analyze the problem thoroughly.
+    story:
+      text: Based on Grund (ground/bottom), it literally means going all the way to the bottom of something.
+      wiktionary_quote: Cognate with West Frisian grun, Dutch grond, English ground
+  grün|adj|:
+    lemma: grün
+    pos: adj
+    ipa: /ɡʁyːn/
+    morphology:
+      comparative: grüner
+      superlative: am grünsten
+    definition: green (color)
+    example:
+      de: Das Gras im Garten ist **grün**.
+      en: The grass in the garden is green.
+    story:
+      text: This word is a cognate of the English word green.
+      wiktionary_quote: English green
+  grüßen|verb|insep:
+    lemma: grüßen
+    pos: verb
+    ipa: /ˈɡʁyːsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: grüßt
+        wir: grüßen
+        du: grüßt
+        ihr: grüßt
+        sie: grüßen
+        ich: grüße
+      preterite: grüßte
+      participle: gegrüßt
+      auxiliaries:
+      - haben
+    definition: to greet
+    example:
+      de: Ich **grüße** dich herzlich!
+      en: I greet you warmly!
+    story:
+      text: This word is a cognate with the English word greet.
+      wiktionary_quote: Cognate with English greet
+  gucken|verb|insep:
+    lemma: gucken
+    pos: verb
+    ipa: /ˈkʊkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: guckt
+        wir: gucken
+        du: guckst
+        ihr: guckt
+        sie: gucken
+        ich: gucke
+      preterite: guckte
+      participle: geguckt
+      auxiliaries:
+      - haben
+    definition: to look, to watch
+    disambig_hint: colloquial; to peek
+    example:
+      de: Ich **gucke** aus dem Fenster.
+      en: I am looking out the window.
+    story:
+      text: The word comes from a term meaning to look inquisitively or peek. It may be related to the
+        sound a cuckoo bird makes.
+      wiktionary_quote: to look inquisitively, peek, peer
+    mnemonic: Think of someone peeking through a cookie jar to gucken at the treats.
+  gut|adj|:
+    lemma: gut
+    pos: adj
+    ipa: /ɡuːt/
+    morphology:
+      comparative: besser
+      superlative: am besten
+    definition: good, satisfactory
+    example:
+      de: Das Essen schmeckt sehr **gut**.
+      en: The food tastes very good.
+    story:
+      text: This word is a cognate to the English word good.
+      wiktionary_quote: English good
+  gänzlich|adj|:
+    lemma: gänzlich
+    pos: adj
+    ipa: /ˈɡɛntslɪç/
+    parts:
+    - text: ganz
+      role: promotable
+      ref: ganz|adj|
+      gloss: entire, whole, complete
+    - text: -lich
+      role: affix
+    definition: complete, total, absolute
+    disambig_hint: 'total/entirely (formal) · not: komplett'
+    example:
+      de: Das ist eine **gänzlich** andere Situation.
+      en: That is a completely different situation.
+    story:
+      text: Derived from 'ganz' (whole, complete), adding the suffix '-lich' turns it into an adjective
+        meaning 'entirely'.
+      wiktionary_quote: ganz + -lich
+  gültig|adj|:
+    lemma: gültig
+    pos: adj
+    ipa: /ˈɡʏltɪç/
+    definition: valid, legal
+    example:
+      de: Ist Ihr Reisepass noch **gültig**?
+      en: Is your passport still valid?
+    story:
+      text: Derived from the verb gelten (to be valid/worth), this adjective describes something that
+        is officially accepted or in force.
+      wiktionary_quote: from gelten
+  günstig|adj|:
+    lemma: günstig
+    pos: adj
+    ipa: /ˈɡʏnstɪç/
+    morphology:
+      comparative: günstiger
+      superlative: am günstigsten
+    parts:
+    - text: Gunst
+      role: excluded
+      reason: opaque
+      gloss: favor
+    - text: -ig
+      role: affix
+    definition: cheap, good value
+    disambig_hint: 'good value · not: billig'
+    example:
+      de: Das Ticket ist sehr **günstig**.
+      en: The ticket is very cheap.
+    story:
+      text: Derived from Gunst (favor), it literally describes something that is 'in your favor,' which
+        is why it means both favorable and inexpensive.
+      wiktionary_quote: equivalent to Gunst + -ig

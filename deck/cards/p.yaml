@@ -1,0 +1,2741 @@
+schema_version: 1
+cards:
+  PC|noun|m:
+    lemma: PC
+    pos: noun
+    ipa: /peːˈtseː/
+    morphology:
+      gender: m
+      genitive: PCs
+      plural: PCs
+    definition: personal computer
+    example:
+      de: Mein **PC** ist sehr schnell.
+      en: My PC is very fast.
+  Paar|noun|n:
+    lemma: Paar
+    pos: noun
+    ipa: /paːr/
+    morphology:
+      gender: n
+      genitive: Paares
+      plural: Paare
+    definition: pair, couple
+    example:
+      de: Das **Paar** geht im Park spazieren.
+      en: The couple is taking a walk in the park.
+    story:
+      text: This word comes from Latin par, meaning equal or matching.
+      wiktionary_quote: from Latin par
+  Paket|noun|n:
+    lemma: Paket
+    pos: noun
+    ipa: /paˈkeːt/
+    morphology:
+      gender: n
+      genitive: Paketes
+      plural: Pakete
+    definition: package, parcel
+    example:
+      de: Ich habe gestern ein **Paket** bestellt.
+      en: I ordered a package yesterday.
+    story:
+      text: Borrowed from French paquet.
+      wiktionary_quote: Borrowed from French paquet
+  Palast|noun|m:
+    lemma: Palast
+    pos: noun
+    ipa: /paˈlast/
+    morphology:
+      gender: m
+      genitive: Palastes
+      plural: Paläste
+    definition: palace
+    example:
+      de: Der König lebt in einem riesigen **Palast**.
+      en: The king lives in a huge palace.
+    story:
+      text: This word is part of a family including Pfalz, Palas, and Palais.
+      wiktionary_quote: Doublet of Pfalz, Palas, and Palais
+  Panik|noun|f:
+    lemma: Panik
+    pos: noun
+    ipa: /ˈpaːnɪk/
+    morphology:
+      gender: f
+      genitive: Panik
+      plural: Paniken
+    definition: panic
+    example:
+      de: In der Menschenmenge brach plötzlich eine große **Panik** aus.
+      en: A great panic suddenly broke out in the crowd.
+    story:
+      text: This word entered German via French panique.
+      wiktionary_quote: from French panique
+  Panzer|noun|m:
+    lemma: Panzer
+    pos: noun
+    ipa: /ˈpant͡sər/
+    morphology:
+      gender: m
+      genitive: Panzers
+      plural: Panzer
+    definition: tank, armor plating
+    disambig_hint: military vehicle
+    example:
+      de: Der **Panzer** fährt langsam über das Feld.
+      en: The tank drives slowly across the field.
+    story:
+      text: Originally referring to a coat of mail protecting the belly, it evolved from 'belly' (Pansen)
+        to general armor and finally to a military tank.
+      wiktionary_quote: coat of mail to protect the belly
+    mnemonic: Think of a 'panzer' as a giant metal pan protecting the soldiers inside.
+  Papa|noun|m:
+    lemma: Papa
+    pos: noun
+    ipa: /ˈpapa/
+    morphology:
+      gender: m
+      genitive: Papas
+      plural: Papas
+    definition: dad, daddy
+    example:
+      de: Mein **Papa** kocht heute Abend für uns.
+      en: My dad is cooking for us tonight.
+    story:
+      text: Borrowed from French papa.
+      wiktionary_quote: From French papa
+  Papier|noun|n:
+    lemma: Papier
+    pos: noun
+    ipa: /paˈpiːɐ̯/
+    morphology:
+      gender: n
+      genitive: Papieres
+      plural: Papiere
+    definition: paper, document
+    example:
+      de: Ich schreibe die Notiz auf ein **Papier**.
+      en: I am writing the note on a piece of paper.
+  Papst|noun|m:
+    lemma: Papst
+    pos: noun
+    ipa: /paːpst/
+    morphology:
+      gender: m
+      genitive: Papstes
+      plural: Päpste
+    definition: pope, religious leader
+    example:
+      de: Der **Papst** lebt in Rom.
+      en: The pope lives in Rome.
+    story:
+      text: Derived from the Latin word for "father," reflecting the role of a spiritual father.
+      wiktionary_quote: from Latin papa, pappa ("father", originally)
+  Paradies|noun|n:
+    lemma: Paradies
+    pos: noun
+    ipa: /paʁaˈdiːs/
+    morphology:
+      gender: n
+      genitive: Paradieses
+      plural: Paradiese
+    definition: paradise
+    example:
+      de: Dieser Garten sieht aus wie das **Paradies**.
+      en: This garden looks like paradise.
+  Parfüm|noun|n:
+    lemma: Parfüm
+    pos: noun
+    ipa: /paʁˈfyːm/
+    morphology:
+      gender: n
+      genitive: Parfüms
+      plural: Parfüms
+    definition: perfume
+    example:
+      de: Sie trägt ein sehr teures **Parfüm**.
+      en: She is wearing a very expensive perfume.
+    story:
+      text: The word comes from the Latin roots per, meaning through, and fumum, meaning smoke, referring
+        to how scents were originally released by burning incense.
+      wiktionary_quote: Latin per ("through") + fumum, the accusative singular of fumus ("smoke, steam,
+        fume")
+  Parkplatz|noun|m:
+    lemma: Parkplatz
+    pos: noun
+    ipa: /ˈparkˌplats/
+    morphology:
+      gender: m
+      genitive: Parkplatzes
+      plural: Parkplätze
+    parts:
+    - text: parken
+      role: promotable
+      ref: parken|verb|insep
+      gloss: to park
+    - text: Platz
+      role: promotable
+      ref: Platz|noun|m
+      gloss: square, plaza, piazza
+    definition: parking lot, parking space
+    example:
+      de: Ich finde keinen freien **Parkplatz**.
+      en: I can't find a free parking space.
+    story:
+      text: A compound of parken (to park) and Platz (place/square).
+      wiktionary_quote: parken + Platz
+  Park|noun|m:
+    lemma: Park
+    pos: noun
+    ipa: /paʁk/
+    morphology:
+      gender: m
+      genitive: Parks
+      plural: Parks
+    definition: park, public gardens
+    example:
+      de: Wir gehen heute in den **Park**.
+      en: We are going to the park today.
+    story:
+      text: Originally related to Pferch (a pen for animals), this word evolved from meaning enclosed
+        hunting grounds to the modern public recreation area.
+      wiktionary_quote: enclosed hunting grounds
+  Parlament|noun|n:
+    lemma: Parlament
+    pos: noun
+    ipa: /paʁlaˈmɛnt/
+    morphology:
+      gender: n
+      genitive: Parlamentes
+      plural: Parlamente
+    definition: parliament, legislative building
+    example:
+      de: Das **Parlament** tagt heute in Berlin.
+      en: The parliament is meeting in Berlin today.
+    story:
+      text: Derived from the root parler (to speak), this word literally describes a place or process
+        of speaking and discussion.
+      wiktionary_quote: from parler ("to speak") + -ment
+  Parteitag|noun|m:
+    lemma: Parteitag
+    pos: noun
+    ipa: '[paʁˈtaɪ̯ˌtaːk]'
+    morphology:
+      gender: m
+      genitive: Parteitages
+      plural: Parteitage
+    parts:
+    - text: Partei
+      role: promotable
+      ref: Partei|noun|f
+      gloss: political party
+    - text: Tag
+      role: promotable
+      ref: Tag|noun|m
+      gloss: day (a 24-hour period)
+    definition: party conference
+    example:
+      de: Die Delegierten treffen sich morgen zum **Parteitag**.
+      en: The delegates are meeting tomorrow for the party conference.
+    story:
+      text: A compound of Partei (political party) and Tag (day), referring to the specific day or event
+        where a party meets.
+      wiktionary_quote: Partei + Tag
+  Partei|noun|f:
+    lemma: Partei
+    pos: noun
+    ipa: /parˈtaɪ̯/
+    morphology:
+      gender: f
+      genitive: Partei
+      plural: Parteien
+    definition: political party
+    example:
+      de: Welche **Partei** wählst du?
+      en: Which party are you voting for?
+    story:
+      text: It is a cognate with the English word party.
+      wiktionary_quote: Cognate with English party
+  Partie|noun|f:
+    lemma: Partie
+    pos: noun
+    ipa: /paʁˈtiː/
+    morphology:
+      gender: f
+      genitive: Partie
+      plural: Partien
+    definition: match, game
+    example:
+      de: Wir haben eine spannende **Partie** Schach gespielt.
+      en: We played an exciting game of chess.
+    story:
+      text: Borrowed from French, this word refers to a game or match and is related to the German words
+        Partei and Party.
+      wiktionary_quote: Borrowed from French partie
+  Partnerschaft|noun|f:
+    lemma: Partnerschaft
+    pos: noun
+    ipa: /ˈpaʁtnɐʃaft/
+    morphology:
+      gender: f
+      genitive: Partnerschaft
+      plural: Partnerschaften
+    parts:
+    - text: Partner
+      role: promotable
+      ref: Partner|noun|m
+      gloss: partner, associate (male or of unspecified gender)
+    - text: -schaft
+      role: affix
+    definition: partnership, relationship
+    example:
+      de: Die **Partnerschaft** der beiden Firmen ist sehr erfolgreich.
+      en: The partnership between the two companies is very successful.
+    story:
+      text: This word combines Partner (borrowed from English) with the suffix -schaft, which creates
+        abstract nouns describing a state or collective group.
+      wiktionary_quote: Borrowed from English partner
+  Partner|noun|m:
+    lemma: Partner
+    pos: noun
+    ipa: '[ˈpaʁtnɐ]'
+    morphology:
+      gender: m
+      genitive: Partners
+      plural: Partner
+    definition: partner, associate
+    example:
+      de: Mein **Partner** arbeitet in Berlin.
+      en: My partner works in Berlin.
+    story:
+      text: This word was borrowed directly from English.
+      wiktionary_quote: Borrowed from English partner.
+  Party|noun|f:
+    lemma: Party
+    pos: noun
+    ipa: /ˈpaːɐ̯ti/
+    morphology:
+      gender: f
+      genitive: Party
+      plural: Partys
+    definition: party, social gathering
+    disambig_hint: modern social gathering
+    example:
+      de: Kommst du heute Abend zu meiner **Party**?
+      en: Are you coming to my party tonight?
+    story:
+      text: This is a direct borrowing from English. It is a doublet of the words Partei and Partie.
+      wiktionary_quote: Unadapted borrowing from English party
+  Part|noun|m:
+    lemma: Part
+    pos: noun
+    ipa: /part/
+    morphology:
+      gender: m
+      genitive: Partes
+      plural: Parte
+    definition: part; role
+    disambig_hint: role in a play/movie
+    example:
+      de: Der Schauspieler hat seinen **Part** in dem Theaterstück perfekt gelernt.
+      en: The actor has perfectly learned his part in the play.
+    story:
+      text: Derived from Latin pars, this word refers to a piece of a whole or a specific role in a performance.
+        It is related to the word Partei (party).
+      wiktionary_quote: from Latin pars
+  Passwort|noun|n:
+    lemma: Passwort
+    pos: noun
+    ipa: /ˈpasˌvɔrt/
+    morphology:
+      gender: n
+      genitive: Passwortes
+      plural: Passwörter
+    parts:
+    - text: Pass
+      role: promotable
+      ref: Pass|noun|m
+      gloss: pass (document granting permission to pass)
+    - text: Wort
+      role: promotable
+      ref: Wort|noun|n
+      gloss: word as an isolated unit
+    definition: password
+    example:
+      de: Ich habe mein **Passwort** vergessen.
+      en: I forgot my password.
+    story:
+      text: A compound of Pass (permit/pass) and Wort (word), originally meaning a watchword used by guards.
+      wiktionary_quote: From Pass + Wort
+  Pass|noun|m:
+    lemma: Pass
+    pos: noun
+    ipa: /pas/
+    morphology:
+      gender: m
+      genitive: Passes
+      plural: Pässe
+    definition: passport
+    example:
+      de: Ich habe meinen **Pass** im Hotel vergessen.
+      en: I forgot my passport at the hotel.
+    story:
+      text: A shortening of the word passport, borrowed from French.
+      wiktionary_quote: borrowed from Middle French passe-port
+  Patient|noun|m:
+    lemma: Patient
+    pos: noun
+    ipa: /paˈt͡si̯ɛnt/
+    morphology:
+      gender: m
+      genitive: Patienten
+      plural: Patienten
+      weak_masc: true
+    definition: patient
+    example:
+      de: Der **Patient** wartet seit einer Stunde auf den Arzt.
+      en: The patient has been waiting for the doctor for an hour.
+  Pause|noun|f:
+    lemma: Pause
+    pos: noun
+    ipa: /ˈpaʊ̯zə/
+    morphology:
+      gender: f
+      genitive: Pause
+      plural: Pausen
+    definition: pause, break
+    example:
+      de: Wir machen jetzt eine kurze **Pause**.
+      en: We are taking a short break now.
+    story:
+      text: Borrowed from French and Latin, this word refers to a temporary stop in activity.
+      wiktionary_quote: borrowed from Middle French pause
+  Pech|noun|n:
+    lemma: Pech
+    pos: noun
+    ipa: /pɛç/
+    morphology:
+      gender: n
+      genitive: Pechs
+      uncountable: true
+    definition: bad luck, misfortune
+    example:
+      de: Ich hatte heute leider **Pech** mit dem Bus.
+      en: Unfortunately, I had bad luck with the bus today.
+    story:
+      text: Originally meaning 'pitch' or 'tar', the word evolved to mean bad luck, likely because getting
+        stuck in sticky tar is a miserable experience.
+      wiktionary_quote: pitch, tar, wood resin
+    mnemonic: Imagine having the bad luck of stepping in sticky pitch (tar).
+  Pension|noun|f:
+    lemma: Pension
+    pos: noun
+    ipa: /pɛnˈzi̯oːn/
+    morphology:
+      gender: f
+      genitive: Pension
+      plural: Pensionen
+    definition: retirement benefit, boarding house
+    example:
+      de: Nach vielen Jahren Arbeit genießt er nun seine **Pension**.
+      en: After many years of work, he is now enjoying his pension.
+    story:
+      text: Borrowed from French, this word refers to both the money paid during retirement and a small
+        guest house.
+      wiktionary_quote: Borrowed from French pension
+  Performance|noun|f:
+    lemma: Performance
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Performance
+      plural: Performances
+    definition: performance, execution
+    disambig_hint: execution, efficiency (Anglicism)
+    example:
+      de: Die **Performance** des neuen Computers ist beeindruckend.
+      en: The performance of the new computer is impressive.
+  Personal|noun|n:
+    lemma: Personal
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: n
+      genitive: Personals
+      plural: Personale
+    definition: staff, employees
+    example:
+      de: Das **Personal** im Hotel ist sehr freundlich.
+      en: The hotel staff is very friendly.
+    story:
+      text: Borrowed from Latin, this word refers to the group of people (personnel) working for a company.
+      wiktionary_quote: Borrowed from Medieval Latin personale
+  Person|noun|f:
+    lemma: Person
+    pos: noun
+    ipa: /pɛrˈzoːn/
+    morphology:
+      gender: f
+      genitive: Person
+      plural: Personen
+    definition: person, individual
+    example:
+      de: Diese **Person** ist sehr nett.
+      en: This person is very nice.
+  Perspektive|noun|f:
+    lemma: Perspektive
+    pos: noun
+    ipa: /pɛʁspɛkˈtiːvə/
+    morphology:
+      gender: f
+      genitive: Perspektive
+      plural: Perspektiven
+    definition: perspective, point of view
+    example:
+      de: Wir müssen das Problem aus einer anderen **Perspektive** betrachten.
+      en: We have to look at the problem from a different perspective.
+  Persönlichkeit|noun|f:
+    lemma: Persönlichkeit
+    pos: noun
+    ipa: /pɛʁˈzøːnlɪçˌkaɪ̯t/
+    morphology:
+      gender: f
+      genitive: Persönlichkeit
+      plural: Persönlichkeiten
+    parts:
+    - text: persönlich
+      role: promotable
+      ref: persönlich|adj|
+      gloss: personal
+    - text: -keit
+      role: affix
+    definition: personality, character
+    disambig_hint: individual identity/persona
+    example:
+      de: Sie hat eine sehr starke **Persönlichkeit**.
+      en: She has a very strong personality.
+    story:
+      text: Formed from persönlich (personal) and the suffix -keit, which turns adjectives into abstract
+        nouns.
+      wiktionary_quote: persönlich + -keit
+  Pfarrer|noun|m:
+    lemma: Pfarrer
+    pos: noun
+    ipa: '[ˈ(p)fɑʁɐ]'
+    morphology:
+      gender: m
+      genitive: Pfarrers
+      plural: Pfarrer
+    definition: pastor, clergyman
+    example:
+      de: Der **Pfarrer** hält am Sonntag eine Predigt.
+      en: The pastor gives a sermon on Sunday.
+    story:
+      text: This word comes from the term for a parish, which originates from the Greek word for a neighborhood
+        or dwelling.
+      wiktionary_quote: from pfarra ("parish")
+  Pferd|noun|n:
+    lemma: Pferd
+    pos: noun
+    ipa: /pfeːrt/
+    morphology:
+      gender: n
+      genitive: Pferdes
+      plural: Pferde
+    definition: horse
+    example:
+      de: Das **Pferd** läuft schnell über die Wiese.
+      en: The horse runs quickly across the meadow.
+    story:
+      text: This word comes from a Late Latin term for a substitute post horse and eventually replaced
+        the older native German word Ross.
+      wiktionary_quote: substitute post horse
+  Pflanze|noun|f:
+    lemma: Pflanze
+    pos: noun
+    ipa: /ˈpflan(t)sə/
+    morphology:
+      gender: f
+      genitive: Pflanze
+      plural: Pflanzen
+    definition: plant
+    example:
+      de: Diese **Pflanze** braucht viel Wasser und Sonne.
+      en: This plant needs a lot of water and sun.
+    story:
+      text: Borrowed from Latin planta, which refers to the sole of the foot or a sprout.
+      wiktionary_quote: borrowed from Latin planta
+  Pflege|noun|f:
+    lemma: Pflege
+    pos: noun
+    ipa: /ˈpfleːɡə/
+    morphology:
+      gender: f
+      genitive: Pflege
+      uncountable: true
+    definition: care, maintenance
+    disambig_hint: medical/hygienic maintenance
+    example:
+      de: Die **Pflege** der alten Maschine dauert lange.
+      en: The maintenance of the old machine takes a long time.
+    story:
+      text: This noun is closely related to the verb pflegen, meaning to care for or tend to something.
+      wiktionary_quote: Compare the German pflegen (verb)
+  Pflicht|noun|f:
+    lemma: Pflicht
+    pos: noun
+    ipa: /p͡flɪçt/
+    morphology:
+      gender: f
+      genitive: Pflicht
+      plural: Pflichten
+    definition: duty, obligation
+    example:
+      de: Es ist meine **Pflicht**, die Wahrheit zu sagen.
+      en: It is my duty to tell the truth.
+    story:
+      text: This word is a cognate with the English word plight, though in modern German it focuses on
+        responsibility rather than a difficult situation.
+      wiktionary_quote: Cognate with English plight
+  Pfosten|noun|m:
+    lemma: Pfosten
+    pos: noun
+    ipa: /ˈpfɔstən/
+    morphology:
+      gender: m
+      genitive: Pfostens
+      plural: Pfosten
+    definition: post, pillar, pole
+    example:
+      de: Der Fußball flog direkt gegen den **Pfosten**.
+      en: The soccer ball flew straight into the goalpost.
+    mnemonic: Think of a 'post'—the words sound and look almost identical.
+  Pfund|noun|n:
+    lemma: Pfund
+    pos: noun
+    ipa: /pfʊnt/
+    morphology:
+      gender: n
+      genitive: Pfundes
+      plural: Pfunde
+    definition: pound (mass or currency)
+    example:
+      de: Ich kaufe ein **Pfund** Äpfel.
+      en: I am buying a pound of apples.
+    story:
+      text: This word comes from the Latin word for weight, pondus.
+      wiktionary_quote: Latin pondus ("weight", noun)
+  Phase|noun|f:
+    lemma: Phase
+    pos: noun
+    ipa: /ˈfaːzə/
+    morphology:
+      gender: f
+      genitive: Phase
+      plural: Phasen
+    definition: phase, stage, period
+    example:
+      de: Das Projekt ist in einer wichtigen **Phase**.
+      en: The project is in an important phase.
+    story:
+      text: Derived from the Greek word for 'appearance', referring to a distinct stage in a process.
+      wiktionary_quote: appearance
+  Philosophie|noun|f:
+    lemma: Philosophie
+    pos: noun
+    ipa: /filozoˈfiː/
+    morphology:
+      gender: f
+      genitive: Philosophie
+      plural: Philosophien
+    definition: philosophy
+    example:
+      de: Sie studiert **Philosophie** an der Universität.
+      en: She is studying philosophy at the university.
+  Physik|noun|f:
+    lemma: Physik
+    pos: noun
+    ipa: /fyˈziːk/
+    morphology:
+      gender: f
+      genitive: Physik
+      uncountable: true
+    definition: physics
+    example:
+      de: In der Schule ist **Physik** mein liebstes Fach.
+      en: Physics is my favorite subject in school.
+  Phänomen|noun|n:
+    lemma: Phänomen
+    pos: noun
+    ipa: /fɛnoˈmeːn/
+    morphology:
+      gender: n
+      genitive: Phänomenes
+      plural: Phänomene
+    definition: phenomenon
+    example:
+      de: Dieses **Phänomen** ist wirklich sehr selten.
+      en: This phenomenon is really very rare.
+  Pilot|noun|m:
+    lemma: Pilot
+    pos: noun
+    ipa: /piˈloːt/
+    morphology:
+      gender: m
+      genitive: Piloten
+      plural: Piloten
+      weak_masc: true
+    definition: pilot, aircraft driver
+    example:
+      de: Der **Pilot** steuert das Flugzeug sicher nach Berlin.
+      en: The pilot steers the plane safely to Berlin.
+    story:
+      text: Borrowed from Italian pilota, this word describes the person steering a craft.
+      wiktionary_quote: from Italian pilota
+  Pizza|noun|f:
+    lemma: Pizza
+    pos: noun
+    ipa: /ˈpɪtsa/
+    morphology:
+      gender: f
+      genitive: Pizza
+      plural: Pizzen
+    definition: pizza
+    example:
+      de: Ich bestelle eine große **Pizza** mit extra Käse.
+      en: I am ordering a large pizza with extra cheese.
+    story:
+      text: This word is borrowed directly from Italian pizza.
+      wiktionary_quote: Borrowed from Italian pizza
+  Plakat|noun|n:
+    lemma: Plakat
+    pos: noun
+    ipa: /plaˈkaːt/
+    morphology:
+      gender: n
+      genitive: Plakates
+      plural: Plakate
+    definition: poster
+    example:
+      de: Wir hängen das **Plakat** für das Konzert an die Wand.
+      en: We are hanging the poster for the concert on the wall.
+    story:
+      text: Borrowed from Dutch, which in turn took it from the French word for a placard or notice.
+      wiktionary_quote: Borrowed from Dutch plakkaat
+  Planet|noun|m:
+    lemma: Planet
+    pos: noun
+    ipa: /plaˈneːt/
+    morphology:
+      gender: m
+      genitive: Planeten
+      plural: Planeten
+      weak_masc: true
+    definition: planet
+    example:
+      de: Die Erde ist der einzige bekannte **Planet** mit Leben.
+      en: Earth is the only known planet with life.
+    story:
+      text: The word comes from the Greek root planetes, meaning wanderer, because planets seem to move
+        across the sky compared to fixed stars.
+      wiktionary_quote: from Latin planeta, planetes
+  Planung|noun|f:
+    lemma: Planung
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Planung
+      plural: Planungen
+    parts:
+    - text: planen
+      role: promotable
+      ref: planen|verb|insep
+      gloss: to plan (some action or event)
+    - text: -ung
+      role: affix
+    definition: planning
+    example:
+      de: Die **Planung** für die Reise dauert lange.
+      en: The planning for the trip is taking a long time.
+    story:
+      text: A combination of the verb planen (to plan) and the suffix -ung, which turns verbs into nouns.
+      wiktionary_quote: planen + -ung
+  Plan|noun|m:
+    lemma: Plan
+    pos: noun
+    ipa: /plaːn/
+    morphology:
+      gender: m
+      genitive: Planes
+      plural: Pläne
+    definition: plan, project
+    disambig_hint: a scheme or blueprint
+    example:
+      de: Ich habe einen **Plan** für das Wochenende.
+      en: I have a plan for the weekend.
+    story:
+      text: Borrowed from French, this word refers to a planned way of procedure or a technical drawing.
+      wiktionary_quote: Borrowed from French plan
+  Plastik|noun|n:
+    lemma: Plastik
+    pos: noun
+    ipa: /ˈplastɪk/
+    morphology:
+      gender: n
+      genitive: Plastiks
+      uncountable: true
+    definition: plastic
+    example:
+      de: Wir sollten weniger **Plastik** im Alltag verwenden.
+      en: We should use less plastic in everyday life.
+    story:
+      text: The word was borrowed from English plastic, which refers to something malleable or flexible.
+      wiktionary_quote: Borrowed from English plastic
+  Platte|noun|f:
+    lemma: Platte
+    pos: noun
+    ipa: /ˈplatə/
+    morphology:
+      gender: f
+      genitive: Platte
+      plural: Platten
+    definition: flat, thin object; plate
+    example:
+      de: Ich lege das Essen auf die **Platte**.
+      en: I am putting the food on the platter.
+    story:
+      text: The word comes from the Greek root platys, meaning wide or flat, which describes the shape
+        of the object.
+      wiktionary_quote: Ancient Greek platys (platus, "wide; flat")
+  Plattform|noun|f:
+    lemma: Plattform
+    pos: noun
+    ipa: /ˈplatˌfɔʁm/
+    morphology:
+      gender: f
+      genitive: Plattform
+      plural: Plattformen
+    definition: platform
+    example:
+      de: Die **Plattform** ist sehr stabil.
+      en: The platform is very stable.
+    story:
+      text: Borrowed from French plate-forme, combining 'plate' (flat) and 'form'.
+      wiktionary_quote: Borrowed from French plate-forme
+  Platz|noun|m:
+    lemma: Platz
+    pos: noun
+    ipa: /plat͡s/
+    morphology:
+      gender: m
+      genitive: Platzes
+      plural: Plätze
+    definition: place, space, seat
+    disambig_hint: 'open space, seat · not: Ort, Stelle'
+    example:
+      de: Ist dieser **Platz** noch frei?
+      en: Is this seat still free?
+    story:
+      text: Derived from the Latin word for a broad way, it is a cognate with English place.
+      wiktionary_quote: Cognate with English place
+  Player|noun|m:
+    lemma: Player
+    pos: noun
+    ipa: /ˈplɛɪ̯ɐ/
+    morphology:
+      gender: m
+      genitive: Players
+      plural: Player
+    definition: playback device; market participant
+    example:
+      de: Ich brauche einen neuen **Player** für meine CDs.
+      en: I need a new player for my CDs.
+  Pleite|noun|f:
+    lemma: Pleite
+    pos: noun
+    ipa: /ˈplaɪ̯tə/
+    morphology:
+      gender: f
+      genitive: Pleite
+      plural: Pleiten
+    definition: bankruptcy, failure
+    example:
+      de: Das kleine Unternehmen ging leider nach einem Jahr **Pleite**.
+      en: Unfortunately, the small company went bankrupt after one year.
+    story:
+      text: The word comes from the Yiddish root pleyte, meaning escape or getaway, referring to someone
+        fleeing their debts.
+      wiktionary_quote: pleyte, "escape, getaway"
+    mnemonic: Think of a bankrupt person trying to play it safe and flee the scene.
+  Plus|noun|n:
+    lemma: Plus
+    pos: noun
+    ipa: '[plʊs]'
+    morphology:
+      gender: n
+      genitive: Plus
+      plural: Plus
+    definition: plus, positive sign
+    example:
+      de: Das **Plus** steht für eine Addition.
+      en: The plus sign stands for addition.
+  Podcast|noun|m:
+    lemma: Podcast
+    pos: noun
+    ipa: /ˈpɔtˌkaːst/
+    morphology:
+      gender: m
+      genitive: Podcasts
+      plural: Podcasts
+    definition: podcast
+    example:
+      de: Ich höre jeden Morgen einen spannenden **Podcast**.
+      en: I listen to an exciting podcast every morning.
+  Pokal|noun|m:
+    lemma: Pokal
+    pos: noun
+    ipa: /poˈkaːl/
+    morphology:
+      gender: m
+      genitive: Pokals
+      plural: Pokale
+    definition: trophy, cup
+    example:
+      de: Die Mannschaft hat den **Pokal** gewonnen.
+      en: The team won the trophy.
+    story:
+      text: Borrowed from the Italian word boccale, which refers to a large drinking vessel.
+      wiktionary_quote: from Italian boccale
+  Pole|noun|m:
+    lemma: Pole
+    pos: noun
+    ipa: /ˈpoːlə/
+    morphology:
+      gender: m
+      genitive: Polen
+      plural: Polen
+      weak_masc: true
+    definition: a Polish person
+    example:
+      de: Mein bester Freund ist ein **Pole**.
+      en: My best friend is a Pole.
+    story:
+      text: The word comes from the Slavic root for "field," meaning a "field-dweller." It is related
+        to the adjective polnisch.
+      wiktionary_quote: literally "field-dweller"
+  Politiker|noun|m:
+    lemma: Politiker
+    pos: noun
+    ipa: /poˈliːtikɐ/
+    morphology:
+      gender: m
+      genitive: Politikers
+      plural: Politiker
+    parts:
+    - text: Politik
+      role: promotable
+      ref: Politik|noun|f
+      gloss: politics (profession of conducting political affairs)
+    - text: -er
+      role: affix
+    definition: politician
+    example:
+      de: Der **Politiker** spricht über die neuen Steuern.
+      en: The politician is speaking about the new taxes.
+    story:
+      text: This word is formed by taking Politik (politics) and adding the suffix -er, which denotes
+        a person who does something.
+      wiktionary_quote: Politik + -er
+  Politik|noun|f:
+    lemma: Politik
+    pos: noun
+    ipa: /poliˈtiːk/
+    morphology:
+      gender: f
+      genitive: Politik
+      plural: Politiken
+    definition: politics, policy
+    example:
+      de: Ich interessiere mich für **Politik**.
+      en: I am interested in politics.
+    story:
+      text: Borrowed from French politique, which comes from the Greek word for 'city' (polis).
+      wiktionary_quote: Borrowed from French politique
+  Polizei|noun|f:
+    lemma: Polizei
+    pos: noun
+    ipa: '[ˌpo.liˈt͡saɪ̯]'
+    morphology:
+      gender: f
+      genitive: Polizei
+      plural: Polizeien
+    definition: police, law enforcement
+    example:
+      de: Die **Polizei** kommt schnell.
+      en: The police are coming quickly.
+  Polizist|noun|m:
+    lemma: Polizist
+    pos: noun
+    ipa: /poliˈt͡sɪst/
+    morphology:
+      gender: m
+      genitive: Polizisten
+      plural: Polizisten
+      weak_masc: true
+    parts:
+    - text: Polizei
+      role: promotable
+      ref: Polizei|noun|f
+      gloss: police; law enforcement
+    - text: -ist
+      role: affix
+    definition: police officer
+    example:
+      de: Der **Polizist** hilft dem Touristen.
+      en: The police officer helps the tourist.
+    story:
+      text: Combines Polizei (police) with the suffix -ist to describe a person's profession.
+      wiktionary_quote: Polizei ("police") + -ist ("-ist")
+  Pool|noun|m:
+    lemma: Pool
+    pos: noun
+    ipa: /puːl/
+    morphology:
+      gender: m
+      genitive: Pools
+      plural: Pools
+    definition: swimming pool
+    example:
+      de: Wir springen heute im **Pool** schwimmen.
+      en: We are going swimming in the pool today.
+    story:
+      text: This word is borrowed directly from English.
+      wiktionary_quote: Borrowed from English pool
+  Pop|noun|m:
+    lemma: Pop
+    pos: noun
+    ipa: /pɔp/
+    morphology:
+      gender: m
+      genitive: Pops
+      uncountable: true
+    definition: pop music
+    example:
+      de: Ich höre am liebsten **Pop**.
+      en: I prefer listening to pop music.
+  Portal|noun|n:
+    lemma: Portal
+    pos: noun
+    ipa: /pɔʁˈtaːl/
+    morphology:
+      gender: n
+      genitive: Portales
+      plural: Portale
+    definition: portal, gateway
+    example:
+      de: Das **Portal** der Universität ist sehr beeindruckend.
+      en: The university's portal is very impressive.
+  Portion|noun|f:
+    lemma: Portion
+    pos: noun
+    ipa: /pɔrˈtsjoːn/
+    morphology:
+      gender: f
+      genitive: Portion
+      plural: Portionen
+    definition: a serving, portion
+    example:
+      de: Ich nehme eine kleine **Portion** Pommes.
+      en: I will take a small serving of fries.
+    story:
+      text: The word comes from the Latin root portio, which means a part or share.
+      wiktionary_quote: from Latin portio
+  Porträt|noun|n:
+    lemma: Porträt
+    pos: noun
+    ipa: /pɔrˈtrɛː/
+    morphology:
+      gender: n
+      genitive: Porträts
+      plural: Porträts
+    definition: portrait
+    example:
+      de: Das **Porträt** an der Wand ist sehr alt.
+      en: The portrait on the wall is very old.
+    story:
+      text: This word was borrowed from French in the 17th century.
+      wiktionary_quote: from French portrait
+  Position|noun|f:
+    lemma: Position
+    pos: noun
+    ipa: /poziˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Position
+      plural: Positionen
+    definition: position, location
+    disambig_hint: location/coordinates
+    example:
+      de: Welche **Position** hast du im Team?
+      en: What position do you have on the team?
+    story:
+      text: Derived from Latin positio, this word describes where something is placed or situated.
+      wiktionary_quote: From Latin positio
+  Posten|noun|m:
+    lemma: Posten
+    pos: noun
+    ipa: /ˈpɔstn̩/
+    morphology:
+      gender: m
+      genitive: Postens
+      plural: Posten
+    definition: job, position
+    disambig_hint: official position / post
+    example:
+      de: Sie hat einen neuen **Posten** in der Firma gefunden.
+      en: She found a new position at the company.
+    story:
+      text: Borrowed from Italian 'posto', it originally referred to a military station before expanding
+        to mean any professional job or position.
+      wiktionary_quote: Borrowed in the 17th century from Italian posto
+  Poster|noun|m:
+    lemma: Poster
+    pos: noun
+    ipa: '[ˈpoːstɐ]'
+    morphology:
+      gender: m
+      genitive: Posters
+      plural: Poster
+    parts:
+    - text: posten
+      role: promotable
+      ref: posten|verb|insep
+      gloss: to post (to publish an entry or comment in a forum, chat, or social media)
+    - text: -er
+      role: affix
+    definition: social media user
+    example:
+      de: Der **Poster** hat eine sehr lustige Antwort geschrieben.
+      en: The poster wrote a very funny reply.
+    story:
+      text: This word is formed by taking the verb posten, which comes from English, and adding the suffix
+        -er to describe a person who performs that action.
+      wiktionary_quote: From English post
+  Postkarte|noun|f:
+    lemma: Postkarte
+    pos: noun
+    ipa: /ˈpɔstˌkaʁtə/
+    morphology:
+      gender: f
+      genitive: Postkarte
+      plural: Postkarten
+    parts:
+    - text: Post
+      role: promotable
+      ref: Post|noun|f
+      gloss: mail, post (sent and received letters etc.)
+    - text: Karte
+      role: promotable
+      ref: Karte|noun|f
+      gloss: card (flat, normally rectangular piece of stiff paper, plastic etc.)
+    definition: postcard
+    example:
+      de: Ich schreibe eine **Postkarte** aus meinem Urlaub.
+      en: I am writing a postcard from my vacation.
+  Postleitzahl|noun|f:
+    lemma: Postleitzahl
+    pos: noun
+    ipa: /ˈpɔstlaɪ̯ttsaːl/
+    morphology:
+      gender: f
+      genitive: Postleitzahl
+      plural: Postleitzahlen
+    parts:
+    - text: Post
+      role: promotable
+      ref: Post|noun|f
+      gloss: mail, post (sent and received letters etc.)
+    - text: leiten
+      role: promotable
+      ref: leiten|verb|insep
+      gloss: to lead
+    - text: Zahl
+      role: promotable
+      ref: Zahl|noun|f
+      gloss: number, numeral, figure
+    definition: postal code
+    example:
+      de: Bitte schreiben Sie Ihre **Postleitzahl** auf das Formular.
+      en: Please write your zip code on the form.
+    story:
+      text: This compound combines Post (mail), leiten (to direct), and Zahl (number) to describe the
+        number used to direct mail.
+      wiktionary_quote: Post ("post") + leiten ("to direct") + Zahl ("number")
+  Post|noun|f:
+    lemma: Post
+    pos: noun
+    ipa: /pɔst/
+    morphology:
+      gender: f
+      genitive: Post
+      uncountable: true
+    definition: mail, postal service
+    example:
+      de: Ich bringe den Brief zur **Post**.
+      en: I am taking the letter to the post office.
+    story:
+      text: The word comes from the Latin positus, meaning placed. It originally referred to the fixed
+        stations where horses were swapped during mail delivery.
+      wiktionary_quote: from Latin positus
+  Potenzial|noun|n:
+    lemma: Potenzial
+    pos: noun
+    ipa: /potɛnˈtsi̯aːl/
+    morphology:
+      gender: n
+      genitive: Potenzials
+      plural: Potenziale
+    definition: potential, possibility
+    example:
+      de: Dieses Projekt hat ein großes **Potenzial**.
+      en: This project has great potential.
+    story:
+      text: Borrowed from Latin, this word refers to the inherent capacity for growth or development.
+      wiktionary_quote: Borrowed from Latin potentialis
+  Power|noun|f:
+    lemma: Power
+    pos: noun
+    ipa: /ˈpaʊ̯ər/
+    morphology:
+      gender: f
+      genitive: Power
+      uncountable: true
+    definition: strength, energy
+    disambig_hint: energy, electricity, or political might
+    example:
+      de: Nach dem Training habe ich keine **Power** mehr.
+      en: I have no energy left after the workout.
+    story:
+      text: This word is borrowed directly from English to describe physical or mental energy.
+      wiktionary_quote: Borrowed from English power
+  Praktikum|noun|n:
+    lemma: Praktikum
+    pos: noun
+    ipa: /ˈpʁaktikʊm/
+    morphology:
+      gender: n
+      genitive: Praktikums
+      plural: Praktika
+    definition: internship, work placement
+    example:
+      de: Ich mache ein **Praktikum** bei einer großen Firma.
+      en: I am doing an internship at a large company.
+    story:
+      text: Derived from the Latin word for 'practical', it refers to applying knowledge through action.
+        It is related to the adjective 'praktisch' (practical).
+      wiktionary_quote: pertaining to action
+  Praxis|noun|f:
+    lemma: Praxis
+    pos: noun
+    ipa: /ˈpʁaksɪs/
+    morphology:
+      gender: f
+      genitive: Praxis
+      plural: Praxen
+    definition: doctor's office, medical practice
+    example:
+      de: Ich gehe morgen in die **Praxis**.
+      en: I am going to the doctor's office tomorrow.
+  Preis|noun|m:
+    lemma: Preis
+    pos: noun
+    ipa: /pʁaɪ̯s/
+    morphology:
+      gender: m
+      genitive: Preises
+      plural: Preise
+    definition: price; prize, award
+    example:
+      de: Der **Preis** ist zu hoch.
+      en: The price is too high.
+    story:
+      text: Derived from the Latin word pretium, which refers to value or price.
+      wiktionary_quote: ultimately from Latin pretium
+  Premiere|noun|f:
+    lemma: Premiere
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Premiere
+      plural: Premieren
+    definition: premiere, first performance
+    example:
+      de: Die **Premiere** des neuen Films war gestern.
+      en: The premiere of the new movie was yesterday.
+    story:
+      text: Borrowed from French, referring to the first public performance of a play or film.
+      wiktionary_quote: Borrowed from French premiere
+  Premierminister|noun|m:
+    lemma: Premierminister
+    pos: noun
+    ipa: /pʁemˈjeːmiˌnɪstɐ/
+    morphology:
+      gender: m
+      genitive: Premierministers
+      plural: Premierminister
+    parts:
+    - text: Premier
+      role: promotable
+      ref: Premier|noun|m
+      gloss: premier, prime minister
+    - text: Minister
+      role: promotable
+      ref: Minister|noun|m
+      gloss: minister (a person who is commissioned by the government for public service)
+    definition: prime minister
+    disambig_hint: formal title (e.g. UK)
+    example:
+      de: Der **Premierminister** hält heute eine wichtige Rede.
+      en: The prime minister is giving an important speech today.
+    story:
+      text: A compound of Premier (prime) and Minister, based on the French term premier ministre.
+      wiktionary_quote: Partial calque of French premier ministre
+  Premier|noun|m:
+    lemma: Premier
+    pos: noun
+    ipa: '[pʁəˈmjeː]'
+    morphology:
+      gender: m
+      genitive: Premiers
+      plural: Premiers
+    definition: prime minister
+    disambig_hint: informal/journalistic
+    example:
+      de: Der **Premier** besucht morgen die Hauptstadt.
+      en: The prime minister is visiting the capital tomorrow.
+    story:
+      text: Borrowed from English and French, this word is a sibling to the German adjective primär.
+      wiktionary_quote: Borrowed from English premier and French premier
+  Pressekonferenz|noun|f:
+    lemma: Pressekonferenz
+    pos: noun
+    ipa: /ˈpʁɛsəkɔnfeˌʁɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Pressekonferenz
+      plural: Pressekonferenzen
+    parts:
+    - text: Presse
+      role: promotable
+      ref: Presse|noun|f
+      gloss: press (device used to apply pressure)
+    - text: Konferenz
+      role: promotable
+      ref: Konferenz|noun|f
+      gloss: conference
+    definition: press conference
+    example:
+      de: Der Minister gibt morgen eine **Pressekonferenz**.
+      en: The minister is giving a press conference tomorrow.
+    story:
+      text: A compound of Presse (press) and Konferenz (conference).
+      wiktionary_quote: Presse + Konferenz
+  Pressemitteilung|noun|f:
+    lemma: Pressemitteilung
+    pos: noun
+    ipa: /ˈpʁɛsəˌmɪtaɪlʊŋ/
+    morphology:
+      gender: f
+      genitive: Pressemitteilung
+      plural: Pressemitteilungen
+    parts:
+    - text: Presse
+      role: promotable
+      ref: Presse|noun|f
+      gloss: press (device used to apply pressure)
+    - text: Mitteilung
+      role: promotable
+      ref: Mitteilung|noun|f
+      gloss: 'message (communications: Information which is sent from a source to a receiver)'
+    definition: press release
+    example:
+      de: Die Firma verschickt heute eine **Pressemitteilung** an alle Zeitungen.
+      en: The company is sending a press release to all newspapers today.
+    story:
+      text: A compound of Presse (press) and Mitteilung (message/communication), referring to an official
+        statement sent to the media.
+      wiktionary_quote: Presse ("press") + Mitteilung ("message")
+  Presse|noun|f:
+    lemma: Presse
+    pos: noun
+    ipa: /ˈpʁɛsə/
+    morphology:
+      gender: f
+      genitive: Presse
+      plural: Pressen
+    definition: the press, printed media
+    example:
+      de: Die **Presse** schreibt über den neuen Film.
+      en: The press is writing about the new movie.
+    story:
+      text: Derived from the verb pressen (to press), referring to the printing press used to stamp ink
+        onto paper.
+      wiktionary_quote: Deverbal from pressen
+  Priester|noun|m:
+    lemma: Priester
+    pos: noun
+    ipa: /ˈpriːstər/
+    morphology:
+      gender: m
+      genitive: Priesters
+      plural: Priester
+    definition: priest
+    example:
+      de: Der **Priester** spricht eine kurze Predigt in der Kirche.
+      en: The priest gives a short sermon in the church.
+    story:
+      text: The word comes from the Latin presbyter, which originates from a Greek word meaning elder.
+      wiktionary_quote: from Latin presbyter, from Ancient Greek presbyteros
+  Prinzessin|noun|f:
+    lemma: Prinzessin
+    pos: noun
+    ipa: /pʁɪnˈt͡sɛsɪn/
+    morphology:
+      gender: f
+      genitive: Prinzessin
+      plural: Prinzessinnen
+    parts:
+    - text: Prinzess
+      role: excluded
+      reason: archaic
+      gloss: princess
+    - text: -in
+      role: affix
+    definition: princess
+    example:
+      de: Die **Prinzessin** lebt in einem großen Schloss.
+      en: The princess lives in a large castle.
+    story:
+      text: This word comes from the French 'princesse' with an added German female suffix '-in'.
+      wiktionary_quote: Old French princesse
+  Prinzip|noun|n:
+    lemma: Prinzip
+    pos: noun
+    ipa: /pʁɪnˈtsiːp/
+    morphology:
+      gender: n
+      genitive: Prinzips
+      plural: Prinzipien
+    definition: principle
+    disambig_hint: general law or mechanism
+    example:
+      de: Das ist ein einfaches **Prinzip**.
+      en: That is a simple principle.
+    story:
+      text: Borrowed from Latin principium.
+      wiktionary_quote: Borrowed from Latin principium
+  Prinz|noun|m:
+    lemma: Prinz
+    pos: noun
+    ipa: /pʁɪnt͡s/
+    morphology:
+      gender: m
+      genitive: Prinzen
+      plural: Prinzen
+      weak_masc: true
+    definition: prince
+    disambig_hint: son of a monarch
+    example:
+      de: Der **Prinz** lebt in einem großen Schloss.
+      en: The prince lives in a large castle.
+    story:
+      text: Derived from Latin roots meaning "first" and "seize," describing someone who takes the lead
+        or is the first head of a state.
+      wiktionary_quote: first head
+  Priorität|noun|f:
+    lemma: Priorität
+    pos: noun
+    ipa: /pʁioʁiˈtɛːt/
+    morphology:
+      gender: f
+      genitive: Priorität
+      plural: Prioritäten
+    definition: priority
+    example:
+      de: Sicherheit hat in diesem Projekt die höchste **Priorität**.
+      en: Safety has the highest priority in this project.
+    story:
+      text: Borrowed from French priorite.
+      wiktionary_quote: Borrowed from French priorite
+  Probe|noun|f:
+    lemma: Probe
+    pos: noun
+    ipa: /ˈpʁoːbə/
+    morphology:
+      gender: f
+      genitive: Probe
+      plural: Proben
+    definition: test, trial, rehearsal, sample
+    disambig_hint: trial, sample or rehearsal
+    example:
+      de: Die Band hat heute eine **Probe**.
+      en: The band has a rehearsal today.
+    story:
+      text: Derived from the Latin verb probare, meaning to test or prove. It is related to English words
+        like probe and prove.
+      wiktionary_quote: from the classical Latin verb probare
+  Problematik|noun|f:
+    lemma: Problematik
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Problematik
+      plural: Problematiken
+    parts:
+    - text: Problem
+      role: promotable
+      ref: Problem|noun|n
+      gloss: problem
+    - text: -matik
+      role: affix
+    definition: set of problems, complex issue
+    example:
+      de: Wir müssen die gesamte **Problematik** dieses Projekts genau analysieren.
+      en: We need to analyze the entire set of problems regarding this project carefully.
+    story:
+      text: Built from 'Problem' and the suffix '-matik', this word describes a complex system or collection
+        of problems rather than just one single issue.
+      wiktionary_quote: From Problem + -matik
+  Problem|noun|n:
+    lemma: Problem
+    pos: noun
+    ipa: /pʁoˈbleːm/
+    morphology:
+      gender: n
+      genitive: Problems
+      plural: Probleme
+    definition: problem
+    example:
+      de: Das ist ein großes **Problem**.
+      en: That is a big problem.
+  Produktion|noun|f:
+    lemma: Produktion
+    pos: noun
+    ipa: ''
+    morphology:
+      gender: f
+      genitive: Produktion
+      plural: Produktionen
+    definition: production
+    disambig_hint: general process / industrial output
+    example:
+      de: Die **Produktion** von Autos ist sehr teuer.
+      en: The production of cars is very expensive.
+    story:
+      text: Borrowed from French, which in turn took it from Latin.
+      wiktionary_quote: Borrowed from French production
+  Produkt|noun|n:
+    lemma: Produkt
+    pos: noun
+    ipa: '[pʁoˈdʊkt]'
+    morphology:
+      gender: n
+      genitive: Produktes
+      plural: Produkte
+    definition: product
+    example:
+      de: Das **Produkt** ist sehr teuer.
+      en: The product is very expensive.
+    story:
+      text: Borrowed from Latin productum.
+      wiktionary_quote: Borrowed from Latin productum
+  Professor|noun|m:
+    lemma: Professor
+    pos: noun
+    ipa: /pʁoˈfɛsoːɐ̯/
+    morphology:
+      gender: m
+      genitive: Professors
+      plural: Professoren
+    definition: university professor
+    example:
+      de: Der **Professor** erklärt die Theorie.
+      en: The professor explains the theory.
+    story:
+      text: Borrowed from Latin, it originally described someone who 'claims knowledge' or declares their
+        expertise.
+      wiktionary_quote: declarer, person who claims knowledge
+  Profil|noun|n:
+    lemma: Profil
+    pos: noun
+    ipa: /pʁoˈfiːl/
+    morphology:
+      gender: n
+      genitive: Profiles
+      plural: Profile
+    definition: profile
+    example:
+      de: Sie hat ihr **Profil** in den sozialen Medien aktualisiert.
+      en: She updated her profile on social media.
+    story:
+      text: Borrowed from French and Italian, referring to the outline of a face or a descriptive summary.
+      wiktionary_quote: Borrowed from French profil and Italian profilo
+  Profi|noun|m:
+    lemma: Profi
+    pos: noun
+    ipa: /ˈpʁoːfi/
+    morphology:
+      gender: m
+      genitive: Profis
+      plural: Profis
+    definition: professional, expert
+    example:
+      de: Er ist ein echter **Profi** in seinem Beruf.
+      en: He is a real professional in his job.
+    story:
+      text: A shortened version of the word 'Professional' with a common German diminutive ending (-i).
+      wiktionary_quote: Clipping of Professional + -i
+  Prognose|noun|f:
+    lemma: Prognose
+    pos: noun
+    ipa: /pʁoˈɡnoːzə/
+    morphology:
+      gender: f
+      genitive: Prognose
+      plural: Prognosen
+    definition: forecast, projection
+    example:
+      de: Die **Prognose** für das nächste Jahr ist positiv.
+      en: The forecast for next year is positive.
+  Programm|noun|n:
+    lemma: Programm
+    pos: noun
+    ipa: /proˈɡram/
+    morphology:
+      gender: n
+      genitive: Programmes
+      plural: Programme
+    definition: program, schedule
+    example:
+      de: Das **Programm** ist sehr interessant.
+      en: The program is very interesting.
+  Projekt|noun|n:
+    lemma: Projekt
+    pos: noun
+    ipa: /pʁoˈjɛkt/
+    morphology:
+      gender: n
+      genitive: Projektes
+      plural: Projekte
+    definition: project
+    example:
+      de: Das **Projekt** ist sehr spannend.
+      en: The project is very exciting.
+    story:
+      text: Derived from Latin, meaning to "throw forth," as in throwing an idea forward for development.
+      wiktionary_quote: throw forth, extend; expel
+  Propaganda|noun|f:
+    lemma: Propaganda
+    pos: noun
+    ipa: /pʁopaˈɡanda/
+    morphology:
+      gender: f
+      genitive: Propaganda
+      uncountable: true
+    definition: propaganda
+    example:
+      de: Die Regierung nutzt **Propaganda**, um die Meinung der Menschen zu beeinflussen.
+      en: The government uses propaganda to influence people's opinions.
+    story:
+      text: Originally a short form of the Latin name for a papal missionary committee, it later shifted
+        into political language.
+      wiktionary_quote: short for Latin Congregatio de propaganda fide
+  Prospekt|noun|m:
+    lemma: Prospekt
+    pos: noun
+    ipa: /pʁoˈspɛkt/
+    morphology:
+      gender: m
+      genitive: Prospektes
+      plural: Prospekte
+    definition: brochure
+    example:
+      de: Ich habe einen **Prospekt** über das neue Hotel gelesen.
+      en: I read a brochure about the new hotel.
+    story:
+      text: The word comes from the Latin prospectus, which means a view or outlook.
+      wiktionary_quote: From Latin prospectus
+  Protest|noun|m:
+    lemma: Protest
+    pos: noun
+    ipa: '[pʁoˈtɛst]'
+    morphology:
+      gender: m
+      genitive: Protestes
+      plural: Proteste
+    definition: protest
+    disambig_hint: objection or formal complaint
+    example:
+      de: Die Menschen organisieren einen **Protest** gegen die neuen Gesetze.
+      en: People are organizing a protest against the new laws.
+    story:
+      text: Originally used by merchants to refuse bills of exchange, it evolved into the general act
+        of objecting, closely linked to the verb protestieren.
+      wiktionary_quote: Originally used in a merchant context
+  Protokoll|noun|n:
+    lemma: Protokoll
+    pos: noun
+    ipa: /pʁotoˈkɔl/
+    morphology:
+      gender: n
+      genitive: Protokolles
+      plural: Protokolle
+    definition: minutes (of a meeting), protocol
+    example:
+      de: Wer schreibt heute das **Protokoll** der Sitzung?
+      en: Who is taking the minutes of the meeting today?
+  Provinz|noun|f:
+    lemma: Provinz
+    pos: noun
+    ipa: /pʁoˈvɪnt͡s/
+    morphology:
+      gender: f
+      genitive: Provinz
+      plural: Provinzen
+    definition: province, remote area
+    example:
+      de: Er lebt in einer kleinen **Provinz** weit weg von Berlin.
+      en: He lives in a small province far away from Berlin.
+    story:
+      text: Derived from the Latin word for a region or area of command.
+      wiktionary_quote: region, area
+  Prozent|noun|n:
+    lemma: Prozent
+    pos: noun
+    ipa: /pʁoˈt͡sɛnt/
+    morphology:
+      gender: n
+      genitive: Prozentes
+      plural: Prozente
+    definition: percent
+    example:
+      de: Das ist ein **Prozent**.
+      en: That is one percent.
+    story:
+      text: This word comes from the Latin roots for 'through' (per) and 'hundred' (centum).
+      wiktionary_quote: from Latin per ("through, by") and centum ("hundred")
+  Prozess|noun|m:
+    lemma: Prozess
+    pos: noun
+    ipa: /pʁoˈt͡sɛs/
+    morphology:
+      gender: m
+      genitive: Prozesses
+      plural: Prozesse
+    definition: process, procedure, lawsuit
+    disambig_hint: legal case or complex procedure
+    example:
+      de: Das ist ein sehr langer **Prozess**.
+      en: That is a very long process.
+    story:
+      text: Borrowed from Latin processus, it refers to a series of steps or a legal proceeding.
+      wiktionary_quote: borrowed from Latin processus
+  Präsentation|noun|f:
+    lemma: Präsentation
+    pos: noun
+    ipa: /ˌpʁɛzɛntaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Präsentation
+      plural: Präsentationen
+    parts:
+    - text: präsentieren
+      role: promotable
+      ref: präsentieren|verb|insep
+      gloss: to present, to showcase
+    - text: -ation
+      role: affix
+    definition: presentation, slideshow
+    example:
+      de: Die **Präsentation** war sehr interessant.
+      en: The presentation was very interesting.
+    story:
+      text: Derived from the verb präsentieren (to present) and the suffix -ation.
+      wiktionary_quote: präsentieren ("(to) present") + -ation
+  Präsenz|noun|f:
+    lemma: Präsenz
+    pos: noun
+    ipa: /pʁɛˈzɛnt͡s/
+    morphology:
+      gender: f
+      genitive: Präsenz
+      plural: Präsenzen
+    definition: presence, attendance
+    disambig_hint: 'formal/professional · not: Anwesenheit'
+    example:
+      de: Die **Präsenz** der Lehrer ist im Unterricht sehr wichtig.
+      en: The presence of the teachers is very important in class.
+    story:
+      text: Borrowed from French presence.
+      wiktionary_quote: Borrowed from French presence
+  Präsidentin|noun|f:
+    lemma: Präsidentin
+    pos: noun
+    ipa: /pʁɛziˈdɛntɪn/
+    morphology:
+      gender: f
+      genitive: Präsidentin
+      plural: Präsidentinnen
+    parts:
+    - text: Präsident
+      role: promotable
+      ref: Präsident|noun|m
+      gloss: president; chairman, chairperson, chair (male or of unspecified gender)
+    - text: -in
+      role: affix
+    definition: female president or chairperson
+    example:
+      de: Die **Präsidentin** hält heute eine wichtige Rede.
+      en: The president is giving an important speech today.
+    story:
+      text: This word is formed by adding the feminine suffix -in to Präsident.
+      wiktionary_quote: From Präsident + -in
+  Präsident|noun|m:
+    lemma: Präsident
+    pos: noun
+    ipa: '[pʁɛziˈdɛnt]'
+    morphology:
+      gender: m
+      genitive: Präsidenten
+      plural: Präsidenten
+      weak_masc: true
+    definition: president, chairperson
+    example:
+      de: Der **Präsident** spricht heute.
+      en: The president is speaking today.
+  Prüfung|noun|f:
+    lemma: Prüfung
+    pos: noun
+    ipa: /ˈpʁyːfʊŋ/
+    morphology:
+      gender: f
+      genitive: Prüfung
+      plural: Prüfungen
+    parts:
+    - text: prüfen
+      role: promotable
+      ref: prüfen|verb|insep
+      gloss: to subject (something) to an inspection or review
+    - text: -ung
+      role: affix
+    definition: exam, test
+    example:
+      de: Ich habe morgen eine wichtige **Prüfung**.
+      en: I have an important exam tomorrow.
+    story:
+      text: This word is formed from the verb prüfen (to test/check) and the suffix -ung, which turns
+        verbs into nouns.
+      wiktionary_quote: prüfen + -ung
+  Psyche|noun|f:
+    lemma: Psyche
+    pos: noun
+    ipa: '[ˈpsyːçə]'
+    morphology:
+      gender: f
+      genitive: Psyche
+      plural: Psychen
+    definition: psyche, mind
+    example:
+      de: Stress kann einen großen Einfluss auf die **Psyche** haben.
+      en: Stress can have a great influence on the psyche.
+  Psychologie|noun|f:
+    lemma: Psychologie
+    pos: noun
+    ipa: /ˌpsyː.ço.loˈɡiː/
+    morphology:
+      gender: f
+      genitive: Psychologie
+      plural: Psychologien
+    definition: psychology
+    example:
+      de: Sie studiert **Psychologie** an der Universität.
+      en: She is studying psychology at the university.
+    story:
+      text: A combination of psycho- (mind) and -logie (study or science).
+      wiktionary_quote: psycho- + -logie
+  Publikation|noun|f:
+    lemma: Publikation
+    pos: noun
+    ipa: /publikaˈt͡si̯oːn/
+    morphology:
+      gender: f
+      genitive: Publikation
+      plural: Publikationen
+    definition: publication
+    disambig_hint: printed work/academic paper
+    example:
+      de: Die neue **Publikation** des Professors ist sehr interessant.
+      en: The professor's new publication is very interesting.
+  Publikum|noun|n:
+    lemma: Publikum
+    pos: noun
+    ipa: /ˈpuː.bli.kʊm/
+    morphology:
+      gender: n
+      genitive: Publikums
+      uncountable: true
+    definition: audience, the public
+    example:
+      de: Das **Publikum** klatscht nach dem Konzert.
+      en: The audience applauds after the concert.
+    story:
+      text: Borrowed from Latin via French, referring to the general public or a collective group of viewers.
+      wiktionary_quote: Borrowed from Latin publicum
+  Pullover|noun|m:
+    lemma: Pullover
+    pos: noun
+    ipa: /pʊˈloːvɐ/
+    morphology:
+      gender: m
+      genitive: Pullovers
+      plural: Pullover
+    definition: sweater
+    example:
+      de: Im Winter trage ich jeden Tag einen warmen **Pullover**.
+      en: In winter, I wear a warm sweater every day.
+    story:
+      text: This word was borrowed from the English term pullover, referring to a garment you pull over
+        your head.
+      wiktionary_quote: Borrowed from English pullover
+  Punkt|noun|m:
+    lemma: Punkt
+    pos: noun
+    ipa: /pʊŋ(k)t/
+    morphology:
+      gender: m
+      genitive: Punktes
+      plural: Punkte
+    definition: dot, point, period
+    example:
+      de: Setzen Sie hier einen **Punkt**.
+      en: Put a period here.
+    story:
+      text: Derived from Late Latin punctus, referring to a small mark or prick.
+      wiktionary_quote: Late Latin punctus
+    mnemonic: Think of a 'puncture'—a tiny hole or point.
+  paar|det|:
+    lemma: paar
+    pos: det
+    ipa: /paːr/
+    definition: a few, some
+    example:
+      de: Ich habe ein **paar** Fragen.
+      en: I have a few questions.
+    story:
+      text: The word comes from Paar, meaning pair or couple, and evolved to describe a small, indefinite
+        number of things.
+      wiktionary_quote: pair, couple
+  packen|verb|insep:
+    lemma: packen
+    pos: verb
+    ipa: /ˈpakən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: packt
+        wir: packen
+        du: packst
+        ihr: packt
+        sie: packen
+        ich: packe
+      preterite: packte
+      participle: gepackt
+      auxiliaries:
+      - haben
+    definition: to pack; to grab
+    example:
+      de: Ich muss schnell meinen Koffer **packen**.
+      en: I have to pack my suitcase quickly.
+    story:
+      text: This word is a cognate with the English word pack.
+      wiktionary_quote: English pack
+  parallel|adj|:
+    lemma: parallel
+    pos: adj
+    ipa: /paʁaˈleːl/
+    definition: parallel
+    example:
+      de: Die beiden Straßen verlaufen **parallel**.
+      en: The two streets run parallel.
+  parken|verb|insep:
+    lemma: parken
+    pos: verb
+    ipa: /paʁkən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: parkt
+        wir: parken
+        du: parkst
+        ihr: parkt
+        sie: parken
+        ich: parke
+      preterite: parkte
+      participle: geparkt
+      auxiliaries:
+      - haben
+    definition: to park
+    example:
+      de: Wo kann ich mein Auto hier **parken**?
+      en: Where can I park my car here?
+    story:
+      text: This word is borrowed directly from English park.
+      wiktionary_quote: Borrowed from English park
+  passend|adj|:
+    lemma: passend
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: passender
+      superlative: am passendsten
+    definition: suitable, fitting
+    disambig_hint: fitting in size, style, or context
+    example:
+      de: Ich suche ein **passendes** Geschenk für meine Mutter.
+      en: I am looking for a suitable gift for my mother.
+  passen|verb|insep:
+    lemma: passen
+    pos: verb
+    ipa: /ˈpasən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: passt
+        wir: passen
+        du: passt
+        ihr: passt
+        sie: passen
+        ich: passe
+      preterite: passte
+      participle: gepasst
+      auxiliaries:
+      - haben
+    word_sub_hint: + Dat
+    definition: to fit, to suit
+    example:
+      de: Die Hose **passt** mir leider nicht.
+      en: The pants unfortunately don't fit me.
+    story:
+      text: Borrowed from French, this word originally related to taking a step. In modern German, it's
+        used for things that fit in size or suit a person's style.
+      wiktionary_quote: Borrowed from French passer
+    mnemonic: Think of a 'pass'—if something fits, it gets a pass.
+  passieren|verb|insep:
+    lemma: passieren
+    pos: verb
+    ipa: /paˈsiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: passiert
+        wir: passieren
+        du: passierst
+        ihr: passiert
+        sie: passieren
+        ich: passiere
+      preterite: passierte
+      participle: passiert
+      auxiliaries:
+      - sein
+      - haben
+    definition: to happen, to occur
+    disambig_hint: common, accidental event
+    example:
+      de: Was ist gestern **passiert**?
+      en: What happened yesterday?
+    story:
+      text: Borrowed from French, this word is related to the English word pass.
+      wiktionary_quote: Borrowed from French passer
+  peinlich|adj|:
+    lemma: peinlich
+    pos: adj
+    ipa: /ˈpaɪ̯nˌlɪç/
+    morphology:
+      comparative: peinlicher
+      superlative: am peinlichsten
+    parts:
+    - text: Pein
+      role: excluded
+      reason: low_freq
+      gloss: torment; agony
+    - text: -lich
+      role: affix
+    definition: embarrassing, awkward
+    example:
+      de: Es war mir sehr **peinlich**, dass ich seinen Namen vergessen habe.
+      en: It was very embarrassing for me that I forgot his name.
+    story:
+      text: Derived from Pein (torment/agony), it describes a feeling of mental pain or discomfort, similar
+        to the modern word pingelig (meticulous).
+      wiktionary_quote: From Pein + -lich
+    mnemonic: Think of 'pain'—it is a painful or cringeworthy situation.
+  perfekt|adj|:
+    lemma: perfekt
+    pos: adj
+    ipa: /pɛɐ̯ˈfɛkt/
+    definition: perfect
+    disambig_hint: 'flawless · not: vollkommen, ideal'
+    example:
+      de: Das Wetter heute ist einfach **perfekt**.
+      en: The weather today is simply perfect.
+    story:
+      text: Borrowed from Latin perfectus.
+      wiktionary_quote: Borrowed from Latin perfectus
+  permanent|adj|:
+    lemma: permanent
+    pos: adj
+    ipa: /pɛʁmaˈnɛnt/
+    definition: permanent, lasting
+    disambig_hint: constant, unchanging
+    example:
+      de: Das ist leider keine **permanente** Lösung für das Problem.
+      en: Unfortunately, this is not a permanent solution to the problem.
+  persönlich|adj|:
+    lemma: persönlich
+    pos: adj
+    ipa: /pɛʁˈzøːnlɪç/
+    morphology:
+      comparative: persönlicher
+      superlative: am persönlichsten
+    parts:
+    - text: Person
+      role: promotable
+      ref: Person|noun|f
+      gloss: person, individual
+    - text: -lich
+      role: affix
+    definition: personal; friendly
+    example:
+      de: Das ist meine **persönliche** Meinung.
+      en: That is my personal opinion.
+    story:
+      text: Formed from Person (person) and the suffix -lich, which turns nouns into adjectives.
+      wiktionary_quote: Person + -lich
+  per|prep|:
+    lemma: per
+    pos: prep
+    ipa: /pɛr/
+    definition: by, via, through
+    example:
+      de: Wir reisen **per** Zug.
+      en: We are traveling by train.
+    story:
+      text: This word comes from Latin and entered German via Italian to describe the means or route of
+        travel.
+      wiktionary_quote: from Latin per, in part through Italian per
+  pflanzen|verb|insep:
+    lemma: pflanzen
+    pos: verb
+    ipa: /ˈpflantsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: pflanzt
+        wir: pflanzen
+        du: pflanzt
+        ihr: pflanzt
+        sie: pflanzen
+        ich: pflanze
+      preterite: pflanzte
+      participle: gepflanzt
+      auxiliaries:
+      - haben
+    parts:
+    - text: Pflanze
+      role: promotable
+      ref: Pflanze|noun|f
+      gloss: plant
+    - text: -en
+      role: affix
+    definition: to plant
+    example:
+      de: Wir **pflanzen** im Frühling viele neue Blumen in den Garten.
+      en: We plant many new flowers in the garden in spring.
+    story:
+      text: This verb is the action form of the noun Pflanze (plant).
+      wiktionary_quote: Pflanze + -en
+  pflegen|verb|insep:
+    lemma: pflegen
+    pos: verb
+    ipa: /ˈpfleːɡən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: pflegt
+        wir: pflegen
+        du: pflegst
+        ihr: pflegt
+        sie: pflegen
+        ich: pflege
+      preterite: pflegte
+      participle: gepflegt
+      auxiliaries:
+      - haben
+    definition: to care for, maintain
+    example:
+      de: Sie **pflegt** ihre kranke Großmutter sehr liebevoll.
+      en: She takes care of her sick grandmother very lovingly.
+  planen|verb|insep:
+    lemma: planen
+    pos: verb
+    ipa: /ˈplaːnən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: plant
+        wir: planen
+        du: planst
+        ihr: plant
+        sie: planen
+        ich: plane
+      preterite: plante
+      participle: geplant
+      auxiliaries:
+      - haben
+    definition: to plan
+    disambig_hint: 'to organize/design · not: vornehmen'
+    example:
+      de: Wir **planen** einen Urlaub in Italien.
+      en: We are planning a vacation in Italy.
+  platzen|verb|insep:
+    lemma: platzen
+    pos: verb
+    ipa: /ˈplatsən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: platzt
+        wir: platzen
+        du: platzt
+        ihr: platzt
+        sie: platzen
+        ich: platze
+      preterite: platzte
+      participle: geplatzt
+      auxiliaries:
+      - sein
+    definition: to burst or pop
+    example:
+      de: Pass auf, sonst **platzt** der Ballon!
+      en: Be careful, otherwise the balloon will pop!
+    story:
+      text: Originally an onomatopoeic word for a 'splat' or 'thump,' it evolved to describe things bursting
+        under pressure. It is closely related to the modern word platschen (to splash).
+      wiktionary_quote: onomatopoeic origin
+    mnemonic: Think of a 'plat' sound when something flat pops.
+  plus|adv|:
+    lemma: plus
+    pos: adv
+    ipa: /plʊs/
+    definition: plus, increased by
+    example:
+      de: Zwei **plus** zwei ist vier.
+      en: Two plus two is four.
+    story:
+      text: A direct borrowing from Latin plus, meaning 'more'.
+      wiktionary_quote: borrowing from Latin plus
+  plötzlich|adj|:
+    lemma: plötzlich
+    pos: adj
+    ipa: /ˈplœt͡slɪç/
+    definition: sudden, abrupt
+    example:
+      de: Das Wetter wurde **plötzlich** sehr kalt.
+      en: The weather suddenly became very cold.
+    story:
+      text: Derived from the onomatopoeic word Plotz, meaning a 'clap' or 'slap,' combined with the suffix
+        -lich. It describes something happening as quickly as a sudden blow.
+      wiktionary_quote: sound of a quick impact or blow
+    mnemonic: Think of a 'plop' or a 'pop'—something that happens instantly.
+  politisch|adj|:
+    lemma: politisch
+    pos: adj
+    ipa: /poˈliːtɪʃ/
+    morphology:
+      comparative: politischer
+      superlative: am politischsten
+    parts:
+    - text: Politik
+      role: promotable
+      ref: Politik|noun|f
+      gloss: politics (profession of conducting political affairs)
+    - text: -isch
+      role: affix
+    definition: political
+    example:
+      de: Das ist eine **politische** Entscheidung.
+      en: That is a political decision.
+    story:
+      text: Formed from Politik (politics) and the adjective-forming suffix -isch.
+      wiktionary_quote: Cognate with English politic
+  positiv|adj|:
+    lemma: positiv
+    pos: adj
+    ipa: /ˈpoːziˌtiːf/
+    morphology:
+      comparative: positiver
+      superlative: am positivsten
+    definition: positive
+    example:
+      de: Das Ergebnis des Tests ist **positiv**.
+      en: The test result is positive.
+  posten|verb|insep:
+    lemma: posten
+    pos: verb
+    ipa: /ˈpoːstn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: postet
+        wir: posten
+        du: postest
+        ihr: postet
+        sie: posten
+        ich: poste
+      preterite: postete
+      participle: gepostet
+      auxiliaries:
+      - haben
+    definition: to post (on social media)
+    example:
+      de: Ich werde morgen ein neues Foto auf Instagram **posten**.
+      en: I will post a new photo on Instagram tomorrow.
+    story:
+      text: This word is borrowed directly from English to describe sharing content online.
+      wiktionary_quote: From English post.
+  praktisch|adj|:
+    lemma: praktisch
+    pos: adj
+    ipa: /ˈpʁaktɪʃ/
+    morphology:
+      comparative: praktischer
+      superlative: am praktischsten
+    definition: practical; convenient
+    example:
+      de: Dieses Werkzeug ist sehr **praktisch**.
+      en: This tool is very practical.
+    story:
+      text: Derived from Late Latin practicus, it describes things that are useful in real-world application
+        rather than just theory.
+      wiktionary_quote: Late Latin practicus
+  preiswert|adj|:
+    lemma: preiswert
+    pos: adj
+    ipa: /ˈpraɪ̯s.veːɐ̯t/
+    morphology:
+      comparative: preiswerter
+      superlative: am preiswertesten
+    definition: inexpensive, good value
+    example:
+      de: Dieses Hotel ist wirklich **preiswert**.
+      en: This hotel is really inexpensive.
+  primär|adj|:
+    lemma: primär
+    pos: adj
+    ipa: /priˈmɛːr/
+    morphology:
+      comparative: primärer
+      superlative: am primärsten
+    definition: primary, main
+    example:
+      de: Das **primäre** Ziel ist die Sicherheit der Passagiere.
+      en: The primary goal is the safety of the passengers.
+    story:
+      text: Borrowed from French, this word describes something of first rank or original importance.
+        It is a sibling to the word Premier.
+      wiktionary_quote: from French primaire
+  prinzipiell|adj|:
+    lemma: prinzipiell
+    pos: adj
+    ipa: /pʁɪntsiˈpi̯ɛl/
+    morphology:
+      comparative: prinzipieller
+      superlative: am prinzipiellsten
+    definition: fundamental, in principle
+    disambig_hint: 'in principle · not: grundsätzlich'
+    example:
+      de: Das ist **prinzipiell** möglich, aber sehr teuer.
+      en: That is possible in principle, but very expensive.
+    story:
+      text: Derived from the Latin word for 'first' or 'chief', referring to something based on a fundamental
+        rule.
+      wiktionary_quote: Ultimately from Latin principalis.
+  privat|adj|:
+    lemma: privat
+    pos: adj
+    ipa: /pʁiˈvaːt/
+    morphology:
+      comparative: privater
+      superlative: am privatesten
+    definition: private
+    example:
+      de: Das ist mein **privates** Auto.
+      en: That is my private car.
+  probieren|verb|insep:
+    lemma: probieren
+    pos: verb
+    ipa: /pʁoˈbiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: probiert
+        wir: probieren
+        du: probierst
+        ihr: probiert
+        sie: probieren
+        ich: probiere
+      preterite: probierte
+      participle: probiert
+      auxiliaries:
+      - haben
+    definition: to try, to taste
+    disambig_hint: 'to taste/test out · not: versuchen'
+    example:
+      de: Möchtest du den Kuchen **probieren**?
+      en: Would you like to taste the cake?
+    story:
+      text: Derived from Latin probo, this word is a sibling to prüfen (to check/test).
+      wiktionary_quote: Doublet of proben and prüfen
+  problematisch|adj|:
+    lemma: problematisch
+    pos: adj
+    ipa: /pʁobleˈmaːtɪʃ/
+    morphology:
+      comparative: problematischer
+      superlative: am problematischsten
+    definition: problematic
+    example:
+      de: Die aktuelle Situation ist sehr **problematisch**.
+      en: The current situation is very problematic.
+  problemlos|adj|:
+    lemma: problemlos
+    pos: adj
+    ipa: ''
+    parts:
+    - text: Problem
+      role: promotable
+      ref: Problem|noun|n
+      gloss: problem
+    - text: -los
+      role: affix
+    definition: trouble-free, without problems
+    example:
+      de: Die Installation war völlig **problemlos**.
+      en: The installation was completely trouble-free.
+    story:
+      text: This word combines 'Problem' with the suffix '-los', which means 'without'.
+      wiktionary_quote: Problem + -los
+  produzieren|verb|insep:
+    lemma: produzieren
+    pos: verb
+    ipa: /pʁoduˈtsiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: produziert
+        wir: produzieren
+        du: produzierst
+        ihr: produziert
+        sie: produzieren
+        ich: produziere
+      preterite: produzierte
+      participle: produziert
+      auxiliaries:
+      - haben
+    definition: to produce
+    disambig_hint: industrial/mass production
+    example:
+      de: Die Firma **produziert** hochwertige Autos.
+      en: The company produces high-quality cars.
+    story:
+      text: Derived from the Latin word for producing, combined with the common German verb ending -ieren.
+      wiktionary_quote: From Latin produco + -ieren
+  professionell|adj|:
+    lemma: professionell
+    pos: adj
+    ipa: ''
+    morphology:
+      comparative: professioneller
+      superlative: am professionellsten
+    definition: professional
+    disambig_hint: 'high standard · not: beruflich'
+    example:
+      de: Sie gibt sehr **professionelle** Antworten.
+      en: She gives very professional answers.
+  profitieren|verb|insep:
+    lemma: profitieren
+    pos: verb
+    ipa: /pʁofiˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: profitiert
+        wir: profitieren
+        du: profitierst
+        ihr: profitiert
+        sie: profitieren
+        ich: profitiere
+      preterite: profitierte
+      participle: profitiert
+      auxiliaries:
+      - haben
+    word_sub_hint: von + Dat
+    definition: to benefit, to profit
+    example:
+      de: Wir **profitieren** von diesem neuen Gesetz.
+      en: We benefit from this new law.
+  protestieren|verb|insep:
+    lemma: protestieren
+    pos: verb
+    ipa: /pʁotɛsˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: protestiert
+        wir: protestieren
+        du: protestierst
+        ihr: protestiert
+        sie: protestieren
+        ich: protestiere
+      preterite: protestierte
+      participle: protestiert
+      auxiliaries:
+      - haben
+    word_sub_hint: gegen + Akk
+    definition: to protest, object
+    disambig_hint: to object/voice disapproval
+    example:
+      de: Viele Menschen **protestieren** gegen die neuen Gesetze.
+      en: Many people are protesting against the new laws.
+    story:
+      text: Derived from the Latin word for 'witness' (testis), meaning to publicly declare or bear witness
+        against something.
+      wiktionary_quote: from Latin protestari, from pro + testor, from testis ("witness")
+  pro|prep|:
+    lemma: pro
+    pos: prep
+    ipa: ''
+    definition: per, each
+    example:
+      de: Das kostet zwei Euro **pro** Stück.
+      en: That costs two euros per piece.
+    story:
+      text: Borrowed from Latin prō, meaning "for".
+      wiktionary_quote: Borrowed from Latin prō
+  prägen|verb|insep:
+    lemma: prägen
+    pos: verb
+    ipa: '[ˈpʁɛːɡŋ̩]'
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: prägt
+        wir: prägen
+        du: prägst
+        ihr: prägt
+        sie: prägen
+        ich: präge
+      preterite: prägte
+      participle: geprägt
+      auxiliaries:
+      - haben
+    word_sub_hint: + Akk
+    definition: to shape, characterize, or mint
+    disambig_hint: to characterize or mint
+    example:
+      de: Diese Erfahrungen **prägen** seinen Charakter sehr.
+      en: These experiences shape his character a lot.
+    story:
+      text: Originally meaning to press into a surface (like minting coins), it evolved to describe how
+        experiences 'stamp' or shape a person's personality. It is related to the verb brechen (to break).
+      wiktionary_quote: to press in, to depict
+    mnemonic: Think of a coin press 'stamping' or shaping a design into metal.
+  präsentieren|verb|insep:
+    lemma: präsentieren
+    pos: verb
+    ipa: /pʁɛzɛnˈtiːʁən/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: präsentiert
+        wir: präsentieren
+        du: präsentierst
+        ihr: präsentiert
+        sie: präsentieren
+        ich: präsentiere
+      preterite: präsentierte
+      participle: präsentiert
+      auxiliaries:
+      - haben
+    definition: to present, to showcase
+    disambig_hint: 'to showcase · not: vorlegen'
+    example:
+      de: Ich **präsentiere** heute mein neues Projekt.
+      en: I am presenting my new project today.
+    story:
+      text: Borrowed from French, this word is a cognate with the French presenter.
+      wiktionary_quote: borrowed from Old French presenter
+  präsent|adj|:
+    lemma: präsent
+    pos: adj
+    ipa: /pʁɛˈzɛnt/
+    morphology:
+      comparative: präsenter
+      superlative: am präsentesten
+    definition: present
+    disambig_hint: present in mind/memory
+    example:
+      de: Alle Schüler sind heute im Unterricht **präsent**.
+      en: All students are present in class today.
+    story:
+      text: Derived from the Latin word for existing or being in a place.
+      wiktionary_quote: Latin praesens ("present, existing")
+  präzise|adj|:
+    lemma: präzise
+    pos: adj
+    ipa: /pʁɛ(ː)ˈt͡siːzə/
+    morphology:
+      comparative: präziser
+      superlative: am präzisesten
+    definition: precise, exact
+    example:
+      de: Können Sie mir bitte eine **präzise** Antwort geben?
+      en: Could you please give me a precise answer?
+  prüfen|verb|insep:
+    lemma: prüfen
+    pos: verb
+    ipa: /ˈpʁyːfn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: prüft
+        wir: prüfen
+        du: prüfst
+        ihr: prüft
+        sie: prüfen
+        ich: prüfe
+      preterite: prüfte
+      participle: geprüft
+      auxiliaries:
+      - haben
+    definition: to check, test, examine
+    disambig_hint: to test or examine
+    example:
+      de: Der Lehrer **prüft** die Hausaufgaben.
+      en: The teacher checks the homework.
+    story:
+      text: This word is a sibling of probieren, both coming from the Latin root for proving or testing
+        something.
+      wiktionary_quote: doublet of proben and probieren
+  psychisch|adj|:
+    lemma: psychisch
+    pos: adj
+    ipa: /ˈpsyːçɪʃ/
+    parts:
+    - text: Psyche
+      role: promotable
+      ref: Psyche|noun|f
+      gloss: psyche, mind
+    - text: -isch
+      role: affix
+    definition: mental, psychological
+    disambig_hint: psychological
+    example:
+      de: Er leidet unter einer schweren **psychischen** Belastung.
+      en: He is suffering from severe mental stress.
+    story:
+      text: The word combines Psyche, meaning mind, with the suffix -isch to describe things related to
+        the mind.
+      wiktionary_quote: from Ancient Greek psychikos (psukhikos)
+  pur|adj|:
+    lemma: pur
+    pos: adj
+    ipa: /puːr/
+    morphology:
+      comparative: purer
+      superlative: am pursten
+    definition: pure, sheer, unmixed
+    disambig_hint: unmixed/sheer
+    example:
+      de: Ich trinke meinen Whisky am liebsten **pur**.
+      en: I prefer to drink my whisky neat.
+    story:
+      text: Derived from the Latin word purus, meaning clean or unmixed.
+      wiktionary_quote: from Latin purus
+  putzen|verb|insep:
+    lemma: putzen
+    pos: verb
+    ipa: /ˈpʊt͡sn̩/
+    morphology:
+      separable: false
+      verb_class: weak
+      present:
+        er: putzt
+        wir: putzen
+        du: putzt
+        ihr: putzt
+        sie: putzen
+        ich: putze
+      preterite: putzte
+      participle: geputzt
+      auxiliaries:
+      - haben
+    definition: to clean, to brush
+    disambig_hint: to scrub/polish (e.g. shoes, windows)
+    example:
+      de: Ich muss mir zuerst die Zähne **putzen**.
+      en: I have to brush my teeth first.
+  pünktlich|adj|:
+    lemma: pünktlich
+    pos: adj
+    ipa: /ˈpʏŋktlɪç/
+    morphology:
+      comparative: pünktlicher
+      superlative: am pünktlichsten
+    parts:
+    - text: Punkt
+      role: promotable
+      ref: Punkt|noun|m
+      gloss: dot (marking an abbreviation)
+    - text: -lich
+      role: affix
+    definition: on time, punctual
+    disambig_hint: 'at the exact scheduled time · not: rechtzeitig'
+    example:
+      de: Der Zug ist heute zum Glück **pünktlich**.
+      en: Fortunately, the train is on time today.
+    story:
+      text: Derived from Punkt (point/dot) and the suffix -lich. It literally describes something that
+        happens exactly at a specific point in time.
+      wiktionary_quote: from Latin punctus
