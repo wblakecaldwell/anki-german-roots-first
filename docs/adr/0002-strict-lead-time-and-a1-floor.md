@@ -1,5 +1,7 @@
 # Strict 80-Card Lead Time With Preserved A1 Floor
 
+**Status:** Implemented (v1.0)
+
 Every promoted or added prerequisite root must appear at least 80 card positions before its first dependent compound or derived word (**Lead Time >= 80**), while positions `#0001`–`#0100` (**A1 Floor**) remain frozen pure beginner vocabulary. When a compound near `#0101`–`#0180` depends on a root, the scheduler moves the dependent compound later (past `#0180`) rather than shrinking **Lead Time** below 80 or pushing the root into the **A1 Floor**.
 
 ## Considered Options

@@ -16,6 +16,15 @@ from typing import Any
 
 import yaml
 
+from anki_german.wiktionary import _ARTICLELESS_PROPER_NOUNS
+
+_GENDER_ARTICLE: dict[str, str] = {
+    "m": "der",
+    "f": "die",
+    "n": "das",
+    "pl": "die",
+}
+
 _YAML_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
@@ -200,14 +209,29 @@ class Card:
 
     @property
     def display_word(self) -> str:
-        """Display form including definite article for nouns when present."""
-        article = (
-            self.morphology.get("article")
-            if isinstance(self.morphology, Mapping)
-            else None
-        )
-        if self.pos == "noun" and isinstance(article, str) and article.strip():
-            return f"{article.strip()} {self.lemma}"
+        """Display form including definite article for nouns and ``sich`` for reflexive verbs."""
+        morph = self.morphology if isinstance(self.morphology, Mapping) else {}
+        if self.pos == "noun":
+            if self.lemma in _ARTICLELESS_PROPER_NOUNS:
+                return self.lemma
+            if morph.get("adjectival") and isinstance(morph.get("definite_nom"), str):
+                def_nom = morph["definite_nom"].strip()
+                if def_nom:
+                    return def_nom
+            article = morph.get("article")
+            if isinstance(article, str) and article.strip():
+                return f"{article.strip()} {self.lemma}"
+            gender = str(morph.get("gender") or "").strip()
+            art = _GENDER_ARTICLE.get(gender, "")
+            if art:
+                return f"{art} {self.lemma}"
+            return self.lemma
+        if (
+            self.pos == "verb"
+            and morph.get("reflexive") is True
+            and not self.lemma.startswith("sich ")
+        ):
+            return f"sich {self.lemma}"
         return self.lemma
 
     def to_dict(self) -> dict[str, Any]:

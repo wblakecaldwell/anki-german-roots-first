@@ -431,7 +431,7 @@ _RECOG_QFMT = """
       <span class="signal-dot"></span>
       <span>#{{QueueID}}{{#FreqRank}} (freq #{{FreqRank}}){{/FreqRank}} &middot; {{POS}}</span>
     </span>
-    {{#IPA}}<span>/{{IPA}}/</span>{{/IPA}}
+    {{#IPA}}<span>{{IPA}}</span>{{/IPA}}
   </div>
 
   <div class="hero">
@@ -533,7 +533,7 @@ def _build_prod_afmt() -> str:
         '{{#PrerequisiteFor}}<div class="prereq-tag mono">&#9679; Root for {{PrerequisiteFor}}</div>{{/PrerequisiteFor}}'
         '<div class="answer-word">{{Word}}</div>'
         '{{#WordSub}}<div class="word-sub mono">{{WordSub}}</div>{{/WordSub}}'
-        '{{#IPA}}<div class="word-sub mono">/{{IPA}}/</div>{{/IPA}}'
+        '{{#IPA}}<div class="word-sub mono">{{IPA}}</div>{{/IPA}}'
         '{{#WordAudio}}<div class="audio-row">{{WordAudio}}</div>{{/WordAudio}}'
         "</div>" + _build_back_sections(include_example_en=False) + "</div>"
     )
@@ -679,6 +679,18 @@ def _combine_word_sub(base_sub: str, llm_hint: str) -> str:
     if h.lower() in b.lower():
         return b
     return f"{b} · {h}"
+
+
+def _format_ipa_display(raw_ipa: str) -> str:
+    """Return IPA with a single pair of phonemic (/.../) or phonetic ([...]) delimiters."""
+    ipa = (raw_ipa or "").strip()
+    if not ipa:
+        return ""
+    if (ipa.startswith("/") and ipa.endswith("/")) or (
+        ipa.startswith("[") and ipa.endswith("]")
+    ):
+        return ipa
+    return f"/{ipa}/"
 
 
 def _format_card_word_sub(card: Card) -> str:
@@ -948,7 +960,7 @@ def _build_note_fields(
         str(entry.freq_rank) if entry.freq_rank is not None else "",  # 1: FreqRank
         html.escape(card_display_word(card)),  # 2: Word
         html.escape(word_sub),  # 3: WordSub
-        html.escape(card.ipa),  # 4: IPA
+        html.escape(_format_ipa_display(card.ipa)),  # 4: IPA
         html.escape(pos_full),  # 5: POS (with gender)
         html.escape(prod_pos),  # 6: ProdPOS (gender-free)
         gender_cls,  # 7: GenderClass

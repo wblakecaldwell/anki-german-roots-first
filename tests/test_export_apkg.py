@@ -925,3 +925,108 @@ def test_audio_and_export_apkg_filename_parity(tmp_path: Path) -> None:
         cards["umgehen|verb|insep"], "word"
     )
     assert w_sep != w_insep
+
+
+def test_noun_display_word_includes_article_and_ipa_never_doubles_delimiters() -> None:
+    """Nouns derive der/die/das from gender/definite_nom (respecting articleless countries) and IPA never renders //…//."""
+    arbeiter = Card(
+        canonical_key="Arbeiter|noun|m",
+        lemma="Arbeiter",
+        pos="noun",
+        ipa="/ˈʔaʁbaɪ̯tɐ/",
+        morphology={"gender": "m", "plural": "Arbeiter"},
+        definition="worker",
+        example=CardExample(de="Der **Arbeiter** arbeitet.", en="The worker works."),
+    )
+    deutsche = Card(
+        canonical_key="Deutscher|noun|m",
+        lemma="Deutscher",
+        pos="noun",
+        ipa="[ˈdɔʏ̯tʃɐ]",
+        morphology={
+            "gender": "m",
+            "adjectival": True,
+            "definite_nom": "der Deutsche",
+        },
+        definition="German (person)",
+        example=CardExample(
+            de="Der **Deutsche** wohnt hier.", en="The German lives here."
+        ),
+    )
+    eltern = Card(
+        canonical_key="Eltern|noun|pl",
+        lemma="Eltern",
+        pos="noun",
+        ipa="ˈɛltɐn",
+        morphology={"gender": "pl", "pluralia_tantum": True},
+        definition="parents",
+        example=CardExample(de="Meine **Eltern** kommen.", en="My parents are coming."),
+    )
+    deutschland = Card(
+        canonical_key="Deutschland|noun|n",
+        lemma="Deutschland",
+        pos="noun",
+        ipa="/ˈdɔʏ̯tʃlant/",
+        morphology={"gender": "n", "uncountable": True},
+        definition="Germany",
+        example=CardExample(
+            de="**Deutschland** liegt in Europa.", en="Germany is in Europe."
+        ),
+    )
+    schweiz = Card(
+        canonical_key="Schweiz|noun|f",
+        lemma="Schweiz",
+        pos="noun",
+        ipa="/ʃvaɪ̯ts/",
+        morphology={"gender": "f", "uncountable": True},
+        definition="Switzerland",
+        example=CardExample(
+            de="Die **Schweiz** hat Berge.", en="Switzerland has mountains."
+        ),
+    )
+
+    assert export_apkg.card_display_word(arbeiter) == "der Arbeiter"
+    assert export_apkg.card_display_word(deutsche) == "der Deutsche"
+    assert export_apkg.card_display_word(eltern) == "die Eltern"
+    assert export_apkg.card_display_word(deutschland) == "Deutschland"
+    assert export_apkg.card_display_word(schweiz) == "die Schweiz"
+
+    # Templates must NOT hardcode extra slashes around {{IPA}}
+    assert "/{{IPA}}/" not in export_apkg._RECOG_QFMT
+    assert "/{{IPA}}/" not in export_apkg._build_prod_afmt()
+
+    # _build_note_fields normalizes bare IPA to /.../ without doubling already-delimited /.../ or [...]
+    cards_map = {
+        c.canonical_key: c for c in (arbeiter, deutsche, eltern, deutschland, schweiz)
+    }
+    f_arb = export_apkg._build_note_fields(
+        OrderEntry(key=arbeiter.canonical_key, origin="core", freq_rank=1),
+        1,
+        arbeiter,
+        cards_map,
+        "",
+        "[sound:w.mp3]",
+        "[sound:s.mp3]",
+    )
+    f_deu = export_apkg._build_note_fields(
+        OrderEntry(key=deutsche.canonical_key, origin="core", freq_rank=2),
+        2,
+        deutsche,
+        cards_map,
+        "",
+        "[sound:w.mp3]",
+        "[sound:s.mp3]",
+    )
+    f_elt = export_apkg._build_note_fields(
+        OrderEntry(key=eltern.canonical_key, origin="core", freq_rank=3),
+        3,
+        eltern,
+        cards_map,
+        "",
+        "[sound:w.mp3]",
+        "[sound:s.mp3]",
+    )
+    assert f_arb[2] == "der Arbeiter"
+    assert f_arb[4] == "/ˈʔaʁbaɪ̯tɐ/"
+    assert f_deu[4] == "[ˈdɔʏ̯tʃɐ]"
+    assert f_elt[4] == "/ˈɛltɐn/"
