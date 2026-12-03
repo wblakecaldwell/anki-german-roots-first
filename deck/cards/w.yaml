@@ -1522,8 +1522,8 @@ cards:
       uncountable: true
     parts:
     - text: wohl
-      role: promotable
-      ref: wohl|adv|
+      role: excluded
+      reason: opaque
       gloss: possibly, probably; as I was told (modal particle expressing an assumption, often like English
         must + infinitive, or (US) guess + clause)
     - text: Stand
@@ -3331,32 +3331,6 @@ cards:
       text: Derived from the root for weight (Gewicht), reflecting the idea that something important carries
         more 'weight'.
       wiktionary_quote: same root as Gewicht
-  wickeln|verb|insep:
-    lemma: wickeln
-    pos: verb
-    ipa: /ˈvɪkəln/
-    morphology:
-      separable: false
-      verb_class: weak
-      present:
-        er: wickelt
-        wir: wickeln
-        du: wickelst
-        ihr: wickelt
-        sie: wickeln
-        ich: wickle
-      preterite: wickelte
-      participle: gewickelt
-      auxiliaries:
-      - haben
-    definition: to wrap, wind around
-    example:
-      de: Sie **wickelt** den Schal um den Hals.
-      en: She wraps the scarf around her neck.
-    story:
-      text: The word comes from the root wikana, meaning to bend, which describes the action of winding
-        or wrapping something around an object.
-      wiktionary_quote: to wind, wrap around
   widersprechen|verb|insep:
     lemma: widersprechen
     pos: verb
@@ -4010,15 +3984,14 @@ cards:
     example:
       de: '**Wozu** brauchst du so viel Geld?'
       en: What do you need so much money for?
-  wo|conj|:
+  wo|adv|:
     lemma: wo
-    pos: conj
+    pos: adv
     ipa: /voː/
-    definition: when
-    disambig_hint: relative; referring to a place
+    definition: where
     example:
-      de: Ich weiß nicht, **wo** er ist.
-      en: I do not know where he is.
+      de: '**Wo** ist mein Handy?'
+      en: Where is my cell phone?
   wunderbar|adj|:
     lemma: wunderbar
     pos: adj

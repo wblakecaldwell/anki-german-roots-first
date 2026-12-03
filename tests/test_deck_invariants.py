@@ -41,7 +41,7 @@ def test_all_26_shards_and_order_exist() -> None:
 
 
 def test_validate_deck_zero_errors() -> None:
-    res = validate_deck(CARDS_DIR, ORDER_PATH, require_sign_off=False)
+    res = validate_deck(CARDS_DIR, ORDER_PATH, require_sign_off=True)
     assert res.ok, (
         f"Deck validation failed ({len(res.errors)} errors): {res.errors[:10]}"
     )

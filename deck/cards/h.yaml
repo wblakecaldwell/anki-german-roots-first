@@ -1735,9 +1735,9 @@ cards:
       plural: Hubschrauber
     parts:
     - text: Hub
-      role: promotable
-      ref: Hub|noun|m
-      gloss: lift, lifting
+      role: excluded
+      reason: opaque
+      gloss: lift
     - text: Schraube
       role: promotable
       ref: Schraube|noun|f
@@ -1752,22 +1752,6 @@ cards:
       text: A compound of Hub (lift) and Schraube (screw), describing the rotating blades that 'screw'
         through the air to create lift.
       wiktionary_quote: Compound of Hub ("lift") + Schraube ("screw") + -er
-  Hub|noun|m:
-    lemma: Hub
-    pos: noun
-    ipa: /huːp/
-    morphology:
-      gender: m
-      genitive: Hubes
-      plural: Hübe
-    definition: lift, stroke, puff
-    example:
-      de: Ein **Hub** des Nasensprays reicht meistens aus.
-      en: One puff of the nasal spray is usually enough.
-    story:
-      text: The word comes from heben, meaning to lift, describing the upward motion of a piston or a
-        spray.
-      wiktionary_quote: Deverbal from heben ("to lift")
   Humor|noun|m:
     lemma: Humor
     pos: noun

@@ -978,9 +978,9 @@ cards:
     - text: ver-
       role: affix
     - text: mögen
-      role: promotable
-      ref: mögen|verb|insep
-      gloss: to like (something or someone)
+      role: excluded
+      reason: opaque
+      gloss: to like, want to
     definition: wealth, fortune; ability
     disambig_hint: total assets/fortune; can also mean ability
     example:

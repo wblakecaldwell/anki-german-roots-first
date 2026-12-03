@@ -79,10 +79,9 @@ cards:
       plural: Ebenen
     parts:
     - text: eben
-      role: promotable
-      ref: eben|adv|
-      gloss: just, simply, indicating that something is generally known or cannot be changed, and is therefore
-        to be accepted; often equivalent to a shrug
+      role: excluded
+      reason: opaque
+      gloss: flat, level
     - text: -e
       role: affix
     definition: plain, flatland; level
@@ -754,8 +753,8 @@ cards:
     - text: ein-
       role: affix
     - text: Satz
-      role: promotable
-      ref: Satz|noun|m
+      role: excluded
+      reason: opaque
       gloss: sentence
     definition: use, employment, deployment
     disambig_hint: deployment or application of resources
@@ -2736,20 +2735,20 @@ cards:
       text: A combination of Europa (Europe) and the suffix -er, used to denote a person from a specific
         place.
       wiktionary_quote: Europa + -er
-  Euro|noun|f:
+  Euro|noun|m:
     lemma: Euro
     pos: noun
     ipa: /ˈɔʏ̯ro/
     morphology:
-      gender: f
-      genitive: Euro
-      uncountable: true
-    definition: European Football Championship
+      gender: m
+      genitive: Euros
+      plural: Euros
+    definition: euro (currency)
     example:
-      de: Ich schaue die **Euro**.
-      en: I am watching the Euros.
+      de: Ich habe einen **Euro**.
+      en: I have one euro.
     story:
-      text: The word is a clipping of Europa, which refers to the continent of Europe.
+      text: The word is a clipping of Europa, the name of the continent where the currency is used.
       wiktionary_quote: Clipping of Europa
   Event|noun|n:
     lemma: Event
@@ -5925,9 +5924,9 @@ cards:
     - text: ent-
       role: affix
     - text: wickeln
-      role: promotable
-      ref: wickeln|verb|insep
-      gloss: to wrap, wind around, coil
+      role: excluded
+      reason: opaque
+      gloss: to wrap
     definition: to develop, to evolve
     example:
       de: Wir **entwickeln** eine neue App.

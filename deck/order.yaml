@@ -5,16 +5,16 @@ policy:
   max_depth_early: 2
   max_depth_deck: 3
 summary:
-  total_count: 5143
+  total_count: 5141
   core_count: 5000
-  pulled_forward_count: 259
-  added_root_count: 143
+  pulled_forward_count: 257
+  added_root_count: 141
 sign_off:
-  signed_off_by: null
-  signed_off_at: null
-  order_sha256: null
-  core_count: 0
-  added_root_count: 0
+  signed_off_by: wblakecaldwell
+  signed_off_at: '2026-12-03T16:31:00Z'
+  order_sha256: 4ed208e1560b7e5b7a36953d98501fa2ff7ab5dbb1d0ad0d2ec6f74dec577502
+  core_count: 5000
+  added_root_count: 141
 scheduling_overrides:
   broken_cycles: []
   depth_capped_edges:
@@ -127,7 +127,6 @@ order:
   - {key: "Deutschland|noun|n", origin: core, freq_rank: 100}
   - {key: "sehen|verb|insep", origin: core, freq_rank: 101}
   - {key: "recht|adj|", origin: pulled_forward, freq_rank: 231}
-  - {key: "mögen|verb|insep", origin: pulled_forward, freq_rank: 636}
   - {key: "Natur|noun|f", origin: pulled_forward, freq_rank: 689}
   - {key: "wirken|verb|insep", origin: pulled_forward, freq_rank: 721}
   - {key: "weiter|adv|", origin: core, freq_rank: 102}
@@ -141,7 +140,7 @@ order:
   - {key: "Uhr|noun|f", origin: core, freq_rank: 110}
   - {key: "stehen|verb|insep", origin: core, freq_rank: 111}
   - {key: "dazu|adv|", origin: core, freq_rank: 112}
-  - {key: "wo|conj|", origin: core, freq_rank: 113}
+  - {key: "wo|adv|", origin: core, freq_rank: 113}
   - {key: "Tag|noun|m", origin: core, freq_rank: 114}
   - {key: "drei|num|", origin: core, freq_rank: 115}
   - {key: "weil|conj|", origin: core, freq_rank: 116}
@@ -153,11 +152,10 @@ order:
   - {key: "jeder|det|", origin: core, freq_rank: 121}
   - {key: "Leben|noun|n", origin: core, freq_rank: 122}
   - {key: "Stadt|noun|f", origin: core, freq_rank: 123}
-  - {key: "wickeln|verb|insep", origin: added_root, freq_rank: null, lemma_rank: 8214}
   - {key: "neu|adj|", origin: core, freq_rank: 124}
   - {key: "Frau|noun|f", origin: core, freq_rank: 125}
   - {key: "Ende|noun|n", origin: core, freq_rank: 126}
-  - {key: "Euro|noun|f", origin: core, freq_rank: 127}
+  - {key: "Euro|noun|m", origin: core, freq_rank: 127}
   - {key: "ob|conj|", origin: core, freq_rank: 128}
   - {key: "jedoch|conj|", origin: core, freq_rank: 129}
   - {key: "etwa|adv|", origin: core, freq_rank: 130}
@@ -205,12 +203,12 @@ order:
   - {key: "liegen|verb|insep", origin: core, freq_rank: 174}
   - {key: "gar|adv|", origin: core, freq_rank: 175}
   - {key: "wenig|adj|", origin: core, freq_rank: 176}
-  - {key: "gleich|adj|", origin: core, freq_rank: 178}
-  - {key: "richtig|adj|", origin: core, freq_rank: 159}
   - {key: "möglich|adj|", origin: core, freq_rank: 177}
+  - {key: "gleich|adj|", origin: core, freq_rank: 178}
+  - {key: "außerdem|adv|", origin: core, freq_rank: 179}
+  - {key: "richtig|adj|", origin: core, freq_rank: 159}
   - {key: "natürlich|adj|", origin: core, freq_rank: 132}
   - {key: "wirklich|adj|", origin: core, freq_rank: 140}
-  - {key: "außerdem|adv|", origin: core, freq_rank: 179}
   - {key: "statt|prep|", origin: core, freq_rank: 180}
   - {key: "zusammen|adj|", origin: core, freq_rank: 181}
   - {key: "Unternehmen|noun|n", origin: core, freq_rank: 182}
@@ -255,7 +253,7 @@ order:
   - {key: "Familie|noun|f", origin: core, freq_rank: 218}
   - {key: "Thema|noun|n", origin: core, freq_rank: 219}
   - {key: "ebenfalls|adv|", origin: core, freq_rank: 220}
-  - {key: "gerne|intj|", origin: core, freq_rank: 221}
+  - {key: "gerne|adv|", origin: core, freq_rank: 221}
   - {key: "dürfen|verb|insep", origin: core, freq_rank: 222}
   - {key: "deutsch|adj|", origin: core, freq_rank: 223}
   - {key: "Art|noun|f", origin: core, freq_rank: 224}
@@ -288,7 +286,6 @@ order:
   - {key: "direkt|adj|", origin: core, freq_rank: 252}
   - {key: "hin|adv|", origin: core, freq_rank: 253}
   - {key: "je|adv|", origin: core, freq_rank: 254}
-  - {key: "Satz|noun|m", origin: pulled_forward, freq_rank: 748}
   - {key: "anderer|pron|", origin: core, freq_rank: 255}
   - {key: "pro|prep|", origin: core, freq_rank: 256}
   - {key: "hinter|prep|", origin: core, freq_rank: 257}
@@ -323,7 +320,7 @@ order:
   - {key: "Ziel|noun|n", origin: core, freq_rank: 282}
   - {key: "suchen|verb|insep", origin: core, freq_rank: 283}
   - {key: "bald|adv|", origin: core, freq_rank: 284}
-  - {key: "allein|conj|", origin: core, freq_rank: 285}
+  - {key: "allein|adv|", origin: core, freq_rank: 285}
   - {key: "Gruppe|noun|f", origin: core, freq_rank: 286}
   - {key: "Regierung|noun|f", origin: core, freq_rank: 287}
   - {key: "echt|adj|", origin: core, freq_rank: 288}
@@ -709,6 +706,7 @@ order:
   - {key: "ernst|adj|", origin: core, freq_rank: 633}
   - {key: "Liste|noun|f", origin: core, freq_rank: 634}
   - {key: "übernehmen|verb|insep", origin: core, freq_rank: 635}
+  - {key: "mögen|verb|insep", origin: core, freq_rank: 636}
   - {key: "Politiker|noun|m", origin: core, freq_rank: 638}
   - {key: "national|adj|", origin: pulled_forward, freq_rank: 1864}
   - {key: "selber|pron|", origin: core, freq_rank: 639}
@@ -822,6 +820,7 @@ order:
   - {key: "berichten|verb|insep", origin: core, freq_rank: 745}
   - {key: "Qualität|noun|f", origin: core, freq_rank: 746}
   - {key: "Unterschied|noun|m", origin: core, freq_rank: 747}
+  - {key: "Satz|noun|m", origin: core, freq_rank: 748}
   - {key: "notwendig|adj|", origin: core, freq_rank: 749}
   - {key: "bislang|adv|", origin: core, freq_rank: 750}
   - {key: "Zusammenarbeit|noun|f", origin: core, freq_rank: 751}
@@ -3575,7 +3574,6 @@ order:
   - {key: "bemerkenswert|adj|", origin: core, freq_rank: 3421}
   - {key: "Ruhestand|noun|m", origin: core, freq_rank: 3422}
   - {key: "schaden|verb|insep", origin: core, freq_rank: 3423}
-  - {key: "Hub|noun|m", origin: added_root, freq_rank: null, lemma_rank: 12500}
   - {key: "Schraube|noun|f", origin: added_root, freq_rank: null, lemma_rank: 5684}
   - {key: "nervös|adj|", origin: core, freq_rank: 3424}
   - {key: "Türke|noun|m", origin: pulled_forward, freq_rank: 4811}
@@ -4553,6 +4551,7 @@ order:
   - {key: "Girl|noun|n", origin: core, freq_rank: 4387}
   - {key: "Karneval|noun|m", origin: core, freq_rank: 4388}
   - {key: "Formular|noun|n", origin: core, freq_rank: 4389}
+  - {key: "laut|adj|", origin: added_root, freq_rank: null, lemma_rank: 180}
   - {key: "Premierminister|noun|m", origin: core, freq_rank: 4390}
   - {key: "Campus|noun|m", origin: core, freq_rank: 4392}
   - {key: "abheben|verb|sep", origin: core, freq_rank: 4393}
@@ -4937,7 +4936,6 @@ order:
   - {key: "Eile|noun|f", origin: added_root, freq_rank: null, lemma_rank: 7588}
   - {key: "Kicker|noun|m", origin: core, freq_rank: 4768}
   - {key: "abermals|adv|", origin: core, freq_rank: 4769}
-  - {key: "Steig|noun|m", origin: added_root, freq_rank: null, lemma_rank: 10681}
   - {key: "Endspiel|noun|n", origin: core, freq_rank: 4770}
   - {key: "Player|noun|m", origin: core, freq_rank: 4772}
   - {key: "Ausschnitt|noun|m", origin: core, freq_rank: 4773}

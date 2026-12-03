@@ -1987,8 +1987,8 @@ cards:
       ref: an|prep|
       gloss: on, upon, at, in, against
     - text: Satz
-      role: promotable
-      ref: Satz|noun|m
+      role: excluded
+      reason: opaque
       gloss: sentence
     definition: approach, attempt
     example:
@@ -6067,18 +6067,14 @@ cards:
       text: This word is a borrowing from Latin, using the common -ieren suffix to turn a foreign root
         into a German verb.
       wiktionary_quote: Adapted borrowing of Latin acceptare
-  allein|conj|:
+  allein|adv|:
     lemma: allein
-    pos: conj
+    pos: adv
     ipa: /(ʔ)aˈlaɪn/
-    definition: only, but
+    definition: alone, only
     example:
-      de: Das ist **allein** ein Traum.
-      en: That is only a dream.
-    story:
-      text: The word comes from the pieces al (all) and ein (one), combining to mean all by oneself or
-        solely.
-      wiktionary_quote: Middle High German al-ein
+      de: Ich bin heute **allein** zu Hause.
+      en: I am home alone today.
   allenfalls|adv|:
     lemma: allenfalls
     pos: adv

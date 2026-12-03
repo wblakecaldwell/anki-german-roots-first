@@ -1223,10 +1223,10 @@ cards:
       genitive: Minderheit
       plural: Minderheiten
     parts:
-    - text: wenig
-      role: promotable
-      ref: wenig|adj|
-      gloss: little, few (a small amount, a small number)
+    - text: minder
+      role: excluded
+      reason: opaque
+      gloss: less, fewer
     - text: -heit
       role: affix
     definition: minority
@@ -3919,8 +3919,8 @@ cards:
     ipa: /ˈmøːklɪç/
     parts:
     - text: mögen
-      role: promotable
-      ref: mögen|verb|insep
+      role: excluded
+      reason: opaque
       gloss: to like (something or someone)
     - text: -lich
       role: affix

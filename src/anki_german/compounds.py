@@ -73,10 +73,17 @@ _LEGIT_META_GLOSS_PREFIXES: tuple[str, ...] = (
     "alternative form of",
 )
 
-# Explicit homograph disambiguation when template glosses are absent (F08)
+# Explicit homograph disambiguation when template glosses are absent or Core holds a different POS (F08, Ticket #20)
 _PREFERRED_ROOT_CANONICAL: dict[tuple[str, str], str] = {
     ("umstellen", "Umstellung"): "umstellen|verb|sep",
     ("Band", "Bandbreite"): "Band|noun|n",
+    ("laut", "Lautsprecher"): "laut|adj|",
+    ("eben", "Ebene"): "eben|adj|",
+}
+
+# Preferred-POS pairs that should link if present in the lexicon, else demote to Excluded Root with clean sense gloss
+_LEXICON_ONLY_PREFERRED_ROOTS: dict[tuple[str, str], str] = {
+    ("eben", "Ebene"): "flat, level",
 }
 
 # Inseparable / bound German prefixes that should never be treated as standalone cards
@@ -261,6 +268,21 @@ _OPAQUE_ROOT_PAIRS: frozenset[tuple[str, str]] = frozenset(
         ("stet", "stetig"),
         ("langen", "verlangen"),
         ("langen", "erlangen"),
+        # Ticket #20 Consensus Diagnosis: opaque Added Roots & drifted/suppletive/wrong-POS Core edges
+        ("wickeln", "entwickeln"),
+        ("Steig", "Bahnsteig"),
+        ("Hub", "Hubschrauber"),
+        ("reichen", "reichlich"),
+        ("minder", "Minderheit"),
+        ("wenig", "Minderheit"),
+        ("Satz", "Einsatz"),
+        ("Satz", "Grundsatz"),
+        ("Satz", "Gegensatz"),
+        ("Satz", "Ansatz"),
+        ("mögen", "möglich"),
+        ("mögen", "Vermögen"),
+        ("wohl", "Wohlstand"),
+        ("dürfen", "bedürfen"),
     }
 )
 
@@ -404,6 +426,7 @@ MIN_ROOT_ZIPF = 3.0
 _ROOT_GLOSS_OVERRIDES: dict[str, str] = {
     "wandeln": "to change, transform",
     "Schirm": "umbrella; screen, shield",
+    "minder": "less, fewer",
 }
 
 PartStatus = Literal[
@@ -1121,6 +1144,12 @@ def _resolve_part_in_lexicon(
 
     # 1. F07: Exact-case match in lexicon FIRST (before adjectival-noun normalization or form_of!)
     exact_hits = [e for e in lex_by_exact.get(part, []) if e.pos != "article"]
+    pref_key = _PREFERRED_ROOT_CANONICAL.get((part, parent_lemma))
+    if pref_key:
+        for h in exact_hits:
+            if h.canonical_key == pref_key:
+                return h, part
+        return None, part
     if exact_hits:
         return (
             _pick_best_lex_hit(
@@ -1448,20 +1477,23 @@ def _evaluate_candidate_parts(
             or (raw_part, entry.lemma) in _OPAQUE_ROOT_PAIRS
         )
         if is_opaque_fossil:
+            part_name = (
+                raw_part if (raw_part, entry.lemma) in _OPAQUE_ROOT_PAIRS else resolved
+            )
             part_checks.append(
                 PartCheck(
-                    part=resolved,
+                    part=part_name,
                     status="skipped_opaque",
-                    raw_part=raw_part if resolved != raw_part else "",
+                    raw_part=raw_part if part_name != raw_part else "",
                     part_gloss=_lookup_excluded_gloss(
-                        resolved,
+                        part_name,
                         raw_part,
                         wiki,
                         lex_by_exact,
                         template_gloss=ep.gloss_hint,
                     ),
                     part_zipf=round(part_z, 3),
-                    lemma_rank=lemma_ranks.get(resolved)
+                    lemma_rank=lemma_ranks.get(part_name)
                     if lemma_ranks is not None
                     else None,
                 )
@@ -1515,6 +1547,22 @@ def _evaluate_candidate_parts(
                 )
             )
         else:
+            if (resolved, entry.lemma) in _LEXICON_ONLY_PREFERRED_ROOTS:
+                part_checks.append(
+                    PartCheck(
+                        part=resolved,
+                        status="skipped_opaque",
+                        raw_part=raw_part if resolved != raw_part else "",
+                        part_gloss=_LEXICON_ONLY_PREFERRED_ROOTS[
+                            (resolved, entry.lemma)
+                        ],
+                        part_zipf=round(part_z, 3),
+                        lemma_rank=lemma_ranks.get(resolved)
+                        if lemma_ranks is not None
+                        else None,
+                    )
+                )
+                continue
             w_entry = _resolve_missing_wiki_entry(
                 resolved,
                 wiki,
