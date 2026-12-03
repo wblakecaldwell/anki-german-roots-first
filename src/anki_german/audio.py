@@ -1,24 +1,21 @@
-"""German audio synthesis pipeline supporting PiperVoice (CC0 CPU) and optional Qwen3-TTS (Apache 2.0 MLX)."""
+"""German audio synthesis pipeline powered by Qwen3-TTS (Apache 2.0 MLX)."""
 
 from __future__ import annotations
 
-from concurrent.futures import ProcessPoolExecutor, as_completed
+import contextlib
 import hashlib
 import html
 import json
 import math
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import time
+from pathlib import Path
 from typing import Any
 
-DEFAULT_VOICE_PATH = Path("data/voices/de_DE-thorsten_scratch-medium.onnx")
-DEFAULT_AUDIO_DIR = Path("data/audio_cache")
-
-# Optional Qwen3-TTS 1.7B-Base-8bit (Apple Silicon MLX, Apache 2.0) defaults
+# Qwen3-TTS 1.7B-Base-8bit (Apple Silicon MLX, Apache 2.0) defaults
 DEFAULT_QWEN3_MODEL_ID = "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 DEFAULT_QWEN3_REF_WAV = Path("data/voices/qwen3_ref_b1_teacher.wav")
 DEFAULT_QWEN3_REF_TEXT = Path("data/voices/qwen3_ref_b1_teacher.txt")
@@ -76,19 +73,11 @@ def prepare_tts_text(raw: str, *, ensure_period: bool = True) -> str:
     return text
 
 
-def audio_filename(kind: str, tts_text: str, voice_id: str = DEFAULT_VOICE_PATH.stem) -> str:
+def audio_filename(kind: str, tts_text: str, voice_id: str = DEFAULT_QWEN3_VOICE_ID) -> str:
     """Deterministic ASCII, deck-namespaced, content-hashed MP3 filename."""
     prefix = "ag5k_w" if kind == "word" else "ag5k_s"
-    digest = hashlib.sha256(f"{voice_id}|{kind}|{tts_text}".encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.sha256(f"{voice_id}|{kind}|{tts_text}".encode()).hexdigest()[:12]
     return f"{prefix}_{digest}.mp3"
-
-
-def _synthesize_pcm_bytes(voice: Any, text: str) -> tuple[bytes, int]:
-    """Synthesize raw 16-bit mono PCM bytes using an already-loaded PiperVoice."""
-    chunks = list(voice.synthesize(text))
-    pcm = b"".join(c.audio_int16_bytes for c in chunks)
-    sr = int(voice.config.sample_rate)
-    return pcm, sr
 
 
 def _encode_pcm_to_mp3(
@@ -145,7 +134,7 @@ def _encode_pcm_to_mp3(
         "32k",
         str(tmp_path),
     ]
-    proc = subprocess.run(cmd, input=pcm, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    proc = subprocess.run(cmd, input=pcm, capture_output=True, check=False)
     if proc.returncode != 0:
         if tmp_path.exists():
             tmp_path.unlink(missing_ok=True)
@@ -160,240 +149,13 @@ def _encode_pcm_to_mp3(
     return size
 
 
-def _import_piper_voice() -> Any:
-    try:
-        from piper import PiperVoice
-    except ImportError as exc:
-        raise RuntimeError(
-            "Piper CPU TTS backend requires the optional `piper` extra (piper-tts, GPL-3.0-or-later). "
-            "Install with: uv sync --extra piper"
-        ) from exc
-    return PiperVoice
-
-
-def calibrate_voice_gain(
-    voice_path: Path,
-    sample_texts: list[str],
-    *,
-    target_mean_db: float = -18.0,
-    max_boost_db: float = 9.0,
-    cache_json: Path | None = None,
-) -> float:
-    """Calibrate fixed dB gain over ~20 representative German clips (never uses loudnorm)."""
-    if cache_json and cache_json.exists():
-        try:
-            cached = json.loads(cache_json.read_text(encoding="utf-8"))
-            if cached.get("voice") == voice_path.name and isinstance(cached.get("gain_db"), (int, float)):
-                return float(cached["gain_db"])
-        except Exception:
-            pass
-
-    PiperVoice = _import_piper_voice()
-
-    voice = PiperVoice.load(str(voice_path))
-    means: list[float] = []
-    maxes: list[float] = []
-
-    for raw in sample_texts[:20]:
-        text = prepare_tts_text(raw)
-        if not text:
-            continue
-        pcm, sr = _synthesize_pcm_bytes(voice, text)
-        if not pcm:
-            continue
-        cmd = [
-            FFMPEG_BIN,
-            "-hide_banner",
-            "-f",
-            "s16le",
-            "-ar",
-            str(sr),
-            "-ac",
-            "1",
-            "-i",
-            "pipe:0",
-            "-af",
-            "volumedetect",
-            "-f",
-            "null",
-            "-",
-        ]
-        proc = subprocess.run(cmd, input=pcm, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        stderr = proc.stderr.decode("utf-8", "replace")
-        m_mean = _VOL_MEAN_RE.search(stderr)
-        m_max = _VOL_MAX_RE.search(stderr)
-        if m_mean:
-            means.append(float(m_mean.group(1)))
-        if m_max:
-            maxes.append(float(m_max.group(1)))
-
-    if not means:
-        gain_db = 3.0
-    else:
-        avg_mean = sum(means) / len(means)
-        # Compute fixed gain to reach target_mean_db, clamped cleanly so alimiter only catches brief peaks
-        raw_gain = target_mean_db - avg_mean
-        gain_db = round(max(-3.0, min(max_boost_db, raw_gain)), 1)
-
-    if cache_json:
-        cache_json.parent.mkdir(parents=True, exist_ok=True)
-        cache_json.write_text(
-            json.dumps(
-                {
-                    "voice": voice_path.name,
-                    "sample_count": len(means),
-                    "avg_mean_db": round(sum(means) / len(means), 2) if means else None,
-                    "avg_max_db": round(sum(maxes) / len(maxes), 2) if maxes else None,
-                    "gain_db": gain_db,
-                },
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
-    return gain_db
-
-
-# Process-pool worker state (PiperVoice loaded ONCE per worker process!)
-_WORKER_VOICE: Any = None
-_WORKER_GAIN_DB: float = 3.0
-
-
-def _init_worker(voice_path_str: str, gain_db: float) -> None:
-    global _WORKER_VOICE, _WORKER_GAIN_DB
-    PiperVoice = _import_piper_voice()
-
-    # Keep ONNX Runtime single-threaded inside each worker process so 4-6 processes don't fight over cores
-    os.environ.setdefault("OMP_NUM_THREADS", "1")
-    _WORKER_VOICE = PiperVoice.load(voice_path_str)
-    _WORKER_GAIN_DB = gain_db
-
-
-def _worker_synth_batch(tasks: list[tuple[str, str]]) -> dict[str, Any]:
-    """Synthesize a batch of (tts_text, output_path_str) clips in one worker process."""
-    generated = 0
-    skipped = 0
-    total_bytes = 0
-    errors: list[str] = []
-
-    for tts_text, out_str in tasks:
-        out_path = Path(out_str)
-        if out_path.exists() and out_path.stat().st_size > 500:
-            skipped += 1
-            total_bytes += out_path.stat().st_size
-            continue
-        try:
-            pcm, sr = _synthesize_pcm_bytes(_WORKER_VOICE, tts_text)
-            sz = _encode_pcm_to_mp3(pcm, sr, out_path, gain_db=_WORKER_GAIN_DB)
-            generated += 1
-            total_bytes += sz
-        except Exception as exc:
-            errors.append(f"{out_path.name}: {exc}")
-
-    return {
-        "generated": generated,
-        "skipped": skipped,
-        "total_bytes": total_bytes,
-        "errors": errors,
-    }
-
-
-def generate_audio_batch(
-    clips: list[tuple[str, str]],  # [(kind, raw_text), ...]
-    *,
-    voice_path: Path = DEFAULT_VOICE_PATH,
-    audio_dir: Path = DEFAULT_AUDIO_DIR,
-    workers: int = 5,
-    on_progress: Any = None,
-) -> dict[str, Any]:
-    """Synthesize all missing audio clips in parallel using persistent PiperVoice workers.
-
-    Returns dict with generated, skipped, total_files, total_bytes, gain_db, errors.
-    """
-    audio_dir.mkdir(parents=True, exist_ok=True)
-    voice_id = voice_path.stem
-
-    # Deduplicate by target filename
-    unique_jobs: dict[str, tuple[str, Path]] = {}
-    for kind, raw_text in clips:
-        tts_text = prepare_tts_text(raw_text, ensure_period=True)
-        if not tts_text:
-            continue
-        fname = audio_filename(kind, tts_text, voice_id=voice_id)
-        if fname not in unique_jobs:
-            unique_jobs[fname] = (tts_text, audio_dir / fname)
-
-    pending: list[tuple[str, str]] = []
-    already_cached = 0
-    cached_bytes = 0
-    for fname, (tts_text, path) in unique_jobs.items():
-        if path.exists() and path.stat().st_size > 500:
-            already_cached += 1
-            cached_bytes += path.stat().st_size
-        else:
-            pending.append((tts_text, str(path)))
-
-    gain_cache = audio_dir / "gain_calibration.json"
-    gain_db = 0.0
-    if gain_cache.exists():
-        try:
-            cached = json.loads(gain_cache.read_text(encoding="utf-8"))
-            if cached.get("voice") == voice_path.name and isinstance(cached.get("gain_db"), (int, float)):
-                gain_db = float(cached["gain_db"])
-        except Exception:
-            pass
-
-    stats: dict[str, Any] = {
-        "total_unique": len(unique_jobs),
-        "skipped": already_cached,
-        "generated": 0,
-        "total_bytes": cached_bytes,
-        "gain_db": gain_db,
-        "errors": [],
-    }
-    if not pending:
-        return stats
-
-    # Calibrate fixed voice gain on 20 representative clips (cached in audio_dir/gain_calibration.json)
-    sample_texts = [t for _, (t, _) in list(unique_jobs.items())[:20]]
-    gain_db = calibrate_voice_gain(
-        voice_path,
-        sample_texts,
-        cache_json=gain_cache,
-    )
-    stats["gain_db"] = gain_db
-
-    # Chunk into ~25-clip batches for low IPC overhead and smooth progress reporting
-    batch_size = 25
-    batches = [pending[i : i + batch_size] for i in range(0, len(pending), batch_size)]
-    num_workers = max(1, min(workers, len(batches)))
-
-    done_clips = already_cached
-    with ProcessPoolExecutor(
-        max_workers=num_workers,
-        initializer=_init_worker,
-        initargs=(str(voice_path), gain_db),
-    ) as pool:
-        futures = [pool.submit(_worker_synth_batch, b) for b in batches]
-        for fut in as_completed(futures):
-            res = fut.result()
-            stats["generated"] += res["generated"]
-            stats["skipped"] += res["skipped"]
-            stats["total_bytes"] += res["total_bytes"]
-            stats["errors"].extend(res["errors"])
-            done_clips += res["generated"] + res["skipped"] + len(res["errors"])
-            if callable(on_progress):
-                on_progress(done_clips, len(unique_jobs), stats)
-
-    return stats
-
-
 # ---------------------------------------------------------------------------
-# Optional Qwen3-TTS 1.7B-Base-8bit backend (Apple Silicon MLX, Apache 2.0)
+# Qwen3-TTS 1.7B-Base-8bit backend (Apple Silicon MLX, Apache 2.0)
 # ---------------------------------------------------------------------------
 
 
 def _import_qwen3_deps() -> tuple[Any, Any, Any, Any]:
-    """Lazily import optional MLX / Qwen3-TTS dependencies so CPU/Linux Piper runs need no MLX."""
+    """Lazily import Apple Silicon MLX / Qwen3-TTS dependencies so non-audio commands need no MLX."""
     try:
         import mlx.core as mx  # type: ignore[import-not-found]
         import numpy as np  # type: ignore[import-not-found]
@@ -401,9 +163,8 @@ def _import_qwen3_deps() -> tuple[Any, Any, Any, Any]:
         from mlx_audio.utils import load_audio  # type: ignore[import-not-found]
     except ImportError as exc:
         raise RuntimeError(
-            "Qwen3-TTS backend requires optional Apple Silicon MLX dependencies "
-            "(install with `uv sync --extra qwen3` or `pip install mlx-audio==0.6.9 numpy`). "
-            "Use `--backend piper` for CPU-only CC0 synthesis."
+            "Qwen3-TTS backend requires Apple Silicon MLX dependencies "
+            "(install with `uv sync --extra qwen3` or `pip install mlx-audio==0.6.9 numpy`)."
         ) from exc
     return mx, np, load_model, load_audio
 
@@ -504,7 +265,7 @@ def _qwen3_synthesize_with_qa(
         max_tokens = max(90, min(320, int(n_chars * 2.5) + 70))
 
     temps = [0.80, 0.70, 0.60, 0.85]
-    base_seed = int.from_bytes(hashlib.sha256(f"{kind}|{tts_text}".encode("utf-8")).digest()[:4], "big")
+    base_seed = int.from_bytes(hashlib.sha256(f"{kind}|{tts_text}".encode()).digest()[:4], "big")
 
     best_audio = np.zeros(0, dtype=np.float32)
     best_sr = 24000
@@ -555,7 +316,7 @@ def calibrate_qwen3_gain(
 ) -> float:
     """Calibrate fixed dB gain over ~16 representative clips for Qwen3-TTS (cached on disk)."""
     if cache_json.exists():
-        try:
+        with contextlib.suppress(OSError, ValueError, TypeError):
             cached = json.loads(cache_json.read_text(encoding="utf-8"))
             if (
                 cached.get("voice") == voice_id
@@ -564,8 +325,6 @@ def calibrate_qwen3_gain(
                 and isinstance(cached.get("gain_db"), (int, float))
             ):
                 return float(cached["gain_db"])
-        except Exception:
-            pass
 
     means: list[float] = []
     maxes: list[float] = []
@@ -595,8 +354,8 @@ def calibrate_qwen3_gain(
                 "-",
             ],
             input=pcm,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
+            check=False,
         )
         stderr = proc.stderr.decode("utf-8", "replace")
         m_mean = _VOL_MEAN_RE.search(stderr)
@@ -674,7 +433,7 @@ def generate_qwen3_audio_batch(
     gain_cache = audio_dir / "gain_calibration.json"
     gain_db = 0.0
     if gain_cache.exists():
-        try:
+        with contextlib.suppress(OSError, ValueError, TypeError):
             cached = json.loads(gain_cache.read_text(encoding="utf-8"))
             if (
                 cached.get("voice") == voice_id
@@ -683,8 +442,6 @@ def generate_qwen3_audio_batch(
                 and isinstance(cached.get("gain_db"), (int, float))
             ):
                 gain_db = float(cached["gain_db"])
-        except Exception:
-            pass
 
     stats: dict[str, Any] = {
         "total_unique": len(unique_jobs),
@@ -761,7 +518,7 @@ def generate_qwen3_audio_batch(
             sz = _encode_pcm_to_mp3(pcm, sr, out_path, gain_db=gain_db, tempo=tempo)
             stats["generated"] += 1
             stats["total_bytes"] += sz
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             stats["errors"].append(f"{out_path.name}: {exc}")
 
         # Critical: _generate_icl omits mx.clear_cache() in mlx-audio 0.6.9
