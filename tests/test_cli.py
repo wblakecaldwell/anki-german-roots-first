@@ -314,3 +314,100 @@ def test_cli_inspect_order_default_view_without_with_compounds(tmp_path: Path) -
     assert "der|article|" in result.output
     assert "Natur|noun|f" in result.output
     assert "wickeln|verb|insep" in result.output
+
+
+def test_cli_package_apkg_and_verify_release_from_yaml(tmp_path: Path) -> None:
+    from anki_german import export_apkg
+    from anki_german.store import load_cards, load_order, stamp_order_sign_off
+
+    cards_dir, order_path = _write_inspect_fixture(tmp_path)
+    # Stamp sign-off so verify-release passes strictly by default
+    manifest = stamp_order_sign_off(
+        load_order(order_path),
+        signed_off_by="maintainer",
+        signed_off_at="2026-12-02T00:00:00Z",
+    )
+    save_order(manifest, order_path, allow_overwrite=True)
+
+    # Fix wickeln example & present morphology so verify-release passes strictly
+    cards = load_cards(cards_dir)
+    cards["wickeln|verb|insep"].morphology["present"] = {"er": "wickelt"}
+    cards["wickeln|verb|insep"].example = CardExample(
+        de="Sie **wickelt** den Schal fest.", en="She wraps the scarf tightly."
+    )
+    save_cards(cards, cards_dir)
+
+    audio_dir = tmp_path / "audio_cache"
+    audio_dir.mkdir()
+    for entry in manifest.order:
+        card = cards[entry.key]
+        for kind in ("word", "sent"):
+            fname = export_apkg.resolve_card_audio_filename(card, kind)
+            if fname:
+                (audio_dir / fname).write_bytes(b"ID3" + (b"\xff\xfb\x90\x00" * 180))
+
+    out_apkg = tmp_path / "out.apkg"
+    preview_html = tmp_path / "preview.html"
+    clean_repo = tmp_path / "repo"
+    clean_repo.mkdir()
+    (clean_repo / "README.md").write_text("Clean repo\n", encoding="utf-8")
+
+    runner = CliRunner()
+    pkg_res = runner.invoke(
+        main,
+        [
+            "package-apkg",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--audio-dir",
+            str(audio_dir),
+            "-o",
+            str(out_apkg),
+            "--preview-html",
+            str(preview_html),
+            "--preview-count",
+            "5",
+        ],
+    )
+    assert pkg_res.exit_code == 0, pkg_res.output
+    assert out_apkg.exists()
+    assert preview_html.exists()
+    assert "MiB" in pkg_res.output
+
+    ver_res = runner.invoke(
+        main,
+        [
+            "verify-release",
+            str(out_apkg),
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--repo-root",
+            str(clean_repo),
+        ],
+    )
+    assert ver_res.exit_code == 0, ver_res.output
+    assert "RELEASE VERIFICATION PASSED" in ver_res.output
+
+    # Tampering with order.yaml must fail verify-release with exit_code == 1
+    manifest.order[-1], manifest.order[-2] = manifest.order[-2], manifest.order[-1]
+    save_order(manifest, order_path, allow_overwrite=True)
+    bad_res = runner.invoke(
+        main,
+        [
+            "verify-release",
+            str(out_apkg),
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--repo-root",
+            str(clean_repo),
+        ],
+    )
+    assert bad_res.exit_code == 1
+    assert "RELEASE VERIFICATION FAILED" in bad_res.output
+    assert "order_sha256" in bad_res.output
