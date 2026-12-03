@@ -579,9 +579,9 @@ cards:
       ref: gegen|prep|
       gloss: against
     - text: Satz
-      role: promotable
-      ref: Satz|noun|m
-      gloss: sentence
+      role: excluded
+      reason: opaque
+      gloss: set
     definition: opposite, contradiction
     disambig_hint: 'contradiction · not: Gegenteil'
     example:
@@ -2745,8 +2745,8 @@ cards:
       ref: Grund|noun|m
       gloss: ground, land (usually as someone's property)
     - text: Satz
-      role: promotable
-      ref: Satz|noun|m
+      role: excluded
+      reason: opaque
       gloss: sentence
     definition: principle, tenet
     disambig_hint: tenet, fundamental rule
@@ -4065,14 +4065,15 @@ cards:
         or 'easy'.
       wiktionary_quote: low, plain, simple, light, easy
     mnemonic: Think of a 'ring'—it is small and circular, just as something gering is small in amount.
-  gerne|intj|:
+  gerne|adv|:
     lemma: gerne
-    pos: intj
+    pos: adv
     ipa: /ˈɡɛrnə/
-    definition: you're welcome
+    definition: gladly, with pleasure
+    disambig_hint: standard form
     example:
-      de: „Danke!“ – „**Gerne**!“, antwortete er.
-      en: '"Thanks!" "You''re welcome!", he answered.'
+      de: Ich esse **gerne** Pizza.
+      en: I like eating pizza.
   gern|adv|:
     lemma: gern
     pos: adv
@@ -4081,6 +4082,7 @@ cards:
       comparative: lieber
       superlative: am liebsten
     definition: gladly, with pleasure
+    disambig_hint: shortened form
     example:
       de: Ich esse **gern** Pizza.
       en: I like eating pizza.

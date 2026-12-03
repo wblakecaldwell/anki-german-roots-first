@@ -2734,10 +2734,10 @@ cards:
       comparative: reichlicher
       superlative: am reichlichsten
     parts:
-    - text: reichen
+    - text: reich
       role: promotable
-      ref: reichen|verb|insep
-      gloss: to reach (extend a certain distance)
+      ref: reich|adj|
+      gloss: rich, wealthy (having a lot of money and possessions)
     - text: -lich
       role: affix
     definition: plentiful, abundant

@@ -118,8 +118,8 @@ cards:
       ref: Bahn|noun|f
       gloss: route, trail
     - text: Steig
-      role: promotable
-      ref: Steig|noun|m
+      role: excluded
+      reason: opaque
       gloss: climb (steep upward path)
     definition: train platform
     example:
@@ -4594,8 +4594,8 @@ cards:
     - text: be-
       role: affix
     - text: dürfen
-      role: promotable
-      ref: dürfen|verb|insep
+      role: excluded
+      reason: opaque
       gloss: to be allowed (to do something); to be permitted (to do something); may
     definition: to require, to need
     disambig_hint: 'to be in need of · not: erfordern'

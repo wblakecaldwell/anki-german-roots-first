@@ -3885,23 +3885,6 @@ cards:
       text: Formed from steigern (to increase) and the suffix -ung, which turns verbs into nouns. It is
         based on steigen (to climb).
       wiktionary_quote: Causative of steigen
-  Steig|noun|m:
-    lemma: Steig
-    pos: noun
-    ipa: /ʃtaɪ̯k/
-    morphology:
-      gender: m
-      genitive: Steiges
-      plural: Steige
-    definition: steep path, footpath
-    example:
-      de: Wir wanderten über einen schmalen **Steig** zum Gipfel.
-      en: We hiked up a narrow path to the summit.
-    story:
-      text: The word comes from the root stig, meaning path, and is closely related to the German verb
-        steigen, which means to climb.
-      wiktionary_quote: related to German steigen
-    mnemonic: Think of a path you have to climb (steigen) to get up the mountain.
   Stein|noun|m:
     lemma: Stein
     pos: noun
@@ -6719,7 +6702,7 @@ cards:
     - text: selbst
       role: promotable
       ref: selbst|adv|
-      gloss: even
+      gloss: self, oneself; even
     - text: verständlich
       role: promotable
       ref: verständlich|adj|
@@ -6736,7 +6719,7 @@ cards:
     lemma: selbst
     pos: adv
     ipa: /zɛlpst/
-    definition: even
+    definition: self, oneself; even
     disambig_hint: 'emphasizing the subject · not: sogar'
     example:
       de: '**Selbst** das Kind kann es.'

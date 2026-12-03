@@ -516,8 +516,8 @@ cards:
     parts:
     - text: laut
       role: promotable
-      ref: laut|prep|
-      gloss: according to
+      ref: laut|adj|
+      gloss: loud, noisy
     - text: Sprecher
       role: promotable
       ref: Sprecher|noun|m
@@ -1872,6 +1872,17 @@ cards:
         to the specific wording of a text or answer.
       wiktionary_quote: Equivalent to Laut + -en
     mnemonic: Think of the 'sound' (Laut) of someone reading a specific sentence aloud.
+  laut|adj|:
+    lemma: laut
+    pos: adj
+    ipa: /laʊ̯t/
+    morphology:
+      comparative: lauter
+      superlative: am lautesten
+    definition: loud, noisy
+    example:
+      de: Die Musik in dem Club ist viel zu **laut**.
+      en: The music in the club is much too loud.
   laut|prep|:
     lemma: laut
     pos: prep

@@ -1294,6 +1294,9 @@ _PREFERRED_POS_OVERRIDE: dict[str, str] = {
     "bar": "adv",
     "eh": "adv",
     "wobei": "adv",
+    "wo": "adv",
+    "allein": "adv",
+    "gerne": "adv",
     "viel": "det",
     "gut": "adj",
     "modern": "adj",
@@ -1413,6 +1416,7 @@ _PREFERRED_NOUN_GENDER: dict[str, str] = {
     "Single": "m",
     "Match": "n",
     "Verdienst": "m",
+    "Euro": "m",
 }
 
 # Modal particles / pure interjections that are untestable on EN -> DE Production cards
@@ -1570,6 +1574,10 @@ def _is_valid_learner_entry(e: WiktionaryEntry) -> bool:
         return False
 
     if e.word in CORE_CONTRACTIONS and e.pos == "contraction":
+        return True
+
+    # Standard equally-frequent Bundesdeutsch variant of gern|adv| (Ticket #20)
+    if e.word == "gerne" and e.pos == "adv":
         return True
 
     if (
@@ -1752,6 +1760,14 @@ def _select_entries_for_surface(
         ):
             fixed_normalized.append(
                 (_with_glosses(e, ["all, everyone, everybody"]), from_name)
+            )
+        elif (
+            e.word == "gerne"
+            and e.pos == "adv"
+            and all(_BAD_GLOSS_RE.match(g) for g in e.glosses)
+        ):
+            fixed_normalized.append(
+                (_with_glosses(e, ["gladly, willingly, with pleasure"]), from_name)
             )
         elif e.pos == "prep" and all(
             _BRACKET_GRAMMAR_GLOSS_RE.match(g.strip()) for g in e.glosses

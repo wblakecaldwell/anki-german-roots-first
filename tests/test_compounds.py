@@ -2104,3 +2104,399 @@ class TestSerializationConfixFallbackAndEdgeCases:
             )
             assert "haus-" in a_sh.bound_affixes
             assert [p.part for p in a_sh.lexical_parts] == ["Stamm"]
+
+
+class TestTicket20ConsensusDiagnosisFixes:
+    """Ticket #20: 8 unanimous (3/3) + 4 contested (2/3) DAG/root fixes."""
+
+    def test_demotes_opaque_added_roots_and_drifted_core_edges(
+        self, tmp_path: Path
+    ) -> None:
+        entries = [
+            # 1. Opaque Added Roots: wickeln -> entwickeln, Steig -> Bahnsteig, Hub -> Hubschrauber
+            _make_entry("wickeln", "verb", glosses=["to wrap, wind around, coil"]),
+            _make_entry(
+                "entwickeln",
+                "verb",
+                glosses=["to develop"],
+                etymology_templates=[
+                    {
+                        "name": "prefix",
+                        "args": {
+                            "1": "de",
+                            "2": "ent",
+                            "3": "wickeln",
+                            "t1": "un-",
+                            "t2": "to wrap",
+                        },
+                    }
+                ],
+            ),
+            _make_entry("Bahn", "noun", morph={"gender": "f"}, glosses=["train, rail"]),
+            _make_entry(
+                "Steig",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["climb (steep upward path)"],
+            ),
+            _make_entry(
+                "Bahnsteig",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["train platform"],
+                etymology_templates=[
+                    {"name": "com", "args": {"1": "de", "2": "Bahn", "3": "Steig"}}
+                ],
+            ),
+            _make_entry("Hub", "noun", morph={"gender": "m"}, glosses=["lift, stroke"]),
+            _make_entry("Schraube", "noun", morph={"gender": "f"}, glosses=["screw"]),
+            _make_entry(
+                "Hubschrauber",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["helicopter"],
+                etymology_templates=[
+                    {
+                        "name": "com+",
+                        "args": {
+                            "1": "de",
+                            "2": "Hub<t:lift>",
+                            "3": "Schraube<t:screw>",
+                            "4": "-er",
+                        },
+                    }
+                ],
+            ),
+            # 2. Suppletive & semantically drifted Core edges
+            _make_entry("wenig", "adj", glosses=["little, few"]),
+            _make_entry(
+                "minder",
+                "adj",
+                glosses=["comparative degree of wenig"],
+                is_inflection_only=True,
+                all_sense_tags=["comparative", "form-of", "formal"],
+            ),
+            _make_entry(
+                "Minderheit",
+                "noun",
+                morph={"gender": "f"},
+                glosses=["minority"],
+                etymology_templates=[
+                    {"name": "af", "args": {"1": "de", "2": "minder", "3": "-heit"}}
+                ],
+            ),
+            _make_entry("Satz", "noun", morph={"gender": "m"}, glosses=["sentence"]),
+            _make_entry(
+                "Grund", "noun", morph={"gender": "m"}, glosses=["ground, reason"]
+            ),
+            _make_entry("gegen", "prep", glosses=["against"]),
+            _make_entry("an", "prep", glosses=["on, at"]),
+            _make_entry(
+                "Einsatz",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["deployment, use"],
+                etymology_templates=[
+                    {
+                        "name": "surface analysis",
+                        "args": {"1": "de", "2": "ein-", "3": "Satz"},
+                    }
+                ],
+            ),
+            _make_entry(
+                "Grundsatz",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["principle, tenet"],
+                etymology_templates=[
+                    {"name": "prefix", "args": {"1": "de", "2": "grund", "3": "Satz"}}
+                ],
+            ),
+            _make_entry(
+                "Gegensatz",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["contrast, opposite"],
+                etymology_templates=[
+                    {
+                        "name": "affix",
+                        "args": {
+                            "1": "de",
+                            "2": "gegen-",
+                            "3": "Satz",
+                            "gloss2": "set",
+                        },
+                    }
+                ],
+            ),
+            _make_entry(
+                "Ansatz",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["approach, attempt"],
+                etymology_templates=[
+                    {"name": "prefix", "args": {"1": "de", "2": "an", "3": "Satz"}}
+                ],
+            ),
+            _make_entry("mögen", "verb", glosses=["to like"]),
+            _make_entry(
+                "möglich",
+                "adj",
+                glosses=["possible"],
+                etymology_templates=[
+                    {"name": "suffix", "args": {"1": "de", "2": "mögen", "3": "-lich"}}
+                ],
+            ),
+            _make_entry(
+                "Vermögen",
+                "noun",
+                morph={"gender": "n"},
+                glosses=["wealth, fortune"],
+                etymology_templates=[
+                    {
+                        "name": "prefix",
+                        "args": {
+                            "1": "de",
+                            "2": "ver",
+                            "3": "mögen",
+                            "t2": "to like, want to",
+                        },
+                    }
+                ],
+            ),
+            _make_entry("wohl", "adv", glosses=["probably, presumably"]),
+            _make_entry(
+                "Stand", "noun", morph={"gender": "m"}, glosses=["state, status"]
+            ),
+            _make_entry(
+                "Wohlstand",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["prosperity, wealth"],
+                etymology_templates=[
+                    {"name": "af", "args": {"1": "de", "2": "wohl", "3": "Stand"}}
+                ],
+            ),
+            _make_entry("dürfen", "verb", glosses=["to be allowed to, may"]),
+            _make_entry(
+                "bedürfen",
+                "verb",
+                glosses=["to require, to need"],
+                etymology_templates=[
+                    {"name": "surf", "args": {"1": "de", "2": "be-", "3": "dürfen"}}
+                ],
+            ),
+        ]
+        form_ofs = [
+            ("minder", "wenig", "adj", ["comparative", "form-of", "formal"], False)
+        ]
+        lex = [
+            _make_lex(entries[1], rank=785),  # entwickeln
+            _make_lex(entries[2], rank=450),  # Bahn
+            _make_lex(entries[4], rank=4859),  # Bahnsteig
+            _make_lex(entries[7], rank=3513),  # Hubschrauber
+            _make_lex(entries[8], rank=176),  # wenig
+            _make_lex(entries[10], rank=3622),  # Minderheit
+            _make_lex(entries[11], rank=748),  # Satz
+            _make_lex(entries[12], rank=300),  # Grund
+            _make_lex(entries[13], rank=80),  # gegen
+            _make_lex(entries[14], rank=20),  # an
+            _make_lex(entries[15], rank=344),  # Einsatz
+            _make_lex(entries[16], rank=4011),  # Grundsatz
+            _make_lex(entries[17], rank=1294),  # Gegensatz
+            _make_lex(entries[18], rank=1715),  # Ansatz
+            _make_lex(entries[19], rank=636),  # mögen
+            _make_lex(entries[20], rank=177),  # möglich
+            _make_lex(entries[21], rank=2059),  # Vermögen
+            _make_lex(entries[22], rank=146),  # wohl
+            _make_lex(entries[23], rank=500),  # Stand
+            _make_lex(entries[24], rank=4296),  # Wohlstand
+            _make_lex(entries[25], rank=222),  # dürfen
+            _make_lex(entries[26], rank=4422),  # bedürfen
+        ]
+        ranks = {
+            "wickeln": 8214,
+            "Steig": 10681,
+            "Hub": 12500,
+            "Schraube": 5684,
+            **{e.lemma: e.rank for e in lex},
+        }
+        with _create_wiki(tmp_path, entries, form_ofs) as wiki:
+            analyses = {
+                a.lemma: a for a in analyze_lexicon(lex, wiki, lemma_ranks=ranks)
+            }
+
+        demoted_expectations = [
+            ("entwickeln", "wickeln"),
+            ("Bahnsteig", "Steig"),
+            ("Hubschrauber", "Hub"),
+            ("Minderheit", "minder"),
+            ("Einsatz", "Satz"),
+            ("Grundsatz", "Satz"),
+            ("Gegensatz", "Satz"),
+            ("Ansatz", "Satz"),
+            ("möglich", "mögen"),
+            ("Vermögen", "mögen"),
+            ("Wohlstand", "wohl"),
+            ("bedürfen", "dürfen"),
+        ]
+        for dep, root in demoted_expectations:
+            parts = analyses[dep].lexical_parts
+            match = [p for p in parts if p.part == root]
+            assert match, f"Expected Excluded Root {root!r} on {dep}, got {parts}"
+            assert match[0].status == "skipped_opaque", (
+                f"{dep} -> {root} expected skipped_opaque, got {match[0].status}"
+            )
+            assert match[0].canonical_key == ""
+            assert match[0].part_gloss != ""
+            assert root not in [ap.part for ap in analyses[dep].active_prereq_parts]
+
+        # Ensure Minderheit does NOT link to wenig|adj|
+        assert all(
+            ap.canonical_key != "wenig|adj|"
+            for ap in analyses["Minderheit"].active_prereq_parts
+        )
+        # Ensure transparent sibling roots remain active!
+        assert any(
+            ap.canonical_key == "Bahn|noun|f"
+            for ap in analyses["Bahnsteig"].active_prereq_parts
+        )
+        assert any(
+            ap.canonical_key == "Schraube|noun|f"
+            for ap in analyses["Hubschrauber"].active_prereq_parts
+        )
+        assert any(
+            ap.canonical_key == "Stand|noun|m"
+            for ap in analyses["Wohlstand"].active_prereq_parts
+        )
+        assert any(
+            ap.canonical_key == "Grund|noun|m"
+            for ap in analyses["Grundsatz"].active_prereq_parts
+        )
+
+    def test_fixes_wrong_pos_links_lautsprecher_ebene_and_reichlich(
+        self, tmp_path: Path
+    ) -> None:
+        entries = [
+            # Lautsprecher -> laut|adj| (NOT laut|prep|)
+            _make_entry("laut", "prep", glosses=["according to"]),
+            _make_entry("laut", "adj", glosses=["loud, noisy"]),
+            _make_entry("Sprecher", "noun", morph={"gender": "m"}, glosses=["speaker"]),
+            _make_entry(
+                "Lautsprecher",
+                "noun",
+                morph={"gender": "m"},
+                glosses=["loudspeaker"],
+                etymology_templates=[
+                    {
+                        "name": "compound",
+                        "args": {
+                            "1": "de",
+                            "2": "laut",
+                            "3": "Sprecher",
+                            "t1": "loud",
+                            "t2": "speaker",
+                        },
+                    }
+                ],
+            ),
+            # Ebene -> NOT eben|adv| (link eben|adj| if in lexicon, else Excluded Root eben "flat, level")
+            _make_entry("eben", "adv", glosses=["just, simply"]),
+            _make_entry("eben", "adj", glosses=["flat, smooth, even (of a surface)"]),
+            _make_entry(
+                "Ebene",
+                "noun",
+                morph={"gender": "f"},
+                glosses=["plane", "plains, flatland"],
+                etymology_templates=[
+                    {
+                        "name": "surf",
+                        "args": {
+                            "1": "de",
+                            "2": "eben",
+                            "3": "-e",
+                            "pos2": "noun-forming suffix",
+                        },
+                    }
+                ],
+            ),
+            # reichlich -> reich|adj| (NOT reichen|verb|insep), while ausreichen keeps reichen|verb|insep
+            _make_entry("reich", "adj", glosses=["rich, wealthy"]),
+            _make_entry("reichen", "verb", glosses=["to reach, to hand, to suffice"]),
+            _make_entry(
+                "reichlich",
+                "adj",
+                glosses=["plentiful, abundant"],
+                etymology_templates=[
+                    {
+                        "name": "surface analysis",
+                        "args": {"1": "de", "2": "reich", "t1": "rich", "3": "-lich"},
+                    },
+                    {
+                        "name": "suffix",
+                        "args": {
+                            "1": "de",
+                            "2": "reichen",
+                            "t1": "to suffice",
+                            "3": "-lich",
+                        },
+                    },
+                ],
+            ),
+            _make_entry(
+                "ausreichen",
+                "verb",
+                morph={"separable": True},
+                glosses=["to suffice, to be enough"],
+                etymology_templates=[
+                    {"name": "prefix", "args": {"1": "de", "2": "aus", "3": "reichen"}}
+                ],
+            ),
+            _make_entry("aus", "prep", glosses=["out of, from"]),
+        ]
+        # Scenario A: real lexicon state (laut|prep| & eben|adv| in Core; laut|adj| & eben|adj| absent from Core)
+        lex_a = [
+            _make_lex(entries[0], rank=239),  # laut|prep|
+            _make_lex(entries[2], rank=800),  # Sprecher
+            _make_lex(entries[3], rank=4479),  # Lautsprecher
+            _make_lex(entries[4], rank=266),  # eben|adv|
+            _make_lex(entries[6], rank=1286),  # Ebene
+            _make_lex(entries[7], rank=1477),  # reich|adj|
+            _make_lex(entries[8], rank=701),  # reichen|verb|insep
+            _make_lex(entries[9], rank=2533),  # reichlich
+            _make_lex(entries[10], rank=1200),  # ausreichen
+            _make_lex(entries[11], rank=30),  # aus
+        ]
+        ranks = {e.lemma: e.rank for e in lex_a}
+        with _create_wiki(tmp_path, entries) as wiki:
+            an_a = {a.lemma: a for a in analyze_lexicon(lex_a, wiki, lemma_ranks=ranks)}
+
+            # Lautsprecher links to laut|adj| (as promotable missing root), NOT laut|prep|
+            ls_laut = next(
+                p for p in an_a["Lautsprecher"].lexical_parts if p.part == "laut"
+            )
+            assert ls_laut.canonical_key == "laut|adj|"
+            assert ls_laut.status == "missing"
+
+            # Ebene does NOT link to eben|adv|; becomes Excluded Root eben ("flat, level")
+            eb_part = next(p for p in an_a["Ebene"].lexical_parts if p.part == "eben")
+            assert eb_part.status == "skipped_opaque"
+            assert eb_part.canonical_key == ""
+            assert "flat" in eb_part.part_gloss.lower()
+
+            # reichlich links to reich|adj| (NOT reichen|verb|insep)
+            rl_part = an_a["reichlich"].lexical_parts[0]
+            assert rl_part.canonical_key == "reich|adj|"
+            assert rl_part.status == "ahead"
+            # ausreichen still links to reichen|verb|insep
+            assert any(
+                p.canonical_key == "reichen|verb|insep"
+                for p in an_a["ausreichen"].lexical_parts
+            )
+
+            # Scenario B: if eben|adj| IS in the lexicon, Ebene links directly to eben|adj|
+            lex_b = [*lex_a, _make_lex(entries[5], rank=900)]  # eben|adj|
+            an_b = {a.lemma: a for a in analyze_lexicon(lex_b, wiki, lemma_ranks=ranks)}
+            eb_part_b = next(p for p in an_b["Ebene"].lexical_parts if p.part == "eben")
+            assert eb_part_b.canonical_key == "eben|adj|"
+            assert eb_part_b.status == "ahead"

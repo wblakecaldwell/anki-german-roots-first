@@ -2280,3 +2280,104 @@ def test_edge_branches_leipzig_parsing_vulgar_exemptions_swiss_ss_guard_and_ever
     assert "Größe" in lemmas
     assert "Banane" in lemmas
     assert "einige" in lemmas
+
+
+def test_ticket20_beginner_core_pos_and_gender_fixes() -> None:
+    """Ticket #20 Consensus Diagnosis: Euro|noun|m, wo|adv|, allein|adv|, gerne|adv|."""
+    # Euro: masculine currency (der Euro) beats feminine UEFA championship (die Euro)
+    euro_sel = _select_entries_for_surface(
+        "Euro",
+        [
+            _make_entry(
+                "Euro",
+                "noun",
+                morph={"gender": "f", "uncountable": True},
+                glosses=["Euro (UEFA European Football Championship)"],
+                all_sense_tags=["feminine", "no-plural"],
+            ),
+            _make_entry(
+                "Euro",
+                "noun",
+                morph={"gender": "m", "plural": "Euro"},
+                glosses=["euro (currency)"],
+                all_sense_tags=["masculine", "strong"],
+            ),
+        ],
+    )
+    assert len(euro_sel) == 1
+    assert euro_sel[0].pos == "noun"
+    assert euro_sel[0].disambiguator == "m"
+    assert "currency" in euro_sel[0].glosses[0].lower()
+
+    # wo: adverb ("where") beats colloquial conjunction ("when")
+    wo_sel = _select_entries_for_surface(
+        "wo",
+        [
+            _make_entry(
+                "wo",
+                "conj",
+                morph={},
+                glosses=["when"],
+                all_sense_tags=["colloquial"],
+            ),
+            _make_entry(
+                "wo",
+                "adv",
+                morph={},
+                glosses=["where (at what place)", "where (at or in which place)"],
+            ),
+        ],
+    )
+    assert len(wo_sel) == 1
+    assert wo_sel[0].pos == "adv"
+    assert "where" in wo_sel[0].glosses[0].lower()
+
+    # allein: adverb ("alone") beats conjunction ("only, but") and adjective
+    allein_sel = _select_entries_for_surface(
+        "allein",
+        [
+            _make_entry(
+                "allein",
+                "conj",
+                morph={},
+                glosses=["only, but"],
+                all_sense_tags=["coordinating"],
+            ),
+            _make_entry(
+                "allein",
+                "adj",
+                morph={},
+                glosses=["alone"],
+                all_sense_tags=["indeclinable", "predicative"],
+            ),
+            _make_entry(
+                "allein",
+                "adv",
+                morph={},
+                glosses=["alone", "only"],
+            ),
+        ],
+    )
+    assert len(allein_sel) == 1
+    assert allein_sel[0].pos == "adv"
+    assert "alone" in allein_sel[0].glosses[0].lower()
+
+    # gerne: adverb ("gladly") beats interjection ("you're welcome"), even when Wiktionary tags it alt-of gern
+    gerne_adv = _make_entry(
+        "gerne",
+        "adv",
+        morph={},
+        glosses=["alternative form of gern. (Both are roughly equally frequent.)"],
+        all_sense_tags=["alt-of", "alternative"],
+    )
+    gerne_intj = _make_entry(
+        "gerne",
+        "intj",
+        morph={},
+        glosses=["don't mention it, not at all, you're welcome"],
+    )
+    assert _is_valid_learner_entry(gerne_adv)
+    gerne_sel = _select_entries_for_surface("gerne", [gerne_intj, gerne_adv])
+    assert len(gerne_sel) == 1
+    assert gerne_sel[0].pos == "adv"
+    assert "gladly" in gerne_sel[0].glosses[0].lower()
