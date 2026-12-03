@@ -26,7 +26,7 @@ from anki_german.audio import (
     generate_qwen3_audio_batch,
     verify_reference_voice,
 )
-from anki_german.compounds import analyze_lexicon
+from anki_german.compounds import analyze_lexicon, compute_folded_lemma_ranks
 from anki_german.enrich import (
     LLMRunner,
     TransportAbortError,
@@ -36,15 +36,22 @@ from anki_german.enrich import (
     planned_item_to_card,
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
-from anki_german.order import PlanBundle, build_clean_plan, verify_order_invariants
+from anki_german.order import (
+    PlanBundle,
+    build_clean_plan,
+    plan_bundle_to_deck_order,
+    verify_order_invariants,
+)
 from anki_german.regenerate import run_regenerate_session
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
+    FrozenOrderError,
     add_missing_cards,
     load_cards,
     load_order,
     render_inspect_order,
+    save_order,
     upsert_card,
     validate_card,
 )
@@ -117,6 +124,18 @@ def index_wiktionary_cmd(jsonl_gz: Path, db: Path) -> None:
     type=click.Path(exists=True, path_type=Path),
     default=DEFAULT_LEIPZIG_NEWS,
 )
+@click.option(
+    "--order-out",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional Deck Order YAML path (e.g. deck/order.yaml); protected by frozen-order guard.",
+)
+@click.option(
+    "--force-update",
+    is_flag=True,
+    default=False,
+    help="Allow overwriting an existing frozen deck/order.yaml.",
+)
 def build_plan_cmd(
     wiktionary_db: Path,
     lexicon_out: Path,
@@ -126,21 +145,33 @@ def build_plan_cmd(
     a1_floor: int,
     leipzig_mixed: Path,
     leipzig_news: Path,
+    order_out: Path | None,
+    force_update: bool,
 ) -> None:
     """Stage 1b: Build case-preserving 5,000-word lexicon and freeze cycle-safe plan_5000.json."""
+    # REQ-SRC-06: Enforce frozen-order guard BEFORE doing any work if order_out already exists
+    if order_out is not None and order_out.exists() and not force_update:
+        console.print(
+            f"[red]Refusing to overwrite frozen Deck Order at {order_out}. "
+            "Pass --force-update to intentionally regenerate.[/red]"
+        )
+        raise SystemExit(1)
+
     t0 = time.time()
     leipzig_files = [(leipzig_mixed, 0.65), (leipzig_news, 0.35)]
     with WiktionaryIndex(wiktionary_db) as wiki:
         lexicon = build_lexicon(
             wiki, leipzig_files, target_size=size, output_path=lexicon_out
         )
-        analyses = analyze_lexicon(lexicon, wiki)
+        lemma_ranks = compute_folded_lemma_ranks(wiki, leipzig_files)
+        analyses = analyze_lexicon(lexicon, wiki, lemma_ranks=lemma_ranks)
         bundle = build_clean_plan(
             lexicon,
             analyses,
             wiki,
             lead_gap=lead_gap,
             a1_floor=a1_floor,
+            lemma_ranks=lemma_ranks,
             output_path=plan_out,
         )
         ok, viols = verify_order_invariants(bundle)
@@ -152,6 +183,14 @@ def build_plan_cmd(
         for v in viols[:10]:
             console.print(f"  - {v}")
         raise SystemExit(1)
+
+    if order_out is not None:
+        manifest = plan_bundle_to_deck_order(bundle)
+        try:
+            save_order(manifest, order_out, allow_overwrite=force_update)
+        except FrozenOrderError as exc:
+            console.print(f"[red]{exc}[/red]")
+            raise SystemExit(1) from None
 
     m = bundle.meta
     console.print(
