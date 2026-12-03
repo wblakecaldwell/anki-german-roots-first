@@ -955,3 +955,138 @@ def test_cli_regenerate_missing_key_exits_nonzero(tmp_path: Path) -> None:
     )
     assert res.exit_code == 1
     assert "not found" in res.output.lower()
+
+
+# ---------------------------------------------------------------------------
+# Slice 7: `anki-german verify-pr <PR#>` CLI command
+# ---------------------------------------------------------------------------
+
+
+def test_cli_verify_pr_help_and_options() -> None:
+    runner = CliRunner()
+    res = runner.invoke(main, ["verify-pr", "--help"])
+    assert res.exit_code == 0, res.output
+    assert "--allow-code-changes" in res.output
+    assert "--dry-run" in res.output
+    assert "--repo" in res.output
+    assert "--cards-dir" in res.output
+    assert "--order" in res.output
+
+
+def test_cli_verify_pr_exit_codes_for_pass_fail_and_untrusted_code(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.verify_pr import (
+        PRClassification,
+        PRMetadata,
+        UntrustedCodeChangesError,
+        VerifyPRReport,
+    )
+
+    cards_dir, order_path = _write_inspect_fixture(tmp_path)
+    captured: list[dict] = []
+
+    def _make_report(*, passed: bool, dry_run: bool) -> VerifyPRReport:
+        pr = PRMetadata(
+            pr_number=42,
+            title="Test PR",
+            head_sha="abcdef1234567890",
+            base_ref="main",
+            base_sha="0000000000000000",
+            head_ref="feat/test",
+            url="https://github.com/wblakecaldwell/anki-german-roots-first/pull/42",
+            repo="wblakecaldwell/anki-german-roots-first",
+            changed_files=("README.md",),
+        )
+        cls = PRClassification(
+            tier=0,
+            tier_label="Tier 0 — Offline Only",
+            changed_files=("README.md",),
+            card_diffs=(),
+            audio_clips=(),
+            run_audio_smoke=False,
+            run_enrich_smoke=False,
+            requires_code_approval=False,
+            pipeline_code_files=(),
+        )
+        return VerifyPRReport(
+            pr=pr,
+            classification=cls,
+            verified_at="2026-12-03T17:00:00Z",
+            deck_valid=passed,
+            deck_errors=() if passed else ("sample error",),
+            pytest_passed=passed,
+            pytest_summary="322 passed" if passed else "1 failed",
+            asr_rows=(),
+            enrich_rows=(),
+            passed=passed,
+            status_state="success" if passed else "failure",
+            status_description="PASS" if passed else "FAIL",
+            dry_run=dry_run,
+        )
+
+    runner = CliRunner()
+
+    # 1. Pass with --dry-run -> exit 0
+    def fake_pass(pr_number: int, **kwargs):
+        captured.append({"pr_number": pr_number, **kwargs})
+        return _make_report(passed=True, dry_run=bool(kwargs.get("dry_run")))
+
+    monkeypatch.setattr(cli_mod, "run_verify_pr", fake_pass)
+    ok_res = runner.invoke(
+        main,
+        [
+            "verify-pr",
+            "42",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--dry-run",
+        ],
+    )
+    assert ok_res.exit_code == 0, ok_res.output
+    assert captured[-1]["pr_number"] == 42
+    assert captured[-1]["dry_run"] is True
+    assert captured[-1]["allow_code_changes"] is False
+
+    # 2. Failed verification -> exit 1
+    monkeypatch.setattr(
+        cli_mod,
+        "run_verify_pr",
+        lambda pr_number, **kwargs: _make_report(passed=False, dry_run=False),
+    )
+    fail_res = runner.invoke(
+        main,
+        [
+            "verify-pr",
+            "42",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+        ],
+    )
+    assert fail_res.exit_code == 1
+
+    # 3. Untrusted Tier 2 pipeline code without --allow-code-changes -> exit 2
+    def fake_untrusted(pr_number: int, **kwargs):
+        raise UntrustedCodeChangesError(
+            "Refusing untrusted code; pass --allow-code-changes"
+        )
+
+    monkeypatch.setattr(cli_mod, "run_verify_pr", fake_untrusted)
+    refused_res = runner.invoke(
+        main,
+        [
+            "verify-pr",
+            "42",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+        ],
+    )
+    assert refused_res.exit_code == 2
+    assert "--allow-code-changes" in refused_res.output
