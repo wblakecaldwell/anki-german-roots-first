@@ -28,22 +28,25 @@ from anki_german.audio import (
 )
 from anki_german.compounds import analyze_lexicon
 from anki_german.enrich import (
-    PROMPT_VERSION,
-    ContentCache,
     LLMRunner,
     TransportAbortError,
     find_synonym_clusters,
     generate_disambig_hints,
     generate_item_content,
+    planned_item_to_card,
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
 from anki_german.order import PlanBundle, build_clean_plan, verify_order_invariants
+from anki_german.regenerate import run_regenerate_session
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
+    add_missing_cards,
     load_cards,
     load_order,
     render_inspect_order,
+    upsert_card,
+    validate_card,
 )
 from anki_german.verify import verify_release
 from anki_german.vocab import build_lexicon
@@ -54,7 +57,6 @@ console = Console()
 DEFAULT_WIKTIONARY_DB = Path("data/wiktionary_v2.db")
 DEFAULT_LEXICON_PATH = Path("data/lexicon_5000.json")
 DEFAULT_PLAN_PATH = Path("data/plan_5000.json")
-DEFAULT_CACHE_DB = Path("data/clean_content_cache.db")
 DEFAULT_LEIPZIG_MIXED = Path(
     "data/leipzig/deu_mixed-typical_2011_1M/deu_mixed-typical_2011_1M-words.txt"
 )
@@ -264,7 +266,12 @@ def benchmark_models_cmd(
     type=click.Path(exists=True, path_type=Path),
     default=DEFAULT_WIKTIONARY_DB,
 )
-@click.option("--cache-db", type=click.Path(path_type=Path), default=DEFAULT_CACHE_DB)
+@click.option(
+    "--cards-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Card Source YAML shards directory (deck/cards).",
+)
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--model", default="gemma-4-31b-it")
 @click.option(
@@ -280,57 +287,39 @@ def benchmark_models_cmd(
     help="If > 0, only process the first N planned items (vertical slice).",
 )
 @click.option("--skip-disambig", is_flag=True, default=False)
-@click.option(
-    "--retry-failed",
-    is_flag=True,
-    default=False,
-    help="Re-run cached items whose status != 'ok'.",
-)
 def generate_content_cmd(
     plan: Path,
     wiktionary_db: Path,
-    cache_db: Path,
+    cards_dir: Path,
     base_url: str,
     model: str,
     concurrency: int,
     limit: int,
     skip_disambig: bool,
-    retry_failed: bool,
 ) -> None:
-    """Stage 2: Crash-safe LLM content generation + QA gates + synonym disambiguation."""
+    """Stage 2: Strictly additive LLM content generation directly into Card Source YAML (deck/cards/*.yaml)."""
     import threading
     from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
     bundle = PlanBundle.load(plan)
     items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
 
     t0 = time.time()
-    cached_hits = 0
+    existing_cards = load_cards(cards_dir)
+    skipped_existing = 0
     generated = 0
     ok_cnt = 0
     q_fail_cnt = 0
     inv_cnt = 0
 
-    with (
-        ContentCache(cache_db) as cache,
-        LLMRunner(base_url=base_url, model=model) as runner,
-    ):
-        existing_map = cache.get_all_for_ver(ver_key)
-        pending = []
-        for item in items:
-            ex = existing_map.get(item.canonical_key)
-            if ex is not None and (not retry_failed or ex.status == "ok"):
-                cached_hits += 1
-                if ex.status == "ok":
-                    ok_cnt += 1
-                elif ex.status == "quote_fail":
-                    q_fail_cnt += 1
-                else:
-                    inv_cnt += 1
-            else:
-                pending.append(item)
+    pending = []
+    for item in items:
+        if item.canonical_key in existing_cards:
+            skipped_existing += 1
+        else:
+            pending.append(item)
 
+    with LLMRunner(base_url=base_url, model=model) as runner:
         if pending:
             tls = threading.local()
             wikis_opened: list[WiktionaryIndex] = []
@@ -353,7 +342,6 @@ def generate_content_cmd(
                 pending_iter = iter(pending)
                 in_flight: set = set()
                 with ThreadPoolExecutor(max_workers=workers) as pool:
-                    # Prime all worker slots
                     for _ in range(workers):
                         nxt = next(pending_iter, None)
                         if nxt is not None:
@@ -365,16 +353,24 @@ def generate_content_cmd(
                         )
                         for fut in done_futs:
                             it, res = fut.result()
-                            cache.put(ver_key, res)
                             generated += 1
                             if res.status == "ok":
                                 ok_cnt += 1
+                                card = planned_item_to_card(it, res)
+                                errs = validate_card(card)
+                                if not errs:
+                                    added, _ = add_missing_cards([card], cards_dir)
+                                    if added:
+                                        existing_cards[card.canonical_key] = card
+                                else:
+                                    inv_cnt += 1
+                                    ok_cnt -= 1
                             elif res.status == "quote_fail":
                                 q_fail_cnt += 1
                             else:
                                 inv_cnt += 1
 
-                            done_total = cached_hits + generated
+                            done_total = skipped_existing + generated
                             if (
                                 generated <= 5
                                 or generated % 25 == 0
@@ -394,37 +390,47 @@ def generate_content_cmd(
                             if nxt is not None:
                                 in_flight.add(pool.submit(process_one, nxt))
             except TransportAbortError as exc:
-                console.print(f"[red]Clean abort (cache unpoisoned): {exc}[/red]")
-                raise SystemExit(2)
+                console.print(f"[red]Clean abort (Card Source unpoisoned): {exc}[/red]")
+                raise SystemExit(2) from None
             finally:
                 for w in wikis_opened:
                     w.close()
 
         if not skip_disambig:
-            all_contents = cache.get_all_for_ver(ver_key)
-            clusters = find_synonym_clusters(items, all_contents)
+            all_cards = load_cards(cards_dir)
+            clusters = find_synonym_clusters(items, all_cards)
+            existing_hints = {
+                k: c.disambig_hint for k, c in all_cards.items() if c.disambig_hint
+            }
             print(
-                f"\nRunning synonym-collision pass over {len(clusters)} clusters...",
+                f"\nRunning synonym-collision pass over {len(clusters)} same-POS clusters...",
                 flush=True,
             )
             hints = generate_disambig_hints(
                 items,
-                all_contents,
-                cache,
-                ver_key,
-                runner,
+                all_cards,
+                existing_hints=existing_hints,
+                runner=runner,
                 use_llm=True,
                 concurrency=concurrency,
             )
+            hints_written = 0
+            for ckey, hint in hints.items():
+                card = all_cards.get(ckey)
+                if card is None or card.disambig_hint:
+                    continue
+                card.disambig_hint = hint
+                upsert_card(card, cards_dir, allow_overwrite=True)
+                hints_written += 1
             print(
-                f"Disambiguated {len(hints)} entries across {len(clusters)} synonym clusters.",
+                f"Disambiguated {len(hints)} entries ({hints_written} newly written) across {len(clusters)} synonym clusters.",
                 flush=True,
             )
 
     elapsed = time.time() - t0
     console.print(
         f"[green]Content stage complete in {elapsed / 60:.1f}m:[/green] "
-        f"total={len(items)}, generated={generated}, cached={cached_hits}, "
+        f"total={len(items)}, generated={generated}, skipped_existing={skipped_existing}, "
         f"ok={ok_cnt}, quote_fail={q_fail_cnt}, invalid={inv_cnt}"
     )
 
@@ -734,7 +740,6 @@ def package_apkg_cmd(
 ) -> None:
     """Stage 4a: Package verified Card Source YAML + bundled German audio into a standalone .apkg."""
     resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
-
     t0 = time.time()
     stats = package_clean_apkg(
         cards_dir,
@@ -915,6 +920,80 @@ def inspect_order_cmd(
             f"[red]Key not found in Deck Order ({order_path}): {key}[/red]"
         )
         raise SystemExit(1) from None
+
+
+@main.command("regenerate")
+@click.argument("canonical_key")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Optional Deck Order manifest (deck/order.yaml) for position & CEFR cap display.",
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+    help="Optional local Wiktionary SQLite index for etymology/form QA.",
+)
+@click.option("--base-url", default="http://127.0.0.1:1234/v1")
+@click.option("--model", default="gemma-4-31b-it")
+@click.option(
+    "--layout",
+    type=click.Choice(["auto", "grid-2x2", "top-banner"]),
+    default="auto",
+    help="Candidate comparison layout (`auto` selects grid-2x2 >= 110 cols, else top-banner).",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def regenerate_cmd(
+    canonical_key: str,
+    cards_dir: Path,
+    order_path: Path,
+    wiktionary_db: Path,
+    base_url: str,
+    model: str,
+    layout: str,
+    width: int | None,
+) -> None:
+    """Interactively regenerate one Card Source entry with side-by-side Rich comparison & mandatory diff approval."""
+    out_console = Console(width=width) if width is not None else console
+    cards = load_cards(cards_dir)
+    card = cards.get(canonical_key)
+    if card is None:
+        out_console.print(
+            f"[red]Canonical key not found in Card Source ({cards_dir}): {canonical_key}[/red]"
+        )
+        raise SystemExit(1)
+
+    manifest = load_order(order_path) if order_path.exists() else None
+    wiki = WiktionaryIndex(wiktionary_db) if wiktionary_db.exists() else None
+    try:
+        with LLMRunner(base_url=base_url, model=model) as runner:
+            run_regenerate_session(
+                card,
+                cards_dir=cards_dir,
+                console=out_console,
+                runner=runner,
+                order=manifest,
+                wiki=wiki,
+                layout=layout,
+                model=model,
+            )
+    except TransportAbortError as exc:
+        out_console.print(f"[red]LLM transport error: {exc}[/red]")
+        raise SystemExit(2) from None
+    finally:
+        if wiki is not None:
+            wiki.close()
 
 
 if __name__ == "__main__":
