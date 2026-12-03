@@ -1398,3 +1398,48 @@ def test_verify_example_de_and_story_false_positive_guardrails(tmp_path: Path) -
             ),
         )
         assert verify._verify_example_de(c, entry, 200, ex_html, None) == []
+
+
+def test_verify_shares_gender_leak_and_politician_party_regexes_with_enrich() -> None:
+    """verify.py imports gender-leak (incl. den|dem|des) and politician/party regexes directly from enrich.py."""
+    from anki_german import enrich
+
+    assert verify._NOUN_GENDER_LEAK_RE is enrich._GRAM_GENDER_RE
+    assert verify._POLITICIAN_PARTY_RE is enrich._POLITICIAN_PARTY_RE
+
+    noun_card = Card(
+        canonical_key="Mann|noun|m",
+        lemma="Mann",
+        pos="noun",
+        ipa="/man/",
+        morphology={"gender": "m"},
+        definition="man",
+        example=CardExample(de="Der **Mann** liest.", en="The man reads."),
+    )
+    for leaky_hint in ("takes den accusative", "used with dem", "form of des"):
+        errs = verify._check_disambig_hint(noun_card, leaky_hint, "man")
+        assert any("gender" in e.lower() for e in errs), (
+            f"Expected gender leak error for {leaky_hint!r}, got {errs}"
+        )
+
+    pol_errs_de = verify._check_taste_and_us_english(
+        noun_card,
+        {
+            "Definition": "man",
+            "Word": "der Mann",
+            "ExampleDE": "Der **Mann** wählt die SPD.",
+            "ExampleEN": "The man votes for the party.",
+        },
+    )
+    assert any("Classroom-Safe" in e for e in pol_errs_de), pol_errs_de
+
+    pol_errs_en = verify._check_taste_and_us_english(
+        noun_card,
+        {
+            "Definition": "man",
+            "Word": "der Mann",
+            "ExampleDE": "Der **Mann** spricht heute.",
+            "ExampleEN": "The man speaks about Merkel today.",
+        },
+    )
+    assert any("Classroom-Safe" in e for e in pol_errs_en), pol_errs_en

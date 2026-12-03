@@ -1,6 +1,6 @@
 # Technical Implementation (`anki-german`)
 
-`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,131` lines of Python across 14 modules in `src/anki_german/`).
+`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,322` lines of Python across 14 modules in `src/anki_german/`).
 
 **Core engineering thesis:** *Deterministic data, morphology, and graph compilers own everything factual; the local LLM is sandboxed strictly inside deterministic verification gates for learner prose.* Grammar tables, noun genders, verb separability, case-preserving frequency ranks, prerequisite DAG ordering, audio gain, local German ASR verification, card templates, and zero-slack release verification never rely on unverified LLM output.
 
@@ -16,7 +16,7 @@ All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced 
 
 | Metric | Verified v1.0 Release Value (`data/german-5000-roots-first.apkg`) |
 | --- | --- |
-| Codebase | `21,131` LOC across `14` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
+| Codebase | `21,322` LOC across `14` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
 | Source of truth | `26` YAML shards (`deck/cards/a.yaml`–`z.yaml`) + signed `deck/order.yaml` (`order_sha256` verified) |
 | Deck artifact | `91.93 MiB` (`5,141` notes · `10,273` cards · `10,261` Qwen3-TTS `0.80x` MP3s = `89.53 MiB`) |
 | Subdecks | `::01 Recognition` (`5,141`, `due 1..5141`) · `::02 Production` (`5,132`, `due 1..5132`) |
@@ -224,7 +224,7 @@ Per [ADR-0001](adr/0001-yaml-source-of-truth.md), `data/clean_content_cache.db` 
 
 - **Deterministic sharding (`store.py::save_cards` / `store.py::load_cards`):** Folded German initial (`ä->a`, `ö->o`, `ü->u`, `ß->s`) routes each card to `a.yaml`–`z.yaml`, sorted strictly by `canonical_key`. Queue reordering in `deck/order.yaml` never moves cards between files.
 - **Zero raw HTML & balanced Markdown (`store.py::validate_card`):** Rejects raw HTML tags (`<b>`, `<div>`, etc.), enforces balanced/terminated `**...**` target bolding in `example.de`, requires coupled `example: {de, en}` and `story: {text, wiktionary_quote}` blocks, requires non-blank glosses on all **Excluded Root** parts, and rejects any ordering fields (`position`, `origin`, `freq_rank`) inside card shards.
-- **Strictly additive writes & grammar locking (`store.py::add_missing_cards`, `store.py::refresh_grammar_in_store`):** Default `generate-content` only inserts missing `canonical_key`s and never overwrites existing YAML cards (`REQ-SRC-05`); `--refresh-grammar` skips any field listed in `locked_fields` (`REQ-SRC-08`).
+- **Strictly additive writes & grammar locking (`store.py::add_missing_cards`, `store.py::refresh_grammar_in_store`, `cli.py::refresh_grammar_cmd`):** Default `generate-content` only inserts missing `canonical_key`s and never overwrites existing YAML cards (`REQ-SRC-05`); deterministic Wiktionary refreshes (`anki-german build-plan --refresh-grammar` or `anki-german refresh-grammar`, both supporting `--dry-run`) skip any field listed in `locked_fields` (`REQ-SRC-08`).
 - **Interactive Rich regeneration (`regenerate.py::run_regenerate_session`):** `anki-german regenerate <key>` generates 3 fresh candidates side-by-side in responsive `grid-2x2` or `top-banner` layouts with live QA badges, coupled field-group cherry-picking, and a mandatory diff approval preview before writing to `deck/cards/*.yaml` (`REQ-SRC-07`).
 
 ---
@@ -330,9 +330,13 @@ uv run anki-german inspect-order --with-compounds --origin added_root
 # Interactively regenerate a single Card Source entry (3 candidates + diff approval)
 uv run anki-german regenerate "Arbeiter|noun|m" --model gemma-4-31b-it
 
-# Stage 1: Index Wiktionary v2 morphology & build Deck Order (pass --overwrite-order to replace frozen order)
+# Stage 1: Index Wiktionary v2 morphology & build Deck Order (pass --order-out deck/order.yaml --force-update to replace frozen order)
 uv run anki-german index-wiktionary data/kaikki-german.jsonl.gz
 uv run anki-german build-plan --lead-gap 80 --a1-floor 100
+
+# Refresh unlocked Wiktionary IPA & morphology fields in deck/cards/*.yaml (skips locked_fields; supports --dry-run)
+uv run anki-german refresh-grammar --wiktionary-db data/wiktionary_v2.db --cards-dir deck/cards --dry-run
+uv run anki-german build-plan --refresh-grammar --cards-dir deck/cards --dry-run
 
 # Stage 2: Strictly additive LLM content generation into deck/cards/*.yaml
 uv run anki-german generate-content --model gemma-4-31b-it --concurrency 4

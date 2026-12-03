@@ -17,7 +17,7 @@ Every data element in the compiled **German 5000: Roots First** Anki deck (`germ
 
 - **Author & Citation:** Robyn Speer (2022). *rspeer/wordfreq: v3.0* (v3.0.2). Zenodo. <https://doi.org/10.5281/zenodo.7199437> · <https://github.com/rspeer/wordfreq>
 - **License:** Code under Apache License 2.0; included frequency data files under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), <https://creativecommons.org/licenses/by-sa/4.0/>.
-- **Modifications made:** Combined `wordfreq` German Zipf frequencies with case-preserving Leipzig Corpora counts to rank the top 5,000 modern German lemmas and gate compound prerequisite promotion (`Zipf >= 3.0`).
+- **Modifications made:** Combined `wordfreq` German Zipf frequencies with case-preserving Leipzig Corpora counts to rank the top 5,000 modern German lemmas and gate compound prerequisite promotion (case-preserving folded lemma rank `<= 15,000`).
 
 ### Upstream `wordfreq` License & Data Notices (from `wordfreq==3.1.1` / `rspeer/wordfreq`)
 

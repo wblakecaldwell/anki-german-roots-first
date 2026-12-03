@@ -294,6 +294,30 @@ def format_tts_word(
     return prepare_tts_text(clean_lemma, ensure_period=True)
 
 
+SENT_OVERRIDE_KEYS: tuple[str, ...] = ("sent", "sentence", "example")
+
+
+def extract_word_override(tts_override: Any) -> str | None:
+    """Return explicit word TTS override string from a string or mapping, if present."""
+    if isinstance(tts_override, str) and tts_override.strip():
+        return tts_override.strip()
+    if isinstance(tts_override, Mapping):
+        val = tts_override.get("word")
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return None
+
+
+def extract_sent_override(tts_override: Any) -> str | None:
+    """Return explicit sentence TTS override string accepting ('sent', 'sentence', 'example')."""
+    if isinstance(tts_override, Mapping):
+        for ovr_key in SENT_OVERRIDE_KEYS:
+            val = tts_override.get(ovr_key)
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+    return None
+
+
 def card_tts_word(card: Any) -> str:
     """Compute the grammatical spoken headword (`tts_word`) directly from a `store.Card`."""
     return format_tts_word(
@@ -301,6 +325,56 @@ def card_tts_word(card: Any) -> str:
         card.pos,
         card.morphology,
         tts_override=getattr(card, "tts_override", None),
+    )
+
+
+def card_tts_sentence(card: Any) -> str:
+    """Return raw German sentence text (applying sentence `tts_override` if set) from a `store.Card`."""
+    sent_ovr = extract_sent_override(getattr(card, "tts_override", None))
+    if sent_ovr is not None:
+        return sent_ovr
+    return str(card.example.de)
+
+
+def build_card_audio_job(
+    card: Any,
+    kind: str,
+    *,
+    voice_id: str = DEFAULT_QWEN3_VOICE_ID,
+    model_id: str = DEFAULT_QWEN3_MODEL_ID,
+    tempo: float = DEFAULT_QWEN3_TEMPO,
+    ref_audio_sha256: str = EXPECTED_QWEN3_REF_WAV_SHA256,
+) -> AudioClipJob | None:
+    """Build a single deterministic `AudioClipJob` (`word` or `sent`) from a `store.Card`."""
+    if kind == "word":
+        sep = extract_separability(card.canonical_key, card.pos, card.morphology)
+        raw_text = card_tts_word(card)
+    elif kind == "sent":
+        sep = ""
+        raw_text = card_tts_sentence(card)
+    else:
+        return None
+
+    tts_text = prepare_tts_text(raw_text, ensure_period=True)
+    if not tts_text:
+        return None
+
+    return AudioClipJob(
+        kind=kind,
+        raw_text=raw_text,
+        tts_text=tts_text,
+        filename=audio_filename(
+            kind,
+            tts_text,
+            voice_id=voice_id,
+            separability=sep,
+            model_id=model_id,
+            tempo=tempo,
+            ref_audio_sha256=ref_audio_sha256,
+        ),
+        separability=sep,
+        canonical_key=card.canonical_key,
+        lemma=card.lemma,
     )
 
 
@@ -400,58 +474,17 @@ def collect_audio_jobs_from_store(
     jobs: list[AudioClipJob] = []
     for key in ordered_keys:
         card = cards[key]
-        sep = extract_separability(card.canonical_key, card.pos, card.morphology)
-        raw_word = card_tts_word(card)
-        tts_word = prepare_tts_text(raw_word, ensure_period=True)
-        if tts_word:
-            jobs.append(
-                AudioClipJob(
-                    kind="word",
-                    raw_text=raw_word,
-                    tts_text=tts_word,
-                    filename=audio_filename(
-                        "word",
-                        tts_word,
-                        voice_id=voice_id,
-                        separability=sep,
-                        model_id=model_id,
-                        tempo=tempo,
-                        ref_audio_sha256=ref_audio_sha256,
-                    ),
-                    separability=sep,
-                    canonical_key=card.canonical_key,
-                    lemma=card.lemma,
-                )
+        for kind in ("word", "sent"):
+            job = build_card_audio_job(
+                card,
+                kind,
+                voice_id=voice_id,
+                model_id=model_id,
+                tempo=tempo,
+                ref_audio_sha256=ref_audio_sha256,
             )
-
-        raw_sent = card.example.de
-        if isinstance(card.tts_override, Mapping):
-            for ovr_key in ("sent", "sentence", "example"):
-                sent_ovr = card.tts_override.get(ovr_key)
-                if isinstance(sent_ovr, str) and sent_ovr.strip():
-                    raw_sent = sent_ovr.strip()
-                    break
-        tts_sent = prepare_tts_text(raw_sent, ensure_period=True)
-        if tts_sent:
-            jobs.append(
-                AudioClipJob(
-                    kind="sent",
-                    raw_text=raw_sent,
-                    tts_text=tts_sent,
-                    filename=audio_filename(
-                        "sent",
-                        tts_sent,
-                        voice_id=voice_id,
-                        separability="",
-                        model_id=model_id,
-                        tempo=tempo,
-                        ref_audio_sha256=ref_audio_sha256,
-                    ),
-                    separability="",
-                    canonical_key=card.canonical_key,
-                    lemma=card.lemma,
-                )
-            )
+            if job is not None:
+                jobs.append(job)
     return jobs
 
 

@@ -116,11 +116,13 @@ def test_ci_workflow_yaml_enforces_req_code_07_and_branch_protection_context() -
     triggers = wf.get("on") if "on" in wf else wf.get(True)
     assert isinstance(triggers, dict), "CI workflow must define triggers"
     assert "push" in triggers, "CI must trigger on push (all branches)"
-    # push should not restrict to a subset of branches
+    # push and pull_request should not restrict to a subset of branches
     assert triggers["push"] in (None, {}) or "branches" not in triggers["push"]
-    assert "pull_request" in triggers
-    pr_cfg = triggers["pull_request"] or {}
-    assert "main" in (pr_cfg.get("branches") or [])
+    assert "pull_request" in triggers, "CI must trigger on pull_request (all branches)"
+    assert (
+        triggers["pull_request"] in (None, {})
+        or "branches" not in triggers["pull_request"]
+    )
 
     jobs = wf.get("jobs") or {}
     assert "ci" in jobs, "Job id must be `ci` to match Branch Protection context"
@@ -142,8 +144,11 @@ def test_ci_workflow_yaml_enforces_req_code_07_and_branch_protection_context() -
     assert "--cov-report=json" in run_blob
     assert "--cov-fail-under=85" in run_blob
     assert "scripts/check_coverage_gate.py" in run_blob
-    assert "tests/test_deck_invariants.py" in run_blob
-    assert "tests/test_hygiene.py" in run_blob
+    # Full pytest suite collects deck invariants & hygiene tests in one non-redundant pass
+    assert (REPO_ROOT / "tests" / "test_deck_invariants.py").is_file()
+    assert (REPO_ROOT / "tests" / "test_hygiene.py").is_file()
+    assert run_blob.count("uv run pytest") == 1
+    assert "--ignore" not in run_blob
 
 
 def test_branch_protection_helper_script_matches_remediation_spec_section_7() -> None:
@@ -718,6 +723,23 @@ def _make_fake_gh(
     return client, status_posts, comment_writes
 
 
+def _make_fake_git(*, head_sha: str, dirty_status: str = "", head_rc: int = 0):
+    from anki_german.verify_pr import CommandResult
+
+    def runner(argv: list[str], stdin_text: str | None = None) -> CommandResult:
+        if "rev-parse" in argv and "HEAD" in argv:
+            return CommandResult(
+                head_rc,
+                f"{head_sha}\n" if head_rc == 0 else "",
+                "" if head_rc == 0 else "not a git repo",
+            )
+        if "status" in argv and "--porcelain" in argv:
+            return CommandResult(0, dirty_status, "")
+        return CommandResult(128, "", f"unexpected git command: {argv}")
+
+    return runner
+
+
 def test_run_verify_pr_tier0_transitions_pending_to_success_and_updates_sticky_comment(
     tmp_path: Path,
 ) -> None:
@@ -753,6 +775,7 @@ def test_run_verify_pr_tier0_transitions_pending_to_success_and_updates_sticky_c
         cards_dir=cards_dir,
         order_path=order_path,
         gh_client=gh,
+        git_runner=_make_fake_git(head_sha="99887766554433221100"),
         file_loader=lambda ref, path: (
             base_y if ref == "00000000000000000000" else head_y
         ),
@@ -818,6 +841,7 @@ def test_run_verify_pr_tier1_runs_only_changed_clips_and_reports_failure_on_asr_
         cards_dir=cards_dir,
         order_path=order_path,
         gh_client=gh,
+        git_runner=_make_fake_git(head_sha="11223344556677889900"),
         file_loader=lambda ref, path: (
             base_y if ref == "aaaaaaaaaaaaaaaaaaaa" else head_y
         ),
@@ -910,6 +934,7 @@ def test_run_verify_pr_tier2_refuses_without_allow_code_changes_and_runs_smoke_w
         cards_dir=cards_dir,
         order_path=order_path,
         gh_client=gh,
+        git_runner=_make_fake_git(head_sha="deadbeef000011112222"),
         allow_code_changes=True,
         pytest_runner=lambda: (True, "322 passed"),
         audio_verifier=fake_audio,
@@ -947,6 +972,7 @@ def test_run_verify_pr_dry_run_makes_zero_github_writes(tmp_path: Path) -> None:
         cards_dir=cards_dir,
         order_path=order_path,
         gh_client=gh,
+        git_runner=_make_fake_git(head_sha="fedcba9876543210"),
         dry_run=True,
         pytest_runner=lambda: (True, "322 passed"),
         console=con,
@@ -1023,6 +1049,7 @@ def test_run_verify_pr_reports_failure_on_pytest_or_deck_errors_and_renders_asr_
         cards_dir=cards_dir,
         order_path=order_path,
         gh_client=gh,
+        git_runner=_make_fake_git(head_sha="5555666677778888"),
         require_sign_off=True,
         pytest_runner=lambda: (False, "1 failed, 321 passed"),
     )
@@ -1061,3 +1088,145 @@ def test_run_verify_pr_reports_failure_on_pytest_or_deck_errors_and_renders_asr_
     out = buf.getvalue()
     assert "Farbe|noun|f" in out
     assert "die Farbe" in out
+
+
+def test_run_verify_pr_refuses_when_local_head_mismatches_pr_head_sha(
+    tmp_path: Path,
+) -> None:
+    import pytest
+
+    from anki_german.verify_pr import CheckoutMismatchError, run_verify_pr
+
+    cards_dir, order_path = _build_mini_deck_for_verify_pr(tmp_path)
+    gh, statuses, comment_writes = _make_fake_gh(
+        pr_number=51,
+        head_sha="aaaaaaaaaaaaaaaaaaaa11111111111111111111",
+        base_sha="0000000000000000000000000000000000000000",
+        changed_files=["README.md"],
+    )
+
+    with pytest.raises(CheckoutMismatchError, match="gh pr checkout 51"):
+        run_verify_pr(
+            51,
+            cards_dir=cards_dir,
+            order_path=order_path,
+            gh_client=gh,
+            git_runner=_make_fake_git(
+                head_sha="bbbbbbbbbbbbbbbbbbbb22222222222222222222"
+            ),
+            pytest_runner=lambda: (_ for _ in ()).throw(
+                AssertionError("pytest must not run on mismatched HEAD")
+            ),
+        )
+    assert statuses == []
+    assert comment_writes == []
+
+
+def test_run_verify_pr_refuses_when_tracked_tree_is_dirty(tmp_path: Path) -> None:
+    import pytest
+
+    from anki_german.verify_pr import CheckoutMismatchError, run_verify_pr
+
+    cards_dir, order_path = _build_mini_deck_for_verify_pr(tmp_path)
+    head_sha = "cccccccccccccccccccc33333333333333333333"
+    gh, statuses, comment_writes = _make_fake_gh(
+        pr_number=52,
+        head_sha=head_sha,
+        base_sha="0000000000000000000000000000000000000000",
+        changed_files=["README.md"],
+    )
+
+    with pytest.raises(CheckoutMismatchError, match=r"deck/cards/f\.yaml"):
+        run_verify_pr(
+            52,
+            cards_dir=cards_dir,
+            order_path=order_path,
+            gh_client=gh,
+            git_runner=_make_fake_git(
+                head_sha=head_sha,
+                dirty_status=" M deck/cards/f.yaml\n",
+            ),
+            pytest_runner=lambda: (_ for _ in ()).throw(
+                AssertionError("pytest must not run on dirty tree")
+            ),
+        )
+    assert statuses == []
+    assert comment_writes == []
+
+
+def test_run_verify_pr_succeeds_when_local_head_matches_and_tree_is_clean(
+    tmp_path: Path,
+) -> None:
+    from anki_german.verify_pr import run_verify_pr
+
+    cards_dir, order_path = _build_mini_deck_for_verify_pr(tmp_path)
+    head_sha = "dddddddddddddddddddd44444444444444444444"
+    gh, statuses, comment_writes = _make_fake_gh(
+        pr_number=53,
+        head_sha=head_sha,
+        base_sha="0000000000000000000000000000000000000000",
+        changed_files=["README.md"],
+    )
+
+    report = run_verify_pr(
+        53,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        gh_client=gh,
+        git_runner=_make_fake_git(head_sha=head_sha, dirty_status=""),
+        pytest_runner=lambda: (True, "322 passed"),
+    )
+    assert report.passed is True
+    assert [s["state"] for s in statuses] == ["pending", "success"]
+    assert len(comment_writes) == 1
+
+
+def test_verify_pr_reuses_shared_audio_job_and_override_helpers() -> None:
+    from anki_german.audio import (
+        build_card_audio_job,
+        extract_sent_override,
+        extract_word_override,
+    )
+    from anki_german.store import Card, CardExample
+    from anki_german.verify_pr import build_audio_jobs_for_clips
+
+    assert extract_word_override("die Farbe") == "die Farbe"
+    assert extract_word_override({"word": "das Haus"}) == "das Haus"
+    assert extract_sent_override({"sent": "A"}) == "A"
+    assert extract_sent_override({"sentence": "B"}) == "B"
+    assert extract_sent_override({"example": "C"}) == "C"
+
+    cards = {
+        "Farbe|noun|f": Card(
+            canonical_key="Farbe|noun|f",
+            lemma="Farbe",
+            pos="noun",
+            ipa="/ˈfaʁbə/",
+            morphology={"gender": "f"},
+            definition="color",
+            example=CardExample(
+                de="Die **Farbe** ist hell.", en="The color is bright."
+            ),
+            tts_override={"example": "Die Farbe ist sehr hell."},
+        ),
+        "umgehen|verb|sep": Card(
+            canonical_key="umgehen|verb|sep",
+            lemma="umgehen",
+            pos="verb",
+            ipa="/ˈʊmˌɡeːən/",
+            morphology={"separable": True},
+            definition="to deal with",
+            example=CardExample(de="Er **geht** damit **um**.", en="He deals with it."),
+        ),
+    }
+
+    jobs = build_audio_jobs_for_clips(
+        cards,
+        [("Farbe|noun|f", "sent"), ("umgehen|verb|sep", "word")],
+    )
+    assert jobs == [
+        build_card_audio_job(cards["Farbe|noun|f"], "sent"),
+        build_card_audio_job(cards["umgehen|verb|sep"], "word"),
+    ]
+    assert jobs[0].raw_text == "Die Farbe ist sehr hell."
+    assert jobs[1].separability == "sep"

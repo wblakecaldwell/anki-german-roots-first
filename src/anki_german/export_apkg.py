@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import html
-import inspect
 import itertools
 import json
 import os
@@ -24,6 +23,7 @@ from anki_german.audio import (
     DEFAULT_QWEN3_VOICE_ID,
     audio_filename,
     card_tts_word,
+    extract_sent_override,
     extract_separability,
     prepare_tts_text,
 )
@@ -587,11 +587,9 @@ def card_tts_text(card: Card, kind: str) -> str:
     """Return raw German text fed into `prepare_tts_text` for a card's word or sentence clip."""
     if kind == "word":
         return card_tts_word(card)
-    if isinstance(card.tts_override, Mapping):
-        for k in ("sent", "sentence", "example"):
-            val = card.tts_override.get(k)
-            if isinstance(val, str) and val.strip():
-                return val.strip()
+    sent_ovr = extract_sent_override(card.tts_override)
+    if sent_ovr is not None:
+        return sent_ovr
     return strip_markdown_bold(card.example.de)
 
 
@@ -610,13 +608,7 @@ def resolve_card_audio_filename(
     ref_audio_sha256: str | None = None,
     audio_filename_fn: Callable[..., str] | None = None,
 ) -> str:
-    """Resolve deterministic MP3 filename for a Card's word or sentence clip.
-
-    Automatically forwards 6-dimension `REQ-AUDI-07` kwargs (`separability`, `model_id`,
-    `tempo`, `ref_audio_sha256`) when accepted by `audio_filename_fn` / `audio.audio_filename`,
-    while guaranteeing distinct hashes for dual-separability verbs (`REQ-AUDI-06`) even with
-    legacy 3-argument resolvers.
-    """
+    """Resolve deterministic MP3 filename for a Card's word or sentence clip (REQ-AUDI-06/07)."""
     raw_text = card_tts_text(card, kind)
     tts_text = prepare_tts_text(raw_text, ensure_period=True)
     if not tts_text:
@@ -626,23 +618,15 @@ def resolve_card_audio_filename(
     sep = card_verb_separability(card) if kind == "word" else ""
     fn = audio_filename_fn or audio_filename
 
-    sig = inspect.signature(fn)
-    params = sig.parameters
-    has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
-
-    kwargs: dict[str, Any] = {}
-    if has_var_kw or "voice_id" in params:
-        kwargs["voice_id"] = resolved_voice_id
-    if has_var_kw or "separability" in params:
-        kwargs["separability"] = sep
-    elif sep and "voice_id" in kwargs:
-        # Pre-6-dim fallback: distinguish sep vs insep verb word audio per REQ-AUDI-06
-        kwargs["voice_id"] = f"{resolved_voice_id}|{sep}"
-    if model_id is not None and (has_var_kw or "model_id" in params):
+    kwargs: dict[str, Any] = {
+        "voice_id": resolved_voice_id,
+        "separability": sep,
+    }
+    if model_id is not None:
         kwargs["model_id"] = model_id
-    if tempo is not None and (has_var_kw or "tempo" in params):
+    if tempo is not None:
         kwargs["tempo"] = tempo
-    if ref_audio_sha256 is not None and (has_var_kw or "ref_audio_sha256" in params):
+    if ref_audio_sha256 is not None:
         kwargs["ref_audio_sha256"] = ref_audio_sha256
 
     return fn(kind, tts_text, **kwargs)
