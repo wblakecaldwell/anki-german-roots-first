@@ -10,6 +10,11 @@ import click
 from rich.console import Console
 from rich.table import Table
 
+from anki_german.asr import (
+    PRIMARY_ASR_MODEL,
+    SECOND_OPINION_ASR_MODEL,
+    verify_audio_batch,
+)
 from anki_german.audio import (
     DEFAULT_QWEN3_AUDIO_DIR,
     DEFAULT_QWEN3_MODEL_ID,
@@ -17,7 +22,9 @@ from anki_german.audio import (
     DEFAULT_QWEN3_REF_WAV,
     DEFAULT_QWEN3_TEMPO,
     DEFAULT_QWEN3_VOICE_ID,
+    collect_audio_jobs_from_store,
     generate_qwen3_audio_batch,
+    verify_reference_voice,
 )
 from anki_german.compounds import analyze_lexicon
 from anki_german.enrich import (
@@ -424,23 +431,29 @@ def generate_content_cmd(
 
 @main.command("generate-audio")
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
 )
 @click.option(
-    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
-@click.option("--model", default="gemma-4-31b-it")
 @click.option(
     "--audio-dir",
     type=click.Path(path_type=Path),
     default=DEFAULT_QWEN3_AUDIO_DIR,
-    help="Output directory for MP3 cache.",
+    help="Output directory for Qwen3-TTS MP3 cache.",
 )
 @click.option(
     "--ref-audio",
     type=click.Path(path_type=Path),
     default=DEFAULT_QWEN3_REF_WAV,
-    help="Reference WAV for Qwen3-TTS.",
+    help="Reference WAV for Qwen3-TTS (SHA-256 verified on load).",
 )
 @click.option(
     "--ref-text",
@@ -464,33 +477,36 @@ def generate_content_cmd(
     default=DEFAULT_QWEN3_TEMPO,
     help="Pitch-preserving ffmpeg atempo for Qwen3-TTS.",
 )
+@click.option(
+    "--prune-orphans",
+    is_flag=True,
+    default=False,
+    help="Delete unreferenced orphan .mp3 files in --audio-dir before synthesis.",
+)
 @click.option("--limit", type=int, default=0)
 def generate_audio_cmd(
-    plan: Path,
-    cache_db: Path,
-    model: str,
+    cards_dir: Path,
+    order_path: Path,
     audio_dir: Path,
     ref_audio: Path,
     ref_text: Path,
     voice_id: str,
     qwen3_model: str,
     tempo: float,
+    prune_orphans: bool,
     limit: int,
 ) -> None:
-    """Stage 3: Synthesize German MP3 audio via Qwen3-TTS (Apache 2.0 MLX)."""
-    bundle = PlanBundle.load(plan)
-    items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
-
-    with ContentCache(cache_db) as cache:
-        contents = cache.get_all_for_ver(ver_key)
-
-    clips: list[tuple[str, str]] = []
-    for it in items:
-        clips.append(("word", it.tts_word))
-        res = contents.get(it.canonical_key)
-        if res and res.example_de:
-            clips.append(("sent", res.example_de))
+    """Stage 3: Synthesize German MP3 audio from Card Source YAML via Qwen3-TTS (Apache 2.0 MLX)."""
+    ref_sha256, _ = verify_reference_voice(ref_audio, ref_text)
+    jobs = collect_audio_jobs_from_store(
+        cards_dir=cards_dir,
+        order_path=order_path,
+        voice_id=voice_id,
+        model_id=qwen3_model,
+        tempo=tempo,
+        ref_audio_sha256=ref_sha256,
+        limit=limit,
+    )
 
     t0 = time.time()
 
@@ -504,18 +520,20 @@ def generate_audio_cmd(
             eta_s = rem / rate if rate > 0 else 0
             print(
                 f"  [audio/qwen3 {done:>5}/{total}] gen={st['generated']} skip={st['skipped']} "
+                f"retry={st['retried_clips']} flag={st['flagged_clips']} "
                 f"size={st['total_bytes'] / (1024 * 1024):.1f}MB ETA={eta_s:.0f}s",
                 flush=True,
             )
 
     stats = generate_qwen3_audio_batch(
-        clips,
+        jobs,
         ref_wav=ref_audio,
         ref_text_path=ref_text,
         audio_dir=audio_dir,
         voice_id=voice_id,
         model_id=qwen3_model,
         tempo=tempo,
+        prune_orphans=prune_orphans,
         on_progress=on_prog,
     )
 
@@ -523,12 +541,138 @@ def generate_audio_cmd(
     console.print(
         f"[green]Audio stage (qwen3) complete in {time.time() - t0:.1f}s:[/green] "
         f"unique={stats['total_unique']}, generated={stats['generated']}, skipped={stats['skipped']}, "
+        f"retried={stats['retried_clips']}, flagged={stats['flagged_clips']}, "
+        f"quarantined={stats.get('quarantined', 0)}, pruned={stats.get('pruned_orphans', 0)}, "
         f"gain={stats['gain_db']:+.1f}dB, total_size={mb:.1f}MB, errors={len(stats['errors'])}"
     )
-    if stats["errors"]:
+    if (
+        stats["errors"]
+        or stats.get("flagged_clips", 0) > 0
+        or stats.get("quarantined", 0) > 0
+    ):
         for err in stats["errors"][:10]:
             console.print(f"  [red]{err}[/red]")
         raise SystemExit(1)
+
+
+@main.command("verify-audio")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--audio-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_QWEN3_AUDIO_DIR,
+    help="Directory containing synthesized Qwen3-TTS MP3 clips.",
+)
+@click.option(
+    "--ref-audio",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_WAV,
+    help="Reference WAV used for 6-dimension REQ-AUDI-07 filename hashing.",
+)
+@click.option(
+    "--ref-text",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_TEXT,
+    help="Reference transcript for Qwen3-TTS.",
+)
+@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID)
+@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID)
+@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO)
+@click.option(
+    "--primary-model",
+    default=PRIMARY_ASR_MODEL,
+    help="Primary local MLX German ASR model ID.",
+)
+@click.option(
+    "--secondary-model",
+    default=SECOND_OPINION_ASR_MODEL,
+    help="Second-opinion local MLX German ASR model ID.",
+)
+@click.option(
+    "--cache-dir",
+    type=click.Path(path_type=Path),
+    default=Path("data/eval/asr"),
+    help="Directory for resumable local ASR JSONL caches.",
+)
+@click.option(
+    "--json-out",
+    type=click.Path(path_type=Path),
+    default=None,
+    help="Optional JSON report output path.",
+)
+@click.option("--limit", type=int, default=0)
+def verify_audio_cmd(
+    cards_dir: Path,
+    order_path: Path,
+    audio_dir: Path,
+    ref_audio: Path,
+    ref_text: Path,
+    voice_id: str,
+    qwen3_model: str,
+    tempo: float,
+    primary_model: str,
+    secondary_model: str,
+    cache_dir: Path,
+    json_out: Path | None,
+    limit: int,
+) -> None:
+    """Verify Qwen3-TTS MP3s via acoustic checks and 100% local MLX German ASR."""
+    ref_sha256, _ = verify_reference_voice(ref_audio, ref_text)
+    jobs = collect_audio_jobs_from_store(
+        cards_dir=cards_dir,
+        order_path=order_path,
+        voice_id=voice_id,
+        model_id=qwen3_model,
+        tempo=tempo,
+        ref_audio_sha256=ref_sha256,
+        limit=limit,
+    )
+
+    t0 = time.time()
+    report = verify_audio_batch(
+        jobs,
+        audio_dir,
+        primary_model=primary_model,
+        secondary_model=secondary_model,
+        cache_dir=cache_dir,
+    )
+    if json_out is not None:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(
+            json.dumps(report.to_dict(), indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    console.print(
+        f"Audio ASR verification in {time.time() - t0:.1f}s: "
+        f"total={report.total_clips}, passed={report.passed_clips}, failed={report.failed_clips}, "
+        f"second_opinion={report.second_opinion_count}, missing={len(report.missing_files)}, "
+        f"acoustic_fails={len(report.acoustic_failures)}"
+    )
+    console.print(f"Categories: {report.category_counts}")
+    if not report.passed:
+        console.print("[red]AUDIO VERIFICATION FAILED:[/red]")
+        for col in report.dual_sep_collisions[:10]:
+            console.print(f"  - [red]{col}[/red]")
+        for fail in report.failed_results()[:20]:
+            console.print(
+                f"  - {fail.filename} ({fail.canonical_key}) [{fail.category}]: "
+                f"exp={fail.tts_text!r} t1={fail.primary_transcript!r} v3={fail.secondary_transcript!r}"
+            )
+        raise SystemExit(1)
+    console.print("[green]AUDIO VERIFICATION PASSED (0 failures)[/green]")
 
 
 @main.command("package-apkg")
