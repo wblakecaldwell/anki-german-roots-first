@@ -10,6 +10,11 @@ import click
 from rich.console import Console
 from rich.table import Table
 
+from anki_german.asr import (
+    PRIMARY_ASR_MODEL,
+    SECOND_OPINION_ASR_MODEL,
+    verify_audio_batch,
+)
 from anki_german.audio import (
     DEFAULT_QWEN3_AUDIO_DIR,
     DEFAULT_QWEN3_MODEL_ID,
@@ -17,26 +22,31 @@ from anki_german.audio import (
     DEFAULT_QWEN3_REF_WAV,
     DEFAULT_QWEN3_TEMPO,
     DEFAULT_QWEN3_VOICE_ID,
+    collect_audio_jobs_from_store,
     generate_qwen3_audio_batch,
+    verify_reference_voice,
 )
 from anki_german.compounds import analyze_lexicon
 from anki_german.enrich import (
-    PROMPT_VERSION,
-    ContentCache,
     LLMRunner,
     TransportAbortError,
     find_synonym_clusters,
     generate_disambig_hints,
     generate_item_content,
+    planned_item_to_card,
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
 from anki_german.order import PlanBundle, build_clean_plan, verify_order_invariants
+from anki_german.regenerate import run_regenerate_session
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
+    add_missing_cards,
     load_cards,
     load_order,
     render_inspect_order,
+    upsert_card,
+    validate_card,
 )
 from anki_german.verify import verify_release
 from anki_german.vocab import build_lexicon
@@ -47,7 +57,6 @@ console = Console()
 DEFAULT_WIKTIONARY_DB = Path("data/wiktionary_v2.db")
 DEFAULT_LEXICON_PATH = Path("data/lexicon_5000.json")
 DEFAULT_PLAN_PATH = Path("data/plan_5000.json")
-DEFAULT_CACHE_DB = Path("data/clean_content_cache.db")
 DEFAULT_LEIPZIG_MIXED = Path(
     "data/leipzig/deu_mixed-typical_2011_1M/deu_mixed-typical_2011_1M-words.txt"
 )
@@ -257,7 +266,12 @@ def benchmark_models_cmd(
     type=click.Path(exists=True, path_type=Path),
     default=DEFAULT_WIKTIONARY_DB,
 )
-@click.option("--cache-db", type=click.Path(path_type=Path), default=DEFAULT_CACHE_DB)
+@click.option(
+    "--cards-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Card Source YAML shards directory (deck/cards).",
+)
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--model", default="gemma-4-31b-it")
 @click.option(
@@ -273,57 +287,39 @@ def benchmark_models_cmd(
     help="If > 0, only process the first N planned items (vertical slice).",
 )
 @click.option("--skip-disambig", is_flag=True, default=False)
-@click.option(
-    "--retry-failed",
-    is_flag=True,
-    default=False,
-    help="Re-run cached items whose status != 'ok'.",
-)
 def generate_content_cmd(
     plan: Path,
     wiktionary_db: Path,
-    cache_db: Path,
+    cards_dir: Path,
     base_url: str,
     model: str,
     concurrency: int,
     limit: int,
     skip_disambig: bool,
-    retry_failed: bool,
 ) -> None:
-    """Stage 2: Crash-safe LLM content generation + QA gates + synonym disambiguation."""
+    """Stage 2: Strictly additive LLM content generation directly into Card Source YAML (deck/cards/*.yaml)."""
     import threading
     from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
     bundle = PlanBundle.load(plan)
     items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
 
     t0 = time.time()
-    cached_hits = 0
+    existing_cards = load_cards(cards_dir)
+    skipped_existing = 0
     generated = 0
     ok_cnt = 0
     q_fail_cnt = 0
     inv_cnt = 0
 
-    with (
-        ContentCache(cache_db) as cache,
-        LLMRunner(base_url=base_url, model=model) as runner,
-    ):
-        existing_map = cache.get_all_for_ver(ver_key)
-        pending = []
-        for item in items:
-            ex = existing_map.get(item.canonical_key)
-            if ex is not None and (not retry_failed or ex.status == "ok"):
-                cached_hits += 1
-                if ex.status == "ok":
-                    ok_cnt += 1
-                elif ex.status == "quote_fail":
-                    q_fail_cnt += 1
-                else:
-                    inv_cnt += 1
-            else:
-                pending.append(item)
+    pending = []
+    for item in items:
+        if item.canonical_key in existing_cards:
+            skipped_existing += 1
+        else:
+            pending.append(item)
 
+    with LLMRunner(base_url=base_url, model=model) as runner:
         if pending:
             tls = threading.local()
             wikis_opened: list[WiktionaryIndex] = []
@@ -346,7 +342,6 @@ def generate_content_cmd(
                 pending_iter = iter(pending)
                 in_flight: set = set()
                 with ThreadPoolExecutor(max_workers=workers) as pool:
-                    # Prime all worker slots
                     for _ in range(workers):
                         nxt = next(pending_iter, None)
                         if nxt is not None:
@@ -358,16 +353,24 @@ def generate_content_cmd(
                         )
                         for fut in done_futs:
                             it, res = fut.result()
-                            cache.put(ver_key, res)
                             generated += 1
                             if res.status == "ok":
                                 ok_cnt += 1
+                                card = planned_item_to_card(it, res)
+                                errs = validate_card(card)
+                                if not errs:
+                                    added, _ = add_missing_cards([card], cards_dir)
+                                    if added:
+                                        existing_cards[card.canonical_key] = card
+                                else:
+                                    inv_cnt += 1
+                                    ok_cnt -= 1
                             elif res.status == "quote_fail":
                                 q_fail_cnt += 1
                             else:
                                 inv_cnt += 1
 
-                            done_total = cached_hits + generated
+                            done_total = skipped_existing + generated
                             if (
                                 generated <= 5
                                 or generated % 25 == 0
@@ -387,60 +390,76 @@ def generate_content_cmd(
                             if nxt is not None:
                                 in_flight.add(pool.submit(process_one, nxt))
             except TransportAbortError as exc:
-                console.print(f"[red]Clean abort (cache unpoisoned): {exc}[/red]")
-                raise SystemExit(2)
+                console.print(f"[red]Clean abort (Card Source unpoisoned): {exc}[/red]")
+                raise SystemExit(2) from None
             finally:
                 for w in wikis_opened:
                     w.close()
 
         if not skip_disambig:
-            all_contents = cache.get_all_for_ver(ver_key)
-            clusters = find_synonym_clusters(items, all_contents)
+            all_cards = load_cards(cards_dir)
+            clusters = find_synonym_clusters(items, all_cards)
+            existing_hints = {
+                k: c.disambig_hint for k, c in all_cards.items() if c.disambig_hint
+            }
             print(
-                f"\nRunning synonym-collision pass over {len(clusters)} clusters...",
+                f"\nRunning synonym-collision pass over {len(clusters)} same-POS clusters...",
                 flush=True,
             )
             hints = generate_disambig_hints(
                 items,
-                all_contents,
-                cache,
-                ver_key,
-                runner,
+                all_cards,
+                existing_hints=existing_hints,
+                runner=runner,
                 use_llm=True,
                 concurrency=concurrency,
             )
+            hints_written = 0
+            for ckey, hint in hints.items():
+                card = all_cards.get(ckey)
+                if card is None or card.disambig_hint:
+                    continue
+                card.disambig_hint = hint
+                upsert_card(card, cards_dir, allow_overwrite=True)
+                hints_written += 1
             print(
-                f"Disambiguated {len(hints)} entries across {len(clusters)} synonym clusters.",
+                f"Disambiguated {len(hints)} entries ({hints_written} newly written) across {len(clusters)} synonym clusters.",
                 flush=True,
             )
 
     elapsed = time.time() - t0
     console.print(
         f"[green]Content stage complete in {elapsed / 60:.1f}m:[/green] "
-        f"total={len(items)}, generated={generated}, cached={cached_hits}, "
+        f"total={len(items)}, generated={generated}, skipped_existing={skipped_existing}, "
         f"ok={ok_cnt}, quote_fail={q_fail_cnt}, invalid={inv_cnt}"
     )
 
 
 @main.command("generate-audio")
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
 )
 @click.option(
-    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
-@click.option("--model", default="gemma-4-31b-it")
 @click.option(
     "--audio-dir",
     type=click.Path(path_type=Path),
     default=DEFAULT_QWEN3_AUDIO_DIR,
-    help="Output directory for MP3 cache.",
+    help="Output directory for Qwen3-TTS MP3 cache.",
 )
 @click.option(
     "--ref-audio",
     type=click.Path(path_type=Path),
     default=DEFAULT_QWEN3_REF_WAV,
-    help="Reference WAV for Qwen3-TTS.",
+    help="Reference WAV for Qwen3-TTS (SHA-256 verified on load).",
 )
 @click.option(
     "--ref-text",
@@ -464,33 +483,36 @@ def generate_content_cmd(
     default=DEFAULT_QWEN3_TEMPO,
     help="Pitch-preserving ffmpeg atempo for Qwen3-TTS.",
 )
+@click.option(
+    "--prune-orphans",
+    is_flag=True,
+    default=False,
+    help="Delete unreferenced orphan .mp3 files in --audio-dir before synthesis.",
+)
 @click.option("--limit", type=int, default=0)
 def generate_audio_cmd(
-    plan: Path,
-    cache_db: Path,
-    model: str,
+    cards_dir: Path,
+    order_path: Path,
     audio_dir: Path,
     ref_audio: Path,
     ref_text: Path,
     voice_id: str,
     qwen3_model: str,
     tempo: float,
+    prune_orphans: bool,
     limit: int,
 ) -> None:
-    """Stage 3: Synthesize German MP3 audio via Qwen3-TTS (Apache 2.0 MLX)."""
-    bundle = PlanBundle.load(plan)
-    items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
-
-    with ContentCache(cache_db) as cache:
-        contents = cache.get_all_for_ver(ver_key)
-
-    clips: list[tuple[str, str]] = []
-    for it in items:
-        clips.append(("word", it.tts_word))
-        res = contents.get(it.canonical_key)
-        if res and res.example_de:
-            clips.append(("sent", res.example_de))
+    """Stage 3: Synthesize German MP3 audio from Card Source YAML via Qwen3-TTS (Apache 2.0 MLX)."""
+    ref_sha256, _ = verify_reference_voice(ref_audio, ref_text)
+    jobs = collect_audio_jobs_from_store(
+        cards_dir=cards_dir,
+        order_path=order_path,
+        voice_id=voice_id,
+        model_id=qwen3_model,
+        tempo=tempo,
+        ref_audio_sha256=ref_sha256,
+        limit=limit,
+    )
 
     t0 = time.time()
 
@@ -504,18 +526,20 @@ def generate_audio_cmd(
             eta_s = rem / rate if rate > 0 else 0
             print(
                 f"  [audio/qwen3 {done:>5}/{total}] gen={st['generated']} skip={st['skipped']} "
+                f"retry={st['retried_clips']} flag={st['flagged_clips']} "
                 f"size={st['total_bytes'] / (1024 * 1024):.1f}MB ETA={eta_s:.0f}s",
                 flush=True,
             )
 
     stats = generate_qwen3_audio_batch(
-        clips,
+        jobs,
         ref_wav=ref_audio,
         ref_text_path=ref_text,
         audio_dir=audio_dir,
         voice_id=voice_id,
         model_id=qwen3_model,
         tempo=tempo,
+        prune_orphans=prune_orphans,
         on_progress=on_prog,
     )
 
@@ -523,22 +547,154 @@ def generate_audio_cmd(
     console.print(
         f"[green]Audio stage (qwen3) complete in {time.time() - t0:.1f}s:[/green] "
         f"unique={stats['total_unique']}, generated={stats['generated']}, skipped={stats['skipped']}, "
+        f"retried={stats['retried_clips']}, flagged={stats['flagged_clips']}, "
+        f"quarantined={stats.get('quarantined', 0)}, pruned={stats.get('pruned_orphans', 0)}, "
         f"gain={stats['gain_db']:+.1f}dB, total_size={mb:.1f}MB, errors={len(stats['errors'])}"
     )
-    if stats["errors"]:
+    if (
+        stats["errors"]
+        or stats.get("flagged_clips", 0) > 0
+        or stats.get("quarantined", 0) > 0
+    ):
         for err in stats["errors"][:10]:
             console.print(f"  [red]{err}[/red]")
         raise SystemExit(1)
 
 
+@main.command("verify-audio")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--audio-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_QWEN3_AUDIO_DIR,
+    help="Directory containing synthesized Qwen3-TTS MP3 clips.",
+)
+@click.option(
+    "--ref-audio",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_WAV,
+    help="Reference WAV used for 6-dimension REQ-AUDI-07 filename hashing.",
+)
+@click.option(
+    "--ref-text",
+    type=click.Path(path_type=Path),
+    default=DEFAULT_QWEN3_REF_TEXT,
+    help="Reference transcript for Qwen3-TTS.",
+)
+@click.option("--voice-id", default=DEFAULT_QWEN3_VOICE_ID)
+@click.option("--qwen3-model", default=DEFAULT_QWEN3_MODEL_ID)
+@click.option("--tempo", type=float, default=DEFAULT_QWEN3_TEMPO)
+@click.option(
+    "--primary-model",
+    default=PRIMARY_ASR_MODEL,
+    help="Primary local MLX German ASR model ID.",
+)
+@click.option(
+    "--secondary-model",
+    default=SECOND_OPINION_ASR_MODEL,
+    help="Second-opinion local MLX German ASR model ID.",
+)
+@click.option(
+    "--cache-dir",
+    type=click.Path(path_type=Path),
+    default=Path("data/eval/asr"),
+    help="Directory for resumable local ASR JSONL caches.",
+)
+@click.option(
+    "--json-out",
+    type=click.Path(path_type=Path),
+    default=None,
+    help="Optional JSON report output path.",
+)
+@click.option("--limit", type=int, default=0)
+def verify_audio_cmd(
+    cards_dir: Path,
+    order_path: Path,
+    audio_dir: Path,
+    ref_audio: Path,
+    ref_text: Path,
+    voice_id: str,
+    qwen3_model: str,
+    tempo: float,
+    primary_model: str,
+    secondary_model: str,
+    cache_dir: Path,
+    json_out: Path | None,
+    limit: int,
+) -> None:
+    """Verify Qwen3-TTS MP3s via acoustic checks and 100% local MLX German ASR."""
+    ref_sha256, _ = verify_reference_voice(ref_audio, ref_text)
+    jobs = collect_audio_jobs_from_store(
+        cards_dir=cards_dir,
+        order_path=order_path,
+        voice_id=voice_id,
+        model_id=qwen3_model,
+        tempo=tempo,
+        ref_audio_sha256=ref_sha256,
+        limit=limit,
+    )
+
+    t0 = time.time()
+    report = verify_audio_batch(
+        jobs,
+        audio_dir,
+        primary_model=primary_model,
+        secondary_model=secondary_model,
+        cache_dir=cache_dir,
+    )
+    if json_out is not None:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(
+            json.dumps(report.to_dict(), indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    console.print(
+        f"Audio ASR verification in {time.time() - t0:.1f}s: "
+        f"total={report.total_clips}, passed={report.passed_clips}, failed={report.failed_clips}, "
+        f"second_opinion={report.second_opinion_count}, missing={len(report.missing_files)}, "
+        f"acoustic_fails={len(report.acoustic_failures)}"
+    )
+    console.print(f"Categories: {report.category_counts}")
+    if not report.passed:
+        console.print("[red]AUDIO VERIFICATION FAILED:[/red]")
+        for col in report.dual_sep_collisions[:10]:
+            console.print(f"  - [red]{col}[/red]")
+        for fail in report.failed_results()[:20]:
+            console.print(
+                f"  - {fail.filename} ({fail.canonical_key}) [{fail.category}]: "
+                f"exp={fail.tts_text!r} t1={fail.primary_transcript!r} v3={fail.secondary_transcript!r}"
+            )
+        raise SystemExit(1)
+    console.print("[green]AUDIO VERIFICATION PASSED (0 failures)[/green]")
+
+
 @main.command("package-apkg")
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
 )
 @click.option(
-    "--cache-db", type=click.Path(exists=True, path_type=Path), default=DEFAULT_CACHE_DB
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
-@click.option("--model", default="gemma-4-31b-it")
 @click.option(
     "--audio-dir", type=click.Path(path_type=Path), default=DEFAULT_QWEN3_AUDIO_DIR
 )
@@ -555,80 +711,89 @@ def generate_audio_cmd(
 )
 @click.option("--deck-name", default="German 5000: Roots First")
 @click.option("--limit", type=int, default=0)
+@click.option(
+    "--require-sign-off",
+    is_flag=True,
+    default=False,
+    help="Require valid sign_off.order_sha256 on deck/order.yaml before packaging.",
+)
+@click.option(
+    "--no-require-audio",
+    is_flag=True,
+    default=False,
+    help="Allow packaging without bundled MP3 files (for offline layout checks).",
+)
 @click.option("--preview-html", type=click.Path(path_type=Path), default=None)
 @click.option("--preview-count", type=int, default=50)
 def package_apkg_cmd(
-    plan: Path,
-    cache_db: Path,
-    model: str,
+    cards_dir: Path,
+    order_path: Path,
     audio_dir: Path,
     voice_id: str,
     output: Path,
     deck_name: str,
     limit: int,
+    require_sign_off: bool,
+    no_require_audio: bool,
     preview_html: Path | None,
     preview_count: int,
 ) -> None:
-    """Stage 4a: Package verified notes + bundled German audio into a standalone .apkg and optional spot-check HTML."""
-    bundle = PlanBundle.load(plan)
-    items = bundle.items[:limit] if limit > 0 else bundle.items
-    ver_key = f"{model}:{PROMPT_VERSION}"
+    """Stage 4a: Package verified Card Source YAML + bundled German audio into a standalone .apkg."""
     resolved_voice_id = (voice_id or "").strip() or DEFAULT_QWEN3_VOICE_ID
-
-    with ContentCache(cache_db) as cache:
-        contents = cache.get_all_for_ver(ver_key)
-        disambig_hints = cache.get_disambig_hints(ver_key)
-
     t0 = time.time()
     stats = package_clean_apkg(
-        items,
-        contents,
-        disambig_hints,
+        cards_dir,
+        order_path,
         output,
         deck_name=deck_name,
         audio_dir=audio_dir,
         voice_id=resolved_voice_id,
-        require_audio=True,
+        require_audio=not no_require_audio,
+        require_sign_off=require_sign_off,
+        limit=limit,
     )
     console.print(
         f"[green]Packaged {output} in {time.time() - t0:.1f}s:[/green] "
         f"notes={stats['notes']}, recog={stats['recog_cards']}, prod={stats['prod_cards']}, "
-        f"media={stats['media_files']}, size={stats['apkg_mb']} MB, "
-        f"quote_pass={stats['quote_pass']}, quote_fail={stats['quote_fail']}"
+        f"media={stats['media_files']}, size={stats['apkg_mib']} MiB, "
+        f"stories={stats['stories_included']}"
     )
 
     if preview_html is not None:
-        # Stratified sample across the entire range
-        n = len(items)
-        if n <= preview_count:
-            sample = items
-        else:
-            step = (n - 1) / max(1, preview_count - 1)
-            idxs = sorted({round(i * step) for i in range(preview_count)})
-            sample = [items[i] for i in idxs]
         render_preview_html(
-            sample,
-            contents,
-            disambig_hints,
+            cards_dir,
+            order_path,
             preview_html,
             title=f"{deck_name} — Spot Check",
             audio_dir=audio_dir,
             voice_id=resolved_voice_id,
+            limit=preview_count,
         )
         console.print(
-            f"[green]Rendered {len(sample)} stratified preview cards to {preview_html}[/green]"
+            f"[green]Rendered stratified preview cards to {preview_html}[/green]"
         )
 
 
 @main.command("verify-release")
 @click.argument("apkg", type=click.Path(exists=True, path_type=Path))
 @click.option(
-    "--plan", type=click.Path(exists=True, path_type=Path), default=DEFAULT_PLAN_PATH
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
 )
 @click.option(
     "--wiktionary-db",
     type=click.Path(exists=True, path_type=Path),
-    default=DEFAULT_WIKTIONARY_DB,
+    default=None,
+    help="Optional local wiktionary_v2.db for additional form_of and quote verification.",
 )
 @click.option(
     "--repo-root", type=click.Path(exists=True, path_type=Path), default=Path(".")
@@ -638,20 +803,38 @@ def package_apkg_cmd(
     multiple=True,
     help="Optional pattern(s) that must not appear in tracked repo files.",
 )
+@click.option(
+    "--allow-unsigned",
+    is_flag=True,
+    default=False,
+    help="Allow verifying an unsigned deck/order.yaml (release builds must be signed).",
+)
+@click.option(
+    "--no-require-audio",
+    is_flag=True,
+    default=False,
+    help="Skip bundled audio presence requirement.",
+)
 def verify_release_cmd(
     apkg: Path,
-    plan: Path,
-    wiktionary_db: Path,
+    cards_dir: Path,
+    order_path: Path,
+    wiktionary_db: Path | None,
     repo_root: Path,
     forbidden_pattern: tuple[str, ...],
+    allow_unsigned: bool,
+    no_require_audio: bool,
 ) -> None:
-    """Stage 4b: Verify all release invariants on a built .apkg and repository hygiene."""
+    """Stage 4b: Verify all release invariants on a built .apkg with 0.0% slack."""
     report = verify_release(
         apkg,
-        plan_path=plan,
+        cards_dir=cards_dir,
+        order_path=order_path,
         wiktionary_db=wiktionary_db,
         repo_root=repo_root,
         forbidden_patterns=forbidden_pattern,
+        require_audio=not no_require_audio,
+        require_sign_off=not allow_unsigned,
     )
     console.print(json.dumps(report.stats, indent=2))
     if report.warnings:
@@ -662,7 +845,7 @@ def verify_release_cmd(
         for f in report.failures:
             console.print(f"  - {f}")
         raise SystemExit(1)
-    console.print("[green]RELEASE VERIFICATION PASSED (0 critical failures)[/green]")
+    console.print("[green]RELEASE VERIFICATION PASSED (0 failures)[/green]")
 
 
 @main.command("inspect-order")
@@ -737,6 +920,80 @@ def inspect_order_cmd(
             f"[red]Key not found in Deck Order ({order_path}): {key}[/red]"
         )
         raise SystemExit(1) from None
+
+
+@main.command("regenerate")
+@click.argument("canonical_key")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Optional Deck Order manifest (deck/order.yaml) for position & CEFR cap display.",
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+    help="Optional local Wiktionary SQLite index for etymology/form QA.",
+)
+@click.option("--base-url", default="http://127.0.0.1:1234/v1")
+@click.option("--model", default="gemma-4-31b-it")
+@click.option(
+    "--layout",
+    type=click.Choice(["auto", "grid-2x2", "top-banner"]),
+    default="auto",
+    help="Candidate comparison layout (`auto` selects grid-2x2 >= 110 cols, else top-banner).",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def regenerate_cmd(
+    canonical_key: str,
+    cards_dir: Path,
+    order_path: Path,
+    wiktionary_db: Path,
+    base_url: str,
+    model: str,
+    layout: str,
+    width: int | None,
+) -> None:
+    """Interactively regenerate one Card Source entry with side-by-side Rich comparison & mandatory diff approval."""
+    out_console = Console(width=width) if width is not None else console
+    cards = load_cards(cards_dir)
+    card = cards.get(canonical_key)
+    if card is None:
+        out_console.print(
+            f"[red]Canonical key not found in Card Source ({cards_dir}): {canonical_key}[/red]"
+        )
+        raise SystemExit(1)
+
+    manifest = load_order(order_path) if order_path.exists() else None
+    wiki = WiktionaryIndex(wiktionary_db) if wiktionary_db.exists() else None
+    try:
+        with LLMRunner(base_url=base_url, model=model) as runner:
+            run_regenerate_session(
+                card,
+                cards_dir=cards_dir,
+                console=out_console,
+                runner=runner,
+                order=manifest,
+                wiki=wiki,
+                layout=layout,
+                model=model,
+            )
+    except TransportAbortError as exc:
+        out_console.print(f"[red]LLM transport error: {exc}[/red]")
+        raise SystemExit(2) from None
+    finally:
+        if wiki is not None:
+            wiki.close()
 
 
 if __name__ == "__main__":
