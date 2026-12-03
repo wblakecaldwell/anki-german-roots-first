@@ -89,6 +89,7 @@ STRICT_HOMOPHONE_SETS: tuple[frozenset[str], ...] = (
     frozenset({"lies", "ließ", "liess"}),
     frozenset({"leihen", "laien"}),
     frozenset({"eh", "e"}),
+    frozenset({"ah", "a"}),
     frozenset({"es", "s"}),
     frozenset({"oh", "o"}),
     frozenset({"weh", "w"}),
@@ -123,6 +124,8 @@ STRICT_HOMOPHONE_SETS: tuple[frozenset[str], ...] = (
     frozenset({"stopp", "stop"}),
     frozenset({"fantasie", "phantasie"}),
     frozenset({"fantastisch", "phantastisch"}),
+    frozenset({"geografie", "geographie"}),
+    frozenset({"high", "hi", "hai"}),
     frozenset({"potenzial", "potential"}),
 )
 
@@ -217,6 +220,12 @@ ALLOWED_SPACING_PAIRS: tuple[tuple[str, str], ...] = (
     ("hinzu bestellen", "hinzubestellen"),
     ("software programmen", "softwareprogrammen"),
     ("genauso", "genau so"),
+    ("euro gruppe", "eurogruppe"),
+    ("auseinander gegangen", "auseinandergegangen"),
+    ("zusagen", "zu sagen"),
+    ("fertigstellen", "fertig stellen"),
+    ("irgendeine", "irgend eine"),
+    ("miteinander", "mit einander"),
 )
 
 # Continuous-speech ASR phrase-fusion artifacts tracked transparently

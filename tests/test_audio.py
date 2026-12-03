@@ -1477,3 +1477,103 @@ def test_verify_dual_separability_filenames_detects_collision() -> None:
     errs = audio.verify_dual_separability_filenames([j1, j2])
     assert len(errs) == 1
     assert "umgehen" in errs[0]
+
+
+def test_encode_pcm_to_mp3_peak_backoff_recovers_intersample_overshoot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Lossy MP3 overshoot >= 0.99 after alimiter retries once at gain_db - 2.0 and succeeds."""
+    seen_afs: list[str] = []
+
+    def _fake_run(cmd: list[str], **_kw: object) -> object:
+        seen_afs.append(cmd[cmd.index("-af") + 1])
+        Path(cmd[-1]).write_bytes(b"ID3" + b"\x00" * 1024)
+
+        class _Res:
+            returncode = 0
+            stderr = b""
+
+        return _Res()
+
+    monkeypatch.setattr(audio.subprocess, "run", _fake_run)
+    clipped_ac = audio.ClipAcoustics(
+        22050, 1.0, 0.2, -14.0, -14.0, 1.0, 0.0, clipped_99=2, speech_dur_s=0.8
+    )
+    clean_ac = audio.ClipAcoustics(
+        22050, 1.0, 0.16, -15.9, -15.8, 0.85, -1.4, clipped_99=0, speech_dur_s=0.8
+    )
+    calls = {"n": 0}
+
+    def _fake_ac(_p: Path) -> audio.ClipAcoustics:
+        calls["n"] += 1
+        return clipped_ac if calls["n"] == 1 else clean_ac
+
+    monkeypatch.setattr(audio, "compute_mp3_acoustics", _fake_ac)
+
+    out_path = tmp_path / "ag5k_s_overshoot.mp3"
+    pcm = audio._float32_to_pcm16(_make_sine_like(2400, 0.2))
+    sz = audio._encode_pcm_to_mp3(
+        pcm, 24000, out_path, gain_db=1.9, tempo=0.80, kind="sent"
+    )
+    assert sz > 500
+    assert out_path.is_file()
+    assert len(seen_afs) == 2
+    assert "volume=+1.9dB" in seen_afs[0]
+    assert "volume=-0.1dB" in seen_afs[1]
+
+
+def test_asr_duden_homophone_and_spacing_additions() -> None:
+    """Duden spelling/spacing doublets and exact Bundesdeutsch IPA homophones pass ASR."""
+    from anki_german import asr
+
+    assert asr.classify_word_clip(
+        "die Geografie.", "die Geografie.", "Die Geographie", "Die Geographie"
+    ) == (
+        "homophone_allowlisted",
+        True,
+    )
+    assert asr.classify_sent_clip(
+        "In der Schule lernen wir viel über die Geografie von Europa.",
+        "In der Schule lernen wir viel über die Geografie von Europa.",
+        "In der Schule lernen wir viel über die Geographie von Europa.",
+        "In der Schule lernen wir viel über die Geographie von Europa.",
+    ) == ("homophone_or_doublet_variant", True)
+    assert asr.classify_word_clip("high.", "high.", "Hi.", "hai") == (
+        "homophone_allowlisted",
+        True,
+    )
+    assert asr.classify_word_clip("ah.", "ah.", "a.", "a.") == (
+        "homophone_allowlisted",
+        True,
+    )
+    assert asr.classify_word_clip(
+        "die Euro-Gruppe.", "die Euro-Gruppe.", "Die Eurogruppe", "Die Eurogruppe."
+    ) == (
+        "orthographic_spacing_variant",
+        True,
+    )
+    assert asr.classify_word_clip("zusagen.", "zusagen.", "zu sagen.", "zu sagen.") == (
+        "orthographic_spacing_variant",
+        True,
+    )
+    assert asr.classify_word_clip(
+        "fertigstellen.", "fertigstellen.", "Fertig stellen.", "fertig stellen."
+    ) == ("orthographic_spacing_variant", True)
+    assert asr.classify_sent_clip(
+        "Die beiden Freunde sind leider auseinander gegangen.",
+        "Die beiden Freunde sind leider auseinander gegangen.",
+        "Die beiden Freunde sind leider auseinandergegangen.",
+        "Die beiden Freunde sind leider auseinandergegangen.",
+    ) == ("orthographic_spacing_variant", True)
+    assert asr.classify_sent_clip(
+        "Hast du irgend eine Idee, wie wir das lösen können?",
+        "Hast du irgend eine Idee, wie wir das lösen können?",
+        "Hast du irgendeine Idee, wie wir das lösen können?",
+        "Hast du irgendeine Idee, wie wir das lösen können?",
+    ) == ("orthographic_spacing_variant", True)
+    assert asr.classify_sent_clip(
+        "Wir sind nur sehr entfernt mit einander verwandt.",
+        "Wir sind nur sehr entfernt mit einander verwandt.",
+        "Wir sind nur sehr entfernt miteinander verwandt.",
+        "Wir sind nur sehr entfernt miteinander verwandt.",
+    ) == ("orthographic_spacing_variant", True)

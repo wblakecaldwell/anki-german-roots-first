@@ -917,6 +917,7 @@ def _encode_pcm_to_mp3(
     tempo: float = DEFAULT_QWEN3_TEMPO,
     kind: str | None = None,
     validate_output: bool = True,
+    _peak_backoff_attempted: bool = False,
 ) -> int:
     """Pipe raw PCM directly into ffmpeg and write atomically to out_path; returns file size."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -968,6 +969,23 @@ def _encode_pcm_to_mp3(
         ok, reasons = validate_acoustics(ac, kind=kind)
         if not ok:
             tmp_path.unlink(missing_ok=True)
+            # Lossy 32 kbps MP3 encoding can occasionally add ~0.5 dB inter-sample overshoot
+            # on sharp transients right after alimiter=limit=0.95:level=false; back off once.
+            if (
+                not _peak_backoff_attempted
+                and len(reasons) == 1
+                and reasons[0].startswith("peak_clipped(")
+            ):
+                return _encode_pcm_to_mp3(
+                    pcm,
+                    sample_rate,
+                    out_path,
+                    gain_db=round(gain_db - 2.0, 1),
+                    tempo=tempo,
+                    kind=kind,
+                    validate_output=validate_output,
+                    _peak_backoff_attempted=True,
+                )
             raise RuntimeError(
                 f"Encoded MP3 failed acoustic gate for {out_path.name}: {', '.join(reasons)}"
             )
