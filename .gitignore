@@ -1,0 +1,29 @@
+# Local deck exports, personal scheduling data, voices, audio, and downloaded dictionaries
+data/
+*.apkg
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.jsonl.gz
+*.onnx
+*.onnx.json
+*.mp3
+*.wav
+*.pt
+*.bin
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/

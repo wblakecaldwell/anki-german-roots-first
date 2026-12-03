@@ -1,0 +1,33 @@
+[project]
+name = "anki-german"
+version = "0.1.0"
+description = "German compound breakdown, Wiktionary-grounded etymology stories, mnemonics, and prerequisite ordering for Anki decks."
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Blake Caldwell", email = "blakecaldwell@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "genanki>=0.13.1",
+    "httpx>=0.29.0",
+    "rich>=15.0.0",
+    "wordfreq>=3.1.1",
+]
+
+[project.optional-dependencies]
+qwen3 = [
+    "mlx-audio==0.6.9",
+    "numpy>=1.26.0",
+]
+piper = [
+    "piper-tts>=1.8.0",
+]
+
+[project.scripts]
+anki-german = "anki_german.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

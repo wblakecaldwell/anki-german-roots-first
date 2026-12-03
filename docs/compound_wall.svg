@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 428" width="980" height="428">
+  <style>
+    .bg { fill: #f7f6f2; }
+    .title { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; font-weight: 800; fill: #141413; letter-spacing: -0.02em; }
+    .sub { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; fill: #6b6a66; }
+    .ptitle { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; font-weight: 700; fill: #141413; }
+    .psub { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; fill: #6b6a66; }
+    .tick { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #6b6a66; }
+    .bar-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; font-weight: 700; }
+    .annot { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; font-weight: 700; }
+    .legend { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; fill: #292927; }
+    .foot { font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; fill: #575652; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="980" height="428" rx="8"/>
+  <rect x="0.5" y="0.5" width="979" height="427" rx="8" fill="none" stroke="#dedcd6"/>
+
+  <text x="28" y="31" class="title">Compounds &amp; Derivations in German: Frequency Order vs. Prerequisite Order</text>
+  <text x="28" y="48" class="sub">Each bar = compound &amp; derived content words per 500-card block (identical Y-axis &amp; color scale on both panels)</text>
+  <line x1="28" y1="58" x2="952" y2="58" stroke="#141413" stroke-width="1.5"/>
+
+  <text x="62" y="79" class="ptitle">Before: Pure Frequency Order</text>
+  <text x="462" y="79" text-anchor="end" class="annot" fill="#b91c1c">420 arrive before a useful root</text>
+  <line x1="62" y1="326.0" x2="462" y2="326.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="54" y="329.5" text-anchor="end" class="tick">0</text>
+  <line x1="62" y1="268.5" x2="462" y2="268.5" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="54" y="272.0" text-anchor="end" class="tick">60</text>
+  <line x1="62" y1="211.0" x2="462" y2="211.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="54" y="214.5" text-anchor="end" class="tick">120</text>
+  <line x1="62" y1="153.5" x2="462" y2="153.5" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="54" y="157.0" text-anchor="end" class="tick">180</text>
+  <line x1="62" y1="96.0" x2="462" y2="96.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="54" y="99.5" text-anchor="end" class="tick">240</text>
+  <rect x="100.0" y="96" width="84.0" height="230" fill="#d92b1e" opacity="0.06" rx="3"/>
+  <text x="142.0" y="111" text-anchor="middle" class="annot" fill="#b91c1c">THE WALL (#500–#1,500)</text>
+  <rect x="68.4" y="308.8" width="27.2" height="17.2" fill="#059669" opacity="0.72"/>
+  <rect x="68.4" y="304.0" width="27.2" height="4.8" fill="#d97706" opacity="0.82"/>
+  <rect x="68.4" y="282.9" width="27.2" height="21.1" fill="#d92b1e" rx="1"/>
+  <text x="82.0" y="278.9" text-anchor="middle" class="bar-num" fill="#b91c1c">22</text>
+  <text x="82.0" y="342" text-anchor="middle" class="tick">0.5k</text>
+  <rect x="108.4" y="263.7" width="27.2" height="62.3" fill="#059669" opacity="0.72"/>
+  <rect x="108.4" y="258.9" width="27.2" height="4.8" fill="#d97706" opacity="0.82"/>
+  <rect x="108.4" y="203.3" width="27.2" height="55.6" fill="#d92b1e" rx="1"/>
+  <text x="122.0" y="199.3" text-anchor="middle" class="bar-num" fill="#b91c1c">58</text>
+  <text x="122.0" y="342" text-anchor="middle" class="tick">1k</text>
+  <rect x="148.4" y="253.2" width="27.2" height="72.8" fill="#059669" opacity="0.72"/>
+  <rect x="148.4" y="245.5" width="27.2" height="7.7" fill="#d97706" opacity="0.82"/>
+  <rect x="148.4" y="183.2" width="27.2" height="62.3" fill="#d92b1e" rx="1"/>
+  <text x="162.0" y="179.2" text-anchor="middle" class="bar-num" fill="#b91c1c">65</text>
+  <text x="162.0" y="342" text-anchor="middle" class="tick">1.5k</text>
+  <rect x="188.4" y="231.1" width="27.2" height="94.9" fill="#059669" opacity="0.72"/>
+  <rect x="188.4" y="212.0" width="27.2" height="19.2" fill="#d97706" opacity="0.82"/>
+  <rect x="188.4" y="167.9" width="27.2" height="44.1" fill="#d92b1e" rx="1"/>
+  <text x="202.0" y="163.9" text-anchor="middle" class="bar-num" fill="#b91c1c">46</text>
+  <text x="202.0" y="342" text-anchor="middle" class="tick">2k</text>
+  <rect x="228.4" y="199.5" width="27.2" height="126.5" fill="#059669" opacity="0.72"/>
+  <rect x="228.4" y="186.1" width="27.2" height="13.4" fill="#d97706" opacity="0.82"/>
+  <rect x="228.4" y="137.2" width="27.2" height="48.9" fill="#d92b1e" rx="1"/>
+  <text x="242.0" y="133.2" text-anchor="middle" class="bar-num" fill="#b91c1c">51</text>
+  <text x="242.0" y="342" text-anchor="middle" class="tick">2.5k</text>
+  <rect x="268.4" y="192.8" width="27.2" height="133.2" fill="#059669" opacity="0.72"/>
+  <rect x="268.4" y="177.5" width="27.2" height="15.3" fill="#d97706" opacity="0.82"/>
+  <rect x="268.4" y="147.7" width="27.2" height="29.7" fill="#d92b1e" rx="1"/>
+  <text x="282.0" y="143.7" text-anchor="middle" class="bar-num" fill="#b91c1c">31</text>
+  <text x="282.0" y="342" text-anchor="middle" class="tick">3k</text>
+  <rect x="308.4" y="190.9" width="27.2" height="135.1" fill="#059669" opacity="0.72"/>
+  <rect x="308.4" y="173.6" width="27.2" height="17.2" fill="#d97706" opacity="0.82"/>
+  <rect x="308.4" y="138.2" width="27.2" height="35.5" fill="#d92b1e" rx="1"/>
+  <text x="322.0" y="134.2" text-anchor="middle" class="bar-num" fill="#b91c1c">37</text>
+  <text x="322.0" y="342" text-anchor="middle" class="tick">3.5k</text>
+  <rect x="348.4" y="181.3" width="27.2" height="144.7" fill="#059669" opacity="0.72"/>
+  <rect x="348.4" y="164.0" width="27.2" height="17.2" fill="#d97706" opacity="0.82"/>
+  <rect x="348.4" y="125.7" width="27.2" height="38.3" fill="#d92b1e" rx="1"/>
+  <text x="362.0" y="121.7" text-anchor="middle" class="bar-num" fill="#b91c1c">40</text>
+  <text x="362.0" y="342" text-anchor="middle" class="tick">4k</text>
+  <rect x="388.4" y="170.8" width="27.2" height="155.2" fill="#059669" opacity="0.72"/>
+  <rect x="388.4" y="159.2" width="27.2" height="11.5" fill="#d97706" opacity="0.82"/>
+  <rect x="388.4" y="125.7" width="27.2" height="33.5" fill="#d92b1e" rx="1"/>
+  <text x="402.0" y="121.7" text-anchor="middle" class="bar-num" fill="#b91c1c">35</text>
+  <text x="402.0" y="342" text-anchor="middle" class="tick">4.5k</text>
+  <rect x="428.4" y="173.6" width="27.2" height="152.4" fill="#059669" opacity="0.72"/>
+  <rect x="428.4" y="156.4" width="27.2" height="17.2" fill="#d97706" opacity="0.82"/>
+  <rect x="428.4" y="122.8" width="27.2" height="33.5" fill="#d92b1e" rx="1"/>
+  <text x="442.0" y="118.8" text-anchor="middle" class="bar-num" fill="#b91c1c">35</text>
+  <text x="442.0" y="342" text-anchor="middle" class="tick">5k</text>
+  <line x1="62" y1="326" x2="462" y2="326" stroke="#141413" stroke-width="1.3"/>
+  <text x="262.0" y="360" text-anchor="middle" class="psub">Card position (in 500-card blocks)</text>
+  <text x="19" y="211.0" text-anchor="middle" transform="rotate(-90 19 211.0)" class="psub">Compound &amp; derived cards</text>
+
+  <text x="532" y="79" class="ptitle">After: Spaced Prerequisite Order (This Deck)</text>
+  <text x="932" y="79" text-anchor="end" class="annot" fill="#059669">0 useful-root inversions</text>
+  <line x1="532" y1="326.0" x2="932" y2="326.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="524" y="329.5" text-anchor="end" class="tick">0</text>
+  <line x1="532" y1="268.5" x2="932" y2="268.5" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="524" y="272.0" text-anchor="end" class="tick">60</text>
+  <line x1="532" y1="211.0" x2="932" y2="211.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="524" y="214.5" text-anchor="end" class="tick">120</text>
+  <line x1="532" y1="153.5" x2="932" y2="153.5" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="524" y="157.0" text-anchor="end" class="tick">180</text>
+  <line x1="532" y1="96.0" x2="932" y2="96.0" stroke="#e2dfd7" stroke-width="1"/>
+  <text x="524" y="99.5" text-anchor="end" class="tick">240</text>
+  <rect x="538.4" y="286.7" width="27.2" height="39.3" fill="#059669" opacity="0.72"/>
+  <rect x="538.4" y="282.9" width="27.2" height="3.8" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="552.0" y="342" text-anchor="middle" class="tick">0.5k</text>
+  <rect x="578.4" y="214.8" width="27.2" height="111.2" fill="#059669" opacity="0.72"/>
+  <rect x="578.4" y="208.1" width="27.2" height="6.7" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="592.0" y="342" text-anchor="middle" class="tick">1k</text>
+  <rect x="618.4" y="195.7" width="27.2" height="130.3" fill="#059669" opacity="0.72"/>
+  <rect x="618.4" y="187.0" width="27.2" height="8.6" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="632.0" y="342" text-anchor="middle" class="tick">1.5k</text>
+  <rect x="658.4" y="173.6" width="27.2" height="152.4" fill="#059669" opacity="0.72"/>
+  <rect x="658.4" y="155.4" width="27.2" height="18.2" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="672.0" y="342" text-anchor="middle" class="tick">2k</text>
+  <rect x="698.4" y="168.8" width="27.2" height="157.2" fill="#059669" opacity="0.72"/>
+  <rect x="698.4" y="152.5" width="27.2" height="16.3" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="712.0" y="342" text-anchor="middle" class="tick">2.5k</text>
+  <rect x="738.4" y="167.9" width="27.2" height="158.1" fill="#059669" opacity="0.72"/>
+  <rect x="738.4" y="154.5" width="27.2" height="13.4" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="752.0" y="342" text-anchor="middle" class="tick">3k</text>
+  <rect x="778.4" y="161.2" width="27.2" height="164.8" fill="#059669" opacity="0.72"/>
+  <rect x="778.4" y="148.7" width="27.2" height="12.5" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="792.0" y="342" text-anchor="middle" class="tick">3.5k</text>
+  <rect x="818.4" y="155.4" width="27.2" height="170.6" fill="#059669" opacity="0.72"/>
+  <rect x="818.4" y="136.2" width="27.2" height="19.2" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="832.0" y="342" text-anchor="middle" class="tick">4k</text>
+  <rect x="858.4" y="148.7" width="27.2" height="177.3" fill="#059669" opacity="0.72"/>
+  <rect x="858.4" y="131.5" width="27.2" height="17.2" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="872.0" y="342" text-anchor="middle" class="tick">4.5k</text>
+  <rect x="898.4" y="147.8" width="27.2" height="178.2" fill="#059669" opacity="0.72"/>
+  <rect x="898.4" y="137.2" width="27.2" height="10.5" fill="#d97706" opacity="0.82" rx="1"/>
+  <text x="912.0" y="342" text-anchor="middle" class="tick">5k</text>
+  <line x1="532" y1="326" x2="932" y2="326" stroke="#141413" stroke-width="1.3"/>
+  <text x="732.0" y="360" text-anchor="middle" class="psub">Card position (in 500-card blocks)</text>
+
+  <rect x="540" y="99" width="222" height="50" rx="4" fill="#ffffff" stroke="#dedcd6"/>
+  <text x="549" y="115" class="annot" fill="#141413">~80-card (4–5 day) lead time:</text>
+  <text x="549" y="130" class="psub">246 roots moved up · 157 added</text>
+  <text x="549" y="143" class="psub">First 100 cards 100% unchanged</text>
+
+  <rect x="62" y="376" width="12" height="12" fill="#059669" opacity="0.72" rx="2"/>
+  <text x="80" y="386" class="legend">All roots already learned</text>
+
+  <rect x="262" y="376" width="12" height="12" fill="#d97706" opacity="0.82" rx="2"/>
+  <text x="280" y="386" class="legend">Rare/archaic root — no standalone card (138 cards)</text>
+
+  <rect x="614" y="376" width="12" height="12" fill="#d92b1e" rx="2"/>
+  <text x="632" y="386" class="legend">Useful root comes later — memorized blind (420 → 0)</text>
+
+  <line x1="28" y1="400" x2="952" y2="400" stroke="#dedcd6" stroke-width="1"/>
+  <text x="28" y="416" class="foot">Not plotted: 189 fused function words (e.g. allerdings, überhaupt, trotzdem) are kept as standalone words rather than split into historical roots.</text>
+</svg>
