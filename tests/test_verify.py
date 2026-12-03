@@ -404,118 +404,57 @@ def _package_clean(
 
 
 def _create_mini_wiktionary_db(db_path: Path) -> Path:
-    con = sqlite3.connect(db_path)
-    con.execute(
-        """
-        CREATE TABLE entries (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            word TEXT NOT NULL,
-            word_lower TEXT NOT NULL,
-            pos TEXT NOT NULL,
-            etymology_text TEXT NOT NULL,
-            etymology_templates TEXT NOT NULL,
-            glosses TEXT NOT NULL,
-            ipa TEXT NOT NULL,
-            is_archaic INTEGER NOT NULL DEFAULT 0,
-            is_inflection_only INTEGER NOT NULL DEFAULT 0,
-            morph_json TEXT NOT NULL,
-            sense_tags TEXT NOT NULL,
-            all_sense_tags TEXT NOT NULL,
-            head_expansion TEXT NOT NULL
-        )
-        """
-    )
-    con.execute(
-        """
-        CREATE TABLE form_of (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            form_exact TEXT NOT NULL,
-            form_lower TEXT NOT NULL,
-            lemma TEXT NOT NULL,
-            pos TEXT NOT NULL,
-            tags TEXT NOT NULL,
-            is_archaic_or_dialectal INTEGER NOT NULL DEFAULT 0
-        )
-        """
-    )
-    entries = [
-        (
-            "entwickeln",
-            "entwickeln",
-            "verb",
-            "From ent- + wickeln.",
-            "[]",
-            json.dumps(["to develop"]),
-            "ɛntˈvɪkl̩n",
-            0,
-            0,
-            "{}",
-            "[]",
-            "[]",
-            "",
-        ),
-        (
-            "Mädchen",
-            "mädchen",
-            "noun",
-            "Diminutive of Magd (maiden).",
-            "[]",
-            json.dumps(["girl"]),
-            "ˈmɛːtçən",
-            0,
-            0,
-            "{}",
-            "[]",
-            "[]",
-            "",
-        ),
-        (
-            "einwickeln",
-            "einwickeln",
-            "verb",
-            "From ein- + wickeln.",
-            "[]",
-            json.dumps(["to wrap up"]),
-            "ˈaɪ̯nˌvɪkl̩n",
-            0,
-            0,
-            "{}",
-            "[]",
-            "[]",
-            "",
-        ),
-        (
-            "wickeln",
-            "wickeln",
-            "verb",
-            "",
-            "[]",
-            json.dumps(["to wrap"]),
-            "ˈvɪkl̩n",
-            0,
-            0,
-            "{}",
-            "[]",
-            "[]",
-            "",
-        ),
+    import gzip
+
+    from anki_german.wiktionary import build_index
+
+    records = [
+        {
+            "word": "entwickeln",
+            "lang_code": "de",
+            "pos": "verb",
+            "etymology_text": "From ent- + wickeln.",
+            "senses": [{"glosses": ["to develop"]}],
+        },
+        {
+            "word": "Mädchen",
+            "lang_code": "de",
+            "pos": "noun",
+            "etymology_text": "Diminutive of Magd (maiden).",
+            "senses": [{"glosses": ["girl"]}],
+        },
+        {
+            "word": "einwickeln",
+            "lang_code": "de",
+            "pos": "verb",
+            "etymology_text": "From ein- + wickeln.",
+            "senses": [{"glosses": ["to wrap up"]}],
+        },
+        {
+            "word": "wickeln",
+            "lang_code": "de",
+            "pos": "verb",
+            "etymology_text": "",
+            "senses": [{"glosses": ["to wrap"]}],
+        },
+        {
+            "word": "wickle",
+            "lang_code": "de",
+            "pos": "verb",
+            "senses": [
+                {
+                    "glosses": ["first-person singular present of wickeln"],
+                    "form_of": [{"word": "wickeln"}],
+                    "tags": ["form-of"],
+                }
+            ],
+        },
     ]
-    con.executemany(
-        """
-        INSERT INTO entries (
-            word, word_lower, pos, etymology_text, etymology_templates,
-            glosses, ipa, is_archaic, is_inflection_only, morph_json,
-            sense_tags, all_sense_tags, head_expansion
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        entries,
-    )
-    con.execute(
-        "INSERT INTO form_of (form_exact, form_lower, lemma, pos, tags, is_archaic_or_dialectal) VALUES (?, ?, ?, ?, ?, ?)",
-        ("wickle", "wickle", "wickeln", "verb", "[]", 0),
-    )
-    con.commit()
-    con.close()
+    jsonl_gz = db_path.with_suffix(".jsonl.gz")
+    with gzip.open(jsonl_gz, "wt", encoding="utf-8") as fh:
+        for rec in records:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    build_index(jsonl_gz, db_path)
     return db_path
 
 
