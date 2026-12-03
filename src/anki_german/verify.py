@@ -14,7 +14,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from anki_german.enrich import _SEE_REF_RE, _clean_etym_text
+from anki_german.enrich import (
+    _GRAM_GENDER_RE as _NOUN_GENDER_LEAK_RE,
+)
+from anki_german.enrich import (
+    _POLITICIAN_PARTY_RE,
+    _SEE_REF_RE,
+    _clean_etym_text,
+)
 from anki_german.export_apkg import (
     compute_prerequisite_for_map,
     resolve_card_audio_filename,
@@ -178,10 +185,6 @@ _BARE_POS_HINTS = frozenset(
 _REDUNDANT_EMBEDDED_POS_RE = re.compile(
     r"(?:\((?:noun|verb|adj\.?|adjective|adv\.?|adverb|prep\.?|conj\.?|pron\.?)\)|"
     r"^(?:noun|verb|adjective|adverb)\s*[·:;,-])",
-    re.IGNORECASE,
-)
-_NOUN_GENDER_LEAK_RE = re.compile(
-    r"\b(?:der|die|das|masc\.?|fem\.?|neut\.?|masculine|feminine|neuter)\b",
     re.IGNORECASE,
 )
 _ENGLISH_COGNATE_ALLOWLIST: dict[str, frozenset[str]] = {
@@ -887,6 +890,11 @@ def _check_taste_and_us_english(
             errors.append(
                 f"{key}: {fname} violates Classroom-Safe (PG) standard ({m_pg.group(0)!r})"
             )
+        m_pol = _POLITICIAN_PARTY_RE.search(val)
+        if m_pol:
+            errors.append(
+                f"{key}: {fname} violates Classroom-Safe (PG) partisan politics standard ({m_pol.group(0)!r})"
+            )
 
     # PartsHTML gloss cells must also use US English spelling
     for _raw_w, raw_g in _PART_CELL_RE.findall(fmap.get("PartsHTML", "")):
@@ -902,6 +910,11 @@ def _check_taste_and_us_english(
         if m_pg_de:
             errors.append(
                 f"{key}: {fname} violates Classroom-Safe (PG) standard ({m_pg_de.group(0)!r})"
+            )
+        m_pol_de = _POLITICIAN_PARTY_RE.search(plain)
+        if m_pol_de:
+            errors.append(
+                f"{key}: {fname} violates Classroom-Safe (PG) partisan politics standard ({m_pol_de.group(0)!r})"
             )
 
     return errors

@@ -38,13 +38,13 @@ from anki_german.audio import (
     DUAL_SEPARABILITY_VERBS,
     EXPECTED_QWEN3_REF_WAV_SHA256,
     AudioClipJob,
-    audio_filename,
-    card_tts_word,
+    build_card_audio_job,
     compute_mp3_acoustics,
+    extract_sent_override,
     extract_separability,
+    extract_word_override,
     format_tts_word,
     generate_qwen3_audio_batch,
-    prepare_tts_text,
     verify_reference_voice,
 )
 from anki_german.store import (
@@ -87,13 +87,19 @@ _AUDIO_MORPHOLOGY_KEYS: frozenset[str] = frozenset(
         "separable",
     }
 )
-_SENT_OVERRIDE_KEYS: tuple[str, ...] = ("sent", "sentence", "example")
 
 _YAML_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 class UntrustedCodeChangesError(RuntimeError):
     """Raised when Tier 2 pipeline code changed without `--allow-code-changes`."""
+
+
+class CheckoutMismatchError(RuntimeError):
+    """Raised when local git HEAD != PR head_sha or tracked deck/src/tests/scripts tree is dirty."""
+
+
+CHECKOUT_CLEAN_PATHS: tuple[str, ...] = ("deck", "src", "tests", "scripts")
 
 
 @dataclass(frozen=True)
@@ -159,25 +165,6 @@ def _flatten_card_fields(card: Mapping[str, Any]) -> dict[str, Any]:
     return flat
 
 
-def _extract_word_override(tts_override: Any) -> str | None:
-    if isinstance(tts_override, str) and tts_override.strip():
-        return tts_override.strip()
-    if isinstance(tts_override, Mapping):
-        val = tts_override.get("word")
-        if isinstance(val, str) and val.strip():
-            return val.strip()
-    return None
-
-
-def _extract_sent_override(tts_override: Any) -> str | None:
-    if isinstance(tts_override, Mapping):
-        for key in _SENT_OVERRIDE_KEYS:
-            val = tts_override.get(key)
-            if isinstance(val, str) and val.strip():
-                return val.strip()
-    return None
-
-
 def _card_word_audio_signature(
     canonical_key: str, card: Mapping[str, Any]
 ) -> tuple[str, str, bool | None]:
@@ -211,9 +198,9 @@ def _detect_modified_card_clips(
     if "tts_override" in changed_set:
         base_ovr = base_card.get("tts_override")
         head_ovr = head_card.get("tts_override")
-        if _extract_word_override(base_ovr) != _extract_word_override(head_ovr):
+        if extract_word_override(base_ovr) != extract_word_override(head_ovr):
             need_word = True
-        if _extract_sent_override(base_ovr) != _extract_sent_override(head_ovr):
+        if extract_sent_override(base_ovr) != extract_sent_override(head_ovr):
             need_sent = True
         if not need_word and not need_sent and base_ovr != head_ovr:
             need_word = True
@@ -817,62 +804,69 @@ def build_audio_jobs_for_clips(
         if card is None:
             continue
         seen.add((key, kind))
-        if kind == "word":
-            sep = extract_separability(card.canonical_key, card.pos, card.morphology)
-            raw_text = card_tts_word(card)
-            tts_text = prepare_tts_text(raw_text, ensure_period=True)
-            if not tts_text:
-                continue
-            jobs.append(
-                AudioClipJob(
-                    kind="word",
-                    raw_text=raw_text,
-                    tts_text=tts_text,
-                    filename=audio_filename(
-                        "word",
-                        tts_text,
-                        voice_id=voice_id,
-                        separability=sep,
-                        model_id=model_id,
-                        tempo=tempo,
-                        ref_audio_sha256=ref_audio_sha256,
-                    ),
-                    separability=sep,
-                    canonical_key=card.canonical_key,
-                    lemma=card.lemma,
-                )
-            )
-        elif kind == "sent":
-            raw_sent = card.example.de
-            if isinstance(card.tts_override, Mapping):
-                for ovr_key in _SENT_OVERRIDE_KEYS:
-                    sent_ovr = card.tts_override.get(ovr_key)
-                    if isinstance(sent_ovr, str) and sent_ovr.strip():
-                        raw_sent = sent_ovr.strip()
-                        break
-            tts_sent = prepare_tts_text(raw_sent, ensure_period=True)
-            if not tts_sent:
-                continue
-            jobs.append(
-                AudioClipJob(
-                    kind="sent",
-                    raw_text=raw_sent,
-                    tts_text=tts_sent,
-                    filename=audio_filename(
-                        "sent",
-                        tts_sent,
-                        voice_id=voice_id,
-                        separability="",
-                        model_id=model_id,
-                        tempo=tempo,
-                        ref_audio_sha256=ref_audio_sha256,
-                    ),
-                    separability="",
-                    canonical_key=card.canonical_key,
-                    lemma=card.lemma,
-                )
-            )
+        job = build_card_audio_job(
+            card,
+            kind,
+            voice_id=voice_id,
+            model_id=model_id,
+            tempo=tempo,
+            ref_audio_sha256=ref_audio_sha256,
+        )
+        if job is not None:
+            jobs.append(job)
     return jobs
+
+
+def verify_local_checkout(
+    expected_head_sha: str,
+    *,
+    pr_number: int,
+    cmd_runner: CommandRunner = default_command_runner,
+    repo_root: Path | None = None,
+) -> str:
+    """Verify local git HEAD == `expected_head_sha` and tracked deck/src/tests/scripts are clean."""
+    git_prefix = ["git", "-C", str(repo_root)] if repo_root is not None else ["git"]
+    head_res = cmd_runner([*git_prefix, "rev-parse", "HEAD"], None)
+    if head_res.returncode != 0:
+        detail = head_res.stderr.strip() or head_res.stdout.strip()
+        raise CheckoutMismatchError(
+            f"Unable to verify local git HEAD (exit {head_res.returncode}: {detail}). "
+            f"Run `gh pr checkout {pr_number}` from a clean git checkout before running verify-pr."
+        )
+    actual_sha = head_res.stdout.strip()
+    if not expected_head_sha or actual_sha != expected_head_sha:
+        raise CheckoutMismatchError(
+            f"Local git HEAD ({actual_sha[:12] or 'unknown'}) does not match PR #{pr_number} "
+            f"head_sha ({expected_head_sha[:12] or 'unknown'}). "
+            f"Run `gh pr checkout {pr_number}` before running verify-pr."
+        )
+
+    status_res = cmd_runner(
+        [
+            *git_prefix,
+            "status",
+            "--porcelain",
+            "--untracked-files=no",
+            "--",
+            *CHECKOUT_CLEAN_PATHS,
+        ],
+        None,
+    )
+    if status_res.returncode != 0:
+        detail = status_res.stderr.strip() or status_res.stdout.strip()
+        raise CheckoutMismatchError(
+            f"Unable to check local working tree status (exit {status_res.returncode}: {detail}). "
+            f"Run `gh pr checkout {pr_number}` from a clean git checkout."
+        )
+    dirty_lines = [ln.strip() for ln in status_res.stdout.splitlines() if ln.strip()]
+    if dirty_lines:
+        preview = ", ".join(dirty_lines[:5])
+        suffix = f" (+{len(dirty_lines) - 5} more)" if len(dirty_lines) > 5 else ""
+        raise CheckoutMismatchError(
+            f"Local tracked working tree is dirty under deck/src/tests/scripts ({preview}{suffix}). "
+            f"Commit/stash local changes and run `gh pr checkout {pr_number}` before running verify-pr."
+        )
+    return actual_sha
 
 
 def _default_file_loader(
@@ -1113,7 +1107,9 @@ def run_verify_pr(
     allow_code_changes: bool = False,
     dry_run: bool = False,
     require_sign_off: bool = False,
+    repo_root: Path | None = None,
     gh_client: GitHubClient | None = None,
+    git_runner: CommandRunner | None = None,
     file_loader: FileLoader | None = None,
     pytest_runner: Callable[[], tuple[bool, str]] | None = None,
     audio_verifier: Callable[[Sequence[AudioClipJob]], list[ASRCheckRow]] | None = None,
@@ -1123,7 +1119,8 @@ def run_verify_pr(
 ) -> VerifyPRReport:
     """Execute end-to-end Tier 0/1/2 PR verification, sticky comment upsert, and commit status reporting."""
     gh = gh_client or GitHubClient(repo=repo)
-    loader = file_loader or _default_file_loader(gh)
+    cmd_runner = git_runner or default_command_runner
+    loader = file_loader or _default_file_loader(gh, cmd_runner=cmd_runner)
     run_pytest = pytest_runner or _default_pytest_runner()
     timestamp_fn = now_iso or (lambda: datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
@@ -1147,6 +1144,14 @@ def run_verify_pr(
             f"Refusing to execute untrusted Tier 2 pipeline code changes ({files_list}) "
             "without explicit approval. Inspect the PR diff and re-run with --allow-code-changes."
         )
+
+    # Checkout guardrail (REQ-CODE-08): refuse to verify/stamp pr.head_sha from mismatched or dirty checkout
+    verify_local_checkout(
+        pr.head_sha,
+        pr_number=pr.pr_number,
+        cmd_runner=cmd_runner,
+        repo_root=repo_root,
+    )
 
     if not dry_run:
         gh.post_commit_status(

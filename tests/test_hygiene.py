@@ -432,6 +432,8 @@ def test_ticket_11_legal_and_attribution_docs() -> None:
 
     # 3. NOTICE.md matches upstream rspeer/wordfreq NOTICE.md verbatim (Twitter post-sale clause)
     notice_text = (REPO_ROOT / "NOTICE.md").read_text(encoding="utf-8")
+    assert "Zipf >= 3.0" not in notice_text
+    assert "case-preserving folded lemma rank `<= 15,000`" in notice_text
     assert (
         "it does not display or republish any Twitter content, "
         "and does not contain any content from after Twitter's sale."
@@ -454,6 +456,8 @@ def test_ticket_11_legal_and_attribution_docs() -> None:
 
     # ATTRIBUTION.md includes all 8 upstream sources with links and zero Piper entries
     attrib_text = (REPO_ROOT / "ATTRIBUTION.md").read_text(encoding="utf-8")
+    assert "110,803" in attrib_text
+    assert "110,801" not in attrib_text
     for required_source in (
         "https://en.wiktionary.org/",
         "https://kaikki.org/dictionary/German/",
@@ -892,6 +896,9 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
     assert "min_example_rate >= 98%" not in tech, (
         "Stale 98% verify-release slack in TECHNICAL.md"
     )
+    assert "--overwrite-order" not in tech, (
+        "Stale --overwrite-order flag in TECHNICAL.md (must use --order-out deck/order.yaml --force-update)"
+    )
     assert "deck/cards/" in tech and "deck/order.yaml" in tech
 
     # Verify all module.py:line and module.py::symbol citations in TECHNICAL.md exist
@@ -935,4 +942,30 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
                 )
     assert not bad_cites, "Invalid code citations in docs/TECHNICAL.md:\n" + "\n".join(
         bad_cites
+    )
+
+
+def test_zero_prototype_css_classes_in_src() -> None:
+    """Zero prototype CSS classes (.conj-table/.conj-extra/.pronoun/.form) emitted anywhere in src/anki_german/."""
+    proto_css_re = re.compile(
+        r"(?:\.(?:conj-table|conj-extra|pronoun|form)\b|"
+        r"class=[\"'][^\"']*\b(?:conj-table|conj-extra|pronoun|form)\b)"
+    )
+    hits: list[str] = []
+    for path in sorted((REPO_ROOT / "src" / "anki_german").glob("*.py")):
+        rel = path.relative_to(REPO_ROOT).as_posix()
+        for lineno, line in enumerate(
+            path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            # Allow verify.py's explicit negative-assertion regex & failure message checking their absence
+            if rel == "src/anki_german/verify.py" and (
+                "conj-table|conj-extra|pronoun|form" in line
+                or "un-renamed prototype CSS classes" in line
+            ):
+                continue
+            if proto_css_re.search(line):
+                hits.append(f"{rel}:{lineno}: {line.strip()}")
+    assert not hits, (
+        "Prototype CSS class carryover found in src/anki_german/ (must use .gram-table/.gram-extra/.gram-label/.gram-val):\n"
+        + "\n".join(hits)
     )

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 
 import click
 from rich.console import Console
@@ -46,10 +48,13 @@ from anki_german.regenerate import run_regenerate_session
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
+    Card,
     FrozenOrderError,
+    RefreshGrammarReport,
     add_missing_cards,
     load_cards,
     load_order,
+    refresh_grammar_in_store,
     render_inspect_order,
     save_order,
     upsert_card,
@@ -58,11 +63,12 @@ from anki_german.store import (
 from anki_german.verify import verify_release
 from anki_german.verify_pr import (
     DEFAULT_REPO,
+    CheckoutMismatchError,
     UntrustedCodeChangesError,
     run_verify_pr,
 )
 from anki_german.vocab import build_lexicon
-from anki_german.wiktionary import WiktionaryIndex, build_index
+from anki_german.wiktionary import WiktionaryEntry, WiktionaryIndex, build_index
 
 console = Console()
 
@@ -94,6 +100,64 @@ def index_wiktionary_cmd(jsonl_gz: Path, db: Path) -> None:
     console.print(
         f"[green]Indexed {ne:,} entries and {nf:,} case-sensitive form_of rows into {db} in {time.time() - t0:.1f}s[/green]"
     )
+
+
+def _select_wiktionary_entry_for_card(
+    card: Card, wiki: WiktionaryIndex
+) -> WiktionaryEntry | None:
+    entries = wiki.lookup_exact(card.lemma, include_inflections=False)
+    pos_matches = [e for e in entries if e.pos == card.pos]
+    if not pos_matches:
+        return None
+    parts = card.canonical_key.split("|", 2)
+    disamb = parts[2] if len(parts) == 3 else ""
+    candidates = (
+        [e for e in pos_matches if e.disambiguator == disamb] if disamb else pos_matches
+    ) or pos_matches
+    candidates.sort(
+        key=lambda e: (
+            0 if (e.has_clean_bundesdeutsch_sense and not e.is_archaic) else 1,
+            0 if not e.is_archaic else 1,
+        )
+    )
+    return candidates[0]
+
+
+def _collect_wiktionary_grammar_updates(
+    cards: Mapping[str, Card], wiki: WiktionaryIndex
+) -> dict[str, dict[str, Any]]:
+    updates: dict[str, dict[str, Any]] = {}
+    for key, card in sorted(cards.items()):
+        entry = _select_wiktionary_entry_for_card(card, wiki)
+        if entry is None:
+            continue
+        payload: dict[str, Any] = {}
+        if entry.ipa:
+            payload["ipa"] = entry.ipa
+        if entry.morph:
+            payload["morphology"] = dict(entry.morph)
+        if payload:
+            updates[key] = payload
+    return updates
+
+
+def _run_refresh_grammar(
+    wiki: WiktionaryIndex,
+    cards_dir: Path,
+    *,
+    dry_run: bool = False,
+) -> RefreshGrammarReport:
+    cards = load_cards(cards_dir)
+    updates = _collect_wiktionary_grammar_updates(cards, wiki)
+    report = refresh_grammar_in_store(cards_dir, updates, dry_run=dry_run)
+    mode_tag = " (dry-run)" if dry_run else ""
+    console.print(
+        f"[green]Grammar refresh{mode_tag}:[/green] "
+        f"updated_cards={len(report.updated_cards)}, "
+        f"skipped_locked={len(report.skipped_locked)}, "
+        f"checked={len(cards)}"
+    )
+    return report
 
 
 @main.command("build-plan")
@@ -141,6 +205,24 @@ def index_wiktionary_cmd(jsonl_gz: Path, db: Path) -> None:
     default=False,
     help="Allow overwriting an existing frozen deck/order.yaml.",
 )
+@click.option(
+    "--cards-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Card Source YAML shards directory (used with --refresh-grammar).",
+)
+@click.option(
+    "--refresh-grammar",
+    is_flag=True,
+    default=False,
+    help="Deterministically refresh unlocked Wiktionary IPA & morphology fields in --cards-dir (skips locked_fields, REQ-SRC-08).",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    help="Preview --refresh-grammar changes without modifying YAML shards.",
+)
 def build_plan_cmd(
     wiktionary_db: Path,
     lexicon_out: Path,
@@ -152,6 +234,9 @@ def build_plan_cmd(
     leipzig_news: Path,
     order_out: Path | None,
     force_update: bool,
+    cards_dir: Path,
+    refresh_grammar: bool,
+    dry_run: bool,
 ) -> None:
     """Stage 1b: Build case-preserving 5,000-word lexicon and freeze cycle-safe plan_5000.json."""
     # REQ-SRC-06: Enforce frozen-order guard BEFORE doing any work if order_out already exists
@@ -181,21 +266,24 @@ def build_plan_cmd(
         )
         ok, viols = verify_order_invariants(bundle)
 
-    if not ok:
-        console.print(
-            f"[red]Ordering invariants FAILED ({len(viols)} violations)[/red]"
-        )
-        for v in viols[:10]:
-            console.print(f"  - {v}")
-        raise SystemExit(1)
+        if not ok:
+            console.print(
+                f"[red]Ordering invariants FAILED ({len(viols)} violations)[/red]"
+            )
+            for v in viols[:10]:
+                console.print(f"  - {v}")
+            raise SystemExit(1)
 
-    if order_out is not None:
-        manifest = plan_bundle_to_deck_order(bundle)
-        try:
-            save_order(manifest, order_out, allow_overwrite=force_update)
-        except FrozenOrderError as exc:
-            console.print(f"[red]{exc}[/red]")
-            raise SystemExit(1) from None
+        if order_out is not None:
+            manifest = plan_bundle_to_deck_order(bundle)
+            try:
+                save_order(manifest, order_out, allow_overwrite=force_update)
+            except FrozenOrderError as exc:
+                console.print(f"[red]{exc}[/red]")
+                raise SystemExit(1) from None
+
+        if refresh_grammar:
+            _run_refresh_grammar(wiki, cards_dir, dry_run=dry_run)
 
     m = bundle.meta
     console.print(
@@ -204,6 +292,35 @@ def build_plan_cmd(
         f"added_missing={m['added_missing_count']}, broken_cycles={m['broken_cycle_count']}, "
         f"depth_capped={m['depth_capped_count']}, violations=0)"
     )
+
+
+@main.command("refresh-grammar")
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, path_type=Path),
+    default=DEFAULT_WIKTIONARY_DB,
+    help="Path to local Wiktionary v2 SQLite morphology index.",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    help="Preview deterministic grammar updates without modifying YAML shards.",
+)
+def refresh_grammar_cmd(
+    wiktionary_db: Path,
+    cards_dir: Path,
+    dry_run: bool,
+) -> None:
+    """Deterministically refresh unlocked Wiktionary IPA & morphology fields in Card Source YAML (REQ-SRC-08)."""
+    with WiktionaryIndex(wiktionary_db) as wiki:
+        _run_refresh_grammar(wiki, cards_dir, dry_run=dry_run)
 
 
 @main.command("benchmark-models")
@@ -1146,6 +1263,9 @@ def verify_pr_cmd(
     except UntrustedCodeChangesError as exc:
         out_console.print(f"[red]{exc}[/red]")
         raise SystemExit(2) from None
+    except CheckoutMismatchError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
     except RuntimeError as exc:
         out_console.print(f"[red]verify-pr error: {exc}[/red]")
         raise SystemExit(1) from None

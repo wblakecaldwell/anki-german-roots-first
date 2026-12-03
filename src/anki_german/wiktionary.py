@@ -2029,7 +2029,7 @@ def _insert_reflexive_pronoun(form: str, refl_pron: str, *, separable: bool) -> 
 
 
 def render_verb_table_html(lemma: str, morph: dict[str, Any]) -> str:
-    """Deterministically render a German verb's conjugation table into .conj-table HTML."""
+    """Deterministically render a German verb's conjugation table into .gram-table HTML."""
     present: dict[str, str] = morph.get("present") or {}
     pret = morph.get("preterite") or ""
     part = morph.get("participle") or ""
@@ -2058,8 +2058,8 @@ def render_verb_table_html(lemma: str, morph: dict[str, Any]) -> str:
                 else form
             )
             rows_html.append(
-                f'<tr><td class="pronoun">{html.escape(pron_label)}</td>'
-                f'<td class="form">{html.escape(rendered)}</td></tr>'
+                f'<tr><td class="gram-label">{html.escape(pron_label)}</td>'
+                f'<td class="gram-val">{html.escape(rendered)}</td></tr>'
             )
 
     extras: list[str] = []
@@ -2083,10 +2083,10 @@ def render_verb_table_html(lemma: str, morph: dict[str, Any]) -> str:
     parts: list[str] = []
     if rows_html:
         parts.append(
-            f'<table class="conj-table"><tbody>{"".join(rows_html)}</tbody></table>'
+            f'<table class="gram-table"><tbody>{"".join(rows_html)}</tbody></table>'
         )
     if extras:
-        parts.append(f'<div class="conj-extra">{" &middot; ".join(extras)}</div>')
+        parts.append(f'<div class="gram-extra">{" &middot; ".join(extras)}</div>')
     return "".join(parts)
 
 
@@ -2097,13 +2097,13 @@ def render_case_table_html(word: str, pos: str) -> str:
         return ""
     rows, note = spec
     rows_html = "".join(
-        f'<tr><td class="pronoun">{html.escape(case)}</td>'
-        f'<td class="form">{html.escape(forms)}</td></tr>'
+        f'<tr><td class="gram-label">{html.escape(case)}</td>'
+        f'<td class="gram-val">{html.escape(forms)}</td></tr>'
         for case, forms in rows
     )
     return (
-        f'<table class="conj-table case-table"><tbody>{rows_html}</tbody></table>'
-        f'<div class="conj-extra">{html.escape(note)}</div>'
+        f'<table class="gram-table case-table"><tbody>{rows_html}</tbody></table>'
+        f'<div class="gram-extra">{html.escape(note)}</div>'
     )
 
 

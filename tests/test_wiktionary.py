@@ -2265,7 +2265,12 @@ def test_f17_f18_case_tables_for_kein_sie_and_declinable_det_pron() -> None:
     for word, pos in declinable_cases:
         tbl = render_case_table_html(word, pos)
         assert tbl, f"Missing case table for ({word!r}, {pos!r})"
-        assert 'class="conj-table case-table"' in tbl
+        assert 'class="gram-table case-table"' in tbl
+        assert 'class="gram-label"' in tbl
+        assert 'class="gram-val"' in tbl
+        assert 'class="gram-extra"' in tbl
+        for old_cls in ("conj-table", "conj-extra", 'class="pronoun"', 'class="form"'):
+            assert old_cls not in tbl
 
     for indecl in ("etwas", "nichts", "einander", "selber", "paar"):
         assert render_case_table_html(indecl, "pron") == ""

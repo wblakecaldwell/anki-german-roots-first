@@ -435,7 +435,7 @@ def test_cli_generate_content_is_strictly_additive_into_card_source_yaml(
         "glosses TEXT NOT NULL, ipa TEXT NOT NULL, is_archaic INTEGER NOT NULL DEFAULT 0, "
         "is_inflection_only INTEGER NOT NULL DEFAULT 0, morph_json TEXT NOT NULL DEFAULT '{}', "
         "sense_tags TEXT NOT NULL DEFAULT '[]', all_sense_tags TEXT NOT NULL DEFAULT '[]', "
-        "head_expansion TEXT NOT NULL DEFAULT '')"
+        "head_expansion TEXT NOT NULL DEFAULT '', has_clean_bundesdeutsch_sense INTEGER NOT NULL DEFAULT 1)"
     )
     con.execute(
         "CREATE TABLE form_of (form_exact TEXT NOT NULL, form_lower TEXT NOT NULL, lemma TEXT NOT NULL, "
@@ -1090,3 +1090,246 @@ def test_cli_verify_pr_exit_codes_for_pass_fail_and_untrusted_code(
     )
     assert refused_res.exit_code == 2
     assert "--allow-code-changes" in refused_res.output
+
+    # 4. Checkout mismatch (HEAD != pr.head_sha or dirty tracked tree) -> non-zero exit with guidance
+    from anki_german.verify_pr import CheckoutMismatchError
+
+    def fake_mismatch(pr_number: int, **kwargs):
+        raise CheckoutMismatchError("Local HEAD mismatch; run `gh pr checkout 42`")
+
+    monkeypatch.setattr(cli_mod, "run_verify_pr", fake_mismatch)
+    mismatch_res = runner.invoke(
+        main,
+        [
+            "verify-pr",
+            "42",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+        ],
+    )
+    assert mismatch_res.exit_code != 0
+    assert "gh pr checkout 42" in mismatch_res.output
+
+
+# ---------------------------------------------------------------------------
+# Slice 8: `--refresh-grammar` CLI workflow (REQ-SRC-08, ADR-0001)
+# ---------------------------------------------------------------------------
+
+
+def _seed_wiktionary_for_grammar_refresh(db_path: Path) -> None:
+    import json
+    import sqlite3
+
+    con = sqlite3.connect(db_path)
+    con.execute(
+        "CREATE TABLE entries (id INTEGER PRIMARY KEY, word TEXT NOT NULL, word_lower TEXT NOT NULL, "
+        "pos TEXT NOT NULL, etymology_text TEXT NOT NULL, etymology_templates TEXT NOT NULL, "
+        "glosses TEXT NOT NULL, ipa TEXT NOT NULL, is_archaic INTEGER NOT NULL DEFAULT 0, "
+        "is_inflection_only INTEGER NOT NULL DEFAULT 0, morph_json TEXT NOT NULL DEFAULT '{}', "
+        "sense_tags TEXT NOT NULL DEFAULT '[]', all_sense_tags TEXT NOT NULL DEFAULT '[]', "
+        "head_expansion TEXT NOT NULL DEFAULT '', has_clean_bundesdeutsch_sense INTEGER NOT NULL DEFAULT 1)"
+    )
+    con.execute(
+        "CREATE TABLE form_of (form_exact TEXT NOT NULL, form_lower TEXT NOT NULL, lemma TEXT NOT NULL, "
+        "pos TEXT NOT NULL, tags TEXT NOT NULL, is_archaic_or_dialectal INTEGER NOT NULL DEFAULT 0)"
+    )
+    con.execute(
+        "INSERT INTO entries (word, word_lower, pos, etymology_text, etymology_templates, glosses, ipa, morph_json) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            "Herz",
+            "herz",
+            "noun",
+            "",
+            "[]",
+            json.dumps(["heart"]),
+            "/hɛʁt͡s/",
+            json.dumps({"gender": "n", "genitive": "Herz", "plural": "Herzen"}),
+        ),
+    )
+    con.execute(
+        "INSERT INTO entries (word, word_lower, pos, etymology_text, etymology_templates, glosses, ipa, morph_json) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            "gehen",
+            "gehen",
+            "verb",
+            "",
+            "[]",
+            json.dumps(["to go"]),
+            "/ˈɡeːən/",
+            json.dumps(
+                {
+                    "separable": False,
+                    "preterite": "ging",
+                    "participle": "gegangen",
+                    "auxiliaries": ["sein"],
+                }
+            ),
+        ),
+    )
+    con.commit()
+    con.close()
+
+
+def _seed_cards_for_grammar_refresh(cards_dir: Path) -> None:
+    cards = {
+        "Herz|noun|n": Card(
+            canonical_key="Herz|noun|n",
+            lemma="Herz",
+            pos="noun",
+            ipa="/hɛʁts/",
+            morphology={"gender": "n", "genitive": "Herzens"},
+            definition="heart (curated)",
+            example=CardExample(de="Sein **Herz** schlägt.", en="His heart beats."),
+            locked_fields=["morphology.genitive"],
+        ),
+        "gehen|verb|insep": Card(
+            canonical_key="gehen|verb|insep",
+            lemma="gehen",
+            pos="verb",
+            ipa="/ˈɡeːən_custom/",
+            morphology={"separable": False, "auxiliaries": ["sein"]},
+            definition="to go, to walk",
+            example=CardExample(de="Wir **gehen** nach Hause.", en="We go home."),
+            locked_fields=["ipa"],
+        ),
+    }
+    save_cards(cards, cards_dir, write_all_shards=False)
+
+
+def test_cli_refresh_grammar_updates_unlocked_preserves_locked_and_supports_dry_run(
+    tmp_path: Path,
+) -> None:
+    from anki_german.store import load_cards
+
+    wiki_db = tmp_path / "wiktionary_v2.db"
+    cards_dir = tmp_path / "deck" / "cards"
+    _seed_wiktionary_for_grammar_refresh(wiki_db)
+    _seed_cards_for_grammar_refresh(cards_dir)
+
+    runner = CliRunner()
+    dry_res = runner.invoke(
+        main,
+        [
+            "refresh-grammar",
+            "--wiktionary-db",
+            str(wiki_db),
+            "--cards-dir",
+            str(cards_dir),
+            "--dry-run",
+        ],
+    )
+    assert dry_res.exit_code == 0, dry_res.output
+    assert "dry-run" in dry_res.output.lower()
+    # Dry-run must NOT mutate YAML shards on disk
+    still_old = load_cards(cards_dir)
+    assert still_old["Herz|noun|n"].ipa == "/hɛʁts/"
+    assert "plural" not in still_old["Herz|noun|n"].morphology
+
+    real_res = runner.invoke(
+        main,
+        [
+            "refresh-grammar",
+            "--wiktionary-db",
+            str(wiki_db),
+            "--cards-dir",
+            str(cards_dir),
+        ],
+    )
+    assert real_res.exit_code == 0, real_res.output
+    updated = load_cards(cards_dir)
+    # Unlocked fields refreshed; locked_fields & editorial fields preserved
+    assert updated["Herz|noun|n"].ipa == "/hɛʁt͡s/"
+    assert updated["Herz|noun|n"].morphology["plural"] == "Herzen"
+    assert updated["Herz|noun|n"].morphology["genitive"] == "Herzens"
+    assert updated["Herz|noun|n"].definition == "heart (curated)"
+    assert updated["gehen|verb|insep"].ipa == "/ˈɡeːən_custom/"
+    assert updated["gehen|verb|insep"].morphology["preterite"] == "ging"
+    assert updated["gehen|verb|insep"].morphology["participle"] == "gegangen"
+
+
+def test_cli_build_plan_refresh_grammar_flag_updates_unlocked_and_skips_locked(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.order import PlanBundle
+    from anki_german.store import load_cards
+
+    wiki_db = tmp_path / "wiktionary_v2.db"
+    cards_dir = tmp_path / "deck" / "cards"
+    mixed = tmp_path / "mixed.txt"
+    news = tmp_path / "news.txt"
+    mixed.write_text("", encoding="utf-8")
+    news.write_text("", encoding="utf-8")
+    _seed_wiktionary_for_grammar_refresh(wiki_db)
+    _seed_cards_for_grammar_refresh(cards_dir)
+
+    # Verify --refresh-grammar is documented on build-plan --help
+    runner = CliRunner()
+    help_res = runner.invoke(main, ["build-plan", "--help"])
+    assert help_res.exit_code == 0, help_res.output
+    assert "--refresh-grammar" in help_res.output
+    assert "--dry-run" in help_res.output
+
+    # Stub Stage 1b lexicon/plan build while exercising real WiktionaryIndex -> refresh_grammar_in_store
+    dummy_bundle = PlanBundle(
+        items=[],
+        meta={
+            "total_count": 0,
+            "core_count": 0,
+            "pulled_forward_count": 0,
+            "added_missing_count": 0,
+            "broken_cycle_count": 0,
+            "depth_capped_count": 0,
+        },
+    )
+    monkeypatch.setattr(cli_mod, "build_lexicon", lambda *a, **kw: [])
+    monkeypatch.setattr(cli_mod, "compute_folded_lemma_ranks", lambda *a, **kw: {})
+    monkeypatch.setattr(cli_mod, "analyze_lexicon", lambda *a, **kw: {})
+    monkeypatch.setattr(cli_mod, "build_clean_plan", lambda *a, **kw: dummy_bundle)
+    monkeypatch.setattr(cli_mod, "verify_order_invariants", lambda *a, **kw: (True, []))
+
+    dry_res = runner.invoke(
+        main,
+        [
+            "build-plan",
+            "--wiktionary-db",
+            str(wiki_db),
+            "--leipzig-mixed",
+            str(mixed),
+            "--leipzig-news",
+            str(news),
+            "--cards-dir",
+            str(cards_dir),
+            "--refresh-grammar",
+            "--dry-run",
+        ],
+    )
+    assert dry_res.exit_code == 0, dry_res.output
+    assert load_cards(cards_dir)["Herz|noun|n"].ipa == "/hɛʁts/"
+
+    real_res = runner.invoke(
+        main,
+        [
+            "build-plan",
+            "--wiktionary-db",
+            str(wiki_db),
+            "--leipzig-mixed",
+            str(mixed),
+            "--leipzig-news",
+            str(news),
+            "--cards-dir",
+            str(cards_dir),
+            "--refresh-grammar",
+        ],
+    )
+    assert real_res.exit_code == 0, real_res.output
+    loaded = load_cards(cards_dir)
+    assert loaded["Herz|noun|n"].ipa == "/hɛʁt͡s/"
+    assert loaded["Herz|noun|n"].morphology["plural"] == "Herzen"
+    assert loaded["Herz|noun|n"].morphology["genitive"] == "Herzens"
+    assert loaded["gehen|verb|insep"].ipa == "/ˈɡeːən_custom/"
+    assert loaded["gehen|verb|insep"].morphology["preterite"] == "ging"

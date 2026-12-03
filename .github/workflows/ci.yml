@@ -3,8 +3,6 @@ name: CI
 on:
   push:
   pull_request:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -33,10 +31,7 @@ jobs:
           uv run ruff check src tests scripts
           uv run ruff format --check src tests scripts
 
-      - name: Run offline unit tests and enforce REQ-CODE-06 coverage gates
+      - name: Run offline unit, deck-invariant, and hygiene tests with REQ-CODE-06 coverage gates
         run: |
           uv run pytest --cov=src/anki_german --cov-report=term-missing --cov-report=json --cov-fail-under=85
           uv run python scripts/check_coverage_gate.py coverage.json
-
-      - name: Run live offline deck invariants and license/URL hygiene checks
-        run: uv run pytest tests/test_deck_invariants.py tests/test_hygiene.py
