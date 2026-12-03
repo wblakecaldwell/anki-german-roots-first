@@ -10,6 +10,7 @@ data/
 *.onnx.json
 *.mp3
 *.wav
+!assets/voices/qwen3_ref_b1_teacher.wav
 *.pt
 *.bin
 
