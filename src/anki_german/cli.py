@@ -37,6 +37,16 @@ from anki_german.enrich import (
     generate_item_content,
     planned_item_to_card,
 )
+from anki_german.eval_engine import (
+    DEFAULT_BASELINES_DIR,
+    DEFAULT_EVAL_DIR,
+    EvalError,
+    build_eval_status,
+    parse_lane_option,
+    render_eval_run_summary,
+    render_eval_status,
+    run_eval,
+)
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
 from anki_german.order import (
     PlanBundle,
@@ -1341,6 +1351,185 @@ def verify_pr_cmd(
 
     if not report.passed:
         raise SystemExit(1)
+
+
+@main.group("eval")
+def eval_group() -> None:
+    """100% local evaluation engine for Stage 2 prompts, parameters, and local models (ADR-0003)."""
+
+
+@eval_group.command("run")
+@click.option(
+    "--golden-set",
+    "golden_set_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
+    help="Path to versioned Golden Set YAML (e.g. evals/golden/memory_hooks_v1.yaml).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task name override (defaults to Golden Set's 'task').",
+)
+@click.option(
+    "--lane",
+    "lanes",
+    multiple=True,
+    default=("mnemonic",),
+    help="Output lane(s) to evaluate (repeatable; supports '<lane>=<card_field>' mapping).",
+)
+@click.option(
+    "--source",
+    "source_mode",
+    type=click.Choice(["local-llm", "card-source"]),
+    default="local-llm",
+    help="Evaluate a live local OpenAI-compatible model ('local-llm') or zero-LLM Card Source fields ('card-source').",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Optional Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--wiktionary-db",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional local Wiktionary v2 SQLite index for etymology context.",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--run-id",
+    default=None,
+    help="Optional explicit run ID (immutable; refuses to overwrite if already present).",
+)
+@click.option("--base-url", default="http://127.0.0.1:1234/v1")
+@click.option("--model", default="gemma-4-31b-it")
+@click.option("--temperature", type=float, default=0.2)
+@click.option(
+    "--prompt-version",
+    default=None,
+    help="Explicit prompt version string recorded in manifest.json.",
+)
+@click.option(
+    "--prompt-file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional text file containing a custom system prompt.",
+)
+@click.option("--max-attempts", type=int, default=3)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_run_cmd(
+    golden_set_path: Path,
+    task: str | None,
+    lanes: tuple[str, ...],
+    source_mode: str,
+    cards_dir: Path,
+    order_path: Path,
+    wiktionary_db: Path | None,
+    eval_dir: Path,
+    run_id: str | None,
+    base_url: str,
+    model: str,
+    temperature: float,
+    prompt_version: str | None,
+    prompt_file: Path | None,
+    max_attempts: int,
+    width: int | None,
+) -> None:
+    """Run a task- and lane-agnostic local evaluation and write an immutable run folder + Layer 1 scores."""
+    out_console = Console(width=width) if width is not None else console
+    norm_source = "card_source" if source_mode == "card-source" else "local_llm"
+    resolved_order = order_path if order_path.exists() else None
+    custom_prompt = (
+        prompt_file.read_text(encoding="utf-8") if prompt_file is not None else None
+    )
+    try:
+        lane_specs = tuple(parse_lane_option(raw) for raw in lanes)
+        result = run_eval(
+            golden_set_path=golden_set_path,
+            task=task,
+            lanes=lane_specs,
+            source_mode=norm_source,
+            cards_dir=cards_dir,
+            order_path=resolved_order,
+            wiktionary_db=wiktionary_db,
+            eval_dir=eval_dir,
+            run_id=run_id,
+            model=model,
+            base_url=base_url,
+            temperature=temperature,
+            max_attempts=max_attempts,
+            prompt_version=prompt_version,
+            system_prompt=custom_prompt,
+        )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+    except TransportAbortError as exc:
+        out_console.print(f"[red]LLM transport error: {exc}[/red]")
+        raise SystemExit(2) from None
+
+    render_eval_run_summary(out_console, result)
+
+
+@eval_group.command("status")
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--baselines-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_BASELINES_DIR,
+    help="Directory containing committed champion baselines (default: evals/baselines).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task filter.",
+)
+@click.option(
+    "--limit",
+    type=int,
+    default=5,
+    help="Maximum number of latest runs to display per task.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_status_cmd(
+    eval_dir: Path,
+    baselines_dir: Path,
+    task: str | None,
+    limit: int,
+    width: int | None,
+) -> None:
+    """Summarize latest local eval runs, committed baselines, and recommended next step."""
+    out_console = Console(width=width) if width is not None else console
+    status = build_eval_status(
+        eval_dir=eval_dir,
+        baselines_dir=baselines_dir,
+        task=task,
+        limit=limit,
+    )
+    render_eval_status(out_console, status)
 
 
 if __name__ == "__main__":

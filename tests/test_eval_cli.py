@@ -1,0 +1,505 @@
+"""Offline CLI tests for `anki-german eval run`, `anki-german eval status`, and `benchmark-models`."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import yaml
+from click.testing import CliRunner
+
+import anki_german.cli as cli_mod
+import anki_german.eval_engine as eval_mod
+from anki_german.cli import main
+from anki_german.store import (
+    ORDER_SCHEMA_VERSION,
+    Card,
+    CardExample,
+    CardStory,
+    DeckOrder,
+    OrderEntry,
+    OrderPolicy,
+    OrderSignOff,
+    OrderSummary,
+    SchedulingOverrides,
+    save_cards,
+    save_order,
+)
+
+
+def _seed_cli_eval_fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
+    cards_dir = tmp_path / "deck" / "cards"
+    order_path = tmp_path / "deck" / "order.yaml"
+    gs_path = tmp_path / "evals" / "golden" / "memory_hooks_v1.yaml"
+    gs_path.parent.mkdir(parents=True, exist_ok=True)
+
+    cards = {
+        "Haus|noun|n": Card(
+            canonical_key="Haus|noun|n",
+            lemma="Haus",
+            pos="noun",
+            ipa="haʊ̯s",
+            morphology={"gender": "n", "article": "das"},
+            definition="house, building",
+            example=CardExample(de="Das **Haus** ist groß.", en="The house is big."),
+            mnemonic=None,
+        ),
+        "Gift|noun|n": Card(
+            canonical_key="Gift|noun|n",
+            lemma="Gift",
+            pos="noun",
+            ipa="ɡɪft",
+            morphology={"gender": "n", "article": "das"},
+            definition="poison, venom",
+            example=CardExample(
+                de="Das **Gift** wirkt schnell.", en="The poison acts quickly."
+            ),
+            story=CardStory(
+                text="From geben (to give): originally a dose given, later narrowed to poison.",
+                wiktionary_quote="From geben, originally a dose given.",
+            ),
+            mnemonic="Never accept a suspicious birthday present in German—it means poison.",
+        ),
+    }
+    save_cards(cards, cards_dir, write_all_shards=False)
+    manifest = DeckOrder(
+        schema_version=ORDER_SCHEMA_VERSION,
+        policy=OrderPolicy(a1_floor=1, min_lead_time=1),
+        summary=OrderSummary(
+            total_count=2, core_count=2, pulled_forward_count=0, added_root_count=0
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[
+            OrderEntry(key="Haus|noun|n", origin="core", freq_rank=120),
+            OrderEntry(key="Gift|noun|n", origin="core", freq_rank=2800),
+        ],
+    )
+    save_order(manifest, order_path)
+
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "name": "memory_hooks_v1",
+                "description": "CLI test Golden Set",
+                "items": [
+                    {
+                        "canonical_key": "Haus|noun|n",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "Obvious cognate.",
+                    },
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                        "notes": "False friend.",
+                    },
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    return cards_dir, order_path, gs_path
+
+
+def test_cli_eval_run_card_source_and_refuses_duplicate_run_id(tmp_path: Path) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "card-source",
+            "--lane",
+            "mnemonic",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cs-baseline-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    run_dir = eval_dir / "memory_hooks" / "cs-baseline-1"
+    assert (run_dir / "manifest.json").is_file()
+    assert (run_dir / "outputs.json").is_file()
+    assert (run_dir / "layer1_scores.json").is_file()
+    assert "cs-baseline-1" in res.output
+    assert "5,141" in res.output
+
+    # Re-running with same run_id must fail cleanly (immutable folder)
+    dup = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "card-source",
+            "--lane",
+            "mnemonic",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cs-baseline-1",
+        ],
+    )
+    assert dup.exit_code == 1
+    assert "already exists" in dup.output.lower() or "overwrite" in dup.output.lower()
+
+
+def test_cli_eval_run_local_llm_with_custom_prompt_file_and_multi_lane(
+    tmp_path: Path, monkeypatch
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+    prompt_file = tmp_path / "custom_prompt.txt"
+    prompt_file.write_text(
+        "Custom prompt for memory hooks evaluation.", encoding="utf-8"
+    )
+
+    class _MockEvalLLMRunner:
+        def __init__(self, **kwargs) -> None:
+            self.model = kwargs.get("model", "gemma-4-31b-it")
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            user_prompt = messages[-1]["content"]
+            if "lemma: Haus)" in user_prompt:
+                return json.dumps({"sound_hook": "", "gender_hook": ""})
+            if "lemma: Gift)" in user_prompt:
+                return json.dumps(
+                    {
+                        "sound_hook": "Never accept a suspicious birthday present in German—it means poison.",
+                        "gender_hook": "A neuter vial (das Gift) hides dangerous venom.",
+                    }
+                )
+            raise AssertionError(f"Unexpected prompt: {user_prompt}")
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _MockEvalLLMRunner)
+
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--lane",
+            "sound_hook",
+            "--lane",
+            "gender_hook",
+            "--model",
+            "qwen3-local-test",
+            "--temperature",
+            "0.25",
+            "--prompt-version",
+            "custom-v2",
+            "--prompt-file",
+            str(prompt_file),
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "llm-cand-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    manifest = json.loads(
+        (eval_dir / "memory_hooks" / "llm-cand-1" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert manifest["generator_model"] == "qwen3-local-test"
+    assert manifest["temperature"] == 0.25
+    assert manifest["prompt_version"] == "custom-v2"
+    assert manifest["lanes"] == ["sound_hook", "gender_hook"]
+
+
+def test_cli_eval_status_empty_baseline_and_candidate_next_steps(
+    tmp_path: Path,
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    runner = CliRunner()
+
+    # 1. Empty state -> plain-English guidance to run Card Source baseline
+    empty_res = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert empty_res.exit_code == 0, empty_res.output
+    assert "no evaluation runs" in empty_res.output.lower()
+    assert "next step" in empty_res.output.lower()
+
+    # 2. Record a Card Source run -> status recommends evaluating a local model candidate
+    run_res = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "card-source",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cs-run-1",
+        ],
+    )
+    assert run_res.exit_code == 0, run_res.output
+
+    cs_status = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert cs_status.exit_code == 0, cs_status.output
+    assert "cs-run-1" in cs_status.output
+    assert "no committed baseline" in cs_status.output.lower()
+    assert "local model" in cs_status.output.lower()
+
+    # 3. Add a committed baseline YAML -> status displays baseline + compares against latest run
+    baselines_dir.mkdir(parents=True, exist_ok=True)
+    (baselines_dir / "memory_hooks.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "run_id": "champ-run-0",
+                "lane": "mnemonic",
+                "lanes": ["mnemonic"],
+                "generator_model": "gemma-4-31b-it",
+                "temperature": 0.2,
+                "prompt_version": "memory_hooks_v1",
+                "prompt_sha256": "a" * 64,
+                "golden_set_path": str(gs_path),
+                "golden_set_sha256": "b" * 64,
+                "promoted_at": "2026-12-04T12:00:00Z",
+                "layer1": {
+                    "overall": {
+                        "hard_qa_pass_rate": 1.0,
+                        "must_skip_fp_rate": 0.0,
+                        "must_generate_recall": 0.9,
+                        "redundancy_rate": 0.05,
+                        "mean_seconds_per_card": 1.5,
+                        "projected_full_deck_hours": 2.14,
+                    }
+                },
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    with_base = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert with_base.exit_code == 0, with_base.output
+    assert "champ-run-0" in with_base.output
+    assert "gemma-4-31b-it" in with_base.output
+    assert "cs-run-1" in with_base.output
+
+
+def test_benchmark_models_command_remains_intact() -> None:
+    runner = CliRunner()
+    res = runner.invoke(main, ["benchmark-models", "--help"])
+    assert res.exit_code == 0, res.output
+    assert "--plan" in res.output
+    assert "--models" in res.output
+    assert "--count" in res.output
+    assert "benchmark-models" in cli_mod.main.commands
+
+
+def test_cli_eval_status_reports_layer1_issues_and_clean_candidate_guidance(
+    tmp_path: Path, monkeypatch
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    class _FailingLLMRunner:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            user_prompt = messages[1]["content"]
+            if "lemma: Haus)" in user_prompt:
+                # False positive on must_skip!
+                return json.dumps({"mnemonic": "A warm house where you live happily."})
+            return json.dumps(
+                {
+                    "mnemonic": "Never accept a suspicious birthday present—it means poison."
+                }
+            )
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _FailingLLMRunner)
+
+    runner = CliRunner()
+    bad_run = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--lane",
+            "mnemonic",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cand-fp-1",
+            "--max-attempts",
+            "1",
+        ],
+    )
+    assert bad_run.exit_code == 0, bad_run.output
+
+    st_bad = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert st_bad.exit_code == 0, st_bad.output
+    assert "layer 1 issues" in st_bad.output.lower()
+    assert "must-skip fp" in st_bad.output.lower()
+
+    # Now run a clean local candidate (with a later timestamp by using auto or fresh run)
+    class _CleanLLMRunner:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            user_prompt = messages[1]["content"]
+            if "lemma: Haus)" in user_prompt:
+                return json.dumps({"memory": ""})
+            return json.dumps(
+                {
+                    "memory": "Never accept a suspicious birthday present—it means poison."
+                }
+            )
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _CleanLLMRunner)
+    eval_dir_clean = tmp_path / "data" / "eval_clean"
+    good_run = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--lane",
+            "memory=mnemonic",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir_clean),
+            "--run-id",
+            "cand-clean-1",
+        ],
+    )
+    assert good_run.exit_code == 0, good_run.output
+
+    st_good = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir_clean),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert st_good.exit_code == 0, st_good.output
+    assert "passed layer 1 checks" in st_good.output.lower()
