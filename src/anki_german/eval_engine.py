@@ -20,10 +20,8 @@ import yaml
 
 from anki_german.enrich import (
     LLMRunner,
-    _parse_json_obj,
     count_sentences,
     resolve_etymology_context,
-    strip_control_chars,
     verify_classroom_safe,
     verify_us_english,
 )
@@ -339,6 +337,7 @@ def resolve_golden_items(
 _EXTRA_MARKDOWN_RE = re.compile(
     r"(?:`[^`]+`|\[[^\]]+\]\([^)]+\)|^#{1,6}\s)", re.MULTILINE
 )
+_HARD_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]")
 _TOKEN_RE = re.compile(r"[A-Za-zÄÖÜäöüß]{2,}", re.UNICODE)
 _OVERLAP_STOPWORDS: frozenset[str] = frozenset(
     {
@@ -410,7 +409,6 @@ class LaneSpec:
     name: str
     card_field: str | None = None
     length_bounds: LengthBounds = field(default_factory=LengthBounds)
-    us_english_field: str = "example_en"
 
     @property
     def resolved_card_field(self) -> str:
@@ -678,7 +676,7 @@ def _compute_overlap(
     lemma: str,
     threshold: float,
     min_shared_tokens: int = 1,
-    min_verbatim_chars: int = 20,
+    min_verbatim_chars: int | None = None,
 ) -> tuple[float, bool]:
     out_clean = output.strip()
     ref_clean = reference.strip()
@@ -700,7 +698,11 @@ def _compute_overlap(
         shared = len(out_tokens & ref_tokens)
         overlap = shared / len(out_tokens)
 
-    verbatim_copy = len(norm_ref) >= min_verbatim_chars and norm_ref in norm_out
+    verbatim_copy = (
+        min_verbatim_chars is not None
+        and len(norm_ref) >= min_verbatim_chars
+        and norm_ref in norm_out
+    )
     flagged = verbatim_copy or (shared >= min_shared_tokens and overlap >= threshold)
     return round(overlap, 4), flagged
 
@@ -715,7 +717,8 @@ def evaluate_lane_output(
 ) -> LaneCheckResult:
     """Run all Layer 1 deterministic checks on one (card, lane) output."""
     spec = lane_spec if lane_spec is not None else LaneSpec(name="default")
-    raw = (output_text or "").strip()
+    unstripped = output_text or ""
+    raw = unstripped.strip()
     generated = bool(raw)
     failures: list[str] = []
 
@@ -724,9 +727,7 @@ def evaluate_lane_output(
 
     no_html_or_md = True
     if generated:
-        has_bad_chars = "\ufffd" in raw or any(
-            ord(ch) < 32 or ord(ch) == 127 for ch in raw
-        )
+        has_bad_chars = bool(_HARD_CONTROL_CHAR_RE.search(unstripped))
         has_html = bool(validate_no_raw_html(raw))
         has_md = bool(validate_plain_text_no_markdown(raw)) or bool(
             _EXTRA_MARKDOWN_RE.search(raw)
@@ -742,7 +743,7 @@ def evaluate_lane_output(
 
     us_ok = True
     if generated:
-        us_ok, us_reason = verify_us_english(raw, field=spec.us_english_field)
+        us_ok, us_reason = verify_us_english(raw, field="example_en")
         if not us_ok:
             failures.append(us_reason)
 
@@ -773,23 +774,31 @@ def evaluate_lane_output(
 
     hard_qa_pass = valid_json and no_html_or_md and us_ok and pg_ok and length_ok
 
-    def_overlap, red_def = _compute_overlap(
-        raw,
-        card.definition,
-        lemma=card.lemma,
-        threshold=_DEFINITION_OVERLAP_THRESHOLD,
-        min_shared_tokens=1,
-        min_verbatim_chars=1000,
-    )
+    card_field = spec.resolved_card_field
+    if card_field == "definition":
+        def_overlap, red_def = 0.0, False
+    else:
+        def_overlap, red_def = _compute_overlap(
+            raw,
+            card.definition,
+            lemma=card.lemma,
+            threshold=_DEFINITION_OVERLAP_THRESHOLD,
+            min_shared_tokens=1,
+            min_verbatim_chars=None,
+        )
+
     story_text = card.story.text if card.story is not None else ""
-    story_overlap, red_story = _compute_overlap(
-        raw,
-        story_text,
-        lemma=card.lemma,
-        threshold=_STORY_OVERLAP_THRESHOLD,
-        min_shared_tokens=3,
-        min_verbatim_chars=20,
-    )
+    if card_field in {"story", "story.text"}:
+        story_overlap, red_story = 0.0, False
+    else:
+        story_overlap, red_story = _compute_overlap(
+            raw,
+            story_text,
+            lemma=card.lemma,
+            threshold=_STORY_OVERLAP_THRESHOLD,
+            min_shared_tokens=3,
+            min_verbatim_chars=20,
+        )
 
     return LaneCheckResult(
         lane=spec.name,
@@ -1025,17 +1034,13 @@ class RunManifest:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> RunManifest:
-        lanes_raw = data.get("lanes")
-        if isinstance(lanes_raw, list) and lanes_raw:
-            lanes = tuple(str(x) for x in lanes_raw)
-        else:
-            lanes = (str(data["lane"]),)
+        lane, lanes = _parse_lanes_field(data)
         temp_raw = data.get("temperature")
         return cls(
             schema_version=int(data.get("schema_version", EVAL_RUN_SCHEMA_VERSION)),
             run_id=str(data["run_id"]),
             task=str(data["task"]),
-            lane=str(data.get("lane", ",".join(lanes))),
+            lane=lane,
             lanes=lanes,
             source_mode=str(data["source_mode"]),
             prompt_version=str(data["prompt_version"]),
@@ -1052,6 +1057,19 @@ class RunManifest:
             item_count=int(data["item_count"]),
             deck_size=int(data.get("deck_size", FULL_DECK_CARD_COUNT)),
         )
+
+
+def _parse_lanes_field(
+    data: Mapping[str, Any], *, default_lane: str | None = None
+) -> tuple[str, tuple[str, ...]]:
+    lanes_raw = data.get("lanes")
+    if isinstance(lanes_raw, list) and lanes_raw:
+        lanes = tuple(str(x) for x in lanes_raw)
+    else:
+        fallback = data.get("lane") if data.get("lane") is not None else default_lane
+        lanes = (str(fallback),)
+    lane = str(data.get("lane") or (lanes[0] if len(lanes) == 1 else ",".join(lanes)))
+    return lane, lanes
 
 
 @dataclass(frozen=True)
@@ -1252,6 +1270,40 @@ def _validate_run_id(run_id: str) -> str:
     return cleaned
 
 
+def _parse_strict_json_object(content: str) -> dict[str, Any]:
+    """Parse raw model reply strictly as a JSON object (no prose/fence stripping)."""
+    data = json.loads((content or "").strip())
+    if not isinstance(data, dict):
+        raise TypeError("Expected JSON object")
+    return data
+
+
+def _check_all_lanes(
+    resolved: ResolvedEvalItem,
+    lanes: Sequence[LaneSpec],
+    outputs: Mapping[str, str],
+    *,
+    valid_json: bool,
+) -> dict[str, LaneCheckResult]:
+    return {
+        lane.name: evaluate_lane_output(
+            outputs.get(lane.name, ""),
+            card=resolved.card,
+            expect=resolved.golden.expect_for_lane(lane.name),
+            valid_json=valid_json,
+            lane_spec=lane,
+        )
+        for lane in lanes
+    }
+
+
+def _assert_run_dir_absent(run_dir: Path) -> None:
+    if run_dir.exists():
+        raise ImmutableRunExistsError(
+            f"Refusing to overwrite existing immutable eval run directory: {run_dir}"
+        )
+
+
 def _evaluate_card_with_llm(
     resolved: ResolvedEvalItem,
     *,
@@ -1277,20 +1329,18 @@ def _evaluate_card_with_llm(
 
     for attempt in range(max_attempts):
         attempts_used = attempt + 1
-        call_temp = (
-            temperature if attempt == 0 else max(0.0, round(temperature - 0.05, 4))
-        )
+        use_schema = attempt == 0 or attempt < max_attempts - 1
         raw_response = runner.chat_json(
             messages,
-            temperature=call_temp,
+            temperature=temperature,
             max_tokens=max_tokens,
-            response_format=response_schema if attempt < max_attempts - 1 else None,
+            response_format=response_schema if use_schema else None,
         )
 
         parsed_outputs: dict[str, str] | None = None
         parse_err: str | None = None
         try:
-            data = _parse_json_obj(raw_response)
+            data = _parse_strict_json_object(raw_response)
             extracted: dict[str, str] = {}
             missing_keys = [lane.name for lane in lanes if lane.name not in data]
             if missing_keys:
@@ -1301,7 +1351,7 @@ def _evaluate_card_with_llm(
                     if val is None:
                         extracted[lane.name] = ""
                     elif isinstance(val, str):
-                        extracted[lane.name] = strip_control_chars(val)
+                        extracted[lane.name] = val
                     else:
                         parse_err = f"non_string_lane:{lane.name}"
                         break
@@ -1312,16 +1362,7 @@ def _evaluate_card_with_llm(
 
         if parsed_outputs is None:
             last_error = parse_err
-            last_checks = {
-                lane.name: evaluate_lane_output(
-                    "",
-                    card=resolved.card,
-                    expect=resolved.golden.expect_for_lane(lane.name),
-                    valid_json=False,
-                    lane_spec=lane,
-                )
-                for lane in lanes
-            }
+            last_checks = _check_all_lanes(resolved, lanes, {}, valid_json=False)
             if attempt < max_attempts - 1:
                 messages.append({"role": "assistant", "content": raw_response[:600]})
                 lane_keys = ", ".join(f'"{lane.name}"' for lane in lanes)
@@ -1338,16 +1379,7 @@ def _evaluate_card_with_llm(
             break
 
         last_error = None
-        last_checks = {
-            lane.name: evaluate_lane_output(
-                parsed_outputs[lane.name],
-                card=resolved.card,
-                expect=resolved.golden.expect_for_lane(lane.name),
-                valid_json=True,
-                lane_spec=lane,
-            )
-            for lane in lanes
-        }
+        last_checks = _check_all_lanes(resolved, lanes, parsed_outputs, valid_json=True)
         if all(chk.hard_qa_pass for chk in last_checks.values()):
             break
 
@@ -1386,10 +1418,7 @@ def _write_immutable_run_dir(
     records: Sequence[CardEvalRecord],
     layer1: Layer1Report,
 ) -> None:
-    if run_dir.exists():
-        raise ImmutableRunExistsError(
-            f"Refusing to overwrite existing immutable eval run directory: {run_dir}"
-        )
+    _assert_run_dir_absent(run_dir)
     run_dir.parent.mkdir(parents=True, exist_ok=True)
     tmp_dir = run_dir.parent / f".{run_dir.name}.tmp-{os.getpid()}-{time.time_ns()}"
     tmp_dir.mkdir(parents=True, exist_ok=False)
@@ -1419,10 +1448,7 @@ def _write_immutable_run_dir(
             json.dumps(layer1_payload, indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
-        if run_dir.exists():
-            raise ImmutableRunExistsError(
-                f"Refusing to overwrite existing immutable eval run directory: {run_dir}"
-            )
+        _assert_run_dir_absent(run_dir)
         try:
             tmp_dir.rename(run_dir)
         except OSError as exc:
@@ -1434,6 +1460,81 @@ def _write_immutable_run_dir(
     except BaseException:
         shutil.rmtree(tmp_dir, ignore_errors=True)
         raise
+
+
+def _execute_card_source_eval(
+    resolved_items: Sequence[ResolvedEvalItem],
+    lane_specs: Sequence[LaneSpec],
+    *,
+    clock: Callable[[], float],
+) -> list[CardEvalRecord]:
+    records: list[CardEvalRecord] = []
+    for resolved in resolved_items:
+        t0 = clock()
+        outputs = {
+            spec.name: extract_card_field(resolved.card, spec.resolved_card_field)
+            for spec in lane_specs
+        }
+        lane_checks = _check_all_lanes(resolved, lane_specs, outputs, valid_json=True)
+        elapsed = max(0.0, clock() - t0)
+        records.append(
+            CardEvalRecord(
+                canonical_key=resolved.card.canonical_key,
+                stratum=resolved.golden.stratum,
+                attempts=0,
+                retries=0,
+                latency_s=elapsed,
+                lane_checks=lane_checks,
+            )
+        )
+    return records
+
+
+def _execute_local_llm_eval(
+    resolved_items: Sequence[ResolvedEvalItem],
+    rendered_pairs: Sequence[tuple[str, str, str]],
+    lane_specs: Sequence[LaneSpec],
+    *,
+    task: str,
+    model: str,
+    base_url: str,
+    temperature: float,
+    max_tokens: int,
+    max_attempts: int,
+    llm_runner: LLMChatRunner | None,
+    clock: Callable[[], float],
+) -> list[CardEvalRecord]:
+    response_schema = _build_response_schema(task, lane_specs)
+    owned_runner: LLMRunner | None = None
+    active_runner: LLMChatRunner
+    if llm_runner is not None:
+        active_runner = llm_runner
+    else:
+        owned_runner = LLMRunner(base_url=base_url, model=model)
+        active_runner = owned_runner
+    records: list[CardEvalRecord] = []
+    try:
+        for resolved, (_, sys_p, usr_p) in zip(
+            resolved_items, rendered_pairs, strict=True
+        ):
+            records.append(
+                _evaluate_card_with_llm(
+                    resolved,
+                    system_prompt=sys_p,
+                    user_prompt=usr_p,
+                    lanes=lane_specs,
+                    runner=active_runner,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    max_attempts=max(1, max_attempts),
+                    response_schema=response_schema,
+                    clock=clock,
+                )
+            )
+    finally:
+        if owned_runner is not None:
+            owned_runner.close()
+    return records
 
 
 def run_eval(
@@ -1497,6 +1598,18 @@ def run_eval(
     ts = timestamp or _default_timestamp()
     git_sha, git_dirty = git_info if git_info is not None else detect_git_state()
 
+    def _resolve_run_dir(eff_model: str, prompt_sha: str) -> tuple[str, Path]:
+        resolved_run_id = _validate_run_id(
+            run_id
+            if run_id is not None
+            else _generate_run_id(
+                timestamp=ts, model=eff_model, prompt_sha256=prompt_sha
+            )
+        )
+        target_dir = Path(eval_dir) / resolved_task / resolved_run_id
+        _assert_run_dir_absent(target_dir)
+        return resolved_run_id, target_dir
+
     if source_mode == "card_source":
         eff_model = "card_source"
         eff_temp: float | None = None
@@ -1510,6 +1623,8 @@ def run_eval(
             for r in resolved_items
         ]
         prompt_sha = compute_prompt_sha256(rendered_pairs)
+        eff_run_id, run_dir = _resolve_run_dir(eff_model, prompt_sha)
+        records = _execute_card_source_eval(resolved_items, lane_specs, clock=clock)
     else:
         eff_model = model.strip() or "gemma-4-31b-it"
         eff_temp = float(temperature)
@@ -1531,73 +1646,20 @@ def run_eval(
             for r in resolved_items
         ]
         prompt_sha = compute_prompt_sha256(rendered_pairs)
-
-    eff_run_id = _validate_run_id(
-        run_id
-        if run_id is not None
-        else _generate_run_id(timestamp=ts, model=eff_model, prompt_sha256=prompt_sha)
-    )
-    run_dir = Path(eval_dir) / resolved_task / eff_run_id
-    if run_dir.exists():
-        raise ImmutableRunExistsError(
-            f"Refusing to overwrite existing immutable eval run directory: {run_dir}"
+        eff_run_id, run_dir = _resolve_run_dir(eff_model, prompt_sha)
+        records = _execute_local_llm_eval(
+            resolved_items,
+            rendered_pairs,
+            lane_specs,
+            task=resolved_task,
+            model=eff_model,
+            base_url=base_url,
+            temperature=eff_temp,
+            max_tokens=max_tokens,
+            max_attempts=max_attempts,
+            llm_runner=llm_runner,
+            clock=clock,
         )
-
-    records: list[CardEvalRecord] = []
-    if source_mode == "card_source":
-        for resolved in resolved_items:
-            t0 = clock()
-            lane_checks = {
-                spec.name: evaluate_lane_output(
-                    extract_card_field(resolved.card, spec.resolved_card_field),
-                    card=resolved.card,
-                    expect=resolved.golden.expect_for_lane(spec.name),
-                    valid_json=True,
-                    lane_spec=spec,
-                )
-                for spec in lane_specs
-            }
-            elapsed = max(0.0, clock() - t0)
-            records.append(
-                CardEvalRecord(
-                    canonical_key=resolved.card.canonical_key,
-                    stratum=resolved.golden.stratum,
-                    attempts=0,
-                    retries=0,
-                    latency_s=elapsed,
-                    lane_checks=lane_checks,
-                )
-            )
-    else:
-        response_schema = _build_response_schema(resolved_task, lane_specs)
-        owned_runner: LLMRunner | None = None
-        active_runner: LLMChatRunner
-        if llm_runner is not None:
-            active_runner = llm_runner
-        else:
-            owned_runner = LLMRunner(base_url=base_url, model=eff_model)
-            active_runner = owned_runner
-        try:
-            for resolved, (_, sys_p, usr_p) in zip(
-                resolved_items, rendered_pairs, strict=True
-            ):
-                records.append(
-                    _evaluate_card_with_llm(
-                        resolved,
-                        system_prompt=sys_p,
-                        user_prompt=usr_p,
-                        lanes=lane_specs,
-                        runner=active_runner,
-                        temperature=float(eff_temp or 0.0),
-                        max_tokens=max_tokens,
-                        max_attempts=max(1, max_attempts),
-                        response_schema=response_schema,
-                        clock=clock,
-                    )
-                )
-        finally:
-            if owned_runner is not None:
-                owned_runner.close()
 
     layer1 = compute_layer1_summary(records, lanes=lane_names, deck_size=deck_size)
     manifest = RunManifest(
@@ -1718,21 +1780,13 @@ class CommittedBaseline:
     @classmethod
     def from_dict(cls, data: Mapping[str, Any], *, path: Path) -> CommittedBaseline:
         task = str(data.get("task") or path.stem)
-        lanes_raw = data.get("lanes")
-        if isinstance(lanes_raw, list) and lanes_raw:
-            lanes = tuple(str(x) for x in lanes_raw)
-        else:
-            lane_single = str(data.get("lane") or "mnemonic")
-            lanes = (lane_single,)
-        lane = str(
-            data.get("lane") or (lanes[0] if len(lanes) == 1 else ",".join(lanes))
-        )
+        lane, lanes = _parse_lanes_field(data, default_lane="mnemonic")
         layer1 = data.get("layer1")
         overall = (
             layer1.get("overall")
             if isinstance(layer1, Mapping)
             and isinstance(layer1.get("overall"), Mapping)
-            else data
+            else {}
         )
 
         def _opt_float(src: Mapping[str, Any], key: str) -> float | None:
@@ -1822,13 +1876,18 @@ def _recommend_next_step_for_task(
     ov = latest.layer1.overall
     has_qa_issue = ov.hard_qa_pass_rate < 1.0
     has_fp_issue = ov.must_skip_fp_rate is not None and ov.must_skip_fp_rate > 0.0
+    has_recall_issue = (
+        ov.must_generate_recall is not None and ov.must_generate_recall < 1.0
+    )
 
-    if has_qa_issue or has_fp_issue:
+    if has_qa_issue or has_fp_issue or has_recall_issue:
         details: list[str] = []
         if has_qa_issue:
             details.append(f"Hard QA {ov.hard_qa_pass_rate * 100:.1f}%")
         if has_fp_issue and ov.must_skip_fp_rate is not None:
             details.append(f"Must-Skip FP {ov.must_skip_fp_rate * 100:.1f}%")
+        if has_recall_issue and ov.must_generate_recall is not None:
+            details.append(f"Must-Gen Recall {ov.must_generate_recall * 100:.1f}%")
         return (
             f"Latest run '{latest.manifest.run_id}' has Layer 1 issues ({', '.join(details)}). "
             "Tighten the prompt or inspect failing outputs, then re-run `anki-german eval run` before judging or promoting."

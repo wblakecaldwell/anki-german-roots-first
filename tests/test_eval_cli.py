@@ -503,3 +503,64 @@ def test_cli_eval_status_reports_layer1_issues_and_clean_candidate_guidance(
     )
     assert st_good.exit_code == 0, st_good.output
     assert "passed layer 1 checks" in st_good.output.lower()
+
+
+def test_cli_eval_status_flags_zero_must_generate_recall(
+    tmp_path: Path, monkeypatch
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval_zero_recall"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    class _AllSkipLLMRunner:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            return json.dumps({"mnemonic": ""})
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _AllSkipLLMRunner)
+
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--lane",
+            "mnemonic",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "zero-recall-1",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+
+    st = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert st.exit_code == 0, st.output
+    assert "layer 1 issues" in st.output.lower()
+    assert "must-gen recall 0.0%" in st.output.lower()

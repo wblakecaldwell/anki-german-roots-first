@@ -921,3 +921,170 @@ def test_run_eval_retries_on_hard_qa_failure_and_supports_custom_task_and_card_f
     )
     assert cs_run.records[0].lane_checks["story_lane"].generated is True
     assert "geben" in cs_run.records[0].lane_checks["story_lane"].output
+
+
+def test_evaluate_lane_output_upper_bounds_extra_markdown_and_self_redundancy() -> None:
+    card = Card(
+        canonical_key="Gift|noun|n",
+        lemma="Gift",
+        pos="noun",
+        ipa="ɡɪft",
+        definition="poison, venom",
+        example=CardExample(
+            de="Das **Gift** wirkt schnell.", en="The poison acts quickly."
+        ),
+        story=CardStory(
+            text="From geben (to give): originally a dose given as medicine, later narrowed to poison.",
+            wiktionary_quote="From geben, originally a dose given.",
+        ),
+    )
+    lane = LaneSpec(
+        name="mnemonic",
+        length_bounds=LengthBounds(
+            min_chars=12, max_chars=80, max_words=12, max_sentences=2
+        ),
+    )
+
+    too_many_chars = evaluate_lane_output(
+        "A" * 85, card=card, expect="must_generate", lane_spec=lane
+    )
+    assert too_many_chars.length_bounds_ok is False
+    assert any(
+        f.startswith("length_too_long_chars:") for f in too_many_chars.hard_qa_failures
+    )
+
+    too_many_words = evaluate_lane_output(
+        "one two three four five six seven eight nine ten eleven twelve thirteen",
+        card=card,
+        expect="must_generate",
+        lane_spec=lane,
+    )
+    assert too_many_words.length_bounds_ok is False
+    assert any(
+        f.startswith("length_too_long_words:") for f in too_many_words.hard_qa_failures
+    )
+
+    too_many_sents = evaluate_lane_output(
+        "First crisp clue. Second crisp clue. Third extra clue.",
+        card=card,
+        expect="must_generate",
+        lane_spec=lane,
+    )
+    assert too_many_sents.length_bounds_ok is False
+    assert any(
+        f.startswith("too_many_sentences:") for f in too_many_sents.hard_qa_failures
+    )
+
+    for bad_md_text in (
+        "Use `Gift` carefully because it means poison.",
+        "See [poison](https://example.com) for the full meaning.",
+        "Intro line\n# Heading inside a hook",
+    ):
+        chk = evaluate_lane_output(
+            bad_md_text, card=card, expect="must_generate", lane_spec=lane
+        )
+        assert chk.no_html_or_markdown is False
+        assert "markdown" in chk.hard_qa_failures
+
+    ctrl_chk = evaluate_lane_output(
+        "Watch out for\x7f hidden poison inside a German gift.",
+        card=card,
+        expect="must_generate",
+        lane_spec=lane,
+    )
+    assert ctrl_chk.no_html_or_markdown is False
+    assert "invalid_control_chars" in ctrl_chk.hard_qa_failures
+
+    # Lanes evaluating definition or story.text directly must not self-flag redundancy
+    def_lane_chk = evaluate_lane_output(
+        "poison, venom",
+        card=card,
+        expect="must_generate",
+        lane_spec=LaneSpec("definition"),
+    )
+    assert def_lane_chk.redundant_with_definition is False
+
+    story_lane_chk = evaluate_lane_output(
+        card.story.text,  # type: ignore[union-attr]
+        card=card,
+        expect="must_generate",
+        lane_spec=LaneSpec("story_eval", card_field="story.text"),
+    )
+    assert story_lane_chk.redundant_with_story is False
+
+
+def test_run_eval_strict_json_constant_temperature_and_single_attempt_schema(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    cards_dir, order_path = _seed_mini_deck(tmp_path)
+    gs_path = tmp_path / "single.yaml"
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "items": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    eval_dir = tmp_path / "data" / "eval"
+
+    # 1. max_attempts=1 still sends response_format schema and rejects markdown-fenced JSON
+    fenced_llm = _FakeLLMRunner(
+        {"Gift": ['```json\n{"mnemonic": "Poisonous surprise present."}\n```']}
+    )
+    r1 = run_eval(
+        golden_set_path=gs_path,
+        lanes=(LaneSpec("mnemonic"),),
+        source_mode="local_llm",
+        llm_runner=fenced_llm,
+        temperature=0.35,
+        max_attempts=1,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="strict-json-single-attempt",
+    )
+    assert fenced_llm.calls[0]["response_format"] is not None
+    assert fenced_llm.calls[0]["temperature"] == 0.35
+    assert r1.records[0].lane_checks["mnemonic"].valid_json is False
+    assert r1.layer1.overall.hard_qa_pass_rate == pytest.approx(0.0)
+
+    # 2. Control chars and multiline markdown inside JSON are NOT stripped before QA,
+    #    and retries preserve the exact manifest temperature
+    ctrl_then_clean = _FakeLLMRunner(
+        {
+            "Gift": [
+                json.dumps({"mnemonic": "Line one\n# Markdown heading\x7f poison."}),
+                json.dumps(
+                    {
+                        "mnemonic": "Never accept a suspicious birthday present—it means poison."
+                    }
+                ),
+            ]
+        }
+    )
+    r2 = run_eval(
+        golden_set_path=gs_path,
+        lanes=(LaneSpec("mnemonic"),),
+        source_mode="local_llm",
+        llm_runner=ctrl_then_clean,
+        temperature=0.35,
+        max_attempts=2,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="constant-temp-retry",
+    )
+    assert [c["temperature"] for c in ctrl_then_clean.calls] == [0.35, 0.35]
+    assert r2.records[0].retries == 1
+    assert r2.layer1.overall.hard_qa_pass_rate == pytest.approx(1.0)
