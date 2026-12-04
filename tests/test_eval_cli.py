@@ -564,3 +564,388 @@ def test_cli_eval_status_flags_zero_must_generate_recall(
     assert st.exit_code == 0, st.output
     assert "layer 1 issues" in st.output.lower()
     assert "must-gen recall 0.0%" in st.output.lower()
+
+
+def test_cli_eval_judge_panel_rate_calibrate_and_status_end_to_end(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.eval_judge as judge_mod
+
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    # Add two more cards so calibration has 3 non-empty items with varying scores
+    from anki_german.store import load_cards, load_order
+
+    cards = load_cards(cards_dir)
+    cards["Schild|noun|n"] = Card(
+        canonical_key="Schild|noun|n",
+        lemma="Schild",
+        pos="noun",
+        ipa="ʃɪlt",
+        morphology={"gender": "n", "article": "das"},
+        definition="sign, nameplate",
+        example=CardExample(
+            de="Das **Schild** hängt dort.", en="The sign hangs there."
+        ),
+        mnemonic="A flat neuter street sign hangs on a post.",
+    )
+    cards["Krankenhaus|noun|n"] = Card(
+        canonical_key="Krankenhaus|noun|n",
+        lemma="Krankenhaus",
+        pos="noun",
+        ipa="ˈkʁaŋkn̩haʊ̯s",
+        morphology={"gender": "n", "article": "das"},
+        definition="hospital",
+        example=CardExample(
+            de="Er liegt im **Krankenhaus**.", en="He is in the hospital."
+        ),
+        mnemonic="A sick-house is a hospital.",
+    )
+    save_cards(cards, cards_dir, write_all_shards=False)
+
+    order = load_order(order_path)
+    order.order.extend(
+        [
+            OrderEntry(key="Schild|noun|n", origin="core", freq_rank=2100),
+            OrderEntry(key="Krankenhaus|noun|n", origin="core", freq_rank=900),
+        ]
+    )
+    order.summary = OrderSummary(
+        total_count=4, core_count=4, pulled_forward_count=0, added_root_count=0
+    )
+    save_order(order, order_path, allow_overwrite=True)
+
+    gs_raw = yaml.safe_load(gs_path.read_text(encoding="utf-8"))
+    gs_raw["items"].extend(
+        [
+            {
+                "canonical_key": "Schild|noun|n",
+                "stratum": "gender_pair",
+                "expect": "must_generate",
+                "notes": "Gender pair.",
+            },
+            {
+                "canonical_key": "Krankenhaus|noun|n",
+                "stratum": "compound",
+                "expect": "optional",
+                "notes": "Transparent compound.",
+            },
+        ]
+    )
+    gs_path.write_text(yaml.safe_dump(gs_raw, sort_keys=False), encoding="utf-8")
+
+    eval_dir = tmp_path / "data" / "eval"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    class _MockGenAndJudgeRunner:
+        def __init__(self, **kwargs) -> None:
+            self.model = kwargs.get("model", "gemma-4-31b-it")
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            usr = messages[1]["content"]
+            if "Candidate output (" not in usr:
+                # Generator call
+                if "lemma: Haus)" in usr:
+                    return json.dumps({"mnemonic": ""})
+                if "lemma: Gift)" in usr:
+                    return json.dumps(
+                        {
+                            "mnemonic": "Never accept a suspicious birthday gift in German—it means poison."
+                        }
+                    )
+                if "lemma: Schild)" in usr:
+                    return json.dumps(
+                        {
+                            "mnemonic": "A flat neuter street sign (das Schild) sits on a post."
+                        }
+                    )
+                return json.dumps(
+                    {"mnemonic": "Picture a sick-house where doctors treat patients."}
+                )
+
+            # Judge call
+            if self.model == "qwen3-32b-local":
+                if "lemma: Gift)" in usr:
+                    return json.dumps(
+                        {
+                            "accuracy": 5,
+                            "memorability": 5,
+                            "added_value": 5,
+                            "verdict": "keep",
+                            "rationale": "Strong false-friend warning.",
+                        }
+                    )
+                if "lemma: Schild)" in usr:
+                    return json.dumps(
+                        {
+                            "accuracy": 4,
+                            "memorability": 4,
+                            "added_value": 4,
+                            "verdict": "keep",
+                            "rationale": "Clear gender hook.",
+                        }
+                    )
+                return json.dumps(
+                    {
+                        "accuracy": 3,
+                        "memorability": 2,
+                        "added_value": 1,
+                        "verdict": "drop",
+                        "rationale": "Redundant compound explanation.",
+                    }
+                )
+            # Second panel judge disagrees on Krankenhaus verdict
+            if "lemma: Gift)" in usr:
+                return json.dumps(
+                    {
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 4,
+                        "verdict": "keep",
+                        "rationale": "Memorable poison image.",
+                    }
+                )
+            if "lemma: Schild)" in usr:
+                return json.dumps(
+                    {
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                        "rationale": "Useful gender reminder.",
+                    }
+                )
+            return json.dumps(
+                {
+                    "accuracy": 4,
+                    "memorability": 3,
+                    "added_value": 3,
+                    "verdict": "keep",
+                    "rationale": "Reasonable visual cue.",
+                }
+            )
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _MockGenAndJudgeRunner)
+    monkeypatch.setattr(judge_mod, "LLMRunner", _MockGenAndJudgeRunner)
+
+    runner = CliRunner()
+
+    # 1. `eval run --judge` shortcut with self-judge blocked by default
+    blocked = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--model",
+            "gemma-4-31b-it",
+            "--judge",
+            "--judge-model",
+            "gemma-4-31b-it",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "should-not-create",
+        ],
+    )
+    assert blocked.exit_code == 1
+    assert "allow-self-judge" in blocked.output.lower()
+    assert not (eval_dir / "memory_hooks" / "should-not-create").exists()
+
+    # 2. `eval run --judge --judge-model qwen3-32b-local` succeeds and writes both run & judge
+    run_and_judge = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--model",
+            "gemma-4-31b-it",
+            "--judge",
+            "--judge-model",
+            "qwen3-32b-local",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cand-l2-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert run_and_judge.exit_code == 0, run_and_judge.output
+    assert "cross-model judge" in run_and_judge.output.lower()
+    assert "uncalibrated" in run_and_judge.output.lower()
+
+    # 3. `eval judge --judge-models m1,m2` runs 2-model Judge Panel and flags disagreement
+    panel_res = runner.invoke(
+        main,
+        [
+            "eval",
+            "judge",
+            "cand-l2-1",
+            "--judge-models",
+            "qwen3-32b-local,mistral-24b-local",
+            "--cards-dir",
+            str(cards_dir),
+            "--eval-dir",
+            str(eval_dir),
+            "--judge-id",
+            "panel-cli-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert panel_res.exit_code == 0, panel_res.output
+    assert "judge panel" in panel_res.output.lower()
+    assert "tie-break" in panel_res.output.lower()
+    assert "verdict_mismatch" in panel_res.output
+
+    # 4. `eval rate` generates static HTML rating sheet
+    rate_gen = runner.invoke(
+        main,
+        [
+            "eval",
+            "rate",
+            "cand-l2-1",
+            "--cards-dir",
+            str(cards_dir),
+            "--eval-dir",
+            str(eval_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert rate_gen.exit_code == 0, rate_gen.output
+    sheet_path = (
+        eval_dir / "memory_hooks" / "cand-l2-1" / "ratings" / "rating_sheet.html"
+    )
+    assert sheet_path.is_file()
+
+    # 5. `eval rate --import` imports downloaded JSON human ratings
+    human_json = tmp_path / "human_export.json"
+    human_json.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "run_id": "cand-l2-1",
+                "task": "memory_hooks",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Schild|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Krankenhaus|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 3,
+                        "memorability": 2,
+                        "added_value": 1,
+                        "verdict": "drop",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    rate_imp = runner.invoke(
+        main,
+        [
+            "eval",
+            "rate",
+            "cand-l2-1",
+            "--import",
+            str(human_json),
+            "--eval-dir",
+            str(eval_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert rate_imp.exit_code == 0, rate_imp.output
+    assert "imported 3 human rating" in rate_imp.output.lower()
+
+    # 6. `eval calibrate` against panel fails exit code 1 because mistral disagreed on verdict (66.7%)
+    cal_panel = runner.invoke(
+        main,
+        [
+            "eval",
+            "calibrate",
+            "cand-l2-1",
+            "--judge-id",
+            "panel-cli-1",
+            "--eval-dir",
+            str(eval_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert cal_panel.exit_code == 1, cal_panel.output
+    assert "failed" in cal_panel.output.lower()
+
+    # 7. `eval calibrate` against single qwen3 judge passes exit code 0
+    single_judge_files = [
+        p.stem
+        for p in (eval_dir / "memory_hooks" / "cand-l2-1" / "judges").glob("*.json")
+        if p.stem != "panel-cli-1"
+    ]
+    assert len(single_judge_files) == 1
+    cal_single = runner.invoke(
+        main,
+        [
+            "eval",
+            "calibrate",
+            "cand-l2-1",
+            "--judge-id",
+            single_judge_files[0],
+            "--eval-dir",
+            str(eval_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert cal_single.exit_code == 0, cal_single.output
+    assert "passed" in cal_single.output.lower()
+
+    # 8. `eval status` shows Calibration Gate registry
+    st = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "140",
+        ],
+    )
+    assert st.exit_code == 0, st.output
+    assert "calibration gate registry" in st.output.lower()
+    assert "qwen3-32b-local" in st.output
+    assert "mistral-24b-local" in st.output

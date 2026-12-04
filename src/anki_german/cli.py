@@ -47,6 +47,20 @@ from anki_german.eval_engine import (
     render_eval_status,
     run_eval,
 )
+from anki_german.eval_judge import (
+    DEFAULT_RATING_SAMPLE_SIZE,
+    DEFAULT_RATING_SEED,
+    SelfJudgeBlockedError,
+    calibrate_judge_run,
+    check_judge_artifact_calibration,
+    generate_rating_sheet,
+    import_human_ratings,
+    judge_eval_run,
+    parse_judge_model_options,
+    render_calibration_summary,
+    render_human_ratings_summary,
+    render_judge_run_summary,
+)
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
 from anki_german.order import (
     PlanBundle,
@@ -1431,6 +1445,51 @@ def eval_group() -> None:
 )
 @click.option("--max-attempts", type=int, default=3)
 @click.option(
+    "--judge",
+    "run_judge",
+    is_flag=True,
+    default=False,
+    help="Shortcut: immediately score non-empty outputs with a Cross-Model Judge or Judge Panel after saving the run.",
+)
+@click.option(
+    "--judge-model",
+    default=None,
+    help="Single local Cross-Model Judge ID (used with --judge).",
+)
+@click.option(
+    "--judge-models",
+    default=None,
+    help="Comma-separated 2+ local judge model IDs for a Judge Panel (used with --judge).",
+)
+@click.option(
+    "--judge-base-url",
+    default=None,
+    help="Optional OpenAI-compatible base URL for judge calls (defaults to --base-url).",
+)
+@click.option(
+    "--judge-temperature",
+    type=float,
+    default=0.0,
+    help="Temperature for Layer 2 judge scoring (default: 0.0).",
+)
+@click.option(
+    "--judge-prompt-version",
+    default=None,
+    help="Optional explicit judge prompt version string.",
+)
+@click.option(
+    "--judge-prompt-file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional custom judge system prompt text file.",
+)
+@click.option(
+    "--allow-self-judge",
+    is_flag=True,
+    default=False,
+    help="Explicitly allow judging a run with the same model that generated it.",
+)
+@click.option(
     "--width", type=int, default=None, help="Optional Rich console width override."
 )
 def eval_run_cmd(
@@ -1449,6 +1508,14 @@ def eval_run_cmd(
     prompt_version: str | None,
     prompt_file: Path | None,
     max_attempts: int,
+    run_judge: bool,
+    judge_model: str | None,
+    judge_models: str | None,
+    judge_base_url: str | None,
+    judge_temperature: float,
+    judge_prompt_version: str | None,
+    judge_prompt_file: Path | None,
+    allow_self_judge: bool,
     width: int | None,
 ) -> None:
     """Run a task- and lane-agnostic local evaluation and write an immutable run folder + Layer 1 scores."""
@@ -1458,7 +1525,25 @@ def eval_run_cmd(
     custom_prompt = (
         prompt_file.read_text(encoding="utf-8") if prompt_file is not None else None
     )
+    custom_judge_prompt = (
+        judge_prompt_file.read_text(encoding="utf-8")
+        if judge_prompt_file is not None
+        else None
+    )
     try:
+        parsed_judge_models: tuple[str, ...] | None = None
+        if run_judge:
+            parsed_judge_models = parse_judge_model_options(judge_model, judge_models)
+            if norm_source == "local_llm" and not allow_self_judge:
+                eff_gen = (model.strip() or "gemma-4-31b-it").lower()
+                for jm in parsed_judge_models:
+                    if jm.lower() == eff_gen:
+                        raise SelfJudgeBlockedError(
+                            f"Same-model judging is blocked by default: judge model {jm!r} "
+                            f"matches generator_model {model!r}. "
+                            "Choose a Cross-Model Judge from a different model family or pass --allow-self-judge to override."
+                        )
+
         lane_specs = tuple(parse_lane_option(raw) for raw in lanes)
         result = run_eval(
             golden_set_path=golden_set_path,
@@ -1485,6 +1570,319 @@ def eval_run_cmd(
         raise SystemExit(2) from None
 
     render_eval_run_summary(out_console, result)
+
+    if run_judge and parsed_judge_models is not None:
+        try:
+            judge_result = judge_eval_run(
+                result.run_dir,
+                judge_models=parsed_judge_models,
+                allow_self_judge=allow_self_judge,
+                cards_dir=cards_dir,
+                eval_dir=eval_dir,
+                base_url=judge_base_url or base_url,
+                judge_temperature=judge_temperature,
+                max_attempts=max_attempts,
+                judge_prompt_version=judge_prompt_version,
+                judge_system_prompt=custom_judge_prompt,
+            )
+        except EvalError as exc:
+            out_console.print(f"[red]{exc}[/red]")
+            raise SystemExit(1) from None
+        except TransportAbortError as exc:
+            out_console.print(f"[red]LLM transport error: {exc}[/red]")
+            raise SystemExit(2) from None
+        cal_chk = check_judge_artifact_calibration(judge_result, eval_dir=eval_dir)
+        render_judge_run_summary(out_console, judge_result, calibration=cal_chk)
+
+
+@eval_group.command("judge")
+@click.argument("run_ref")
+@click.option(
+    "--judge-model",
+    default=None,
+    help="Single local Cross-Model Judge ID.",
+)
+@click.option(
+    "--judge-models",
+    default=None,
+    help="Comma-separated 2+ local model IDs for a Judge Panel (e.g. m1,m2).",
+)
+@click.option(
+    "--allow-self-judge",
+    is_flag=True,
+    default=False,
+    help="Explicitly allow judging a run with the same model that generated it.",
+)
+@click.option(
+    "--lane",
+    "lanes",
+    multiple=True,
+    help="Optional lane filter (repeatable; defaults to all lanes in the run).",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task disambiguator when RUN_REF is a bare run_id.",
+)
+@click.option("--base-url", default="http://127.0.0.1:1234/v1")
+@click.option("--temperature", type=float, default=0.0)
+@click.option(
+    "--judge-prompt-version",
+    default=None,
+    help="Explicit judge prompt version string recorded in the judge artifact.",
+)
+@click.option(
+    "--judge-prompt-file",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional text file containing a custom judge system prompt.",
+)
+@click.option(
+    "--judge-id",
+    default=None,
+    help="Optional explicit judge artifact ID (immutable; refuses overwrite).",
+)
+@click.option("--max-attempts", type=int, default=3)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_judge_cmd(
+    run_ref: str,
+    judge_model: str | None,
+    judge_models: str | None,
+    allow_self_judge: bool,
+    lanes: tuple[str, ...],
+    cards_dir: Path,
+    eval_dir: Path,
+    task: str | None,
+    base_url: str,
+    temperature: float,
+    judge_prompt_version: str | None,
+    judge_prompt_file: Path | None,
+    judge_id: str | None,
+    max_attempts: int,
+    width: int | None,
+) -> None:
+    """Score non-empty outputs in a frozen eval run with a Cross-Model Judge or Judge Panel."""
+    out_console = Console(width=width) if width is not None else console
+    custom_prompt = (
+        judge_prompt_file.read_text(encoding="utf-8")
+        if judge_prompt_file is not None
+        else None
+    )
+    try:
+        parsed_models = parse_judge_model_options(judge_model, judge_models)
+        result = judge_eval_run(
+            run_ref,
+            judge_models=parsed_models,
+            allow_self_judge=allow_self_judge,
+            lanes=lanes if lanes else None,
+            cards_dir=cards_dir,
+            eval_dir=eval_dir,
+            task=task,
+            base_url=base_url,
+            judge_temperature=temperature,
+            max_attempts=max_attempts,
+            judge_prompt_version=judge_prompt_version,
+            judge_system_prompt=custom_prompt,
+            judge_id=judge_id,
+        )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+    except TransportAbortError as exc:
+        out_console.print(f"[red]LLM transport error: {exc}[/red]")
+        raise SystemExit(2) from None
+
+    cal_chk = check_judge_artifact_calibration(result, eval_dir=eval_dir)
+    render_judge_run_summary(out_console, result, calibration=cal_chk)
+
+
+@eval_group.command("rate")
+@click.argument("run_ref")
+@click.option(
+    "--import",
+    "import_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Import exported JSON human ratings instead of generating an HTML rating sheet.",
+)
+@click.option(
+    "--sample",
+    "sample_size",
+    type=int,
+    default=DEFAULT_RATING_SAMPLE_SIZE,
+    help="Stratified sample size for the HTML rating sheet (0 = all non-empty outputs; default: 40).",
+)
+@click.option(
+    "--seed",
+    type=int,
+    default=DEFAULT_RATING_SEED,
+    help="Deterministic sampling seed (default: 42).",
+)
+@click.option(
+    "--lane",
+    "lanes",
+    multiple=True,
+    help="Optional lane filter when generating an HTML rating sheet.",
+)
+@click.option(
+    "-o",
+    "--output",
+    "output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional destination path for the generated static HTML rating sheet.",
+)
+@click.option(
+    "--rater",
+    default=None,
+    help="Optional rater name override when importing human ratings JSON.",
+)
+@click.option(
+    "--overwrite",
+    is_flag=True,
+    default=False,
+    help="Allow replacing an existing human_ratings.json on import.",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task disambiguator when RUN_REF is a bare run_id.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_rate_cmd(
+    run_ref: str,
+    import_path: Path | None,
+    sample_size: int,
+    seed: int,
+    lanes: tuple[str, ...],
+    output_path: Path | None,
+    rater: str | None,
+    overwrite: bool,
+    cards_dir: Path,
+    eval_dir: Path,
+    task: str | None,
+    width: int | None,
+) -> None:
+    """Generate a self-contained static HTML rating sheet or import exported human ratings JSON."""
+    out_console = Console(width=width) if width is not None else console
+    try:
+        if import_path is not None:
+            dataset = import_human_ratings(
+                run_ref,
+                import_path,
+                eval_dir=eval_dir,
+                task=task,
+                rater=rater,
+                overwrite=overwrite,
+            )
+            render_human_ratings_summary(out_console, dataset)
+            return
+
+        sheet = generate_rating_sheet(
+            run_ref,
+            cards_dir=cards_dir,
+            eval_dir=eval_dir,
+            task=task,
+            lanes=lanes if lanes else None,
+            sample_size=sample_size if sample_size > 0 else None,
+            seed=seed,
+            output_path=output_path,
+        )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    out_console.print(
+        f"[green]Generated self-contained HTML rating sheet:[/green] {sheet.html_path} "
+        f"({sheet.selected_count} of {sheet.total_non_empty} non-empty outputs, seed={sheet.seed})"
+    )
+    out_console.print(
+        f"  Open {sheet.html_path} in any browser, rate outputs, export JSON, then import with:\n"
+        f"  `anki-german eval rate {sheet.run_id} --import <downloaded.json>`"
+    )
+
+
+@eval_group.command("calibrate")
+@click.argument("run_ref")
+@click.option(
+    "--judge-id",
+    default=None,
+    help="Optional judge artifact ID to calibrate (defaults to latest judge artifact on the run).",
+)
+@click.option(
+    "--ratings",
+    "ratings_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional path to imported human ratings JSON (defaults to <run_dir>/ratings/human_ratings.json).",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task disambiguator when RUN_REF is a bare run_id.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_calibrate_cmd(
+    run_ref: str,
+    judge_id: str | None,
+    ratings_path: Path | None,
+    eval_dir: Path,
+    task: str | None,
+    width: int | None,
+) -> None:
+    """Compute judge-vs-human agreement, Cohen's kappa, and Spearman rho and enforce the Calibration Gate."""
+    out_console = Console(width=width) if width is not None else console
+    try:
+        cal_res = calibrate_judge_run(
+            run_ref,
+            judge_id=judge_id,
+            ratings_path=ratings_path,
+            eval_dir=eval_dir,
+            task=task,
+        )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    render_calibration_summary(out_console, cal_res)
+    if not cal_res.all_passed:
+        raise SystemExit(1)
 
 
 @eval_group.command("status")
