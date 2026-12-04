@@ -13,7 +13,7 @@ All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced 
 - **[Root Order Reference](ROOT_ORDER.md)** — Deterministically generated learner reference doc (`root_order_doc.py::render_root_order_doc`, `cli.py::generate_root_order_doc_cmd`) listing all **Promoted Roots**, **Added Roots**, delayed early **Core Entries**, and **Excluded Roots** (`REQ-DOC-05`, `REQ-DOC-06`)
 - **[ADR-0001: YAML Source of Truth](adr/0001-yaml-source-of-truth.md)** — Alphabetically sharded `deck/cards/*.yaml` + `deck/order.yaml` retiring SQLite intermediate stores
 - **[ADR-0002: Strict 80-Card Lead Time & A1 Floor](adr/0002-strict-lead-time-and-a1-floor.md)** — Simultaneous `#0001`–`#0100` **A1 Floor** freeze and strict `>= 80` **Lead Time** everywhere
-- **[Licensing & Provenance](../LICENSE.md)** — Dual licensing (**MIT** for `src/`; **CC BY-SA 4.0** for `deck/`, `.apkg`, docs, visuals, and bundled media), full third-party notices in [NOTICE.md](../NOTICE.md) and [ATTRIBUTION.md](../ATTRIBUTION.md)
+- **[Licensing & Provenance](../LICENSE.md)** — Dual licensing (**MIT** for `src/`; **CC BY-SA 4.0** for `deck/`, `evals/`, `.apkg`, docs, visuals, and bundled media), full third-party notices in [NOTICE.md](../NOTICE.md) and [ATTRIBUTION.md](../ATTRIBUTION.md)
 
 | Metric | Verified v1.0 Release Value (`data/german-5000-roots-first.apkg`) |
 | --- | --- |
@@ -25,7 +25,7 @@ All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced 
 | **Lead Time** to first dependent | Strict minimum **`80` cards**, median **`93` cards** (`IQR 90–96`, range `80–106` across `398` promoted/added roots; **`0` sub-80 violations**; **A1 Floor** `#0001`–`#0100` 100% untouched) |
 | Content & audio verification | **`0` failures (0.0% slack)** across `verify-release`, 100% local MLX German ASR (`10,261 / 10,261` clips), `3,988` Wiktionary-verified stories (`0` unverified) |
 | Disambiguation & tables | `668` synonym clusters (`1,540` `DisambigHint` pills) · `1,082` deterministic grammar tables · `425` mnemonics (`8.3%`) · `1,868` parts breakdowns (`161` with **Excluded Roots**) |
-| Licensing | `src/`: **MIT** · `deck/`, `.apkg`, docs, visuals & bundled media: **CC BY-SA 4.0** · zero GPL/AGPL across all of `uv.lock` |
+| Licensing | `src/`: **MIT** · `deck/`, `evals/`, `.apkg`, docs, visuals & bundled media: **CC BY-SA 4.0** · zero GPL/AGPL across all of `uv.lock` |
 
 ---
 

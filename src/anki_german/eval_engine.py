@@ -47,6 +47,9 @@ DEFAULT_BASELINES_DIR = Path("evals/baselines")
 VALID_EXPECTATIONS: frozenset[str] = frozenset(
     {"must_skip", "must_generate", "optional"}
 )
+ALLOWED_GOLDEN_ITEM_FIELDS: frozenset[str] = frozenset(
+    {"canonical_key", "stratum", "expect", "lane_expects", "notes"}
+)
 FORBIDDEN_GOLDEN_PROSE_FIELDS: frozenset[str] = frozenset(
     {
         "definition",
@@ -188,6 +191,18 @@ def load_golden_set(path: Path) -> GoldenSet:
                     "(Golden Set entries must reference Card Source strictly by canonical_key)"
                 )
 
+        unknown_fields = sorted(
+            str(k)
+            for k in entry
+            if k not in ALLOWED_GOLDEN_ITEM_FIELDS
+            and k not in FORBIDDEN_GOLDEN_PROSE_FIELDS
+        )
+        for unknown in unknown_fields:
+            errors.append(
+                f"{ctx}: unexpected Golden Set field {unknown!r}; "
+                f"allowed fields are {sorted(ALLOWED_GOLDEN_ITEM_FIELDS)}"
+            )
+
         ckey = entry.get("canonical_key")
         if not isinstance(ckey, str) or not ckey.strip():
             errors.append(f"{ctx}: 'canonical_key' must be a non-empty string")
@@ -265,6 +280,67 @@ def load_golden_set(path: Path) -> GoldenSet:
         sha256=digest,
         items=tuple(parsed_items),
     )
+
+
+def validate_golden_set_balance(
+    golden_set: GoldenSet,
+    *,
+    required_strata: Sequence[str] | set[str] | frozenset[str] | None = None,
+    min_per_stratum: int = 1,
+    max_per_stratum: int | None = None,
+    min_total: int | None = None,
+    max_total: int | None = None,
+    allow_extra_strata: bool = False,
+    require_notes: bool = False,
+) -> dict[str, int]:
+    """Validate Golden Set stratum presence, per-stratum quotas, total size, and notes."""
+    counts: dict[str, int] = {}
+    for item in golden_set.items:
+        counts[item.stratum] = counts.get(item.stratum, 0) + 1
+
+    errors: list[str] = []
+    total = len(golden_set.items)
+    if min_total is not None and total < min_total:
+        errors.append(
+            f"{golden_set.path}: total item count {total} is below minimum {min_total}"
+        )
+    if max_total is not None and total > max_total:
+        errors.append(
+            f"{golden_set.path}: total item count {total} exceeds maximum {max_total}"
+        )
+
+    if required_strata is not None:
+        required_set = set(required_strata)
+        for stratum in sorted(required_set):
+            if stratum not in counts:
+                errors.append(
+                    f"{golden_set.path}: missing required stratum {stratum!r}"
+                )
+        if not allow_extra_strata:
+            for stratum in sorted(set(counts) - required_set):
+                errors.append(f"{golden_set.path}: unexpected stratum {stratum!r}")
+
+    for stratum, count in sorted(counts.items()):
+        if count < min_per_stratum:
+            errors.append(
+                f"{golden_set.path}: stratum {stratum!r} count {count} is below minimum {min_per_stratum}"
+            )
+        if max_per_stratum is not None and count > max_per_stratum:
+            errors.append(
+                f"{golden_set.path}: stratum {stratum!r} count {count} exceeds maximum {max_per_stratum}"
+            )
+
+    if require_notes:
+        for item in golden_set.items:
+            if not item.notes.strip():
+                errors.append(
+                    f"{golden_set.path}: item {item.canonical_key!r} is missing non-empty 'notes'"
+                )
+
+    if errors:
+        raise EvalValidationError(errors)
+
+    return counts
 
 
 def resolve_golden_items(

@@ -1092,3 +1092,31 @@ def test_root_order_doc_requirements_glossary_and_cross_links() -> None:
     assert "generate-root-order-doc" in tech
     assert "root_order_doc.py::render_root_order_doc" in tech
     assert "cli.py::generate_root_order_doc_cmd" in tech
+
+
+def test_evals_cc_by_sa_licensing_boundary() -> None:
+    """Ticket #33: LICENSE.md and licensing summaries cover evals/ under CC BY-SA 4.0 while keeping src/ MIT."""
+    license_text = (REPO_ROOT / "LICENSE.md").read_text(encoding="utf-8")
+    cc_section, mit_section = license_text.split(
+        "## Build Pipeline Source Code — MIT License", 1
+    )
+
+    assert "evals/" in cc_section
+    assert "evals/golden/*.yaml" in cc_section
+    assert "evals/baselines/*.yaml" in cc_section
+    assert "CC BY-SA 4.0" in cc_section
+    assert "deck/" in cc_section
+
+    assert "src/" in mit_section
+    assert "evals/" not in mit_section
+
+    req_text = (REPO_ROOT / "docs" / "REQUIREMENTS.md").read_text(encoding="utf-8")
+    lic02_lines = [
+        line for line in req_text.splitlines() if line.startswith("| `REQ-LIC-02` |")
+    ]
+    assert len(lic02_lines) == 1
+    assert "`evals/`" in lic02_lines[0]
+    assert "`src/`" in lic02_lines[0]
+
+    tech_text = (REPO_ROOT / "docs" / "TECHNICAL.md").read_text(encoding="utf-8")
+    assert "`evals/`" in tech_text

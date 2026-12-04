@@ -22,6 +22,7 @@ from anki_german.eval_engine import (
     load_golden_set,
     resolve_golden_items,
     run_eval,
+    validate_golden_set_balance,
 )
 from anki_german.store import (
     ORDER_SCHEMA_VERSION,
@@ -252,6 +253,146 @@ def test_load_golden_set_rejects_duplicates_bad_expect_and_duplicated_prose(
     )
     with pytest.raises(EvalValidationError, match="definition"):
         load_golden_set(prose_leak)
+
+
+def test_load_golden_set_rejects_unknown_item_fields(tmp_path: Path) -> None:
+    extra_field = tmp_path / "extra.yaml"
+    extra_field.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "items": [
+                    {
+                        "canonical_key": "Haus|noun|n",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "Obvious cognate.",
+                        "lemma": "Haus",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(EvalValidationError, match="lemma"):
+        load_golden_set(extra_field)
+
+
+def test_validate_golden_set_balance_enforces_strata_quotas_totals_and_notes(
+    tmp_path: Path,
+) -> None:
+    gs_path = tmp_path / "balanced.yaml"
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "items": [
+                    {
+                        "canonical_key": "A|noun|m",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "Cognate A.",
+                    },
+                    {
+                        "canonical_key": "B|noun|m",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "Cognate B.",
+                    },
+                    {
+                        "canonical_key": "C|noun|f",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                        "notes": "False friend C.",
+                    },
+                    {
+                        "canonical_key": "D|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                        "notes": "False friend D.",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    gs = load_golden_set(gs_path)
+
+    counts = validate_golden_set_balance(
+        gs,
+        required_strata=("must_skip", "false_friend"),
+        min_per_stratum=2,
+        max_per_stratum=3,
+        min_total=4,
+        max_total=6,
+        require_notes=True,
+    )
+    assert counts == {"must_skip": 2, "false_friend": 2}
+
+    # Missing required stratum
+    with pytest.raises(EvalValidationError, match="missing required stratum"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip", "false_friend", "no_story_root"),
+            min_per_stratum=1,
+        )
+
+    # Unexpected extra stratum
+    with pytest.raises(EvalValidationError, match="unexpected stratum"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip",),
+            min_per_stratum=1,
+        )
+
+    # Per-stratum min/max and total bounds
+    with pytest.raises(EvalValidationError, match="below minimum"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip", "false_friend"),
+            min_per_stratum=3,
+        )
+    with pytest.raises(EvalValidationError, match="exceeds maximum"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip", "false_friend"),
+            max_per_stratum=1,
+        )
+    with pytest.raises(EvalValidationError, match="total item count"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip", "false_friend"),
+            min_total=5,
+        )
+
+    # Missing note when require_notes=True
+    blank_note_path = tmp_path / "blank_note.yaml"
+    blank_note_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "items": [
+                    {
+                        "canonical_key": "A|noun|m",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "   ",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(EvalValidationError, match="notes"):
+        validate_golden_set_balance(
+            load_golden_set(blank_note_path),
+            required_strata=("must_skip",),
+            min_per_stratum=1,
+            require_notes=True,
+        )
 
 
 def test_resolve_golden_items_joins_card_source_order_and_optional_wiktionary(
