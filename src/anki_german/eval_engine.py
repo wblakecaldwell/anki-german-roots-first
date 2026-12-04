@@ -1834,6 +1834,22 @@ def list_eval_runs(
 # ---------------------------------------------------------------------------
 
 
+def _opt_float_field(src: Mapping[str, Any], key: str) -> float | None:
+    val = src.get(key)
+    return None if val is None else float(val)
+
+
+def _opt_int_field(src: Mapping[str, Any], key: str) -> int | None:
+    val = src.get(key)
+    return None if val is None else int(val)
+
+
+def _copy_nested_mapping(raw: Any) -> dict[str, dict[str, Any]]:
+    if not isinstance(raw, Mapping):
+        return {}
+    return {str(k): dict(v) for k, v in raw.items() if isinstance(v, Mapping)}
+
+
 @dataclass(frozen=True)
 class BaselineLayer2Summary:
     """Compact calibrated Layer 2 judge summary stored inside a committed baseline YAML."""
@@ -1869,23 +1885,9 @@ class BaselineLayer2Summary:
             summary.get("by_stratum") if isinstance(summary, Mapping) else None
         )
 
-        def _opt_float(src: Mapping[str, Any], key: str) -> float | None:
-            val = src.get(key)
-            return None if val is None else float(val)
-
         models_raw = data.get("judge_models")
         models = (
             tuple(str(m) for m in models_raw) if isinstance(models_raw, list) else ()
-        )
-        cal_models_raw = data.get("calibrated_models")
-        cal_models = (
-            {
-                str(k): dict(v)
-                for k, v in cal_models_raw.items()
-                if isinstance(v, Mapping)
-            }
-            if isinstance(cal_models_raw, Mapping)
-            else {}
         )
         return cls(
             judge_id=str(data.get("judge_id") or ""),
@@ -1894,32 +1896,16 @@ class BaselineLayer2Summary:
             judge_prompt_version=str(data.get("judge_prompt_version") or ""),
             judge_prompt_sha256=str(data.get("judge_prompt_sha256") or ""),
             calibration_gate_passed=bool(data.get("calibration_gate_passed", False)),
-            mean_accuracy=_opt_float(overall, "mean_accuracy"),
-            mean_memorability=_opt_float(overall, "mean_memorability"),
-            mean_added_value=_opt_float(overall, "mean_added_value"),
-            mean_composite=_opt_float(overall, "mean_composite"),
-            keep_rate=_opt_float(overall, "keep_rate"),
+            mean_accuracy=_opt_float_field(overall, "mean_accuracy"),
+            mean_memorability=_opt_float_field(overall, "mean_memorability"),
+            mean_added_value=_opt_float_field(overall, "mean_added_value"),
+            mean_composite=_opt_float_field(overall, "mean_composite"),
+            keep_rate=_opt_float_field(overall, "keep_rate"),
             tie_break_count=int(overall.get("tie_break_count", 0)),
             disagreement_rate=float(overall.get("disagreement_rate", 0.0)),
-            by_lane=(
-                {
-                    str(k): dict(v)
-                    for k, v in by_lane_raw.items()
-                    if isinstance(v, Mapping)
-                }
-                if isinstance(by_lane_raw, Mapping)
-                else {}
-            ),
-            by_stratum=(
-                {
-                    str(k): dict(v)
-                    for k, v in by_stratum_raw.items()
-                    if isinstance(v, Mapping)
-                }
-                if isinstance(by_stratum_raw, Mapping)
-                else {}
-            ),
-            calibrated_models=cal_models,
+            by_lane=_copy_nested_mapping(by_lane_raw),
+            by_stratum=_copy_nested_mapping(by_stratum_raw),
+            calibrated_models=_copy_nested_mapping(data.get("calibrated_models")),
         )
 
 
@@ -1982,32 +1968,26 @@ class CommittedBaseline:
             else None
         )
 
-        def _opt_float(src: Mapping[str, Any], key: str) -> float | None:
-            val = src.get(key)
-            return None if val is None else float(val)
-
-        def _opt_int(src: Mapping[str, Any], key: str) -> int | None:
-            val = src.get(key)
-            return None if val is None else int(val)
-
         return cls(
             task=task,
             run_id=str(data.get("run_id") or "unknown"),
             lane=lane,
             lanes=lanes,
             generator_model=str(data.get("generator_model") or "unknown"),
-            temperature=_opt_float(data, "temperature"),
+            temperature=_opt_float_field(data, "temperature"),
             prompt_version=str(data.get("prompt_version") or "unknown"),
             prompt_sha256=str(data.get("prompt_sha256") or ""),
             golden_set_path=str(data.get("golden_set_path") or ""),
             golden_set_sha256=str(data.get("golden_set_sha256") or ""),
             promoted_at=str(data.get("promoted_at") or ""),
-            hard_qa_pass_rate=_opt_float(overall, "hard_qa_pass_rate"),
-            must_skip_fp_rate=_opt_float(overall, "must_skip_fp_rate"),
-            must_generate_recall=_opt_float(overall, "must_generate_recall"),
-            redundancy_rate=_opt_float(overall, "redundancy_rate"),
-            mean_seconds_per_card=_opt_float(overall, "mean_seconds_per_card"),
-            projected_full_deck_hours=_opt_float(overall, "projected_full_deck_hours"),
+            hard_qa_pass_rate=_opt_float_field(overall, "hard_qa_pass_rate"),
+            must_skip_fp_rate=_opt_float_field(overall, "must_skip_fp_rate"),
+            must_generate_recall=_opt_float_field(overall, "must_generate_recall"),
+            redundancy_rate=_opt_float_field(overall, "redundancy_rate"),
+            mean_seconds_per_card=_opt_float_field(overall, "mean_seconds_per_card"),
+            projected_full_deck_hours=_opt_float_field(
+                overall, "projected_full_deck_hours"
+            ),
             path=path,
             schema_version=int(data.get("schema_version", 1)),
             source_mode=str(data.get("source_mode") or ""),
@@ -2017,27 +1997,11 @@ class CommittedBaseline:
             git_dirty=bool(data.get("git_dirty", False)),
             run_timestamp=str(data.get("run_timestamp") or ""),
             notes=str(data.get("notes") or ""),
-            retry_rate=_opt_float(overall, "retry_rate"),
-            p95_seconds_per_card=_opt_float(overall, "p95_seconds_per_card"),
-            card_count=_opt_int(overall, "card_count"),
-            layer1_by_lane=(
-                {
-                    str(k): dict(v)
-                    for k, v in by_lane_raw.items()
-                    if isinstance(v, Mapping)
-                }
-                if isinstance(by_lane_raw, Mapping)
-                else {}
-            ),
-            layer1_by_stratum=(
-                {
-                    str(k): dict(v)
-                    for k, v in by_stratum_raw.items()
-                    if isinstance(v, Mapping)
-                }
-                if isinstance(by_stratum_raw, Mapping)
-                else {}
-            ),
+            retry_rate=_opt_float_field(overall, "retry_rate"),
+            p95_seconds_per_card=_opt_float_field(overall, "p95_seconds_per_card"),
+            card_count=_opt_int_field(overall, "card_count"),
+            layer1_by_lane=_copy_nested_mapping(by_lane_raw),
+            layer1_by_stratum=_copy_nested_mapping(by_stratum_raw),
             layer2=layer2,
         )
 

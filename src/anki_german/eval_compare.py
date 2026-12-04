@@ -6,7 +6,8 @@ import hashlib
 import html
 import json
 import os
-from collections.abc import Mapping, Sequence
+import time
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -50,25 +51,35 @@ VALID_AB_CHOICES: frozenset[str] = frozenset({"A", "B", "T", "X"})
 _YAML_SAFE_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _DELTA_EPSILON = 1e-9
 
-# (metric_key, display_label, unit, higher_is_better)
-_LAYER1_METRIC_SPECS: tuple[tuple[str, str, str, bool], ...] = (
-    ("hard_qa_pass_rate", "Hard QA Pass Rate", "pct", True),
-    ("must_skip_fp_rate", "Must-Skip FP Rate", "pct", False),
-    ("must_generate_recall", "Must-Gen Recall", "pct", True),
-    ("redundancy_rate", "Redundancy Rate", "pct", False),
-    ("retry_rate", "Retry Rate", "pct", False),
-    ("mean_seconds_per_card", "Mean s / card", "seconds", False),
-    ("p95_seconds_per_card", "p95 s / card", "seconds", False),
-    ("projected_full_deck_hours", "5,141-card ETA", "hours", False),
+
+@dataclass(frozen=True)
+class MetricSpec:
+    """Declarative specification for one diffable Layer 1 or Layer 2 metric."""
+
+    name: str
+    label: str
+    unit: str
+    higher_is_better: bool
+
+
+_LAYER1_METRIC_SPECS: tuple[MetricSpec, ...] = (
+    MetricSpec("hard_qa_pass_rate", "Hard QA Pass Rate", "pct", True),
+    MetricSpec("must_skip_fp_rate", "Must-Skip FP Rate", "pct", False),
+    MetricSpec("must_generate_recall", "Must-Gen Recall", "pct", True),
+    MetricSpec("redundancy_rate", "Redundancy Rate", "pct", False),
+    MetricSpec("retry_rate", "Retry Rate", "pct", False),
+    MetricSpec("mean_seconds_per_card", "Mean s / card", "seconds", False),
+    MetricSpec("p95_seconds_per_card", "p95 s / card", "seconds", False),
+    MetricSpec("projected_full_deck_hours", "5,141-card ETA", "hours", False),
 )
 
-_LAYER2_METRIC_SPECS: tuple[tuple[str, str, str, bool], ...] = (
-    ("mean_accuracy", "Judge Accuracy (1-5)", "score", True),
-    ("mean_memorability", "Judge Memorability (1-5)", "score", True),
-    ("mean_added_value", "Judge Added Value (1-5)", "score", True),
-    ("mean_composite", "Judge Composite (1-5)", "score", True),
-    ("keep_rate", "Judge Keep Rate", "pct", True),
-    ("tie_break_count", "Panel Tie-Breaks", "count", False),
+_LAYER2_METRIC_SPECS: tuple[MetricSpec, ...] = (
+    MetricSpec("mean_accuracy", "Judge Accuracy (1-5)", "score", True),
+    MetricSpec("mean_memorability", "Judge Memorability (1-5)", "score", True),
+    MetricSpec("mean_added_value", "Judge Added Value (1-5)", "score", True),
+    MetricSpec("mean_composite", "Judge Composite (1-5)", "score", True),
+    MetricSpec("keep_rate", "Judge Keep Rate", "pct", True),
+    MetricSpec("tie_break_count", "Panel Tie-Breaks", "count", False),
 )
 
 
@@ -84,7 +95,7 @@ def _atomic_write_text(path: Path, text: str) -> None:
     """Write text atomically to `path` via sibling temp file + fsync + os.replace."""
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+    tmp_path = target.with_name(f".{target.name}.{os.getpid()}.{time.time_ns()}.tmp")
     try:
         with tmp_path.open("w", encoding="utf-8") as fh:
             fh.write(text)
@@ -112,9 +123,7 @@ def _select_judge_artifact_for_run(
     judge_id: str | None = None,
 ) -> JudgeRunResult | None:
     if judge_id is not None:
-        clean_id = judge_id.strip()
-        if not clean_id:
-            raise EvalValidationError(["--judge-id must be non-empty"])
+        clean_id = _validate_artifact_id(judge_id, label="judge_id")
         target = Path(run_dir) / "judges" / f"{clean_id}.json"
         if not target.is_file():
             raise EvalValidationError(
@@ -179,6 +188,13 @@ def promote_eval_run(
                 "the Calibration Gate before promoting with --require-judge."
             )
         if judge_result is not None:
+            if judge_result.self_judge_used:
+                raise UncalibratedJudgeError(
+                    f"Judge artifact '{judge_result.judge_id}' was scored with same-model "
+                    f"self-judging (--allow-self-judge) against generator '{m.generator_model}' "
+                    "and cannot serve as gated promotion metrics (ADR-0003). Re-judge with a "
+                    "calibrated Cross-Model Judge or Judge Panel, or promote with --layer1-only."
+                )
             cal_check = require_calibrated_judge(judge_result, eval_dir=eval_dir)
             calibrated_models: dict[str, Any] = {}
             for model_name in judge_result.judge_models:
@@ -356,22 +372,17 @@ def _build_metric_delta(
 
 
 def _layer1_metrics_to_map(
-    metrics: Layer1Metrics | Mapping[str, Any],
+    metrics: Layer1Metrics | Mapping[str, Any] | None,
 ) -> dict[str, float | None]:
+    if metrics is None:
+        return {spec.name: None for spec in _LAYER1_METRIC_SPECS}
     if isinstance(metrics, Layer1Metrics):
         return {
-            "hard_qa_pass_rate": metrics.hard_qa_pass_rate,
-            "must_skip_fp_rate": metrics.must_skip_fp_rate,
-            "must_generate_recall": metrics.must_generate_recall,
-            "redundancy_rate": metrics.redundancy_rate,
-            "retry_rate": metrics.retry_rate,
-            "mean_seconds_per_card": metrics.mean_seconds_per_card,
-            "p95_seconds_per_card": metrics.p95_seconds_per_card,
-            "projected_full_deck_hours": metrics.projected_full_deck_hours,
+            spec.name: _opt_float(getattr(metrics, spec.name))
+            for spec in _LAYER1_METRIC_SPECS
         }
     return {
-        key: _opt_float(metrics.get(key))
-        for key, _label, _unit, _hib in _LAYER1_METRIC_SPECS
+        spec.name: _opt_float(metrics.get(spec.name)) for spec in _LAYER1_METRIC_SPECS
     }
 
 
@@ -379,14 +390,8 @@ def _baseline_overall_layer1_map(
     baseline: CommittedBaseline,
 ) -> dict[str, float | None]:
     return {
-        "hard_qa_pass_rate": baseline.hard_qa_pass_rate,
-        "must_skip_fp_rate": baseline.must_skip_fp_rate,
-        "must_generate_recall": baseline.must_generate_recall,
-        "redundancy_rate": baseline.redundancy_rate,
-        "retry_rate": baseline.retry_rate,
-        "mean_seconds_per_card": baseline.mean_seconds_per_card,
-        "p95_seconds_per_card": baseline.p95_seconds_per_card,
-        "projected_full_deck_hours": baseline.projected_full_deck_hours,
+        spec.name: _opt_float(getattr(baseline, spec.name))
+        for spec in _LAYER1_METRIC_SPECS
     }
 
 
@@ -394,38 +399,50 @@ def _layer2_slice_to_map(
     metrics: JudgeSliceMetrics | Mapping[str, Any] | None,
 ) -> dict[str, float | None]:
     if metrics is None:
-        return {key: None for key, _l, _u, _h in _LAYER2_METRIC_SPECS}
+        return {spec.name: None for spec in _LAYER2_METRIC_SPECS}
     if isinstance(metrics, JudgeSliceMetrics):
         return {
-            "mean_accuracy": metrics.mean_accuracy,
-            "mean_memorability": metrics.mean_memorability,
-            "mean_added_value": metrics.mean_added_value,
-            "mean_composite": metrics.mean_composite,
-            "keep_rate": metrics.keep_rate,
-            "tie_break_count": float(metrics.tie_break_count),
+            spec.name: _opt_float(getattr(metrics, spec.name))
+            for spec in _LAYER2_METRIC_SPECS
         }
     return {
-        key: _opt_float(metrics.get(key))
-        for key, _label, _unit, _hib in _LAYER2_METRIC_SPECS
+        spec.name: _opt_float(metrics.get(spec.name)) for spec in _LAYER2_METRIC_SPECS
     }
 
 
 def _diff_metric_maps(
-    specs: Sequence[tuple[str, str, str, bool]],
+    specs: Sequence[MetricSpec],
     left_map: Mapping[str, float | None],
     right_map: Mapping[str, float | None],
 ) -> tuple[MetricDelta, ...]:
     return tuple(
         _build_metric_delta(
-            name=key,
-            label=label,
-            unit=unit,
-            higher_is_better=hib,
-            left_value=left_map.get(key),
-            right_value=right_map.get(key),
+            name=spec.name,
+            label=spec.label,
+            unit=spec.unit,
+            higher_is_better=spec.higher_is_better,
+            left_value=left_map.get(spec.name),
+            right_value=right_map.get(spec.name),
         )
-        for key, label, unit, hib in specs
+        for spec in specs
     )
+
+
+def _diff_slice_maps(
+    specs: Sequence[MetricSpec],
+    left_slices: Mapping[str, Any],
+    right_slices: Mapping[str, Any],
+    extract: Callable[[Any], Mapping[str, float | None]],
+) -> dict[str, tuple[MetricDelta, ...]]:
+    keys = sorted(set(left_slices.keys()) | set(right_slices.keys()))
+    return {
+        k: _diff_metric_maps(
+            specs,
+            extract(left_slices.get(k)),
+            extract(right_slices.get(k)),
+        )
+        for k in keys
+    }
 
 
 def _side_from_run(
@@ -696,61 +713,35 @@ def compare_eval_runs(
     layer1_overall = _diff_metric_maps(
         _LAYER1_METRIC_SPECS, left_l1_overall, right_l1_overall
     )
-    lane_keys = sorted(set(left_l1_by_lane.keys()) | set(right_l1_by_lane.keys()))
-    layer1_by_lane = {
-        lane_k: _diff_metric_maps(
-            _LAYER1_METRIC_SPECS,
-            _layer1_metrics_to_map(left_l1_by_lane[lane_k])
-            if lane_k in left_l1_by_lane
-            else {},
-            _layer1_metrics_to_map(right_l1_by_lane[lane_k])
-            if lane_k in right_l1_by_lane
-            else {},
-        )
-        for lane_k in lane_keys
-    }
-    stratum_keys = sorted(
-        set(left_l1_by_stratum.keys()) | set(right_l1_by_stratum.keys())
+    layer1_by_lane = _diff_slice_maps(
+        _LAYER1_METRIC_SPECS,
+        left_l1_by_lane,
+        right_l1_by_lane,
+        _layer1_metrics_to_map,
     )
-    layer1_by_stratum = {
-        s_k: _diff_metric_maps(
-            _LAYER1_METRIC_SPECS,
-            _layer1_metrics_to_map(left_l1_by_stratum[s_k])
-            if s_k in left_l1_by_stratum
-            else {},
-            _layer1_metrics_to_map(right_l1_by_stratum[s_k])
-            if s_k in right_l1_by_stratum
-            else {},
-        )
-        for s_k in stratum_keys
-    }
+    layer1_by_stratum = _diff_slice_maps(
+        _LAYER1_METRIC_SPECS,
+        left_l1_by_stratum,
+        right_l1_by_stratum,
+        _layer1_metrics_to_map,
+    )
 
     if has_l2:
         layer2_overall = _diff_metric_maps(
             _LAYER2_METRIC_SPECS, left_l2_overall, right_l2_overall
         )
-        l2_lane_keys = sorted(
-            set(left_l2_by_lane.keys()) | set(right_l2_by_lane.keys())
+        layer2_by_lane = _diff_slice_maps(
+            _LAYER2_METRIC_SPECS,
+            left_l2_by_lane,
+            right_l2_by_lane,
+            _layer2_slice_to_map,
         )
-        layer2_by_lane = {
-            lane_k: _diff_metric_maps(
-                _LAYER2_METRIC_SPECS,
-                _layer2_slice_to_map(left_l2_by_lane.get(lane_k)),
-                _layer2_slice_to_map(right_l2_by_lane.get(lane_k)),
-            )
-            for lane_k in l2_lane_keys
-        }
-        l2_stratum_keys = sorted(
-            set(left_l2_by_stratum.keys()) | set(right_l2_by_stratum.keys())
+        layer2_by_stratum = _diff_slice_maps(
+            _LAYER2_METRIC_SPECS,
+            left_l2_by_stratum,
+            right_l2_by_stratum,
+            _layer2_slice_to_map,
         )
-        layer2_by_stratum = {
-            s_k: _diff_metric_maps(
-                _LAYER2_METRIC_SPECS,
-                _layer2_slice_to_map(left_l2_by_stratum.get(s_k)),
-                _layer2_slice_to_map(right_l2_by_stratum.get(s_k)),
-            )
-            for s_k in l2_stratum_keys
-        }
     else:
         layer2_overall = ()
         layer2_by_lane = {}
@@ -1458,6 +1449,7 @@ document.getElementById("exportBtn").addEventListener("click", () => {{
 }});
 
 document.addEventListener("keydown", (ev) => {{
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
   const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
   if (tag === "input" || tag === "textarea") return;
   const list = visibleItems();
@@ -1580,6 +1572,15 @@ def generate_blind_ab_review(
         if key_output_path is not None
         else cmp_dir / "blinding_key.json"
     )
+    if html_dest.resolve() == key_dest.resolve():
+        raise EvalValidationError(
+            [
+                (
+                    f"Blind A/B HTML output ({html_dest}) and blinding key ({key_dest}) "
+                    "must be separate files so the blinding key stays isolated from the review page"
+                )
+            ]
+        )
     if not overwrite:
         for dest in (html_dest, key_dest):
             if dest.exists():
@@ -1823,9 +1824,10 @@ def reveal_blind_ab_votes(
     if not isinstance(raw_votes, Mapping):
         raise EvalValidationError([f"Votes file {v_path} must contain a JSON object"])
 
-    cmp_id = str(raw_votes.get("comparison_id") or "").strip()
-    if not cmp_id:
+    cmp_id_raw = str(raw_votes.get("comparison_id") or "").strip()
+    if not cmp_id_raw:
         raise EvalValidationError([f"Votes file {v_path} is missing 'comparison_id'"])
+    cmp_id = _validate_artifact_id(cmp_id_raw, label="comparison_id")
 
     resolved_key_path = (
         Path(key_path)
@@ -1954,20 +1956,28 @@ def reveal_blind_ab_votes(
 # ---------------------------------------------------------------------------
 
 
+_UNIT_VALUE_FORMATTERS: dict[str, Callable[[float], str]] = {
+    "pct": lambda v: f"{v * 100:.1f}%",
+    "seconds": lambda v: f"{v:.2f}s",
+    "hours": lambda v: f"{v * 3600:.1f}s" if v < 0.01 else f"{v:.2f}h",
+    "score": lambda v: f"{v:.2f}/5",
+    "count": lambda v: str(round(v)),
+}
+
+_UNIT_DELTA_FORMATTERS: dict[str, Callable[[float, str], str]] = {
+    "pct": lambda d, s: f"{s}{d * 100:.1f} pp",
+    "seconds": lambda d, s: f"{s}{d:.2f}s",
+    "hours": lambda d, s: f"{s}{d:.2f}h",
+    "score": lambda d, s: f"{s}{d:.2f}",
+    "count": lambda d, s: f"{s}{round(d)}",
+}
+
+
 def _fmt_metric_val(value: float | None, unit: str) -> str:
     if value is None:
         return "n/a"
-    if unit == "pct":
-        return f"{value * 100:.1f}%"
-    if unit == "seconds":
-        return f"{value:.2f}s"
-    if unit == "hours":
-        return f"{value * 3600:.1f}s" if value < 0.01 else f"{value:.2f}h"
-    if unit == "score":
-        return f"{value:.2f}/5"
-    if unit == "count":
-        return str(round(value))
-    return f"{value:.3f}"
+    fmt = _UNIT_VALUE_FORMATTERS.get(unit)
+    return fmt(value) if fmt is not None else f"{value:.3f}"
 
 
 def _fmt_metric_delta(item: MetricDelta) -> str:
@@ -1977,18 +1987,8 @@ def _fmt_metric_delta(item: MetricDelta) -> str:
     if abs(d) <= _DELTA_EPSILON:
         return "[dim]0[/dim]"
     sign = "+" if d > 0 else ""
-    if item.unit == "pct":
-        raw = f"{sign}{d * 100:.1f} pp"
-    elif item.unit == "seconds":
-        raw = f"{sign}{d:.2f}s"
-    elif item.unit == "hours":
-        raw = f"{sign}{d:.2f}h"
-    elif item.unit == "score":
-        raw = f"{sign}{d:.2f}"
-    elif item.unit == "count":
-        raw = f"{sign}{round(d)}"
-    else:
-        raw = f"{sign}{d:.3f}"
+    fmt = _UNIT_DELTA_FORMATTERS.get(item.unit)
+    raw = fmt(d, sign) if fmt is not None else f"{sign}{d:.3f}"
     if item.improved is True:
         return f"[green]{raw}[/green]"
     if item.improved is False:

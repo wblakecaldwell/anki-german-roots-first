@@ -909,6 +909,7 @@ def test_blind_ab_html_blinding_determinism_and_vote_reveal(tmp_path: Path) -> N
     assert 'key === "b"' in html_text
     assert 'key === "t"' in html_text
     assert 'key === "x"' in html_text
+    assert "ev.metaKey || ev.ctrlKey || ev.altKey" in html_text
 
     # Simulate human voting:
     # - Gift: pick whichever slot holds "right"
@@ -1234,4 +1235,131 @@ def test_compare_warnings_for_golden_set_mismatch_and_uncalibrated_judge(
             "gs-run-1",
             eval_dir=eval_dir,
             baselines_dir=baselines_dir,
+        )
+
+
+def test_code_review_hardening_self_judge_path_traversal_and_distinct_outputs(
+    tmp_path: Path,
+) -> None:
+    cards_dir, order_path, gs_path, eval_dir, baselines_dir = _seed_compare_workspace(
+        tmp_path
+    )
+    outputs = {
+        "Haus": {"mnemonic": ""},
+        "Gift": {"mnemonic": "A wrapped toxic bottle reminds you Gift means poison."},
+        "Handschuh": {
+            "mnemonic": "Slip tiny leather boots onto your fingers for a warm glove."
+        },
+        "Krankenhaus": {
+            "mnemonic": "Imagine an ambulance pulling straight into a red-roofed house."
+        },
+    }
+
+    # 1. Calibrate qwen3-32b as Cross-Model Judge on a gemma-4-31b-it run
+    _cross_run, _cross_judge = _run_and_optionally_judge_and_calibrate(
+        cards_dir=cards_dir,
+        order_path=order_path,
+        gs_path=gs_path,
+        eval_dir=eval_dir,
+        run_id="gemma-run",
+        model="gemma-4-31b-it",
+        prompt_version="v1",
+        outputs_by_word=outputs,
+        judge_models=("qwen3-32b",),
+        calibrate_pass=True,
+    )
+
+    # 2. Now generate with qwen3-32b and self-judge with --allow-self-judge.
+    # Even though (qwen3-32b, default_prompt) is calibrated in the registry,
+    # promote_eval_run MUST refuse self-judged artifacts as gated promotion metrics!
+    self_run = run_eval(
+        golden_set_path=gs_path,
+        lanes=(LaneSpec(name="mnemonic"),),
+        source_mode="local_llm",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="qwen-self-run",
+        model="qwen3-32b",
+        temperature=0.2,
+        prompt_version="v1",
+        llm_runner=_make_fake_llm_runner(outputs),
+        clock=lambda: 0.0,
+    )
+    j_factory = _make_fake_judge_factory(
+        {
+            "Gift": {
+                "accuracy": 5,
+                "memorability": 5,
+                "added_value": 5,
+                "verdict": "keep",
+                "rationale": "Strong hook.",
+            },
+            "Handschuh": {
+                "accuracy": 4,
+                "memorability": 4,
+                "added_value": 4,
+                "verdict": "keep",
+                "rationale": "Good hook.",
+            },
+            "Krankenhaus": {
+                "accuracy": 3,
+                "memorability": 3,
+                "added_value": 3,
+                "verdict": "drop",
+                "rationale": "Weak hook.",
+            },
+        }
+    )
+    judge_eval_run(
+        self_run.run_dir,
+        judge_models=("qwen3-32b",),
+        allow_self_judge=True,
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b": j_factory("http://127.0.0.1:1234/v1", "qwen3-32b")},
+    )
+    with pytest.raises(UncalibratedJudgeError, match="self-judging"):
+        promote_eval_run(
+            "qwen-self-run",
+            eval_dir=eval_dir,
+            baselines_dir=baselines_dir,
+        )
+
+    # 3. Path traversal in judge_id and comparison_id rejected with EvalValidationError
+    with pytest.raises(EvalValidationError, match="Invalid judge_id"):
+        promote_eval_run(
+            "gemma-run",
+            judge_id="../../escape",
+            eval_dir=eval_dir,
+            baselines_dir=baselines_dir,
+        )
+
+    traversal_votes = tmp_path / "traversal_votes.json"
+    traversal_votes.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "comparison_id": "../../escape",
+                "votes": [
+                    {"canonical_key": "Gift|noun|n", "lane": "mnemonic", "choice": "A"}
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(EvalValidationError, match="Invalid comparison_id"):
+        reveal_blind_ab_votes(traversal_votes, eval_dir=eval_dir)
+
+    # 4. Identical output_path and key_output_path rejected in generate_blind_ab_review
+    same_path = tmp_path / "same_file.out"
+    with pytest.raises(EvalValidationError, match="must be separate files"):
+        generate_blind_ab_review(
+            "gemma-run",
+            "qwen-self-run",
+            cards_dir=cards_dir,
+            eval_dir=eval_dir,
+            baselines_dir=baselines_dir,
+            output_path=same_path,
+            key_output_path=same_path,
         )
