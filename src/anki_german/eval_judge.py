@@ -1253,7 +1253,7 @@ def _generate_judge_id(
             or "judge"
         )
     else:
-        joined = "+".join(
+        joined = "_".join(
             re.sub(r"[^A-Za-z0-9]+", "-", m.lower()).strip("-")[:12]
             for m in judge_models
         )

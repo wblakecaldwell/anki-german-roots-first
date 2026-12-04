@@ -37,6 +37,16 @@ from anki_german.enrich import (
     generate_item_content,
     planned_item_to_card,
 )
+from anki_german.eval_compare import (
+    DEFAULT_AB_SEED,
+    compare_eval_runs,
+    generate_blind_ab_review,
+    promote_eval_run,
+    render_blind_ab_reveal,
+    render_compare_report,
+    render_promote_result,
+    reveal_blind_ab_votes,
+)
 from anki_german.eval_engine import (
     DEFAULT_BASELINES_DIR,
     DEFAULT_EVAL_DIR,
@@ -1881,6 +1891,277 @@ def eval_calibrate_cmd(
     render_calibration_summary(out_console, cal_res)
     if not cal_res.all_passed:
         raise SystemExit(1)
+
+
+@eval_group.command("compare")
+@click.argument("first_run", required=False, default=None)
+@click.argument("second_run", required=False, default=None)
+@click.option(
+    "--html",
+    "generate_html",
+    is_flag=True,
+    default=False,
+    help="Generate a self-contained static Blind A/B HTML review page + separate blinding key.",
+)
+@click.option(
+    "--reveal",
+    "reveal_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Unblind exported Blind A/B vote JSON against the saved blinding key and report win rates.",
+)
+@click.option(
+    "--key",
+    "key_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional explicit blinding_key.json path for --reveal (otherwise auto-located under --eval-dir).",
+)
+@click.option(
+    "--seed",
+    type=int,
+    default=DEFAULT_AB_SEED,
+    help="Deterministic per-card A/B flip seed for --html (default: 42).",
+)
+@click.option(
+    "--lane",
+    "lanes",
+    multiple=True,
+    help="Optional lane filter for --html (repeatable; defaults to overlapping lanes).",
+)
+@click.option(
+    "--diff-only",
+    is_flag=True,
+    default=False,
+    help="With --html, omit cards where both runs produced identical text.",
+)
+@click.option(
+    "-o",
+    "--output",
+    "output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional destination path for the generated Blind A/B HTML page.",
+)
+@click.option(
+    "--key-output",
+    "key_output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Optional destination path for the separate blinding_key.json.",
+)
+@click.option(
+    "--comparison-id",
+    default=None,
+    help="Optional explicit comparison ID for --html.",
+)
+@click.option(
+    "--overwrite",
+    is_flag=True,
+    default=False,
+    help="Allow replacing an existing Blind A/B HTML page or blinding key.",
+)
+@click.option(
+    "--left-judge-id",
+    default=None,
+    help="Optional explicit judge artifact ID for the left run.",
+)
+@click.option(
+    "--right-judge-id",
+    default=None,
+    help="Optional explicit judge artifact ID for the right run.",
+)
+@click.option(
+    "--slices",
+    is_flag=True,
+    default=False,
+    help="Also print per-lane and per-stratum metric diff tables.",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--baselines-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_BASELINES_DIR,
+    help="Directory containing committed champion baselines (default: evals/baselines).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task disambiguator when run arguments are bare run IDs.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_compare_cmd(
+    first_run: str | None,
+    second_run: str | None,
+    generate_html: bool,
+    reveal_path: Path | None,
+    key_path: Path | None,
+    seed: int,
+    lanes: tuple[str, ...],
+    diff_only: bool,
+    output_path: Path | None,
+    key_output_path: Path | None,
+    comparison_id: str | None,
+    overwrite: bool,
+    left_judge_id: str | None,
+    right_judge_id: str | None,
+    slices: bool,
+    cards_dir: Path,
+    eval_dir: Path,
+    baselines_dir: Path,
+    task: str | None,
+    width: int | None,
+) -> None:
+    """Diff metrics between runs (or vs. baseline), generate Blind A/B HTML, or --reveal votes."""
+    out_console = Console(width=width) if width is not None else console
+    if reveal_path is not None and generate_html:
+        out_console.print("[red]Cannot combine --reveal with --html.[/red]")
+        raise SystemExit(1)
+
+    try:
+        if reveal_path is not None:
+            reveal_report = reveal_blind_ab_votes(
+                reveal_path,
+                key_path=key_path,
+                eval_dir=eval_dir,
+            )
+            render_blind_ab_reveal(out_console, reveal_report)
+            return
+
+        if first_run is None:
+            out_console.print(
+                "[red]Specify `<candidate_run_id>` (compare vs committed baseline), "
+                "`<left_run_id> <right_run_id>`, or `--reveal <votes.json>`.[/red]"
+            )
+            raise SystemExit(1)
+
+        report = compare_eval_runs(
+            first_run,
+            second_run,
+            eval_dir=eval_dir,
+            baselines_dir=baselines_dir,
+            task=task,
+            left_judge_id=left_judge_id,
+            right_judge_id=right_judge_id,
+        )
+        render_compare_report(out_console, report, show_slices=slices)
+
+        if generate_html:
+            sheet = generate_blind_ab_review(
+                first_run,
+                second_run,
+                cards_dir=cards_dir,
+                eval_dir=eval_dir,
+                baselines_dir=baselines_dir,
+                task=task,
+                lanes=lanes if lanes else None,
+                seed=seed,
+                diff_only=diff_only,
+                output_path=output_path,
+                key_output_path=key_output_path,
+                comparison_id=comparison_id,
+                overwrite=overwrite,
+            )
+            out_console.print(
+                f"\n[green]Generated Blind A/B HTML review:[/green] {sheet.html_path} "
+                f"({sheet.item_count} cards, seed={sheet.seed}, comparison={sheet.comparison_id})"
+            )
+            out_console.print(f"  Blinding key (kept separate): {sheet.key_path}")
+            out_console.print(
+                f"  Open {sheet.html_path} in any browser, vote with A/B/T/X, export JSON, then reveal:\n"
+                f"  `anki-german eval compare --reveal <ab_votes_{sheet.comparison_id}.json>`"
+            )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+
+@eval_group.command("promote")
+@click.argument("run_ref")
+@click.option(
+    "--judge-id",
+    default=None,
+    help="Optional explicit calibrated judge artifact ID to record in the baseline.",
+)
+@click.option(
+    "--layer1-only",
+    is_flag=True,
+    default=False,
+    help="Record Layer 1 aggregate metrics only (omitting Layer 2 judge scores completely).",
+)
+@click.option(
+    "--require-judge",
+    is_flag=True,
+    default=False,
+    help="Require a Calibration-Gate-passed Cross-Model Judge or Judge Panel artifact.",
+)
+@click.option(
+    "--notes",
+    default="",
+    help="Optional short promotion note stored in evals/baselines/<task>.yaml.",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    help="Root directory for saved immutable eval runs (default: data/eval).",
+)
+@click.option(
+    "--baselines-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_BASELINES_DIR,
+    help="Directory for committed champion baselines (default: evals/baselines).",
+)
+@click.option(
+    "--task",
+    default=None,
+    help="Optional task disambiguator when RUN_REF is a bare run_id.",
+)
+@click.option(
+    "--width", type=int, default=None, help="Optional Rich console width override."
+)
+def eval_promote_cmd(
+    run_ref: str,
+    judge_id: str | None,
+    layer1_only: bool,
+    require_judge: bool,
+    notes: str,
+    eval_dir: Path,
+    baselines_dir: Path,
+    task: str | None,
+    width: int | None,
+) -> None:
+    """Promote a frozen eval run into compact git-tracked `evals/baselines/<task>.yaml`."""
+    out_console = Console(width=width) if width is not None else console
+    try:
+        result = promote_eval_run(
+            run_ref,
+            eval_dir=eval_dir,
+            baselines_dir=baselines_dir,
+            task=task,
+            judge_id=judge_id,
+            include_judge=not layer1_only,
+            require_judge=require_judge,
+            notes=notes,
+        )
+    except EvalError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    render_promote_result(out_console, result)
 
 
 @eval_group.command("status")

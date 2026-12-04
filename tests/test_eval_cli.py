@@ -949,3 +949,271 @@ def test_cli_eval_judge_panel_rate_calibrate_and_status_end_to_end(
     assert "calibration gate registry" in st.output.lower()
     assert "qwen3-32b-local" in st.output
     assert "mistral-24b-local" in st.output
+
+
+def test_cli_eval_compare_blind_ab_reveal_promote_and_status(
+    tmp_path: Path, monkeypatch: object
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    # Seed two runs: card-source baseline + local LLM candidate
+    class _FakeLLM:
+        def __init__(self, *args: object, **kwargs: object) -> None:
+            self.model = str(kwargs.get("model", ""))
+
+        def close(self) -> None:
+            return None
+
+        def chat_json(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 450,
+            response_format: dict[str, object] | None = None,
+        ) -> str:
+            user_prompt = next(
+                (m["content"] for m in messages if m.get("role") == "user"), ""
+            )
+            if "qwen3-judge" in self.model:
+                return json.dumps(
+                    {
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 4,
+                        "verdict": "keep",
+                        "rationale": "Sharp false-friend memory hook.",
+                    }
+                )
+            if "lemma: Haus)" in user_prompt:
+                return json.dumps({"mnemonic": ""})
+            return json.dumps(
+                {
+                    "mnemonic": (
+                        "Never unwrap a German birthday Gift—a skull bottle warns you it is poison."
+                    )
+                }
+            )
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _FakeLLM)  # type: ignore[attr-defined]
+    import anki_german.eval_judge as judge_mod
+
+    monkeypatch.setattr(judge_mod, "LLMRunner", _FakeLLM)  # type: ignore[attr-defined]
+
+    runner = CliRunner()
+
+    # 1. Record Card Source baseline run and promote it (Layer 1 only, unjudged)
+    r_base = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "card-source",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cs-base-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert r_base.exit_code == 0, r_base.output
+
+    p_base = runner.invoke(
+        main,
+        [
+            "eval",
+            "promote",
+            "cs-base-1",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--notes",
+            "Initial Card Source baseline",
+            "--width",
+            "120",
+        ],
+    )
+    assert p_base.exit_code == 0, p_base.output
+    assert (baselines_dir / "memory_hooks.yaml").is_file()
+    assert "promoted champion baseline" in p_base.output.lower()
+
+    # 2. Run local LLM candidate with an uncalibrated Cross-Model Judge
+    r_cand = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--model",
+            "gemma-4-31b-it",
+            "--prompt-version",
+            "memory_hooks_v2",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "cand-v2",
+            "--judge",
+            "--judge-model",
+            "qwen3-judge",
+            "--width",
+            "120",
+        ],
+    )
+    assert r_cand.exit_code == 0, r_cand.output
+
+    # 3. `eval promote cand-v2` MUST fail because qwen3-judge is uncalibrated
+    p_uncal = runner.invoke(
+        main,
+        [
+            "eval",
+            "promote",
+            "cand-v2",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "120",
+        ],
+    )
+    assert p_uncal.exit_code == 1, p_uncal.output
+    assert "calibration gate" in p_uncal.output.lower()
+
+    # 4. `eval status` displays committed baseline cs-base-1 alongside latest candidate cand-v2
+    st = runner.invoke(
+        main,
+        [
+            "eval",
+            "status",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "140",
+        ],
+    )
+    assert st.exit_code == 0, st.output
+    assert "cs-base-1" in st.output
+    assert "cand-v2" in st.output
+    assert "latest candidate" in st.output.lower()
+
+    # 5. `eval compare cand-v2` compares against committed baseline automatically
+    cmp_base = runner.invoke(
+        main,
+        [
+            "eval",
+            "compare",
+            "cand-v2",
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "140",
+        ],
+    )
+    assert cmp_base.exit_code == 0, cmp_base.output
+    assert "cs-base-1" in cmp_base.output
+    assert "cand-v2" in cmp_base.output
+    assert "layer 1 metric diff" in cmp_base.output.lower()
+    assert "layer 2 judge metric diff" in cmp_base.output.lower()
+
+    # 6. `eval compare cs-base-1 cand-v2 --html` generates Blind A/B HTML + separate key
+    html_out = tmp_path / "blind_review.html"
+    key_out = tmp_path / "blinding_key.json"
+    cmp_html = runner.invoke(
+        main,
+        [
+            "eval",
+            "compare",
+            "cs-base-1",
+            "cand-v2",
+            "--html",
+            "--seed",
+            "99",
+            "--comparison-id",
+            "cli_cmp_1",
+            "--output",
+            str(html_out),
+            "--key-output",
+            str(key_out),
+            "--cards-dir",
+            str(cards_dir),
+            "--eval-dir",
+            str(eval_dir),
+            "--baselines-dir",
+            str(baselines_dir),
+            "--width",
+            "140",
+        ],
+    )
+    assert cmp_html.exit_code == 0, cmp_html.output
+    assert html_out.is_file()
+    assert key_out.is_file()
+    html_body = html_out.read_text(encoding="utf-8")
+    assert "cs-base-1" not in html_body
+    assert "cand-v2" not in html_body
+
+    # 7. Export simulated votes and run `eval compare --reveal <votes.json> --key <key.json>`
+    key_payload = json.loads(key_out.read_text(encoding="utf-8"))
+    slot_a = key_payload["items"][0]["slot_a"]
+    pick_cand = "A" if slot_a == "right" else "B"
+    votes_json = tmp_path / "votes.json"
+    votes_json.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "comparison_id": "cli_cmp_1",
+                "task": "memory_hooks",
+                "reviewer": "blake",
+                "votes": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "lane": "mnemonic",
+                        "choice": pick_cand,
+                        "notes": "Candidate hook is more vivid.",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    rev = runner.invoke(
+        main,
+        [
+            "eval",
+            "compare",
+            "--reveal",
+            str(votes_json),
+            "--key",
+            str(key_out),
+            "--eval-dir",
+            str(eval_dir),
+            "--width",
+            "140",
+        ],
+    )
+    assert rev.exit_code == 0, rev.output
+    assert "blind a/b reveal" in rev.output.lower()
+    assert "cand-v2" in rev.output
+    assert "100.0%" in rev.output
+    assert "Candidate hook is more vivid." in rev.output

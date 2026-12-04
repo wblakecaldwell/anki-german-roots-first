@@ -1809,7 +1809,9 @@ def list_eval_runs(
         task_dirs = sorted(
             p
             for p in root.iterdir()
-            if p.is_dir() and p.name != "calibrations" and not p.name.startswith(".")
+            if p.is_dir()
+            and p.name not in {"calibrations", "comparisons"}
+            and not p.name.startswith(".")
         )
 
     runs: list[EvalRunResult] = []
@@ -1830,6 +1832,95 @@ def list_eval_runs(
 # ---------------------------------------------------------------------------
 # Committed Baselines, Status Summary & Rich Formatting
 # ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BaselineLayer2Summary:
+    """Compact calibrated Layer 2 judge summary stored inside a committed baseline YAML."""
+
+    judge_id: str
+    mode: str
+    judge_models: tuple[str, ...]
+    judge_prompt_version: str
+    judge_prompt_sha256: str
+    calibration_gate_passed: bool
+    mean_accuracy: float | None
+    mean_memorability: float | None
+    mean_added_value: float | None
+    mean_composite: float | None
+    keep_rate: float | None
+    tie_break_count: int
+    disagreement_rate: float
+    by_lane: dict[str, dict[str, Any]] = field(default_factory=dict)
+    by_stratum: dict[str, dict[str, Any]] = field(default_factory=dict)
+    calibrated_models: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> BaselineLayer2Summary:
+        summary = data.get("summary")
+        overall = (
+            summary.get("overall")
+            if isinstance(summary, Mapping)
+            and isinstance(summary.get("overall"), Mapping)
+            else {}
+        )
+        by_lane_raw = summary.get("by_lane") if isinstance(summary, Mapping) else None
+        by_stratum_raw = (
+            summary.get("by_stratum") if isinstance(summary, Mapping) else None
+        )
+
+        def _opt_float(src: Mapping[str, Any], key: str) -> float | None:
+            val = src.get(key)
+            return None if val is None else float(val)
+
+        models_raw = data.get("judge_models")
+        models = (
+            tuple(str(m) for m in models_raw) if isinstance(models_raw, list) else ()
+        )
+        cal_models_raw = data.get("calibrated_models")
+        cal_models = (
+            {
+                str(k): dict(v)
+                for k, v in cal_models_raw.items()
+                if isinstance(v, Mapping)
+            }
+            if isinstance(cal_models_raw, Mapping)
+            else {}
+        )
+        return cls(
+            judge_id=str(data.get("judge_id") or ""),
+            mode=str(data.get("mode") or ("panel" if len(models) > 1 else "single")),
+            judge_models=models,
+            judge_prompt_version=str(data.get("judge_prompt_version") or ""),
+            judge_prompt_sha256=str(data.get("judge_prompt_sha256") or ""),
+            calibration_gate_passed=bool(data.get("calibration_gate_passed", False)),
+            mean_accuracy=_opt_float(overall, "mean_accuracy"),
+            mean_memorability=_opt_float(overall, "mean_memorability"),
+            mean_added_value=_opt_float(overall, "mean_added_value"),
+            mean_composite=_opt_float(overall, "mean_composite"),
+            keep_rate=_opt_float(overall, "keep_rate"),
+            tie_break_count=int(overall.get("tie_break_count", 0)),
+            disagreement_rate=float(overall.get("disagreement_rate", 0.0)),
+            by_lane=(
+                {
+                    str(k): dict(v)
+                    for k, v in by_lane_raw.items()
+                    if isinstance(v, Mapping)
+                }
+                if isinstance(by_lane_raw, Mapping)
+                else {}
+            ),
+            by_stratum=(
+                {
+                    str(k): dict(v)
+                    for k, v in by_stratum_raw.items()
+                    if isinstance(v, Mapping)
+                }
+                if isinstance(by_stratum_raw, Mapping)
+                else {}
+            ),
+            calibrated_models=cal_models,
+        )
 
 
 @dataclass(frozen=True)
@@ -1854,6 +1945,20 @@ class CommittedBaseline:
     mean_seconds_per_card: float | None
     projected_full_deck_hours: float | None
     path: Path
+    schema_version: int = 1
+    source_mode: str = ""
+    golden_set_name: str = ""
+    system_prompt_sha256: str = ""
+    git_sha: str = ""
+    git_dirty: bool = False
+    run_timestamp: str = ""
+    notes: str = ""
+    retry_rate: float | None = None
+    p95_seconds_per_card: float | None = None
+    card_count: int | None = None
+    layer1_by_lane: dict[str, dict[str, Any]] = field(default_factory=dict)
+    layer1_by_stratum: dict[str, dict[str, Any]] = field(default_factory=dict)
+    layer2: BaselineLayer2Summary | None = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any], *, path: Path) -> CommittedBaseline:
@@ -1866,10 +1971,24 @@ class CommittedBaseline:
             and isinstance(layer1.get("overall"), Mapping)
             else {}
         )
+        by_lane_raw = layer1.get("by_lane") if isinstance(layer1, Mapping) else None
+        by_stratum_raw = (
+            layer1.get("by_stratum") if isinstance(layer1, Mapping) else None
+        )
+        layer2_raw = data.get("layer2")
+        layer2 = (
+            BaselineLayer2Summary.from_dict(layer2_raw)
+            if isinstance(layer2_raw, Mapping)
+            else None
+        )
 
         def _opt_float(src: Mapping[str, Any], key: str) -> float | None:
             val = src.get(key)
             return None if val is None else float(val)
+
+        def _opt_int(src: Mapping[str, Any], key: str) -> int | None:
+            val = src.get(key)
+            return None if val is None else int(val)
 
         return cls(
             task=task,
@@ -1890,6 +2009,36 @@ class CommittedBaseline:
             mean_seconds_per_card=_opt_float(overall, "mean_seconds_per_card"),
             projected_full_deck_hours=_opt_float(overall, "projected_full_deck_hours"),
             path=path,
+            schema_version=int(data.get("schema_version", 1)),
+            source_mode=str(data.get("source_mode") or ""),
+            golden_set_name=str(data.get("golden_set_name") or ""),
+            system_prompt_sha256=str(data.get("system_prompt_sha256") or ""),
+            git_sha=str(data.get("git_sha") or ""),
+            git_dirty=bool(data.get("git_dirty", False)),
+            run_timestamp=str(data.get("run_timestamp") or ""),
+            notes=str(data.get("notes") or ""),
+            retry_rate=_opt_float(overall, "retry_rate"),
+            p95_seconds_per_card=_opt_float(overall, "p95_seconds_per_card"),
+            card_count=_opt_int(overall, "card_count"),
+            layer1_by_lane=(
+                {
+                    str(k): dict(v)
+                    for k, v in by_lane_raw.items()
+                    if isinstance(v, Mapping)
+                }
+                if isinstance(by_lane_raw, Mapping)
+                else {}
+            ),
+            layer1_by_stratum=(
+                {
+                    str(k): dict(v)
+                    for k, v in by_stratum_raw.items()
+                    if isinstance(v, Mapping)
+                }
+                if isinstance(by_stratum_raw, Mapping)
+                else {}
+            ),
+            layer2=layer2,
         )
 
 
@@ -2072,12 +2221,12 @@ def _recommend_next_step_for_task(
             return (
                 f"Latest candidate '{latest.manifest.run_id}' passed Layer 1 checks and was scored by "
                 f"calibrated judge ({', '.join(latest_run_judge.judge_models)}). "
-                f"Inspect outputs / Blind A/B review before promoting to evals/baselines/{task}.yaml."
+                f"Promote with `anki-german eval promote {latest.manifest.run_id}` to record evals/baselines/{task}.yaml."
             )
         return (
             f"Latest candidate '{latest.manifest.run_id}' passed Layer 1 checks, and no committed baseline "
             f"exists yet for '{task}'. Run `anki-german eval judge {latest.manifest.run_id} --judge-model <cross-model>` "
-            f"(and calibrate) before promoting to evals/baselines/{task}.yaml."
+            f"(and calibrate) before promoting with `anki-german eval promote {latest.manifest.run_id}`."
         )
 
     if latest.manifest.run_id != baseline.run_id:
@@ -2085,11 +2234,12 @@ def _recommend_next_step_for_task(
             return (
                 f"Candidate '{latest.manifest.run_id}' is newer than committed baseline '{baseline.run_id}' "
                 f"and has not been judged yet. Run `anki-german eval judge {latest.manifest.run_id} "
-                "--judge-model <cross-model>` before comparing or promoting."
+                f"--judge-model <cross-model>` or diff Layer 1 with `anki-german eval compare {latest.manifest.run_id}`."
             )
         return (
             f"Candidate '{latest.manifest.run_id}' is newer than committed baseline '{baseline.run_id}'. "
-            "Compare candidate outputs against the baseline before deciding whether to promote."
+            f"Compare via `anki-german eval compare {latest.manifest.run_id}` (add `--html` for Blind A/B review) "
+            f"before promoting with `anki-german eval promote {latest.manifest.run_id}`."
         )
 
     return (
@@ -2314,14 +2464,52 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
             )
         else:
             b = tstat.baseline
+            judge_part = ""
+            if b.layer2 is not None:
+                b_comp = (
+                    f"{b.layer2.mean_composite:.2f}/5"
+                    if b.layer2.mean_composite is not None
+                    else "n/a"
+                )
+                b_tag = "CAL" if b.layer2.calibration_gate_passed else "UNCAL"
+                judge_part = (
+                    f" | Judge={b_comp} (Keep {_fmt_pct(b.layer2.keep_rate)}, {b_tag})"
+                )
             console.print(
                 f"  Baseline: [green]{b.run_id}[/green] | model={b.generator_model} | "
                 f"prompt={b.prompt_version} | lane={b.lane} | "
                 f"Hard QA={_fmt_pct(b.hard_qa_pass_rate)} | "
                 f"Must-Skip FP={_fmt_pct(b.must_skip_fp_rate)} | "
                 f"Must-Gen Recall={_fmt_pct(b.must_generate_recall)} | "
-                f"5,141 ETA={_fmt_eta(b.projected_full_deck_hours)}"
+                f"5,141 ETA={_fmt_eta(b.projected_full_deck_hours)}{judge_part}"
             )
+            latest_cand = next(
+                (
+                    r
+                    for r in tstat.latest_runs
+                    if r.manifest.run_id != b.run_id
+                    and (not b.run_timestamp or r.manifest.timestamp >= b.run_timestamp)
+                ),
+                None,
+            )
+            if latest_cand is not None:
+                cm = latest_cand.manifest
+                cov = latest_cand.layer1.overall
+                cand_j = tstat.run_judges.get(cm.run_id)
+                cand_j_part = ""
+                if cand_j is not None and cand_j.mean_composite is not None:
+                    cand_j_tag = "CAL" if cand_j.calibrated else "UNCAL"
+                    cand_j_part = (
+                        f" | Judge={cand_j.mean_composite:.2f}/5 ({cand_j_tag})"
+                    )
+                console.print(
+                    f"  Latest Candidate: [cyan]{cm.run_id}[/cyan] | model={cm.generator_model} | "
+                    f"prompt={cm.prompt_version} | lane={cm.lane} | "
+                    f"Hard QA={_fmt_pct(cov.hard_qa_pass_rate)} | "
+                    f"Must-Skip FP={_fmt_pct(cov.must_skip_fp_rate)} | "
+                    f"Must-Gen Recall={_fmt_pct(cov.must_generate_recall)} | "
+                    f"5,141 ETA={_fmt_eta(cov.projected_full_deck_hours)}{cand_j_part}"
+                )
 
         if tstat.active_judge is not None:
             aj = tstat.active_judge
@@ -2377,8 +2565,13 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
                     tag = "CAL" if rj.calibrated else "UNCAL"
                     tb = f" TB:{rj.tie_break_count}" if rj.tie_break_count > 0 else ""
                     judge_cell = f"{comp_s} [{tag}]{tb}"
+                run_id_label = (
+                    f"{rm.run_id} [baseline]"
+                    if tstat.baseline is not None and rm.run_id == tstat.baseline.run_id
+                    else rm.run_id
+                )
                 table.add_row(
-                    rm.run_id,
+                    run_id_label,
                     rm.generator_model,
                     ",".join(rm.lanes),
                     rm.prompt_version,
