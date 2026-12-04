@@ -1,22 +1,23 @@
 # Technical Implementation (`anki-german`)
 
-`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,368` lines of Python across 14 modules in `src/anki_german/`).
+`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,840` lines of Python across 15 modules in `src/anki_german/`).
 
 **Core engineering thesis:** *Deterministic data, morphology, and graph compilers own everything factual; the local LLM is sandboxed strictly inside deterministic verification gates for learner prose.* Grammar tables, noun genders, verb separability, case-preserving frequency ranks, prerequisite DAG ordering, audio gain, local German ASR verification, card templates, and zero-slack release verification never rely on unverified LLM output.
 
 ### Developer & Auditor Documentation Hub
 
-All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced across Developer & Auditor docs; Learner prose in `README.md` and `docs/STUDY_GUIDE.md` is exempt):
+All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced across Developer & Auditor docs; Learner prose in `README.md`, `docs/STUDY_GUIDE.md`, and `docs/ROOT_ORDER.md` is exempt):
 
 - **[Release Requirements (ASD-STE100)](REQUIREMENTS.md)** — Testable v1.0 requirements (`REQ-AUD`, `REQ-VOC`, `REQ-ROOT`, `REQ-CARD`, `REQ-AUDI`, `REQ-SRC`, `REQ-CODE`, `REQ-LIC`, `REQ-DOC`)
-- **[Domain Glossary](../GLOSSARY.md)** — Canonical project vocabulary (**Core Entry**, **Bundesdeutsch**, **Classroom-Safe (PG)**, **A1 Floor**, **Lead Time**, **Promotable Root**, **Added Root**, **Excluded Root**, **Card Source**, **Deck Order**, **Consensus Diagnosis**)
+- **[Domain Glossary](../GLOSSARY.md)** — Canonical project vocabulary (**Core Entry**, **Bundesdeutsch**, **Classroom-Safe (PG)**, **A1 Floor**, **Lead Time**, **Promotable Root**, **Promoted Root**, **Added Root**, **Excluded Root**, **Card Source**, **Deck Order**, **Consensus Diagnosis**)
+- **[Root Order Reference](ROOT_ORDER.md)** — Deterministically generated learner reference doc (`root_order_doc.py::render_root_order_doc`, `cli.py::generate_root_order_doc_cmd`) listing all **Promoted Roots**, **Added Roots**, delayed early **Core Entries**, and **Excluded Roots** (`REQ-DOC-05`, `REQ-DOC-06`)
 - **[ADR-0001: YAML Source of Truth](adr/0001-yaml-source-of-truth.md)** — Alphabetically sharded `deck/cards/*.yaml` + `deck/order.yaml` retiring SQLite intermediate stores
 - **[ADR-0002: Strict 80-Card Lead Time & A1 Floor](adr/0002-strict-lead-time-and-a1-floor.md)** — Simultaneous `#0001`–`#0100` **A1 Floor** freeze and strict `>= 80` **Lead Time** everywhere
 - **[Licensing & Provenance](../LICENSE.md)** — Dual licensing (**MIT** for `src/`; **CC BY-SA 4.0** for `deck/`, `.apkg`, docs, visuals, and bundled media), full third-party notices in [NOTICE.md](../NOTICE.md) and [ATTRIBUTION.md](../ATTRIBUTION.md)
 
 | Metric | Verified v1.0 Release Value (`data/german-5000-roots-first.apkg`) |
 | --- | --- |
-| Codebase | `21,368` LOC across `14` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
+| Codebase | `21,840` LOC across `15` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
 | Source of truth | `26` YAML shards (`deck/cards/a.yaml`–`z.yaml`) + signed `deck/order.yaml` (`order_sha256` verified) |
 | Deck artifact | `91.93 MiB` (`5,141` notes · `10,273` cards · `10,261` Qwen3-TTS `0.80x` MP3s = `89.53 MiB`) |
 | Subdecks | `::01 Recognition` (`5,141`, `due 1..5141`) · `::02 Production` (`5,132`, `due 1..5132`) |
@@ -226,6 +227,7 @@ Per [ADR-0001](adr/0001-yaml-source-of-truth.md), `data/clean_content_cache.db` 
 - **Zero raw HTML & balanced Markdown (`store.py::validate_card`):** Rejects raw HTML tags (`<b>`, `<div>`, etc.), enforces balanced/terminated `**...**` target bolding in `example.de`, requires coupled `example: {de, en}` and `story: {text, wiktionary_quote}` blocks, requires non-blank glosses on all **Excluded Root** parts, and rejects any ordering fields (`position`, `origin`, `freq_rank`) inside card shards.
 - **Strictly additive writes & grammar locking (`store.py::add_missing_cards`, `store.py::refresh_grammar_in_store`, `cli.py::refresh_grammar_cmd`):** Default `generate-content` only inserts missing `canonical_key`s and never overwrites existing YAML cards (`REQ-SRC-05`); deterministic Wiktionary refreshes (`anki-german build-plan --refresh-grammar` or `anki-german refresh-grammar`, both supporting `--dry-run`) skip any field listed in `locked_fields` (`REQ-SRC-08`).
 - **Interactive Rich regeneration (`regenerate.py::run_regenerate_session`):** `anki-german regenerate <key>` generates 3 fresh candidates side-by-side in responsive `grid-2x2` or `top-banner` layouts with live QA badges, coupled field-group cherry-picking, and a mandatory diff approval preview before writing to `deck/cards/*.yaml` (`REQ-SRC-07`).
+- **Deterministic learner Root Order doc (`root_order_doc.py::render_root_order_doc`, `cli.py::generate_root_order_doc_cmd`, `REQ-DOC-05`, `REQ-DOC-06`):** `anki-german generate-root-order-doc` (with `--output` and byte-for-byte `--check`, writing atomically via `*.tmp` -> `Path.replace`) joins **Deck Order** and **Card Source** via `store.py::build_inspect_rows` into four study-order tables: **Promoted Roots** (`origin == "pulled_forward"`), **Added Roots** (`origin == "added_root"`), delayed early **Core Entries** (`origin == "core"`, `freq_rank <= a1_floor + min_lead_time`, `position > a1_floor + min_lead_time`, and `any(p_pos > a1_floor)`), and **Excluded Roots** (`root_order_doc.py::_collect_excluded_roots`). Excluded roots are grouped by exact case-sensitive `part.text`, matched against exact-case `card.lemma` (`In deck (#NNNN)` vs. `Not added`), mapped through `root_order_doc.py::_EXCLUDED_REASON_LABELS` (`low_freq`, `opaque`, `archaic`, `bound`), and shortened by `root_order_doc.py::_shorten_excluded_gloss` (normalizing `historical root (<word>)`, iteratively stripping parentheticals via `root_order_doc.py::_PAREN_CHUNK_RE` and punctuation-space cleanup `r"\s+([,;:!?])"` when `len > 48`, then trimming at `;` when `> 52` and `,` when `> 60`).
 
 ---
 
@@ -299,7 +301,7 @@ To prevent `llama.cpp` JSON-schema `\u007f` control-character loops on rare PIE/
 
 ### Offline CI & Local Hardware PR Gate (`.github/workflows/ci.yml`, `verify_pr.py`)
 
-- **GitHub Actions CPU CI (`ci`):** Runs on every `push` and `pull_request` on `ubuntu-latest` with zero LLM/GPU/network downloads: `uv run ruff check src tests scripts`, `uv run ruff format --check src tests scripts`, `uv run pytest --cov=src/anki_german --cov-report=json --cov-fail-under=85`, `scripts/check_coverage_gate.py` (`>= 90.0%` line coverage on each of `wiktionary.py`, `vocab.py`, `compounds.py`, `order.py`, `store.py`, `verify.py`), live `deck/` invariant validation (`tests/test_deck_invariants.py`), and repository/license/doc hygiene (`tests/test_hygiene.py`, including zero GPL/AGPL across `uv.lock` with `locate==1.1.1` wheel-`LICENSE` MIT verification).
+- **GitHub Actions CPU CI (`ci`):** Runs on every `push` and `pull_request` on `ubuntu-latest` with zero LLM/GPU/network downloads: `uv run ruff check src tests scripts`, `uv run ruff format --check src tests scripts`, `uv run pytest --cov=src/anki_german --cov-report=json --cov-fail-under=85`, `scripts/check_coverage_gate.py` (`>= 90.0%` line coverage on each of `wiktionary.py`, `vocab.py`, `compounds.py`, `order.py`, `store.py`, `verify.py`), live `deck/` invariant validation (`tests/test_deck_invariants.py`), exact `docs/ROOT_ORDER.md` parity (`tests/test_root_order_doc.py`, `REQ-DOC-06`), and repository/license/doc hygiene (`tests/test_hygiene.py`, including zero GPL/AGPL across `uv.lock` with `locate==1.1.1` wheel-`LICENSE` MIT verification).
 - **Local Hardware PR Gate (`cli.py::verify_pr_cmd`, `verify_pr.py::classify_pr_changes`, `REQ-CODE-08`):** `anki-german verify-pr <PR#>` classifies PR diffs into **Tier 0** (offline-only for non-audio/non-pipeline PRs), **Tier 1** (Qwen3 synthesis + local MLX ASR on changed cards), or **Tier 2** (smoke tests with explicit `--allow-code-changes` for `audio.py`/`enrich.py` edits), posts a sticky PR findings comment, and sets the commit-pinned `local-hardware-verify` status check required by `main` branch protection.
 
 ---
@@ -326,6 +328,10 @@ uv run python scripts/design_reference_voice.py --verify-only
 
 # Inspect signed Deck Order alongside dependent compounds and Lead Time
 uv run anki-german inspect-order --with-compounds --origin added_root
+
+# Generate or verify exact parity of docs/ROOT_ORDER.md from Card Source and Deck Order (REQ-DOC-05/06)
+uv run anki-german generate-root-order-doc
+uv run anki-german generate-root-order-doc --check
 
 # Interactively regenerate a single Card Source entry (3 candidates + diff approval)
 uv run anki-german regenerate "Arbeiter|noun|m" --model gemma-4-31b-it

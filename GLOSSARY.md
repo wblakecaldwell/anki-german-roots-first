@@ -38,6 +38,10 @@ _Avoid_: Gap, spacing, buffer
 A modern **Bundesdeutsch** root lemma that ranks inside the top 15,000 case-preserving folded lemmas, carries no archaic-only or bound-only status, and has a standalone meaning that helps learners decode its dependent compound.
 _Avoid_: Valid root, modern root, useful root
 
+**Promoted Root**:
+A **Core Entry** that is a **Promotable Root** scheduled earlier in **Deck Order** ahead of its dependent compounds with at least 80 cards of **Lead Time**.
+_Avoid_: Moved-up root, shifted root
+
 **Added Root**:
 A **Promotable Root** outside the 5,000 **Core Entries** that the pipeline adds as a standalone card ahead of its dependent compounds.
 _Avoid_: Missing root, synthesized root, extra card

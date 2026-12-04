@@ -6,6 +6,7 @@ A free, open-licensed (**CC BY-SA 4.0**) 5,000-word German Anki deck built from 
 
 - **Download the deck:** [Latest GitHub Release](https://github.com/wblakecaldwell/anki-german-roots-first/releases/latest) *(5,141 notes and 10,261 offline German MP3s in one ~92 MiB `.apkg`)*
 - **How to study this deck:** [Anki Setup & Study Guide](docs/STUDY_GUIDE.md) *(recommended Anki settings and Recognition -> Production pacing)*
+- **Complete root-order reference:** [Root Order Reference](docs/ROOT_ORDER.md) *(full tables of all 257 moved roots, 141 added roots, 3 delayed early compounds, and 146 excluded roots)*
 - **How it's built:** [Technical Implementation](docs/TECHNICAL.md) *(clean-room build architecture, quality checks, and contributor workflow)*
 - **Licenses & credits:** Deck content, docs, and visuals are [CC BY-SA 4.0](LICENSE.md); build scripts are [MIT](LICENSE.md). Full notices in [NOTICE.md](NOTICE.md) and [ATTRIBUTION.md](ATTRIBUTION.md).
 
@@ -68,6 +69,8 @@ Additional examples of roots moved earlier:
 | `deuten` *(to interpret or point)* | `#3,224` -> `#0141` | **3,083** | `deutlich`, `bedeuten`, `eindeutig` |
 | `wohnen` *(to live / reside)* | `#1,224` -> `#0364` | **860** | `Wohnung`, `bewohnen`, `Einwohner`, `+4 more` |
 
+*See the full list of all 257 entries in [Root Order Reference — Moved Existing Roots](docs/ROOT_ORDER.md#1-moved-existing-roots) (plus the [3 delayed early compounds](docs/ROOT_ORDER.md#3-delayed-early-compounds)).*
+
 ---
 
 ### Adding missing modern roots (`141` new cards)
@@ -83,7 +86,7 @@ In a standard frequency list, `enttäuscht` (*disappointed*) appears at `#1,682`
 
 ![lehren added ahead of der Lehrer](docs/cards/added_lehren_lehrer.png)
 
-*(Other modern roots added this way include `der Zusatz` for `zusätzlich`, `ordnen` for `die Ordnung`, `hindern` for `verhindern`, `häufen` for `häufig`, and `verwalten` for `die Verwaltung`.)*
+*(Other modern roots added this way include `der Zusatz` for `zusätzlich`, `ordnen` for `die Ordnung`, `hindern` for `verhindern`, `häufen` for `häufig`, and `verwalten` for `die Verwaltung`. See all 141 in [Root Order Reference — Added Modern Roots](docs/ROOT_ORDER.md#2-added-modern-roots).)*
 
 ---
 
@@ -107,7 +110,7 @@ To avoid cluttering the deck with low-value prerequisites, we apply three rules:
 
 ![das Mädchen and die Gesellschaft without standalone cards for archaic roots](docs/cards/story_only_archaic.png)
 
-*(Fused function words such as `allerdings` are handled the same way: kept as a single card with the `aller + Dings` origin noted on the back.)*
+*(Fused function words such as `allerdings` are handled the same way: kept as a single card with the `aller + Dings` origin noted on the back. Browse all 146 excluded roots in [Root Order Reference — Excluded Roots](docs/ROOT_ORDER.md#4-excluded-roots).)*
 
 ---
 
@@ -138,6 +141,7 @@ To avoid cluttering the deck with low-value prerequisites, we apply three rules:
 ## Documentation & licensing
 
 - **[Anki Setup & Study Guide](docs/STUDY_GUIDE.md)** — How to configure Anki so card order is preserved, how to stagger Recognition and Production, and how to read each section of a card.
+- **[Root Order Reference](docs/ROOT_ORDER.md)** — Complete tables of all 257 moved roots, 141 added modern roots, 3 delayed early compounds, and 146 excluded roots.
 - **[Technical Implementation](docs/TECHNICAL.md)** — Architecture, build pipeline, verification gates, and contributor workflow.
 - **Specification & Decisions:** [Release Requirements](docs/REQUIREMENTS.md), [Domain Glossary](GLOSSARY.md), and [Architecture Decision Records](docs/adr/).
 - **Licensing & Provenance:** [LICENSE.md](LICENSE.md), [NOTICE.md](NOTICE.md), and [ATTRIBUTION.md](ATTRIBUTION.md) — Full CC BY-SA 4.0 / MIT terms and upstream dictionary, frequency, and voice attributions.
