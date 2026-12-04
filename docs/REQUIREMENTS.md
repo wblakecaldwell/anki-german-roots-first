@@ -141,7 +141,9 @@ This specification defines the mandatory release requirements for **German 5000:
 
 | ID | Requirement | Verification |
 | --- | --- | --- |
-| `REQ-DOC-01` | Documentation must follow the three-audience split: **Learners** (`README.md`, `docs/STUDY_GUIDE.md`), **Developers and Auditors** (`docs/TECHNICAL.md`, `docs/REQUIREMENTS.md`, `GLOSSARY.md`, `docs/adr/`), and **Legal and Compliance** (`LICENSE.md`, `NOTICE.md`, `ATTRIBUTION.md`). | Consensus Diagnosis |
+| `REQ-DOC-01` | Documentation must follow the three-audience split: **Learners** (`README.md`, `docs/STUDY_GUIDE.md`, `docs/ROOT_ORDER.md`), **Developers and Auditors** (`docs/TECHNICAL.md`, `docs/REQUIREMENTS.md`, `GLOSSARY.md`, `docs/adr/`), and **Legal and Compliance** (`LICENSE.md`, `NOTICE.md`, `ATTRIBUTION.md`). | Consensus Diagnosis |
 | `REQ-DOC-02` | Learner documentation must not expose internal pipeline code details, and technical documentation must stay accurate for contributors and auditors. | Consensus Diagnosis |
 | `REQ-DOC-03` | Every metric, card count, lead-time figure, example card, chart (`docs/compound_wall.svg`), and screenshot (`docs/cards/*.png`) across all docs must match the shipped `.apkg` with zero contradictions. | Deterministic check + Consensus Diagnosis |
 | `REQ-DOC-04` | All Markdown tables, links, line citations, and SVG panels in repository docs must render cleanly without broken syntax or truncated data ranges. | Markdown/SVG audit + Consensus Diagnosis |
+| `REQ-DOC-05` | The repository must maintain a generated learner reference document (`docs/ROOT_ORDER.md`) that lists every **Promoted Root**, every **Added Root**, every delayed early **Core Entry**, and every **Excluded Root** with its current queue position or deck status, original or corpus rank, exclusion reason, and dependent cards. | `generate-root-order-doc` + `pytest` |
+| `REQ-DOC-06` | An offline `pytest` check must verify exact byte-for-byte parity between `docs/ROOT_ORDER.md` and the deterministic generator output from **Card Source** and **Deck Order**. | `pytest` |

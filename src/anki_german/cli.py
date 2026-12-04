@@ -45,6 +45,10 @@ from anki_german.order import (
     verify_order_invariants,
 )
 from anki_german.regenerate import run_regenerate_session
+from anki_german.root_order_doc import (
+    DEFAULT_ROOT_ORDER_DOC_PATH,
+    render_root_order_doc,
+)
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
@@ -1081,6 +1085,71 @@ def inspect_order_cmd(
             f"[red]Key not found in Deck Order ({order_path}): {key}[/red]"
         )
         raise SystemExit(1) from None
+
+
+@main.command("generate-root-order-doc")
+@click.option(
+    "--cards-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    help="Path to Card Source YAML shards directory (deck/cards).",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    help="Path to Deck Order manifest (deck/order.yaml).",
+)
+@click.option(
+    "--output",
+    "-o",
+    "output_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ROOT_ORDER_DOC_PATH,
+    help="Destination path for generated learner Root Order Markdown (default: docs/ROOT_ORDER.md).",
+)
+@click.option(
+    "--check",
+    is_flag=True,
+    default=False,
+    help="Verify --output matches generated Markdown byte-for-byte without modifying it.",
+)
+def generate_root_order_doc_cmd(
+    cards_dir: Path,
+    order_path: Path,
+    output_path: Path,
+    check: bool,
+) -> None:
+    """Deterministically generate (or --check) learner Root Order reference doc (docs/ROOT_ORDER.md)."""
+    manifest = load_order(order_path)
+    cards = load_cards(cards_dir)
+    rendered_bytes = render_root_order_doc(manifest, cards).encode("utf-8")
+
+    if check:
+        if not output_path.is_file():
+            console.print(
+                f"[red]Root Order doc is missing: {output_path}. "
+                "Run `anki-german generate-root-order-doc` to generate it.[/red]"
+            )
+            raise SystemExit(1)
+        existing_bytes = output_path.read_bytes()
+        if existing_bytes != rendered_bytes:
+            console.print(
+                f"[red]Root Order doc is out of date: {output_path}. "
+                "Run `anki-german generate-root-order-doc` to regenerate it.[/red]"
+            )
+            raise SystemExit(1)
+        console.print(f"[green]Root Order doc is up to date: {output_path}[/green]")
+        return
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    tmp_path.write_bytes(rendered_bytes)
+    tmp_path.replace(output_path)
+    console.print(
+        f"[green]Generated Root Order doc:[/green] {output_path} ({len(rendered_bytes):,} bytes)"
+    )
 
 
 @main.command("regenerate")

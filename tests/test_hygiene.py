@@ -634,11 +634,39 @@ def _split_gfm_table_row(line: str) -> list[str]:
     return cells
 
 
+def _gfm_heading_anchors(text: str) -> set[str]:
+    """Compute GitHub Flavored Markdown heading anchors for a Markdown document."""
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    in_fence = False
+    for line in text.splitlines():
+        if re.match(r"^\s*(?:```|~~~)", line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", line)
+        if not m:
+            continue
+        heading = m.group(1)
+        # Strip Markdown links [label](url) -> label and inline emphasis/code delimiters
+        heading = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading)
+        heading = heading.replace("`", "").replace("**", "").replace("*", "")
+        slug = heading.strip().lower()
+        slug = re.sub(r"[^\w\s-]", "", slug)
+        slug = re.sub(r"\s", "-", slug)
+        idx = counts.get(slug, 0)
+        counts[slug] = idx + 1
+        anchors.add(slug if idx == 0 else f"{slug}-{idx}")
+    return anchors
+
+
 def test_markdown_tables_and_local_links_valid() -> None:
-    """All GFM Markdown tables have consistent column counts and all local image/doc links exist."""
+    """All GFM Markdown tables have consistent column counts and all local image/doc links and anchors exist."""
     doc_rels = [
         "README.md",
         "docs/STUDY_GUIDE.md",
+        "docs/ROOT_ORDER.md",
         "docs/TECHNICAL.md",
         "docs/REQUIREMENTS.md",
         "GLOSSARY.md",
@@ -648,6 +676,14 @@ def test_markdown_tables_and_local_links_valid() -> None:
     link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
     broken_tables: list[str] = []
     broken_links: list[str] = []
+    anchor_cache: dict[Path, set[str]] = {}
+
+    def _anchors_for(target_file: Path) -> set[str]:
+        if target_file not in anchor_cache:
+            anchor_cache[target_file] = _gfm_heading_anchors(
+                target_file.read_text(encoding="utf-8")
+            )
+        return anchor_cache[target_file]
 
     for rel in doc_rels:
         path = REPO_ROOT / rel
@@ -683,19 +719,33 @@ def test_markdown_tables_and_local_links_valid() -> None:
             line_no_code = re.sub(r"``[^`]*``|`[^`]*`", "", line)
             for lm in link_re.finditer(line_no_code):
                 target = lm.group(1)
-                if target.startswith(("http://", "https://", "mailto:", "#")):
+                if target.startswith(("http://", "https://", "mailto:")):
                     continue
-                path_part, _, _ = target.partition("#")
+                if target.startswith("#"):
+                    fragment = target[1:]
+                    if fragment not in _anchors_for(path.resolve()):
+                        broken_links.append(f"{rel}:{idx} -> {target} (missing anchor)")
+                    continue
+                path_part, _, fragment = target.partition("#")
                 resolved = (path.parent / path_part).resolve()
                 if not resolved.exists():
                     broken_links.append(f"{rel}:{idx} -> {target}")
+                elif (
+                    fragment
+                    and resolved.is_file()
+                    and resolved.suffix.lower() == ".md"
+                    and fragment not in _anchors_for(resolved)
+                ):
+                    broken_links.append(
+                        f"{rel}:{idx} -> {target} (missing anchor #{fragment})"
+                    )
 
     assert not broken_tables, "Broken GFM tables:\n" + "\n".join(broken_tables)
     assert not broken_links, "Broken local Markdown links:\n" + "\n".join(broken_links)
 
 
 def test_learner_docs_zero_internal_jargon_leaks() -> None:
-    """Learner docs (README.md, docs/STUDY_GUIDE.md) contain zero internal pipeline/DB/model jargon."""
+    """Learner docs (README.md, docs/STUDY_GUIDE.md, docs/ROOT_ORDER.md) contain zero internal pipeline/DB/model jargon."""
     leak_patterns: dict[str, re.Pattern[str]] = {
         "wordfreq_pkg": re.compile(r"`?wordfreq`?"),
         "zipf_threshold": re.compile(r"\bZipf\b", re.IGNORECASE),
@@ -711,7 +761,7 @@ def test_learner_docs_zero_internal_jargon_leaks() -> None:
         ),
     }
     hits: list[str] = []
-    for rel in ("README.md", "docs/STUDY_GUIDE.md"):
+    for rel in ("README.md", "docs/STUDY_GUIDE.md", "docs/ROOT_ORDER.md"):
         for lineno, line in enumerate(
             (REPO_ROOT / rel).read_text(encoding="utf-8").splitlines(), start=1
         ):
@@ -970,3 +1020,71 @@ def test_zero_prototype_css_classes_in_src() -> None:
         "Prototype CSS class carryover found in src/anki_german/ (must use .gram-table/.gram-extra/.gram-label/.gram-val):\n"
         + "\n".join(hits)
     )
+
+
+def test_root_order_doc_requirements_glossary_and_cross_links() -> None:
+    """Ticket #28: REQ-DOC-01/05/06, GLOSSARY Promoted Root, README deep-links, and TECHNICAL workflow."""
+    req_lines: dict[str, str] = {}
+    for line in (
+        (REPO_ROOT / "docs" / "REQUIREMENTS.md")
+        .read_text(encoding="utf-8")
+        .splitlines()
+    ):
+        m = re.match(r"^\|\s*`(REQ-[A-Z]+-\d+)`\s*\|", line)
+        if m:
+            req_lines[m.group(1)] = line
+
+    # REQ-DOC-01 lists docs/ROOT_ORDER.md under Learners
+    doc01 = req_lines["REQ-DOC-01"]
+    assert "docs/ROOT_ORDER.md" in doc01
+
+    # REQ-DOC-05 requires generated learner reference doc with canonical bolded glossary terms
+    assert "REQ-DOC-05" in req_lines, "docs/REQUIREMENTS.md missing REQ-DOC-05"
+    doc05 = req_lines["REQ-DOC-05"]
+    for tok in (
+        "docs/ROOT_ORDER.md",
+        "**Promoted Root**",
+        "**Added Root**",
+        "**Core Entry**",
+        "**Excluded Root**",
+    ):
+        assert tok in doc05, f"REQ-DOC-05 missing {tok!r}"
+
+    # REQ-DOC-06 requires offline pytest exact parity check from Card Source and Deck Order
+    assert "REQ-DOC-06" in req_lines, "docs/REQUIREMENTS.md missing REQ-DOC-06"
+    doc06 = req_lines["REQ-DOC-06"]
+    for tok in ("pytest", "docs/ROOT_ORDER.md", "**Card Source**", "**Deck Order**"):
+        assert tok in doc06, f"REQ-DOC-06 missing {tok!r}"
+
+    # GLOSSARY.md defines Promoted Root with canonical _Avoid_ terms
+    glossary = (REPO_ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
+    assert "**Promoted Root**:" in glossary
+    assert "_Avoid_: Moved-up root, shifted root" in glossary
+
+    # README.md cross-links docs/ROOT_ORDER.md in top quick-links, 3 subsections, and bottom docs list
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    top_section = readme.split("---", 1)[0]
+    assert "docs/ROOT_ORDER.md" in top_section, (
+        "README.md top quick-links missing docs/ROOT_ORDER.md"
+    )
+    moved_section = readme.split("### Moving existing root words earlier", 1)[1].split(
+        "### Adding missing modern roots", 1
+    )[0]
+    assert "docs/ROOT_ORDER.md#1-moved-existing-roots" in moved_section
+    added_section = readme.split("### Adding missing modern roots", 1)[1].split(
+        "## Why we exclude archaic and obscure roots", 1
+    )[0]
+    assert "docs/ROOT_ORDER.md#2-added-modern-roots" in added_section
+    excluded_section = readme.split("## Why we exclude archaic and obscure roots", 1)[
+        1
+    ].split("## Additional deck features", 1)[0]
+    assert "docs/ROOT_ORDER.md#4-excluded-roots" in excluded_section
+    bottom_section = readme.split("## Documentation & licensing", 1)[1]
+    assert "docs/ROOT_ORDER.md" in bottom_section
+
+    # docs/TECHNICAL.md references ROOT_ORDER.md and generate-root-order-doc workflow
+    tech = (REPO_ROOT / "docs" / "TECHNICAL.md").read_text(encoding="utf-8")
+    assert "ROOT_ORDER.md" in tech
+    assert "generate-root-order-doc" in tech
+    assert "root_order_doc.py::render_root_order_doc" in tech
+    assert "cli.py::generate_root_order_doc_cmd" in tech
