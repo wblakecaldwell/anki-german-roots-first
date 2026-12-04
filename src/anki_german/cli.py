@@ -50,7 +50,7 @@ from anki_german.eval_engine import (
 from anki_german.eval_judge import (
     DEFAULT_RATING_SAMPLE_SIZE,
     DEFAULT_RATING_SEED,
-    SelfJudgeBlockedError,
+    assert_not_self_judge,
     calibrate_judge_run,
     check_judge_artifact_calibration,
     generate_rating_sheet,
@@ -1534,15 +1534,12 @@ def eval_run_cmd(
         parsed_judge_models: tuple[str, ...] | None = None
         if run_judge:
             parsed_judge_models = parse_judge_model_options(judge_model, judge_models)
-            if norm_source == "local_llm" and not allow_self_judge:
-                eff_gen = (model.strip() or "gemma-4-31b-it").lower()
-                for jm in parsed_judge_models:
-                    if jm.lower() == eff_gen:
-                        raise SelfJudgeBlockedError(
-                            f"Same-model judging is blocked by default: judge model {jm!r} "
-                            f"matches generator_model {model!r}. "
-                            "Choose a Cross-Model Judge from a different model family or pass --allow-self-judge to override."
-                        )
+            if norm_source == "local_llm":
+                assert_not_self_judge(
+                    parsed_judge_models,
+                    model,
+                    allow_self_judge=allow_self_judge,
+                )
 
         lane_specs = tuple(parse_lane_option(raw) for raw in lanes)
         result = run_eval(
@@ -1755,7 +1752,7 @@ def eval_judge_cmd(
     "--overwrite",
     is_flag=True,
     default=False,
-    help="Allow replacing an existing human_ratings.json on import.",
+    help="Allow replacing an existing rating_sheet.html or human_ratings.json.",
 )
 @click.option(
     "--cards-dir",
@@ -1815,6 +1812,7 @@ def eval_rate_cmd(
             sample_size=sample_size if sample_size > 0 else None,
             seed=seed,
             output_path=output_path,
+            overwrite=overwrite,
         )
     except EvalError as exc:
         out_console.print(f"[red]{exc}[/red]")

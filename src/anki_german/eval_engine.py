@@ -1912,6 +1912,21 @@ class RunJudgeStatus:
 
 
 @dataclass(frozen=True)
+class CalibrationSummaryEntry:
+    """Typed Calibration Gate registry entry surfaced by `anki-german eval status`."""
+
+    judge_model: str
+    judge_prompt_version: str
+    judge_prompt_sha256: str
+    passed: bool
+    percent_agreement: float
+    cohens_kappa: float | None
+    spearman_rho: float | None
+    sample_size: int
+    timestamp: str
+
+
+@dataclass(frozen=True)
 class TaskEvalStatus:
     """Status snapshot for one eval task combining committed baseline, runs, and judge calibration."""
 
@@ -1921,6 +1936,7 @@ class TaskEvalStatus:
     recommended_next_step: str
     run_judges: dict[str, RunJudgeStatus] = field(default_factory=dict)
     active_judge: RunJudgeStatus | None = None
+    active_judge_run_id: str | None = None
     active_judge_calibrated: bool = False
 
 
@@ -1932,7 +1948,7 @@ class EvalStatusSummary:
     baselines_dir: Path
     tasks: tuple[TaskEvalStatus, ...]
     recommended_next_step: str
-    calibrated_judges: tuple[dict[str, Any], ...] = ()
+    calibrated_judges: tuple[CalibrationSummaryEntry, ...] = ()
 
 
 def load_committed_baselines(
@@ -1961,7 +1977,9 @@ def _recommend_next_step_for_task(
     baseline: CommittedBaseline | None,
     runs: Sequence[EvalRunResult],
     *,
+    latest_run_judge: RunJudgeStatus | None = None,
     active_judge: RunJudgeStatus | None = None,
+    active_judge_run_id: str | None = None,
 ) -> str:
     if not runs:
         if baseline is not None:
@@ -1995,7 +2013,33 @@ def _recommend_next_step_for_task(
             "Tighten the prompt or inspect failing outputs, then re-run `anki-german eval run` before judging or promoting."
         )
 
-    if active_judge is not None and not active_judge.calibrated:
+    if latest_run_judge is not None and not latest_run_judge.calibrated:
+        models_label = ", ".join(latest_run_judge.judge_models)
+        reason = (
+            "failed Calibration Gate"
+            if latest_run_judge.failed_models
+            else "is UNCALIBRATED"
+        )
+        return (
+            f"Active Cross-Model Judge ({models_label}, prompt {latest_run_judge.judge_prompt_version}) "
+            f"on '{latest.manifest.run_id}' {reason} and cannot satisfy automated gating checks. "
+            f"Run `anki-german eval rate {latest.manifest.run_id}` to rate outputs and "
+            f"`anki-german eval calibrate {latest.manifest.run_id}` to pass the Calibration Gate."
+        )
+
+    if latest_run_judge is not None and latest_run_judge.tie_break_count > 0:
+        return (
+            f"Calibrated Judge Panel for '{latest.manifest.run_id}' flagged "
+            f"{latest_run_judge.tie_break_count} disagreement item(s) for human tie-break. "
+            "Review the tie-break queue before deciding whether to promote."
+        )
+
+    if (
+        latest_run_judge is None
+        and active_judge is not None
+        and not active_judge.calibrated
+        and active_judge_run_id is not None
+    ):
         models_label = ", ".join(active_judge.judge_models)
         reason = (
             "failed Calibration Gate"
@@ -2003,17 +2047,11 @@ def _recommend_next_step_for_task(
             else "is UNCALIBRATED"
         )
         return (
-            f"Active Cross-Model Judge ({models_label}, prompt {active_judge.judge_prompt_version}) "
-            f"{reason} and cannot satisfy automated gating checks. "
-            f"Run `anki-german eval rate {latest.manifest.run_id}` to rate outputs and "
-            f"`anki-german eval calibrate {latest.manifest.run_id}` to pass the Calibration Gate."
-        )
-
-    if active_judge is not None and active_judge.tie_break_count > 0:
-        return (
-            f"Calibrated Judge Panel for '{latest.manifest.run_id}' flagged "
-            f"{active_judge.tie_break_count} disagreement item(s) for human tie-break. "
-            "Review the tie-break queue before deciding whether to promote."
+            f"Latest run '{latest.manifest.run_id}' has not been judged yet, and active judge "
+            f"({models_label}, run '{active_judge_run_id}') {reason} and cannot satisfy automated gating. "
+            f"Calibrate via `anki-german eval rate {active_judge_run_id}` + "
+            f"`anki-german eval calibrate {active_judge_run_id}`, or judge the latest run with "
+            f"`anki-german eval judge {latest.manifest.run_id} --judge-model <cross-model>`."
         )
 
     if all(r.manifest.source_mode == "card_source" for r in runs):
@@ -2030,10 +2068,10 @@ def _recommend_next_step_for_task(
         )
 
     if baseline is None:
-        if active_judge is not None and active_judge.calibrated:
+        if latest_run_judge is not None and latest_run_judge.calibrated:
             return (
                 f"Latest candidate '{latest.manifest.run_id}' passed Layer 1 checks and was scored by "
-                f"calibrated judge ({', '.join(active_judge.judge_models)}). "
+                f"calibrated judge ({', '.join(latest_run_judge.judge_models)}). "
                 f"Inspect outputs / Blind A/B review before promoting to evals/baselines/{task}.yaml."
             )
         return (
@@ -2043,6 +2081,12 @@ def _recommend_next_step_for_task(
         )
 
     if latest.manifest.run_id != baseline.run_id:
+        if latest_run_judge is None:
+            return (
+                f"Candidate '{latest.manifest.run_id}' is newer than committed baseline '{baseline.run_id}' "
+                f"and has not been judged yet. Run `anki-german eval judge {latest.manifest.run_id} "
+                "--judge-model <cross-model>` before comparing or promoting."
+            )
         return (
             f"Candidate '{latest.manifest.run_id}' is newer than committed baseline '{baseline.run_id}'. "
             "Compare candidate outputs against the baseline before deciding whether to promote."
@@ -2072,17 +2116,17 @@ def build_eval_status(
     baselines = load_committed_baselines(baselines_dir, task=task)
     registry = load_calibration_registry(eval_dir=eval_dir)
     cal_summaries = tuple(
-        {
-            "judge_model": rec.judge_model,
-            "judge_prompt_version": rec.judge_prompt_version,
-            "judge_prompt_sha256": rec.judge_prompt_sha256,
-            "passed": rec.metrics.passed,
-            "percent_agreement": rec.metrics.percent_agreement,
-            "cohens_kappa": rec.metrics.cohens_kappa,
-            "spearman_rho": rec.metrics.spearman_rho,
-            "sample_size": rec.metrics.sample_size,
-            "timestamp": rec.timestamp,
-        }
+        CalibrationSummaryEntry(
+            judge_model=rec.judge_model,
+            judge_prompt_version=rec.judge_prompt_version,
+            judge_prompt_sha256=rec.judge_prompt_sha256,
+            passed=rec.metrics.passed,
+            percent_agreement=rec.metrics.percent_agreement,
+            cohens_kappa=rec.metrics.cohens_kappa,
+            spearman_rho=rec.metrics.spearman_rho,
+            sample_size=rec.metrics.sample_size,
+            timestamp=rec.timestamp,
+        )
         for rec in registry
     )
 
@@ -2109,6 +2153,7 @@ def build_eval_status(
         t_base = baselines.get(tname)
         run_judges: dict[str, RunJudgeStatus] = {}
         active_judge: RunJudgeStatus | None = None
+        active_judge_run_id: str | None = None
         for run in t_runs:
             j_runs = list_judge_runs(run.run_dir)
             if not j_runs:
@@ -2132,9 +2177,16 @@ def build_eval_status(
             run_judges[run.manifest.run_id] = rj
             if active_judge is None:
                 active_judge = rj
+                active_judge_run_id = run.manifest.run_id
 
+        latest_run_judge = run_judges.get(t_runs[0].manifest.run_id) if t_runs else None
         t_next = _recommend_next_step_for_task(
-            tname, t_base, t_runs, active_judge=active_judge
+            tname,
+            t_base,
+            t_runs,
+            latest_run_judge=latest_run_judge,
+            active_judge=active_judge,
+            active_judge_run_id=active_judge_run_id,
         )
         task_statuses.append(
             TaskEvalStatus(
@@ -2144,6 +2196,7 @@ def build_eval_status(
                 recommended_next_step=t_next,
                 run_judges=run_judges,
                 active_judge=active_judge,
+                active_judge_run_id=active_judge_run_id,
                 active_judge_calibrated=(
                     active_judge.calibrated if active_judge is not None else False
                 ),
@@ -2273,6 +2326,11 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
         if tstat.active_judge is not None:
             aj = tstat.active_judge
             models_str = ", ".join(aj.judge_models)
+            run_suffix = (
+                f" | run={tstat.active_judge_run_id}"
+                if tstat.active_judge_run_id
+                else ""
+            )
             if aj.calibrated:
                 cal_badge = "[green]CALIBRATED (Gate PASSED)[/green]"
             elif aj.failed_models:
@@ -2282,11 +2340,11 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
             else:
                 cal_badge = "[red]UNCALIBRATED (cannot satisfy automated gating)[/red]"
             console.print(
-                f"  Active Cross-Model Judge: {models_str} | "
+                f"  Active Cross-Model Judge: {models_str}{run_suffix} | "
                 f"prompt={aj.judge_prompt_version} ({aj.judge_prompt_sha256[:8]}) | "
                 f"Calibration Gate: {cal_badge}"
             )
-        elif not status.calibrated_judges:
+        else:
             console.print(
                 "  Active Cross-Model Judge: [yellow]None run yet (uncalibrated)[/yellow]"
             )
@@ -2350,23 +2408,16 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
         cal_table.add_column("Spearman", justify="right")
         cal_table.add_column("Gate")
         for entry in status.calibrated_judges:
-            passed = bool(entry["passed"])
-            gate_txt = "[green]PASSED[/green]" if passed else "[red]FAILED[/red]"
+            gate_txt = "[green]PASSED[/green]" if entry.passed else "[red]FAILED[/red]"
             kappa_s = (
-                "n/a"
-                if entry["cohens_kappa"] is None
-                else f"{float(entry['cohens_kappa']):.3f}"
+                "n/a" if entry.cohens_kappa is None else f"{entry.cohens_kappa:.3f}"
             )
-            sp_s = (
-                "n/a"
-                if entry["spearman_rho"] is None
-                else f"{float(entry['spearman_rho']):.3f}"
-            )
+            sp_s = "n/a" if entry.spearman_rho is None else f"{entry.spearman_rho:.3f}"
             cal_table.add_row(
-                str(entry["judge_model"]),
-                f"{entry['judge_prompt_version']} ({str(entry['judge_prompt_sha256'])[:8]})",
-                str(entry["sample_size"]),
-                _fmt_pct(float(entry["percent_agreement"])),
+                entry.judge_model,
+                f"{entry.judge_prompt_version} ({entry.judge_prompt_sha256[:8]})",
+                str(entry.sample_size),
+                _fmt_pct(entry.percent_agreement),
                 kappa_s,
                 sp_s,
                 gate_txt,

@@ -50,8 +50,58 @@ class UncalibratedJudgeError(EvalError):
     """Raised when an uncalibrated or failed-calibration judge is used for an automated gate."""
 
 
+def _opt_int(val: Any) -> int | None:
+    return None if val is None else int(val)
+
+
+def _opt_float(val: Any) -> float | None:
+    return None if val is None else float(val)
+
+
 def _composite_score(accuracy: float, memorability: float, added_value: float) -> float:
     return round((float(accuracy) + float(memorability) + float(added_value)) / 3.0, 4)
+
+
+def _tally_binary_verdicts(
+    judge_verdicts: Sequence[str],
+    human_verdicts: Sequence[str],
+    *,
+    context_labels: Sequence[str] | None = None,
+) -> tuple[int, int, int, int]:
+    """Validate and tally binary Keep/Drop confusion matrix counts `(tp, tn, fp, fn)`."""
+    if len(judge_verdicts) != len(human_verdicts):
+        raise EvalValidationError(
+            [
+                (
+                    f"Verdict sequences must have equal length "
+                    f"({len(judge_verdicts)} != {len(human_verdicts)})"
+                )
+            ]
+        )
+    tp = tn = fp = fn = 0
+    for idx, (j_raw, h_raw) in enumerate(
+        zip(judge_verdicts, human_verdicts, strict=True)
+    ):
+        j = j_raw.strip().lower()
+        h = h_raw.strip().lower()
+        if j not in VALID_VERDICTS or h not in VALID_VERDICTS:
+            ctx = (
+                f" for {context_labels[idx]}"
+                if context_labels is not None and idx < len(context_labels)
+                else ""
+            )
+            raise EvalValidationError(
+                [f"Invalid verdict{ctx}: judge={j_raw!r}, human={h_raw!r}"]
+            )
+        if j == "keep" and h == "keep":
+            tp += 1
+        elif j == "drop" and h == "drop":
+            tn += 1
+        elif j == "keep" and h == "drop":
+            fp += 1
+        else:
+            fn += 1
+    return tp, tn, fp, fn
 
 
 def _average_ranks(values: Sequence[float]) -> list[float]:
@@ -126,24 +176,7 @@ def compute_cohens_kappa(
     if n == 0:
         return None
 
-    tp = tn = fp = fn = 0
-    for j_raw, h_raw in zip(judge_verdicts, human_verdicts, strict=True):
-        j = j_raw.strip().lower()
-        h = h_raw.strip().lower()
-        if j not in VALID_VERDICTS or h not in VALID_VERDICTS:
-            raise EvalValidationError(
-                [
-                    f"Invalid verdict in kappa calculation: judge={j_raw!r}, human={h_raw!r}"
-                ]
-            )
-        if j == "keep" and h == "keep":
-            tp += 1
-        elif j == "drop" and h == "drop":
-            tn += 1
-        elif j == "keep" and h == "drop":
-            fp += 1
-        else:
-            fn += 1
+    tp, tn, fp, fn = _tally_binary_verdicts(judge_verdicts, human_verdicts)
 
     p_o = (tp + tn) / n
     p_j_keep = (tp + fp) / n
@@ -237,9 +270,6 @@ class CalibrationMetrics:
         cm = data.get("confusion_matrix") or {}
         dim = data.get("spearman_by_dimension") or {}
 
-        def _opt_float(val: Any) -> float | None:
-            return None if val is None else float(val)
-
         return cls(
             sample_size=int(data["sample_size"]),
             tp=int(cm.get("tp", 0)),
@@ -275,31 +305,12 @@ def compute_calibration_metrics(
             ]
         )
 
-    j_verdicts: list[str] = []
-    h_verdicts: list[str] = []
-    tp = tn = fp = fn = 0
-    for p in pairs:
-        jv = p.judge_verdict.strip().lower()
-        hv = p.human_verdict.strip().lower()
-        if jv not in VALID_VERDICTS or hv not in VALID_VERDICTS:
-            raise EvalValidationError(
-                [
-                    (
-                        f"Invalid verdict for ({p.canonical_key}, {p.lane}): "
-                        f"judge={p.judge_verdict!r}, human={p.human_verdict!r}"
-                    )
-                ]
-            )
-        j_verdicts.append(jv)
-        h_verdicts.append(hv)
-        if jv == "keep" and hv == "keep":
-            tp += 1
-        elif jv == "drop" and hv == "drop":
-            tn += 1
-        elif jv == "keep" and hv == "drop":
-            fp += 1
-        else:
-            fn += 1
+    j_verdicts = [p.judge_verdict for p in pairs]
+    h_verdicts = [p.human_verdict for p in pairs]
+    labels = [f"({p.canonical_key}, {p.lane})" for p in pairs]
+    tp, tn, fp, fn = _tally_binary_verdicts(
+        j_verdicts, h_verdicts, context_labels=labels
+    )
 
     n = len(pairs)
     agreement = round((tp + tn) / n, 6)
@@ -506,6 +517,19 @@ def compute_judge_prompt_sha256(system_prompt: str) -> str:
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
+def _format_card_morphology_and_parts(card: Card) -> tuple[str, str]:
+    """Format Card Source morphology and compound parts as deterministic plain-text strings."""
+    morph_str = ", ".join(
+        f"{k}={v}"
+        for k, v in sorted((card.morphology or {}).items())
+        if isinstance(v, (str, bool, int)) and v != ""
+    )
+    parts_str = " + ".join(
+        f"{p.text} ({p.gloss})" if p.gloss else p.text for p in card.parts
+    )
+    return morph_str, parts_str
+
+
 def build_judge_user_prompt(
     card: Card,
     *,
@@ -525,18 +549,10 @@ def build_judge_user_prompt(
     ]
     if card.ipa:
         lines.append(f"IPA: /{card.ipa}/")
-    if card.morphology:
-        morph_bits = [
-            f"{k}={v}"
-            for k, v in sorted(card.morphology.items())
-            if isinstance(v, (str, bool, int)) and v != ""
-        ]
-        if morph_bits:
-            lines.append(f"Morphology: {', '.join(morph_bits)}")
-    if card.parts:
-        parts_str = " + ".join(
-            f"{p.text} ({p.gloss})" if p.gloss else p.text for p in card.parts
-        )
+    morph_str, parts_str = _format_card_morphology_and_parts(card)
+    if morph_str:
+        lines.append(f"Morphology: {morph_str}")
+    if parts_str:
         lines.append(f"Parts: {parts_str}")
     lines.append(f"Definition: {card.definition}")
     lines.append(f"Example DE: {card.example.de}")
@@ -657,12 +673,6 @@ class SingleJudgeScore:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> SingleJudgeScore:
-        def _opt_int(val: Any) -> int | None:
-            return None if val is None else int(val)
-
-        def _opt_float(val: Any) -> float | None:
-            return None if val is None else float(val)
-
         return cls(
             judge_model=str(data["judge_model"]),
             accuracy=_opt_int(data.get("accuracy")),
@@ -692,7 +702,7 @@ class JudgeItemRecord:
     mean_memorability: float | None
     mean_added_value: float | None
     mean_composite: float | None
-    consensus_verdict: str | None
+    panel_verdict: str | None
     verdict_disagreement: bool
     score_disagreement: bool
     needs_tie_break: bool
@@ -709,7 +719,7 @@ class JudgeItemRecord:
             "mean_memorability": self.mean_memorability,
             "mean_added_value": self.mean_added_value,
             "mean_composite": self.mean_composite,
-            "consensus_verdict": self.consensus_verdict,
+            "panel_verdict": self.panel_verdict,
             "verdict_disagreement": self.verdict_disagreement,
             "score_disagreement": self.score_disagreement,
             "needs_tie_break": self.needs_tie_break,
@@ -718,10 +728,12 @@ class JudgeItemRecord:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> JudgeItemRecord:
-        def _opt_float(val: Any) -> float | None:
-            return None if val is None else float(val)
-
         pj_raw = data.get("per_judge") or {}
+        raw_verdict = (
+            data.get("panel_verdict")
+            if "panel_verdict" in data
+            else data.get("consensus_verdict")
+        )
         return cls(
             canonical_key=str(data["canonical_key"]),
             lane=str(data["lane"]),
@@ -734,11 +746,7 @@ class JudgeItemRecord:
             mean_memorability=_opt_float(data.get("mean_memorability")),
             mean_added_value=_opt_float(data.get("mean_added_value")),
             mean_composite=_opt_float(data.get("mean_composite")),
-            consensus_verdict=(
-                None
-                if data.get("consensus_verdict") is None
-                else str(data["consensus_verdict"])
-            ),
+            panel_verdict=None if raw_verdict is None else str(raw_verdict),
             verdict_disagreement=bool(data.get("verdict_disagreement", False)),
             score_disagreement=bool(data.get("score_disagreement", False)),
             needs_tie_break=bool(data.get("needs_tie_break", False)),
@@ -787,9 +795,6 @@ class JudgeSliceMetrics:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> JudgeSliceMetrics:
-        def _opt_float(val: Any) -> float | None:
-            return None if val is None else float(val)
-
         return cls(
             item_count=int(data["item_count"]),
             valid_count=int(data["valid_count"]),
@@ -1032,7 +1037,7 @@ def _aggregate_judge_item(
             mean_memorability=None,
             mean_added_value=None,
             mean_composite=None,
-            consensus_verdict=None,
+            panel_verdict=None,
             verdict_disagreement=False,
             score_disagreement=False,
             needs_tie_break=len(per_judge) > 1,
@@ -1061,9 +1066,9 @@ def _aggregate_judge_item(
 
     unique_verdicts = set(verdicts)
     if len(unique_verdicts) == 1:
-        consensus_verdict: str | None = verdicts[0]
+        panel_verdict: str | None = verdicts[0]
     else:
-        consensus_verdict = "disagreement"
+        panel_verdict = "disagreement"
         verdict_disagreement = True
         reasons.append("verdict_mismatch")
 
@@ -1093,11 +1098,28 @@ def _aggregate_judge_item(
         mean_memorability=mean_mem,
         mean_added_value=mean_val,
         mean_composite=mean_comp,
-        consensus_verdict=consensus_verdict,
+        panel_verdict=panel_verdict,
         verdict_disagreement=verdict_disagreement,
         score_disagreement=score_disagreement,
         needs_tie_break=needs_tie_break,
         disagreement_reasons=tuple(reasons),
+    )
+
+
+def _compute_dimension_means(
+    accs: Sequence[float | int],
+    mems: Sequence[float | int],
+    vals: Sequence[float | int],
+    comps: Sequence[float],
+) -> tuple[float | None, float | None, float | None, float | None]:
+    count = len(comps)
+    if count == 0:
+        return None, None, None, None
+    return (
+        round(sum(accs) / count, 4),
+        round(sum(mems) / count, 4),
+        round(sum(vals) / count, 4),
+        round(sum(comps) / count, 4),
     )
 
 
@@ -1107,47 +1129,15 @@ def _aggregate_judge_slice(items: Sequence[JudgeItemRecord]) -> JudgeSliceMetric
     valid_count = len(valid)
     error_count = total - valid_count
 
-    mean_acc = (
-        round(
-            sum(it.mean_accuracy for it in valid if it.mean_accuracy is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_mem = (
-        round(
-            sum(
-                it.mean_memorability for it in valid if it.mean_memorability is not None
-            )
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_val = (
-        round(
-            sum(it.mean_added_value for it in valid if it.mean_added_value is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_comp = (
-        round(
-            sum(it.mean_composite for it in valid if it.mean_composite is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
+    mean_acc, mean_mem, mean_val, mean_comp = _compute_dimension_means(
+        [it.mean_accuracy for it in valid if it.mean_accuracy is not None],
+        [it.mean_memorability for it in valid if it.mean_memorability is not None],
+        [it.mean_added_value for it in valid if it.mean_added_value is not None],
+        [it.mean_composite for it in valid if it.mean_composite is not None],
     )
 
-    keep_count = sum(1 for it in valid if it.consensus_verdict == "keep")
-    drop_count = sum(1 for it in valid if it.consensus_verdict == "drop")
+    keep_count = sum(1 for it in valid if it.panel_verdict == "keep")
+    drop_count = sum(1 for it in valid if it.panel_verdict == "drop")
     decided = keep_count + drop_count
     keep_rate = round(keep_count / decided, 6) if decided > 0 else None
 
@@ -1187,39 +1177,11 @@ def _aggregate_single_model_slice(
     valid_count = len(scores)
     error_count = total - valid_count
 
-    mean_acc = (
-        round(
-            sum(s.accuracy for s in scores if s.accuracy is not None) / valid_count, 4
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_mem = (
-        round(
-            sum(s.memorability for s in scores if s.memorability is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_val = (
-        round(
-            sum(s.added_value for s in scores if s.added_value is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
-    )
-    mean_comp = (
-        round(
-            sum(s.composite_score for s in scores if s.composite_score is not None)
-            / valid_count,
-            4,
-        )
-        if valid_count > 0
-        else None
+    mean_acc, mean_mem, mean_val, mean_comp = _compute_dimension_means(
+        [s.accuracy for s in scores if s.accuracy is not None],
+        [s.memorability for s in scores if s.memorability is not None],
+        [s.added_value for s in scores if s.added_value is not None],
+        [s.composite_score for s in scores if s.composite_score is not None],
     )
     keep_count = sum(1 for s in scores if s.verdict == "keep")
     drop_count = sum(1 for s in scores if s.verdict == "drop")
@@ -1324,6 +1286,28 @@ def _normalize_judge_models(judge_models: Sequence[str]) -> tuple[str, ...]:
     return tuple(cleaned)
 
 
+def assert_not_self_judge(
+    judge_models: Sequence[str],
+    generator_model: str,
+    *,
+    allow_self_judge: bool = False,
+) -> bool:
+    """Block same-model judging unless `allow_self_judge=True`; return whether self-judge matched."""
+    gen_model_norm = generator_model.strip().lower()
+    matching_self = [
+        m
+        for m in judge_models
+        if m.strip().lower() == gen_model_norm and gen_model_norm != "card_source"
+    ]
+    if matching_self and not allow_self_judge:
+        raise SelfJudgeBlockedError(
+            f"Same-model judging is blocked by default: judge model {matching_self[0]!r} "
+            f"matches generator_model {generator_model!r}. "
+            "Choose a Cross-Model Judge from a different model family or pass --allow-self-judge to override."
+        )
+    return bool(matching_self)
+
+
 def parse_judge_model_options(
     judge_model: str | None,
     judge_models: str | None,
@@ -1341,7 +1325,17 @@ def parse_judge_model_options(
                     f"Invalid --judge-models {judge_models!r}: model names must be non-empty"
                 ]
             )
-        return _normalize_judge_models(raw_parts)
+        normalized = _normalize_judge_models(raw_parts)
+        if len(normalized) < 2:
+            raise EvalValidationError(
+                [
+                    (
+                        "--judge-models requires at least 2 distinct models for a Judge Panel; "
+                        "use --judge-model for a single Cross-Model Judge"
+                    )
+                ]
+            )
+        return normalized
     if judge_model is not None:
         return _normalize_judge_models([judge_model])
     raise EvalValidationError(
@@ -1351,47 +1345,14 @@ def parse_judge_model_options(
     )
 
 
-def judge_eval_run(
-    run_ref: str | Path,
+def _resolve_target_lanes_and_cards(
+    eval_run: Any,
     *,
-    judge_models: Sequence[str],
-    allow_self_judge: bool = False,
-    lanes: Sequence[str] | None = None,
-    cards_dir: Path = DEFAULT_CARDS_DIR,
-    eval_dir: Path = DEFAULT_EVAL_DIR,
-    task: str | None = None,
-    base_url: str = "http://127.0.0.1:1234/v1",
-    judge_temperature: float = 0.0,
-    max_tokens: int = 350,
-    max_attempts: int = 3,
-    judge_prompt_version: str | None = None,
-    judge_system_prompt: str | None = None,
-    judge_id: str | None = None,
-    judge_runners: Mapping[str, LLMChatRunner] | None = None,
-    timestamp: str | None = None,
-    clock: Callable[[], float] = time.perf_counter,
-) -> JudgeRunResult:
-    """Score all non-empty outputs in an immutable eval run with a Cross-Model Judge or Judge Panel."""
-    models = _normalize_judge_models(judge_models)
-    run_dir = resolve_eval_run_dir(run_ref, eval_dir=eval_dir, task=task)
-    eval_run = load_eval_run(run_dir)
+    lanes: Sequence[str] | None,
+    cards_dir: Path,
+) -> tuple[tuple[str, ...], dict[str, Card]]:
+    """Validate optional lane filter against a frozen run and load all referenced Card Source cards."""
     manifest = eval_run.manifest
-
-    gen_model_norm = manifest.generator_model.strip().lower()
-    matching_self = [
-        m
-        for m in models
-        if m.lower() == gen_model_norm and gen_model_norm != "card_source"
-    ]
-    if matching_self and not allow_self_judge:
-        raise SelfJudgeBlockedError(
-            f"Same-model judging is blocked by default: judge model {matching_self[0]!r} "
-            f"matches generator_model {manifest.generator_model!r}. "
-            "Choose a Cross-Model Judge from a different model family or pass --allow-self-judge to override."
-        )
-    self_judge_used = bool(matching_self)
-
-    target_lanes: tuple[str, ...]
     if lanes is not None:
         requested = tuple(str(x).strip() for x in lanes if str(x).strip())
         if not requested:
@@ -1423,6 +1384,41 @@ def judge_eval_run(
                 + ", ".join(missing_cards[:5])
             ]
         )
+    return target_lanes, cards
+
+
+def judge_eval_run(
+    run_ref: str | Path,
+    *,
+    judge_models: Sequence[str],
+    allow_self_judge: bool = False,
+    lanes: Sequence[str] | None = None,
+    cards_dir: Path = DEFAULT_CARDS_DIR,
+    eval_dir: Path = DEFAULT_EVAL_DIR,
+    task: str | None = None,
+    base_url: str = "http://127.0.0.1:1234/v1",
+    judge_temperature: float = 0.0,
+    max_tokens: int = 350,
+    max_attempts: int = 3,
+    judge_prompt_version: str | None = None,
+    judge_system_prompt: str | None = None,
+    judge_id: str | None = None,
+    judge_runners: Mapping[str, LLMChatRunner] | None = None,
+    timestamp: str | None = None,
+    clock: Callable[[], float] = time.perf_counter,
+) -> JudgeRunResult:
+    """Score all non-empty outputs in an immutable eval run with a Cross-Model Judge or Judge Panel."""
+    models = _normalize_judge_models(judge_models)
+    run_dir = resolve_eval_run_dir(run_ref, eval_dir=eval_dir, task=task)
+    eval_run = load_eval_run(run_dir)
+    manifest = eval_run.manifest
+
+    self_judge_used = assert_not_self_judge(
+        models, manifest.generator_model, allow_self_judge=allow_self_judge
+    )
+    target_lanes, cards = _resolve_target_lanes_and_cards(
+        eval_run, lanes=lanes, cards_dir=cards_dir
+    )
 
     eff_prompt_version = (
         judge_prompt_version.strip()
@@ -2280,56 +2276,20 @@ def generate_rating_sheet(
     sample_size: int | None = DEFAULT_RATING_SAMPLE_SIZE,
     seed: int = DEFAULT_RATING_SEED,
     output_path: Path | None = None,
+    overwrite: bool = False,
 ) -> RatingSheetResult:
     """Generate a self-contained static HTML rating sheet for manual calibration review."""
     run_dir = resolve_eval_run_dir(run_ref, eval_dir=eval_dir, task=task)
     eval_run = load_eval_run(run_dir)
     manifest = eval_run.manifest
-
-    target_lanes: tuple[str, ...]
-    if lanes is not None:
-        requested = tuple(str(x).strip() for x in lanes if str(x).strip())
-        if not requested:
-            raise EvalValidationError(
-                ["--lane filter must contain at least one non-empty lane"]
-            )
-        unknown = [ln for ln in requested if ln not in manifest.lanes]
-        if unknown:
-            raise EvalValidationError(
-                [
-                    (
-                        f"Unknown lane(s) for run {manifest.run_id}: {', '.join(unknown)} "
-                        f"(available: {', '.join(manifest.lanes)})"
-                    )
-                ]
-            )
-        target_lanes = requested
-    else:
-        target_lanes = manifest.lanes
-
-    cards = load_cards(cards_dir)
-    missing_cards = [
-        rec.canonical_key for rec in eval_run.records if rec.canonical_key not in cards
-    ]
-    if missing_cards:
-        raise EvalValidationError(
-            [
-                f"Run {manifest.run_id} references card(s) missing from Card Source ({cards_dir}): "
-                + ", ".join(missing_cards[:5])
-            ]
-        )
+    target_lanes, cards = _resolve_target_lanes_and_cards(
+        eval_run, lanes=lanes, cards_dir=cards_dir
+    )
 
     non_empty_items: list[dict[str, Any]] = []
     for rec in eval_run.records:
         card = cards[rec.canonical_key]
-        morph_str = ", ".join(
-            f"{k}={v}"
-            for k, v in sorted((card.morphology or {}).items())
-            if isinstance(v, (str, bool, int)) and v != ""
-        )
-        parts_str = " + ".join(
-            f"{p.text} ({p.gloss})" if p.gloss else p.text for p in card.parts
-        )
+        morph_str, parts_str = _format_card_morphology_and_parts(card)
         story_text = card.story.text if card.story is not None else ""
         for lane in target_lanes:
             chk = rec.lane_checks.get(lane)
@@ -2365,6 +2325,11 @@ def generate_rating_sheet(
         if output_path is not None
         else run_dir / "ratings" / "rating_sheet.html"
     )
+    if target_html.exists() and not overwrite:
+        raise ImmutableRunExistsError(
+            f"Refusing to overwrite existing rating sheet: {target_html} "
+            "(pass --overwrite or --output <new_path>)"
+        )
     target_html.parent.mkdir(parents=True, exist_ok=True)
     rendered = _render_rating_sheet_html(
         run_id=manifest.run_id,
@@ -2376,6 +2341,10 @@ def generate_rating_sheet(
     )
     try:
         tmp_html.write_text(rendered, encoding="utf-8")
+        if target_html.exists() and not overwrite:
+            raise ImmutableRunExistsError(
+                f"Refusing to overwrite existing rating sheet: {target_html}"
+            )
         tmp_html.replace(target_html)
     except BaseException:
         tmp_html.unlink(missing_ok=True)
@@ -2786,14 +2755,29 @@ def require_calibrated_judge(
 def _generate_calibration_id(
     *,
     timestamp: str,
+    judge_id: str,
     judge_model: str,
     prompt_sha256: str,
 ) -> str:
     ts_slug = re.sub(r"[^0-9TZ]", "", timestamp)
+    judge_slug = re.sub(r"[^A-Za-z0-9]+", "-", judge_id.lower()).strip("-")[:18] or "j"
     model_slug = (
-        re.sub(r"[^A-Za-z0-9]+", "-", judge_model.lower()).strip("-")[:24] or "judge"
+        re.sub(r"[^A-Za-z0-9]+", "-", judge_model.lower()).strip("-")[:20] or "judge"
     )
-    return f"{ts_slug}_{model_slug}_{prompt_sha256[:8]}"
+    return f"{ts_slug}_{judge_slug}_{model_slug}_{prompt_sha256[:8]}"
+
+
+def _allocate_unique_calibration_path(
+    calibrations_dir: Path, base_id: str
+) -> tuple[str, Path]:
+    candidate_id = base_id
+    candidate_path = calibrations_dir / f"{candidate_id}.json"
+    suffix = 2
+    while candidate_path.exists():
+        candidate_id = f"{base_id}-{suffix}"
+        candidate_path = calibrations_dir / f"{candidate_id}.json"
+        suffix += 1
+    return candidate_id, candidate_path
 
 
 def calibrate_judge_run(
@@ -2896,12 +2880,15 @@ def calibrate_judge_run(
             )
 
         metrics = compute_calibration_metrics(pairs)
-        cal_id = _generate_calibration_id(
+        base_cal_id = _generate_calibration_id(
             timestamp=ts,
+            judge_id=judge_res.judge_id,
             judge_model=model,
             prompt_sha256=judge_res.judge_prompt_sha256,
         )
-        cal_artifact = run_dir / "calibrations" / f"{cal_id}.json"
+        cal_id, cal_artifact = _allocate_unique_calibration_path(
+            run_dir / "calibrations", base_cal_id
+        )
         rec = CalibrationRecord(
             schema_version=CALIBRATION_SCHEMA_VERSION,
             calibration_id=cal_id,
@@ -2917,7 +2904,7 @@ def calibrate_judge_run(
             metrics=metrics,
             artifact_path=cal_artifact,
         )
-        _atomic_write_json(cal_artifact, rec.to_dict(), overwrite=True)
+        _atomic_write_json(cal_artifact, rec.to_dict(), overwrite=False)
         cal_records.append(rec)
 
     _upsert_calibration_registry(cal_records, eval_dir=eval_dir)

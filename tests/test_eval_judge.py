@@ -499,7 +499,7 @@ def test_cross_model_judge_scores_non_empty_blind_to_generator_and_preserves_run
     # Retry happened on Gift and succeeded
     gift_item = next(it for it in result.items if it.canonical_key == "Gift|noun|n")
     assert gift_item.per_judge["qwen3-32b-local"].retries == 1
-    assert gift_item.consensus_verdict == "keep"
+    assert gift_item.panel_verdict == "keep"
     assert gift_item.mean_accuracy == pytest.approx(5.0)
     assert gift_item.mean_composite == pytest.approx((5 + 5 + 4) / 3.0, abs=1e-4)
 
@@ -681,17 +681,17 @@ def test_judge_panel_flags_verdict_and_score_disagreements_for_tie_break(
     assert panel.judge_models == ("qwen3-32b-local", "mistral-24b-local")
     by_key = {it.canonical_key: it for it in panel.items}
 
-    assert by_key["Gift|noun|n"].consensus_verdict == "keep"
+    assert by_key["Gift|noun|n"].panel_verdict == "keep"
     assert by_key["Gift|noun|n"].needs_tie_break is False
     assert by_key["Gift|noun|n"].verdict_disagreement is False
 
-    assert by_key["Schild|noun|n"].consensus_verdict == "keep"
+    assert by_key["Schild|noun|n"].panel_verdict == "keep"
     assert by_key["Schild|noun|n"].verdict_disagreement is False
     assert by_key["Schild|noun|n"].score_disagreement is True
     assert by_key["Schild|noun|n"].needs_tie_break is True
     assert any("accuracy" in r for r in by_key["Schild|noun|n"].disagreement_reasons)
 
-    assert by_key["Krankenhaus|noun|n"].consensus_verdict == "disagreement"
+    assert by_key["Krankenhaus|noun|n"].panel_verdict == "disagreement"
     assert by_key["Krankenhaus|noun|n"].verdict_disagreement is True
     assert by_key["Krankenhaus|noun|n"].needs_tie_break is True
     assert "verdict_mismatch" in by_key["Krankenhaus|noun|n"].disagreement_reasons
@@ -1120,3 +1120,194 @@ def test_rating_sheet_escapes_script_breakout_and_import_refuses_overwrite_by_de
         run_dir, export_file, eval_dir=eval_dir, rater="reviewer2", overwrite=True
     )
     assert updated.rater == "reviewer2"
+
+
+def test_code_review_regressions_panel_min_models_immutability_and_status_attribution(
+    tmp_path: Path,
+) -> None:
+    from rich.console import Console
+
+    from anki_german.eval_engine import ImmutableRunExistsError
+    from anki_german.eval_judge import parse_judge_model_options
+
+    # 1. --judge-models requires >= 2 distinct models
+    with pytest.raises(EvalValidationError, match="at least 2"):
+        parse_judge_model_options(None, "only-one-model")
+
+    cards_dir, order_path, eval_dir, run_dir = _seed_judge_fixture(tmp_path)
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    # 2. Rating sheet refuses silent overwrite unless overwrite=True
+    generate_rating_sheet(run_dir, cards_dir=cards_dir, eval_dir=eval_dir)
+    with pytest.raises(ImmutableRunExistsError):
+        generate_rating_sheet(run_dir, cards_dir=cards_dir, eval_dir=eval_dir)
+    generate_rating_sheet(
+        run_dir, cards_dir=cards_dir, eval_dir=eval_dir, overwrite=True
+    )
+
+    class _SimpleJudge:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            prompt = messages[1]["content"]
+            if "lemma: Gift)" in prompt:
+                return json.dumps(
+                    {
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                        "rationale": "Strong hook.",
+                    }
+                )
+            if "lemma: Schild)" in prompt:
+                return json.dumps(
+                    {
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                        "rationale": "Good hook.",
+                    }
+                )
+            return json.dumps(
+                {
+                    "accuracy": 3,
+                    "memorability": 2,
+                    "added_value": 1,
+                    "verdict": "drop",
+                    "rationale": "Redundant compound.",
+                }
+            )
+
+    judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _SimpleJudge()},
+        judge_id="j-old-1",
+    )
+
+    # 3. Creating a newer UNJUDGED run must NOT tell user to `eval calibrate <unjudged_run>`
+    gs_path = tmp_path / "evals" / "golden" / "memory_hooks_v1.yaml"
+
+    class _NewGen:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            usr = messages[-1]["content"]
+            if "lemma: Haus)" in usr:
+                return json.dumps({"mnemonic": ""})
+            return json.dumps(
+                {"mnemonic": "Distinct vivid hook for learning this German word."}
+            )
+
+    run_eval(
+        golden_set_path=gs_path,
+        lanes=("mnemonic",),
+        source_mode="local_llm",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="gen-run-2-unjudged",
+        model="gemma-4-31b-it",
+        llm_runner=_NewGen(),
+        git_info=("deadbeef02", False),
+        timestamp="2026-12-04T16:00:00Z",
+    )
+
+    st = build_eval_status(eval_dir=eval_dir, baselines_dir=baselines_dir)
+    next_step = st.tasks[0].recommended_next_step
+    assert "eval calibrate gen-run-2-unjudged" not in next_step
+    assert "eval calibrate gen-run-1" in next_step
+    assert "eval judge gen-run-2-unjudged" in next_step
+
+    # 4. Calibrating twice with same timestamp creates two distinct immutable calibration artifacts
+    ratings_file = tmp_path / "r.json"
+    ratings_file.write_text(
+        json.dumps(
+            {
+                "run_id": "gen-run-1",
+                "ratings": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Schild|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Krankenhaus|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 3,
+                        "memorability": 2,
+                        "added_value": 1,
+                        "verdict": "drop",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(run_dir, ratings_file, eval_dir=eval_dir)
+    cal1 = calibrate_judge_run(
+        run_dir,
+        judge_id="j-old-1",
+        eval_dir=eval_dir,
+        timestamp="2026-12-04T16:10:00Z",
+    )
+    cal2 = calibrate_judge_run(
+        run_dir,
+        judge_id="j-old-1",
+        eval_dir=eval_dir,
+        timestamp="2026-12-04T16:10:00Z",
+    )
+    assert cal1.records[0].artifact_path != cal2.records[0].artifact_path
+    assert cal1.records[0].artifact_path is not None
+    assert cal2.records[0].artifact_path is not None
+    assert cal1.records[0].artifact_path.is_file()
+    assert cal2.records[0].artifact_path.is_file()
+
+    # 5. Another unjudged task STILL surfaces "None run yet (uncalibrated)" even when registry is non-empty
+    other_gs = tmp_path / "evals" / "golden" / "other_task_v1.yaml"
+    other_gs.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "story_quality",
+                "name": "story_quality_v1",
+                "items": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "core",
+                        "expect": "must_generate",
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    run_eval(
+        golden_set_path=other_gs,
+        lanes=("mnemonic",),
+        source_mode="card_source",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="story-run-1",
+        git_info=("deadbeef03", False),
+        timestamp="2026-12-04T16:20:00Z",
+    )
+    st_other = build_eval_status(
+        eval_dir=eval_dir, baselines_dir=baselines_dir, task="story_quality"
+    )
+    con = Console(record=True, width=120)
+    render_eval_status(con, st_other)
+    assert "none run yet (uncalibrated)" in con.export_text().lower()
