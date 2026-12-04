@@ -57,3 +57,21 @@ _Avoid_: Content cache, card database, YAML dump
 **Deck Order**:
 The git-tracked queue manifest (`deck/order.yaml`) that defines the exact sequential presentation order of all cards, signed off by the maintainer and verified against **A1 Floor** and **Lead Time**.
 _Avoid_: Plan file, queue list, schedule
+
+### Local-AI Evaluation
+
+**Golden Set**:
+A curated, stratified sample of deck cards referenced from **Card Source** that serves as a fixed benchmark for evaluating local model prompts, parameters, and model choices.
+_Avoid_: Test set, eval fixture, benchmark list
+
+**Cross-Model Judge**:
+A local evaluation model from a different model family than the generator, used to score generated card content without self-preference bias.
+_Avoid_: Self-judge, same-model judge, LLM grader
+
+**Judge Panel**:
+Two or more independent **Cross-Model Judges** evaluating the same candidate outputs together for promotion checks, distinct from **Consensus Diagnosis**.
+_Avoid_: Consensus judge, judge committee
+
+**Calibration Gate**:
+The required agreement check comparing a **Cross-Model Judge** against human ratings that must pass before that judge's scores can gate automated pruning or baseline promotion.
+_Avoid_: Judge check, agreement test
