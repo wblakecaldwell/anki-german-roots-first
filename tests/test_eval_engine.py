@@ -255,25 +255,33 @@ def test_load_golden_set_rejects_duplicates_bad_expect_and_duplicated_prose(
         load_golden_set(prose_leak)
 
 
-def test_load_golden_set_rejects_unknown_item_fields(tmp_path: Path) -> None:
-    extra_field = tmp_path / "extra.yaml"
-    extra_field.write_text(
+def _write_golden_yaml(path: Path, items: list[dict[str, object]]) -> Path:
+    path.write_text(
         yaml.safe_dump(
             {
                 "schema_version": 1,
                 "task": "memory_hooks",
-                "items": [
-                    {
-                        "canonical_key": "Haus|noun|n",
-                        "stratum": "must_skip",
-                        "expect": "must_skip",
-                        "notes": "Obvious cognate.",
-                        "lemma": "Haus",
-                    }
-                ],
-            }
+                "items": items,
+            },
+            sort_keys=False,
         ),
         encoding="utf-8",
+    )
+    return path
+
+
+def test_load_golden_set_rejects_unknown_item_fields(tmp_path: Path) -> None:
+    extra_field = _write_golden_yaml(
+        tmp_path / "extra.yaml",
+        [
+            {
+                "canonical_key": "Haus|noun|n",
+                "stratum": "must_skip",
+                "expect": "must_skip",
+                "notes": "Obvious cognate.",
+                "lemma": "Haus",
+            }
+        ],
     )
     with pytest.raises(EvalValidationError, match="lemma"):
         load_golden_set(extra_field)
@@ -282,41 +290,34 @@ def test_load_golden_set_rejects_unknown_item_fields(tmp_path: Path) -> None:
 def test_validate_golden_set_balance_enforces_strata_quotas_totals_and_notes(
     tmp_path: Path,
 ) -> None:
-    gs_path = tmp_path / "balanced.yaml"
-    gs_path.write_text(
-        yaml.safe_dump(
+    gs_path = _write_golden_yaml(
+        tmp_path / "balanced.yaml",
+        [
             {
-                "schema_version": 1,
-                "task": "memory_hooks",
-                "items": [
-                    {
-                        "canonical_key": "A|noun|m",
-                        "stratum": "must_skip",
-                        "expect": "must_skip",
-                        "notes": "Cognate A.",
-                    },
-                    {
-                        "canonical_key": "B|noun|m",
-                        "stratum": "must_skip",
-                        "expect": "must_skip",
-                        "notes": "Cognate B.",
-                    },
-                    {
-                        "canonical_key": "C|noun|f",
-                        "stratum": "false_friend",
-                        "expect": "must_generate",
-                        "notes": "False friend C.",
-                    },
-                    {
-                        "canonical_key": "D|noun|n",
-                        "stratum": "false_friend",
-                        "expect": "must_generate",
-                        "notes": "False friend D.",
-                    },
-                ],
-            }
-        ),
-        encoding="utf-8",
+                "canonical_key": "A|noun|m",
+                "stratum": "must_skip",
+                "expect": "must_skip",
+                "notes": "Cognate A.",
+            },
+            {
+                "canonical_key": "B|noun|m",
+                "stratum": "must_skip",
+                "expect": "must_skip",
+                "notes": "Cognate B.",
+            },
+            {
+                "canonical_key": "C|noun|f",
+                "stratum": "false_friend",
+                "expect": "must_generate",
+                "notes": "False friend C.",
+            },
+            {
+                "canonical_key": "D|noun|n",
+                "stratum": "false_friend",
+                "expect": "must_generate",
+                "notes": "False friend D.",
+            },
+        ],
     )
     gs = load_golden_set(gs_path)
 
@@ -366,25 +367,24 @@ def test_validate_golden_set_balance_enforces_strata_quotas_totals_and_notes(
             required_strata=("must_skip", "false_friend"),
             min_total=5,
         )
+    with pytest.raises(EvalValidationError, match="exceeds maximum 3"):
+        validate_golden_set_balance(
+            gs,
+            required_strata=("must_skip", "false_friend"),
+            max_total=3,
+        )
 
     # Missing note when require_notes=True
-    blank_note_path = tmp_path / "blank_note.yaml"
-    blank_note_path.write_text(
-        yaml.safe_dump(
+    blank_note_path = _write_golden_yaml(
+        tmp_path / "blank_note.yaml",
+        [
             {
-                "schema_version": 1,
-                "task": "memory_hooks",
-                "items": [
-                    {
-                        "canonical_key": "A|noun|m",
-                        "stratum": "must_skip",
-                        "expect": "must_skip",
-                        "notes": "   ",
-                    }
-                ],
+                "canonical_key": "A|noun|m",
+                "stratum": "must_skip",
+                "expect": "must_skip",
+                "notes": "   ",
             }
-        ),
-        encoding="utf-8",
+        ],
     )
     with pytest.raises(EvalValidationError, match="notes"):
         validate_golden_set_balance(

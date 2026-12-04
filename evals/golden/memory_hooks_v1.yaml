@@ -312,12 +312,12 @@ items:
       sound_hook: must_generate
     notes: Multi-gender homograph partner whose neuter article contrasts with the masculine sense.
 
-  - canonical_key: Mädchen|noun|n
+  - canonical_key: Auge|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
       gender_hook: must_generate
-    notes: Neuter diminutive gender conflicts with biological gender intuition for learners.
+    notes: Neuter noun ending in -e, breaking the common feminine -e heuristic.
 
   - canonical_key: Käse|noun|m
     stratum: unpredictable_gender
@@ -335,13 +335,13 @@ items:
       sound_hook: must_skip
     notes: Neuter noun ending in -e despite an obvious English cognate meaning.
 
-  - canonical_key: Sonne|noun|f
+  - canonical_key: Butter|noun|f
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
       gender_hook: must_generate
-      sound_hook: optional
-    notes: Feminine celestial noun reversing Romance-language gender intuition.
+      sound_hook: must_skip
+    notes: Feminine noun ending in -er despite an obvious English cognate meaning.
 
   - canonical_key: Mond|noun|m
     stratum: unpredictable_gender

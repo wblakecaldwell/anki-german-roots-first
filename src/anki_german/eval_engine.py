@@ -290,7 +290,6 @@ def validate_golden_set_balance(
     max_per_stratum: int | None = None,
     min_total: int | None = None,
     max_total: int | None = None,
-    allow_extra_strata: bool = False,
     require_notes: bool = False,
 ) -> dict[str, int]:
     """Validate Golden Set stratum presence, per-stratum quotas, total size, and notes."""
@@ -316,9 +315,8 @@ def validate_golden_set_balance(
                 errors.append(
                     f"{golden_set.path}: missing required stratum {stratum!r}"
                 )
-        if not allow_extra_strata:
-            for stratum in sorted(set(counts) - required_set):
-                errors.append(f"{golden_set.path}: unexpected stratum {stratum!r}")
+        for stratum in sorted(set(counts) - required_set):
+            errors.append(f"{golden_set.path}: unexpected stratum {stratum!r}")
 
     for stratum, count in sorted(counts.items()):
         if count < min_per_stratum:
