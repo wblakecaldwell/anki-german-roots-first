@@ -1056,10 +1056,14 @@ def test_root_order_doc_requirements_glossary_and_cross_links() -> None:
     for tok in ("pytest", "docs/ROOT_ORDER.md", "**Card Source**", "**Deck Order**"):
         assert tok in doc06, f"REQ-DOC-06 missing {tok!r}"
 
-    # GLOSSARY.md defines Promoted Root with canonical _Avoid_ terms
+    # GLOSSARY.md defines Promoted Root with canonical _Avoid_ terms and zero drift in REQUIREMENTS.md
     glossary = (REPO_ROOT / "GLOSSARY.md").read_text(encoding="utf-8")
     assert "**Promoted Root**:" in glossary
     assert "_Avoid_: Moved-up root, shifted root" in glossary
+    req_text = (REPO_ROOT / "docs" / "REQUIREMENTS.md").read_text(encoding="utf-8")
+    assert not re.search(
+        r"\b(?:moved[\s-]+up|shifted)[\s-]+roots?\b", req_text, re.IGNORECASE
+    )
 
     # README.md cross-links docs/ROOT_ORDER.md in top quick-links, 3 subsections, and bottom docs list
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")

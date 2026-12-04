@@ -1,6 +1,6 @@
 # Technical Implementation (`anki-german`)
 
-`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,816` lines of Python across 15 modules in `src/anki_german/`).
+`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,840` lines of Python across 15 modules in `src/anki_german/`).
 
 **Core engineering thesis:** *Deterministic data, morphology, and graph compilers own everything factual; the local LLM is sandboxed strictly inside deterministic verification gates for learner prose.* Grammar tables, noun genders, verb separability, case-preserving frequency ranks, prerequisite DAG ordering, audio gain, local German ASR verification, card templates, and zero-slack release verification never rely on unverified LLM output.
 
@@ -17,7 +17,7 @@ All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced 
 
 | Metric | Verified v1.0 Release Value (`data/german-5000-roots-first.apkg`) |
 | --- | --- |
-| Codebase | `21,816` LOC across `15` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
+| Codebase | `21,840` LOC across `15` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
 | Source of truth | `26` YAML shards (`deck/cards/a.yaml`–`z.yaml`) + signed `deck/order.yaml` (`order_sha256` verified) |
 | Deck artifact | `91.93 MiB` (`5,141` notes · `10,273` cards · `10,261` Qwen3-TTS `0.80x` MP3s = `89.53 MiB`) |
 | Subdecks | `::01 Recognition` (`5,141`, `due 1..5141`) · `::02 Production` (`5,132`, `due 1..5132`) |
@@ -227,6 +227,7 @@ Per [ADR-0001](adr/0001-yaml-source-of-truth.md), `data/clean_content_cache.db` 
 - **Zero raw HTML & balanced Markdown (`store.py::validate_card`):** Rejects raw HTML tags (`<b>`, `<div>`, etc.), enforces balanced/terminated `**...**` target bolding in `example.de`, requires coupled `example: {de, en}` and `story: {text, wiktionary_quote}` blocks, requires non-blank glosses on all **Excluded Root** parts, and rejects any ordering fields (`position`, `origin`, `freq_rank`) inside card shards.
 - **Strictly additive writes & grammar locking (`store.py::add_missing_cards`, `store.py::refresh_grammar_in_store`, `cli.py::refresh_grammar_cmd`):** Default `generate-content` only inserts missing `canonical_key`s and never overwrites existing YAML cards (`REQ-SRC-05`); deterministic Wiktionary refreshes (`anki-german build-plan --refresh-grammar` or `anki-german refresh-grammar`, both supporting `--dry-run`) skip any field listed in `locked_fields` (`REQ-SRC-08`).
 - **Interactive Rich regeneration (`regenerate.py::run_regenerate_session`):** `anki-german regenerate <key>` generates 3 fresh candidates side-by-side in responsive `grid-2x2` or `top-banner` layouts with live QA badges, coupled field-group cherry-picking, and a mandatory diff approval preview before writing to `deck/cards/*.yaml` (`REQ-SRC-07`).
+- **Deterministic learner Root Order doc (`root_order_doc.py::render_root_order_doc`, `cli.py::generate_root_order_doc_cmd`, `REQ-DOC-05`, `REQ-DOC-06`):** `anki-german generate-root-order-doc` (with `--output` and byte-for-byte `--check`, writing atomically via `*.tmp` -> `Path.replace`) joins **Deck Order** and **Card Source** via `store.py::build_inspect_rows` into four study-order tables: **Promoted Roots** (`origin == "pulled_forward"`), **Added Roots** (`origin == "added_root"`), delayed early **Core Entries** (`origin == "core"`, `freq_rank <= a1_floor + min_lead_time`, `position > a1_floor + min_lead_time`, and `any(p_pos > a1_floor)`), and **Excluded Roots** (`root_order_doc.py::_collect_excluded_roots`). Excluded roots are grouped by exact case-sensitive `part.text`, matched against exact-case `card.lemma` (`In deck (#NNNN)` vs. `Not added`), mapped through `root_order_doc.py::_EXCLUDED_REASON_LABELS` (`low_freq`, `opaque`, `archaic`, `bound`), and shortened by `root_order_doc.py::_shorten_excluded_gloss` (normalizing `historical root (<word>)`, iteratively stripping parentheticals via `root_order_doc.py::_PAREN_CHUNK_RE` and punctuation-space cleanup `r"\s+([,;:!?])"` when `len > 48`, then trimming at `;` when `> 52` and `,` when `> 60`).
 
 ---
 

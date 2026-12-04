@@ -28,12 +28,19 @@ _PAREN_CHUNK_RE = re.compile(r"\s*\([^()]*\)")
 
 
 @dataclass(frozen=True)
+class _ExcludedAppearance:
+    position: int
+    key: str
+    display: str
+
+
+@dataclass(frozen=True)
 class _ExcludedRootRow:
     text: str
     gloss: str
     deck_positions: tuple[int, ...]
     reasons: tuple[str, ...]
-    appearances: tuple[tuple[int, str, str], ...]  # (queue_pos, key, display_word)
+    appearances: tuple[_ExcludedAppearance, ...]
 
 
 def _shorten_excluded_gloss(raw_gloss: str, root_text: str) -> str:
@@ -76,7 +83,7 @@ def _collect_excluded_roots(
         if card is not None:
             positions_by_lemma[card.lemma].append(row.position)
 
-    grouped_appearances: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
+    grouped_appearances: dict[str, list[_ExcludedAppearance]] = defaultdict(list)
     grouped_reasons: dict[str, set[str]] = defaultdict(set)
     grouped_gloss: dict[str, str] = {}
     cards_with_excluded: set[str] = set()
@@ -102,12 +109,18 @@ def _collect_excluded_roots(
             if root_text not in seen_on_card:
                 seen_on_card.add(root_text)
                 grouped_appearances[root_text].append(
-                    (row.position, row.key, row.display)
+                    _ExcludedAppearance(
+                        position=row.position,
+                        key=row.key,
+                        display=row.display,
+                    )
                 )
 
     excluded_rows: list[_ExcludedRootRow] = []
     for root_text, appearances in grouped_appearances.items():
-        appearances_sorted = tuple(sorted(appearances, key=lambda x: (x[0], x[1])))
+        appearances_sorted = tuple(
+            sorted(appearances, key=lambda app: (app.position, app.key))
+        )
         reason_set = grouped_reasons[root_text]
         ordered_reasons = [r for r in _REASON_DISPLAY_ORDER if r in reason_set]
         ordered_reasons.extend(sorted(reason_set - set(_REASON_DISPLAY_ORDER)))
@@ -122,7 +135,7 @@ def _collect_excluded_roots(
         )
 
     excluded_rows.sort(
-        key=lambda item: (item.appearances[0][0], item.text.casefold(), item.text)
+        key=lambda item: (item.appearances[0].position, item.text.casefold(), item.text)
     )
     return excluded_rows, len(cards_with_excluded)
 
@@ -151,12 +164,35 @@ def _format_word_with_gloss(display: str, gloss: str) -> str:
     return f"**`{word_clean}`**"
 
 
+def _format_word_at_pos(display: str, pos: int) -> str:
+    return f"`{_escape_cell(display)}` (`#{pos:04d}`)"
+
+
 def _format_dependents(row: InspectRow) -> str:
     if not row.dependents:
         return "—"
     return ", ".join(
-        f"`{_escape_cell(dep_disp)}` (`#{dep_pos:04d}`)"
+        _format_word_at_pos(dep_disp, dep_pos)
         for _, dep_disp, dep_pos in row.dependents
+    )
+
+
+def _render_root_table_row(
+    row: InspectRow,
+    cards: Mapping[str, Card],
+    *,
+    rank_cell: str,
+) -> str:
+    card = cards.get(row.key)
+    gloss = card.definition if card is not None else ""
+    lead = _min_lead_time(row)
+    lead_str = f"`+{lead}`" if lead is not None else "—"
+    return (
+        f"| {_format_pos(row.position)} "
+        f"| {rank_cell} "
+        f"| {lead_str} "
+        f"| {_format_word_with_gloss(row.display, gloss)} "
+        f"| {_format_dependents(row)} |"
     )
 
 
@@ -248,16 +284,8 @@ def render_root_order_doc(
     ]
 
     for row in moved_rows:
-        card = cards.get(row.key)
-        gloss = card.definition if card is not None else ""
-        lead = _min_lead_time(row)
-        lead_str = f"`+{lead}`" if lead is not None else "—"
         lines.append(
-            f"| {_format_pos(row.position)} "
-            f"| {_format_rank(row.freq_rank)} "
-            f"| {lead_str} "
-            f"| {_format_word_with_gloss(row.display, gloss)} "
-            f"| {_format_dependents(row)} |"
+            _render_root_table_row(row, cards, rank_cell=_format_rank(row.freq_rank))
         )
 
     lines.extend(
@@ -279,16 +307,12 @@ def render_root_order_doc(
     )
 
     for row in added_rows:
-        card = cards.get(row.key)
-        gloss = card.definition if card is not None else ""
-        lead = _min_lead_time(row)
-        lead_str = f"`+{lead}`" if lead is not None else "—"
         lines.append(
-            f"| {_format_pos(row.position)} "
-            f"| {_format_rank(row.lemma_rank, prefix='~')} "
-            f"| {lead_str} "
-            f"| {_format_word_with_gloss(row.display, gloss)} "
-            f"| {_format_dependents(row)} |"
+            _render_root_table_row(
+                row,
+                cards,
+                rank_cell=_format_rank(row.lemma_rank, prefix="~"),
+            )
         )
 
     lines.extend(
@@ -355,7 +379,7 @@ def render_root_order_doc(
             deck_status = "Not added"
         reason_str = _escape_cell(", ".join(ex.reasons))
         appears_in = ", ".join(
-            f"`{_escape_cell(disp)}` (`#{pos:04d}`)" for pos, _, disp in ex.appearances
+            _format_word_at_pos(app.display, app.position) for app in ex.appearances
         )
         lines.append(
             f"| {_format_word_with_gloss(ex.text, ex.gloss)} "
