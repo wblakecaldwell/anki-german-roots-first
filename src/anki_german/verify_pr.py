@@ -47,6 +47,17 @@ from anki_german.audio import (
     generate_qwen3_audio_batch,
     verify_reference_voice,
 )
+from anki_german.eval_engine import (
+    GoldenSet,
+    GoldenSetItem,
+    LaneSpec,
+    LLMChatRunner,
+    ResolvedEvalItem,
+    build_eval_user_prompt,
+    default_system_prompt,
+    load_golden_set,
+    resolve_golden_items,
+)
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
     DEFAULT_ORDER_PATH,
@@ -73,6 +84,17 @@ ENRICH_PIPELINE_FILES: frozenset[str] = frozenset(
         "src/anki_german/enrich.py",
     }
 )
+EVAL_PIPELINE_FILES: frozenset[str] = frozenset(
+    {
+        "src/anki_german/enrich.py",
+        "src/anki_german/regenerate.py",
+        "src/anki_german/eval_engine.py",
+        "src/anki_german/eval_judge.py",
+    }
+)
+EVAL_PROMPTS_PREFIX = "evals/prompts/"
+DEFAULT_EVAL_GOLDEN_SET = Path("evals/golden/memory_hooks_v1.yaml")
+DEFAULT_EVAL_SMOKE_COUNT = 12
 
 _AUDIO_MORPHOLOGY_KEYS: frozenset[str] = frozenset(
     {
@@ -96,10 +118,10 @@ class UntrustedCodeChangesError(RuntimeError):
 
 
 class CheckoutMismatchError(RuntimeError):
-    """Raised when local git HEAD != PR head_sha or tracked deck/src/tests/scripts tree is dirty."""
+    """Raised when local git HEAD != PR head_sha or tracked deck/evals/src/tests/scripts tree is dirty."""
 
 
-CHECKOUT_CLEAN_PATHS: tuple[str, ...] = ("deck", "src", "tests", "scripts")
+CHECKOUT_CLEAN_PATHS: tuple[str, ...] = ("deck", "evals", "src", "tests", "scripts")
 
 
 @dataclass(frozen=True)
@@ -126,6 +148,7 @@ class PRClassification:
     run_enrich_smoke: bool
     requires_code_approval: bool
     pipeline_code_files: tuple[str, ...]
+    run_eval_smoke: bool = False
 
 
 def _normalize_repo_path(path: str) -> str:
@@ -297,10 +320,18 @@ def classify_pr_changes(
         if f in AUDIO_PIPELINE_FILES or f.startswith(AUDIO_VOICE_ASSETS_PREFIX)
     ]
     enrich_pipeline_hits = [f for f in norm_files if f in ENRICH_PIPELINE_FILES]
-    pipeline_code_files = tuple(sorted(set(audio_pipeline_hits + enrich_pipeline_hits)))
+    eval_pipeline_hits = [
+        f
+        for f in norm_files
+        if f in EVAL_PIPELINE_FILES or f.startswith(EVAL_PROMPTS_PREFIX)
+    ]
+    pipeline_code_files = tuple(
+        sorted(set(audio_pipeline_hits + enrich_pipeline_hits + eval_pipeline_hits))
+    )
 
     run_audio_smoke = bool(audio_pipeline_hits)
     run_enrich_smoke = bool(enrich_pipeline_hits)
+    run_eval_smoke = bool(eval_pipeline_hits)
 
     audio_clips: list[tuple[str, str]] = []
     seen_clips: set[tuple[str, str]] = set()
@@ -311,12 +342,16 @@ def classify_pr_changes(
                 seen_clips.add(pair)
                 audio_clips.append(pair)
 
-    if run_audio_smoke or run_enrich_smoke:
+    if run_audio_smoke or run_enrich_smoke or run_eval_smoke:
         parts: list[str] = []
         if run_audio_smoke:
             parts.append("20-Card Stratified Qwen3+ASR Smoke + Dual-Sep Check")
         if run_enrich_smoke:
             parts.append("10-Card Local LLM Enrichment Smoke")
+        if run_eval_smoke:
+            parts.append(
+                f"{DEFAULT_EVAL_SMOKE_COUNT}-Card Stratified Golden Set Eval Smoke"
+            )
         tier = 2
         tier_label = f"Tier 2 — Pipeline Code Changed ({' & '.join(parts)})"
         requires_code_approval = True
@@ -339,6 +374,7 @@ def classify_pr_changes(
         run_enrich_smoke=run_enrich_smoke,
         requires_code_approval=requires_code_approval,
         pipeline_code_files=pipeline_code_files,
+        run_eval_smoke=run_eval_smoke,
     )
 
 
@@ -421,6 +457,19 @@ class EnrichCheckRow:
 
 
 @dataclass(frozen=True)
+class EvalSmokeCheckRow:
+    """Single stratified Golden Set local eval smoke check row."""
+
+    canonical_key: str
+    stratum: str
+    expect: str
+    generated: bool
+    hard_qa_ok: bool
+    passed: bool
+    details: str = ""
+
+
+@dataclass(frozen=True)
 class VerifyPRReport:
     """Complete structured output of an `anki-german verify-pr <PR#>` run."""
 
@@ -438,6 +487,7 @@ class VerifyPRReport:
     status_description: str
     comment_url: str | None = None
     dry_run: bool = False
+    eval_smoke_rows: tuple[EvalSmokeCheckRow, ...] = ()
 
 
 GITHUB_COMMENT_MAX_CHARS = 65_536
@@ -556,6 +606,27 @@ def format_pr_comment(report: VerifyPRReport) -> str:
             lines.append(
                 f"| `{_sanitize_md_cell(er.canonical_key)}` | `{_sanitize_md_cell(er.status)}` | "
                 f"{'PASS' if er.example_ok else 'FAIL'} | {'PASS' if er.quote_ok else 'FAIL'} | **{res_lbl}** |"
+            )
+        lines.append("")
+
+    if report.eval_smoke_rows:
+        eval_passed = sum(1 for r in report.eval_smoke_rows if r.passed)
+        eval_total = len(report.eval_smoke_rows)
+        lines.extend(
+            [
+                f"### Local Stratified Golden Set Eval Smoke Checks ({eval_passed:,}/{eval_total:,} passed)",
+                "",
+                "| Card | Stratum | Expect | Generated | Hard QA | Result | Details |",
+                "| --- | --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for sr in report.eval_smoke_rows:
+            res_lbl = "PASS" if sr.passed else "FAIL"
+            lines.append(
+                f"| `{_sanitize_md_cell(sr.canonical_key)}` | `{_sanitize_md_cell(sr.stratum)}` | "
+                f"`{_sanitize_md_cell(sr.expect)}` | {'yes' if sr.generated else 'no'} | "
+                f"{'PASS' if sr.hard_qa_ok else 'FAIL'} | **{res_lbl}** | "
+                f"{_sanitize_md_cell(sr.details) or 'ok'} |"
             )
         lines.append("")
 
@@ -825,6 +896,51 @@ def select_stratified_enrich_smoke_cards(
     return [cards[k] for k in chosen_keys]
 
 
+def select_stratified_eval_smoke_items(
+    golden_set: GoldenSet,
+    *,
+    count: int = DEFAULT_EVAL_SMOKE_COUNT,
+) -> list[GoldenSetItem]:
+    """Deterministically select up to `count` stratified items spanning every Golden Set stratum."""
+    if count <= 0 or not golden_set.items:
+        return []
+    if len(golden_set.items) <= count:
+        return list(golden_set.items)
+
+    strata_order: list[str] = []
+    by_stratum: dict[str, list[GoldenSetItem]] = {}
+    for item in golden_set.items:
+        if item.stratum not in by_stratum:
+            strata_order.append(item.stratum)
+            by_stratum[item.stratum] = []
+        by_stratum[item.stratum].append(item)
+
+    quotas: dict[str, int] = dict.fromkeys(strata_order, 0)
+    remaining = count
+    while remaining > 0:
+        progressed = False
+        for stratum in strata_order:
+            if remaining <= 0:
+                break
+            if quotas[stratum] < len(by_stratum[stratum]):
+                quotas[stratum] += 1
+                remaining -= 1
+                progressed = True
+        if not progressed:
+            break
+
+    selected: list[GoldenSetItem] = []
+    for stratum in strata_order:
+        k = quotas[stratum]
+        if k <= 0:
+            continue
+        bucket = by_stratum[stratum]
+        key_to_item = {it.canonical_key: it for it in bucket}
+        picked_keys = _sample_evenly([it.canonical_key for it in bucket], k)
+        selected.extend(key_to_item[key] for key in picked_keys)
+    return selected
+
+
 def build_audio_jobs_for_clips(
     cards: Mapping[str, Card],
     clip_pairs: Sequence[tuple[str, str]],
@@ -864,7 +980,7 @@ def verify_local_checkout(
     cmd_runner: CommandRunner = default_command_runner,
     repo_root: Path | None = None,
 ) -> str:
-    """Verify local git HEAD == `expected_head_sha` and tracked deck/src/tests/scripts are clean."""
+    """Verify local git HEAD == `expected_head_sha` and tracked deck/evals/src/tests/scripts are clean."""
     git_prefix = ["git", "-C", str(repo_root)] if repo_root is not None else ["git"]
     head_res = cmd_runner([*git_prefix, "rev-parse", "HEAD"], None)
     if head_res.returncode != 0:
@@ -902,8 +1018,9 @@ def verify_local_checkout(
     if dirty_lines:
         preview = ", ".join(dirty_lines[:5])
         suffix = f" (+{len(dirty_lines) - 5} more)" if len(dirty_lines) > 5 else ""
+        paths_label = "/".join(CHECKOUT_CLEAN_PATHS)
         raise CheckoutMismatchError(
-            f"Local tracked working tree is dirty under deck/src/tests/scripts ({preview}{suffix}). "
+            f"Local tracked working tree is dirty under {paths_label} ({preview}{suffix}). "
             f"Commit/stash local changes and run `gh pr checkout {pr_number}` before running verify-pr."
         )
     return actual_sha
@@ -1026,6 +1143,85 @@ def _default_enrich_verifier(
     return _verify
 
 
+def _default_eval_verifier(
+    *,
+    task: str = "memory_hooks",
+    lanes: Sequence[LaneSpec | str] = ("mnemonic",),
+    base_url: str = "http://127.0.0.1:1234/v1",
+    model: str = "gemma-4-31b-it",
+    temperature: float = 0.2,
+    max_tokens: int = 450,
+    max_attempts: int = 3,
+    llm_runner: LLMChatRunner | None = None,
+) -> Callable[[Sequence[ResolvedEvalItem]], list[EvalSmokeCheckRow]]:
+    def _verify(items: Sequence[ResolvedEvalItem]) -> list[EvalSmokeCheckRow]:
+        import time
+
+        from anki_german.eval_engine import _execute_local_llm_eval
+
+        if not items:
+            return []
+        lane_specs = tuple(
+            lane if isinstance(lane, LaneSpec) else LaneSpec(name=str(lane).strip())
+            for lane in lanes
+        )
+        sys_prompt = default_system_prompt(task, lane_specs)
+        rendered_pairs = [
+            (
+                it.card.canonical_key,
+                sys_prompt,
+                build_eval_user_prompt(it, task=task, lanes=lane_specs),
+            )
+            for it in items
+        ]
+        records = _execute_local_llm_eval(
+            items,
+            rendered_pairs,
+            lane_specs,
+            task=task,
+            model=model,
+            base_url=base_url,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            max_attempts=max_attempts,
+            llm_runner=llm_runner,
+            clock=time.perf_counter,
+        )
+
+        rows: list[EvalSmokeCheckRow] = []
+        for it, rec in zip(items, records, strict=True):
+            checks = list(rec.lane_checks.values())
+            hard_qa_ok = (
+                bool(checks)
+                and rec.error is None
+                and all(chk.hard_qa_pass for chk in checks)
+            )
+            generated = any(chk.generated for chk in checks)
+            must_skip_fp = any(chk.false_positive for chk in checks)
+            issues: list[str] = []
+            if rec.error:
+                issues.append(rec.error)
+            for chk in checks:
+                issues.extend(chk.hard_qa_failures)
+                if chk.false_positive:
+                    issues.append("must_skip_fp")
+            passed = hard_qa_ok and not must_skip_fp
+            rows.append(
+                EvalSmokeCheckRow(
+                    canonical_key=it.card.canonical_key,
+                    stratum=it.golden.stratum,
+                    expect=it.golden.expect,
+                    generated=generated,
+                    hard_qa_ok=hard_qa_ok,
+                    passed=passed,
+                    details="; ".join(issues) if issues else "ok",
+                )
+            )
+        return rows
+
+    return _verify
+
+
 def _build_status_description(
     classification: PRClassification,
     *,
@@ -1034,6 +1230,7 @@ def _build_status_description(
     asr_rows: Sequence[ASRCheckRow],
     enrich_rows: Sequence[EnrichCheckRow],
     passed: bool,
+    eval_smoke_rows: Sequence[EvalSmokeCheckRow] = (),
 ) -> str:
     if passed:
         if classification.tier == 0:
@@ -1048,6 +1245,8 @@ def _build_status_description(
             parts.append(f"{len(asr_rows)} audio smoke clips")
         if enrich_rows:
             parts.append(f"{len(enrich_rows)} LLM smoke cards")
+        if eval_smoke_rows:
+            parts.append(f"{len(eval_smoke_rows)} eval smoke cards")
         return f"PASS (Tier 2): {', '.join(parts) or 'pipeline smoke'} verified locally"
 
     reasons: list[str] = []
@@ -1061,6 +1260,9 @@ def _build_status_description(
     enrich_fails = sum(1 for r in enrich_rows if not r.passed)
     if enrich_fails:
         reasons.append(f"{enrich_fails}/{len(enrich_rows)} LLM smoke cards failed")
+    eval_fails = sum(1 for r in eval_smoke_rows if not r.passed)
+    if eval_fails:
+        reasons.append(f"{eval_fails}/{len(eval_smoke_rows)} eval smoke cards failed")
     return _truncate_status_description(
         f"FAIL (Tier {classification.tier}): {'; '.join(reasons)} (see PR comment)"
     )
@@ -1109,6 +1311,33 @@ def render_verify_pr_report(console: Console, report: VerifyPRReport) -> None:
             )
         console.print(tbl)
 
+    if report.eval_smoke_rows:
+        eval_passed = sum(1 for r in report.eval_smoke_rows if r.passed)
+        eval_tbl = Table(
+            title=(
+                f"Local Eval Smoke Checks ({eval_passed:,}/{len(report.eval_smoke_rows):,} passed)"
+            ),
+            box=box.SIMPLE_HEAVY,
+            expand=True,
+        )
+        eval_tbl.add_column("Card", style="bold", no_wrap=True)
+        eval_tbl.add_column("Stratum", style="dim", no_wrap=True)
+        eval_tbl.add_column("Expect", no_wrap=True)
+        eval_tbl.add_column("Gen", no_wrap=True)
+        eval_tbl.add_column("Result", no_wrap=True)
+        eval_tbl.add_column("Details", ratio=1)
+        for sr in report.eval_smoke_rows:
+            style = "bold green" if sr.passed else "bold red"
+            eval_tbl.add_row(
+                sr.canonical_key,
+                sr.stratum,
+                sr.expect,
+                "yes" if sr.generated else "no",
+                f"[{style}]{'PASS' if sr.passed else 'FAIL'}[/{style}]",
+                sr.details or "ok",
+            )
+        console.print(eval_tbl)
+
     if report.dry_run:
         status_payload = {
             "endpoint": f"POST repos/{report.pr.repo}/statuses/{report.pr.head_sha}",
@@ -1150,6 +1379,8 @@ def run_verify_pr(
     tempo: float = DEFAULT_QWEN3_TEMPO,
     llm_base_url: str = "http://127.0.0.1:1234/v1",
     llm_model: str = "gemma-4-31b-it",
+    golden_set_path: Path = DEFAULT_EVAL_GOLDEN_SET,
+    eval_smoke_count: int = DEFAULT_EVAL_SMOKE_COUNT,
     allow_code_changes: bool = False,
     dry_run: bool = False,
     require_sign_off: bool = False,
@@ -1160,6 +1391,8 @@ def run_verify_pr(
     pytest_runner: Callable[[], tuple[bool, str]] | None = None,
     audio_verifier: Callable[[Sequence[AudioClipJob]], list[ASRCheckRow]] | None = None,
     enrich_verifier: Callable[[Sequence[Card]], list[EnrichCheckRow]] | None = None,
+    eval_verifier: Callable[[Sequence[ResolvedEvalItem]], list[EvalSmokeCheckRow]]
+    | None = None,
     now_iso: Callable[[], str] | None = None,
     console: Console | None = None,
 ) -> VerifyPRReport:
@@ -1212,11 +1445,13 @@ def run_verify_pr(
 
     asr_rows: list[ASRCheckRow] = []
     enrich_rows: list[EnrichCheckRow] = []
+    eval_smoke_rows: list[EvalSmokeCheckRow] = []
 
     if (
         classification.tier == 1
         or classification.run_audio_smoke
         or classification.run_enrich_smoke
+        or classification.run_eval_smoke
     ):
         cards = load_cards(cards_dir)
         order = load_order(order_path) if order_path.exists() else None
@@ -1260,11 +1495,38 @@ def run_verify_pr(
             )
             enrich_rows = list(verify_enrich_fn(smoke_enrich_cards))
 
+        if classification.run_eval_smoke:
+            golden_set = load_golden_set(golden_set_path)
+            smoke_items = select_stratified_eval_smoke_items(
+                golden_set, count=eval_smoke_count
+            )
+            sliced_golden = GoldenSet(
+                schema_version=golden_set.schema_version,
+                task=golden_set.task,
+                name=golden_set.name,
+                description=golden_set.description,
+                path=golden_set.path,
+                sha256=golden_set.sha256,
+                items=tuple(smoke_items),
+            )
+            resolved_smoke = resolve_golden_items(
+                sliced_golden,
+                cards_dir=cards_dir,
+                order_path=order_path if order_path.exists() else None,
+            )
+            verify_eval_fn = eval_verifier or _default_eval_verifier(
+                task=golden_set.task,
+                base_url=llm_base_url,
+                model=llm_model,
+            )
+            eval_smoke_rows = list(verify_eval_fn(resolved_smoke))
+
     passed = (
         deck_res.ok
         and pytest_passed
         and all(r.passed for r in asr_rows)
         and all(r.passed for r in enrich_rows)
+        and all(r.passed for r in eval_smoke_rows)
     )
     status_state = "success" if passed else "failure"
     status_description = _build_status_description(
@@ -1273,6 +1535,7 @@ def run_verify_pr(
         pytest_passed=pytest_passed,
         asr_rows=asr_rows,
         enrich_rows=enrich_rows,
+        eval_smoke_rows=eval_smoke_rows,
         passed=passed,
     )
 
@@ -1292,6 +1555,7 @@ def run_verify_pr(
         status_description=status_description,
         comment_url=None,
         dry_run=dry_run,
+        eval_smoke_rows=tuple(eval_smoke_rows),
     )
 
     comment_url: str | None = None
@@ -1320,6 +1584,7 @@ def run_verify_pr(
         status_description=draft_report.status_description,
         comment_url=comment_url,
         dry_run=dry_run,
+        eval_smoke_rows=draft_report.eval_smoke_rows,
     )
 
     if console is not None:

@@ -1,6 +1,6 @@
 # 100% Local Cross-Model Evaluation Framework
 
-**Status:** Proposed
+**Status:** Implemented
 
 Every Stage 2 prompt, temperature, and local model choice is evaluated through a three-layer, 100% local framework (deterministic rule checks, a calibrated **Cross-Model Judge** / **Judge Panel**, and blind pairwise A/B human review) operating over decoupled, frozen run artifacts under gitignored `data/eval/` and versioned **Golden Sets** under `evals/golden/` (**CC BY-SA 4.0**) that reference **Card Source** entries strictly by `canonical_key`. Cloud/frontier models write code, harnesses, and runbooks only and never generate or judge per-card deck outputs, preserving clean-room provenance, zero-cost reproducibility, and exact parity with full-deck local execution.
 

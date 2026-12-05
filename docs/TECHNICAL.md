@@ -1,6 +1,6 @@
 # Technical Implementation (`anki-german`)
 
-`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`21,840` lines of Python across 15 modules in `src/anki_german/`).
+`anki-german` compiles a **5,141-note (10,273-card), 100% clean-room Bundesdeutsch frequency Anki deck** from git-tracked **Card Source** YAML shards (`deck/cards/a.yaml`–`z.yaml`) and a signed **Deck Order** manifest (`deck/order.yaml`) through a resumable CLI pipeline (`30,823` lines of Python across 18 modules in `src/anki_german/`).
 
 **Core engineering thesis:** *Deterministic data, morphology, and graph compilers own everything factual; the local LLM is sandboxed strictly inside deterministic verification gates for learner prose.* Grammar tables, noun genders, verb separability, case-preserving frequency ranks, prerequisite DAG ordering, audio gain, local German ASR verification, card templates, and zero-slack release verification never rely on unverified LLM output.
 
@@ -9,15 +9,17 @@
 All bolded domain terms follow [GLOSSARY.md](../GLOSSARY.md) (strictly enforced across Developer & Auditor docs; Learner prose in `README.md`, `docs/STUDY_GUIDE.md`, and `docs/ROOT_ORDER.md` is exempt):
 
 - **[Release Requirements (ASD-STE100)](REQUIREMENTS.md)** — Testable v1.0 requirements (`REQ-AUD`, `REQ-VOC`, `REQ-ROOT`, `REQ-CARD`, `REQ-AUDI`, `REQ-SRC`, `REQ-CODE`, `REQ-LIC`, `REQ-DOC`)
-- **[Domain Glossary](../GLOSSARY.md)** — Canonical project vocabulary (**Core Entry**, **Bundesdeutsch**, **Classroom-Safe (PG)**, **A1 Floor**, **Lead Time**, **Promotable Root**, **Promoted Root**, **Added Root**, **Excluded Root**, **Card Source**, **Deck Order**, **Consensus Diagnosis**)
+- **[Domain Glossary](../GLOSSARY.md)** — Canonical project vocabulary (**Core Entry**, **Bundesdeutsch**, **Classroom-Safe (PG)**, **A1 Floor**, **Lead Time**, **Promotable Root**, **Promoted Root**, **Added Root**, **Excluded Root**, **Card Source**, **Deck Order**, **Consensus Diagnosis**, **Golden Set**, **Cross-Model Judge**, **Judge Panel**, **Calibration Gate**)
 - **[Root Order Reference](ROOT_ORDER.md)** — Deterministically generated learner reference doc (`root_order_doc.py::render_root_order_doc`, `cli.py::generate_root_order_doc_cmd`) listing all **Promoted Roots**, **Added Roots**, delayed early **Core Entries**, and **Excluded Roots** (`REQ-DOC-05`, `REQ-DOC-06`)
 - **[ADR-0001: YAML Source of Truth](adr/0001-yaml-source-of-truth.md)** — Alphabetically sharded `deck/cards/*.yaml` + `deck/order.yaml` retiring SQLite intermediate stores
 - **[ADR-0002: Strict 80-Card Lead Time & A1 Floor](adr/0002-strict-lead-time-and-a1-floor.md)** — Simultaneous `#0001`–`#0100` **A1 Floor** freeze and strict `>= 80` **Lead Time** everywhere
+- **[ADR-0003: 100% Local Cross-Model Evaluation Framework](adr/0003-local-cross-model-eval-framework.md)** — Three-layer local evaluation harness over immutable `data/eval/` artifacts and **CC BY-SA 4.0** **Golden Sets** (`evals/golden/*.yaml`)
+- **[Agent Evaluation Runbook](agents/eval-workflow.md)** — Step-by-step decision trees (linked from [AGENTS.md](../AGENTS.md)) for **Calibration Gate** setup, prompt/model experiments, Blind A/B reviews, baseline promotion, and `verify-pr`
 - **[Licensing & Provenance](../LICENSE.md)** — Dual licensing (**MIT** for `src/`; **CC BY-SA 4.0** for `deck/`, `evals/`, `.apkg`, docs, visuals, and bundled media), full third-party notices in [NOTICE.md](../NOTICE.md) and [ATTRIBUTION.md](../ATTRIBUTION.md)
 
 | Metric | Verified v1.0 Release Value (`data/german-5000-roots-first.apkg`) |
 | --- | --- |
-| Codebase | `21,840` LOC across `15` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
+| Codebase | `30,823` LOC across `18` modules (`src/anki_german/*.py`), Python 3.12+, **MIT** |
 | Source of truth | `26` YAML shards (`deck/cards/a.yaml`–`z.yaml`) + signed `deck/order.yaml` (`order_sha256` verified) |
 | Deck artifact | `91.93 MiB` (`5,141` notes · `10,273` cards · `10,261` Qwen3-TTS `0.80x` MP3s = `89.53 MiB`) |
 | Subdecks | `::01 Recognition` (`5,141`, `due 1..5141`) · `::02 Production` (`5,132`, `due 1..5132`) |
@@ -247,6 +249,18 @@ To prevent `llama.cpp` JSON-schema `\u007f` control-character loops on rare PIE/
 | **`verify_quote`** + **POS-aware `resolve_etymology_context`** | Resolves `"See <word>."` and short derivations 1 hop into `wiktionary_v2.db` with POS matching (preventing cross-POS false etymologies). Enforces verbatim `>= 8`-char Wiktionary quotes, 1–2 sentences, `<= 40` words, zero Markdown, zero PIE/Proto-Germanic jargon, and 3-element explanations (historical root, literal meaning, modern connection) for every **Excluded Root** card. Closes empty-etymology loophole (`StorySource` must be empty whenever `Story` is empty). | Partial-core preservation (`best_valid_core`) if only story quote fails; defense-in-depth verification in `verify.py`. | **`3,988`** verified stories · **`0` unverified stories** · **`161/161` Excluded Root** cards populated. |
 | **Synonym disambiguation (`enrich.py::find_synonym_clusters`, `enrich.py::normalize_primary_gloss`)** | Normalizes primary glosses (`to `, `a/an/the `) across testable `MakeProd=1` cards (`668` clusters / `1,540` shipped hints). Anti-leak filters reject hints `> 48` chars, leaking the target lemma or any compound containing it, redundant POS labels, and — strictly when `pos == "noun"` — noun-gender leaks (`r"\b(?:masc\.?\|fem\.?\|neut\.?\|masculine\|feminine\|neuter\|der\|die\|das\|den\|dem\|des)\b"`). | Per-cluster schema call (`<= 8` words) with deterministic fallback; verified by `verify-release`. | **`668` clusters / `1,540` hints** (`0` spoiler/gender leaks). |
 
+### 100% Local Cross-Model Evaluation Framework (`eval_engine.py`, `eval_judge.py`, `eval_compare.py`)
+
+Per [ADR-0003](adr/0003-local-cross-model-eval-framework.md), every Stage 2 prompt edit, temperature tweak, and local model choice is evaluated locally across three decoupled layers without cloud LLM calls or new third-party dependencies:
+
+| Layer | Modules & Key Symbols | Contract & Artifacts |
+| --- | --- | --- |
+| **Layer 1: Deterministic Engine & Golden Sets** | `eval_engine.py::load_golden_set`, `eval_engine.py::resolve_golden_items`, `eval_engine.py::evaluate_lane_output`, `eval_engine.py::compute_layer1_summary`, `eval_engine.py::run_eval`, `eval_engine.py::build_eval_status` | Parameterized by task and output lane (`--lane`, repeatable with `<lane>=<card_field>` mapping). Curated **CC BY-SA 4.0** **Golden Sets** (`evals/golden/memory_hooks_v1.yaml`, 72 cards across 6 strata) reference **Card Source** strictly by `canonical_key`. Writes immutable gitignored runs under `data/eval/<task>/<run_id>/` (`manifest.json` with SHA-256 prompt & **Golden Set** fingerprints, `outputs.jsonl`, `layer1_summary.json`). Supports `--source card-source` for zero-LLM baselines. |
+| **Layer 2: Cross-Model Judge, Judge Panel & Calibration Gate** | `eval_judge.py::assert_not_self_judge`, `eval_judge.py::judge_eval_run`, `eval_judge.py::generate_rating_sheet`, `eval_judge.py::import_human_ratings`, `eval_judge.py::calibrate_judge_run`, `eval_judge.py::require_calibrated_judge` | Scores non-empty outputs from frozen runs with a local **Cross-Model Judge** (`--judge-model`) or 2+ model **Judge Panel** (`--judge-models`), blocking same-model judging by default. Static HTML rating sheets (`eval rate`) capture human ground truth for the pure-stdlib **Calibration Gate** (`eval calibrate`: `>= 80%` Keep/Drop agreement or Cohen's kappa `>= 0.60`, and Spearman correlation `>= 0.70`). |
+| **Layer 3: Metric Diff, Blind A/B Review & Promotion** | `eval_compare.py::compare_eval_runs`, `eval_compare.py::generate_blind_ab_review`, `eval_compare.py::reveal_blind_ab_votes`, `eval_compare.py::promote_eval_run` | Diffs Layer 1 + Layer 2 metrics (`eval compare --slices`), generates self-contained Blind A/B HTML with a separate `blinding_key.json` (`--html --diff-only`, `--reveal`), and atomically promotes calibrated champions into compact git-tracked `evals/baselines/<task>.yaml` (`eval promote`, enforcing `eval_judge.py::require_calibrated_judge` and refusing self-judged artifacts). |
+
+See [docs/agents/eval-workflow.md](agents/eval-workflow.md) for the step-by-step agent decision trees.
+
 ---
 
 ## 8. Stage 3: German Audio Synthesis & 100% Local MLX ASR (`audio.py`, `asr.py`)
@@ -301,8 +315,8 @@ To prevent `llama.cpp` JSON-schema `\u007f` control-character loops on rare PIE/
 
 ### Offline CI & Local Hardware PR Gate (`.github/workflows/ci.yml`, `verify_pr.py`)
 
-- **GitHub Actions CPU CI (`ci`):** Runs on every `push` and `pull_request` on `ubuntu-latest` with zero LLM/GPU/network downloads: `uv run ruff check src tests scripts`, `uv run ruff format --check src tests scripts`, `uv run pytest --cov=src/anki_german --cov-report=json --cov-fail-under=85`, `scripts/check_coverage_gate.py` (`>= 90.0%` line coverage on each of `wiktionary.py`, `vocab.py`, `compounds.py`, `order.py`, `store.py`, `verify.py`), live `deck/` invariant validation (`tests/test_deck_invariants.py`), exact `docs/ROOT_ORDER.md` parity (`tests/test_root_order_doc.py`, `REQ-DOC-06`), and repository/license/doc hygiene (`tests/test_hygiene.py`, including zero GPL/AGPL across `uv.lock` with `locate==1.1.1` wheel-`LICENSE` MIT verification).
-- **Local Hardware PR Gate (`cli.py::verify_pr_cmd`, `verify_pr.py::classify_pr_changes`, `REQ-CODE-08`):** `anki-german verify-pr <PR#>` classifies PR diffs into **Tier 0** (offline-only for non-audio/non-pipeline PRs), **Tier 1** (Qwen3 synthesis + local MLX ASR on changed cards), or **Tier 2** (smoke tests with explicit `--allow-code-changes` for `audio.py`/`enrich.py` edits), posts a sticky PR findings comment, and sets the commit-pinned `local-hardware-verify` status check required by `main` branch protection.
+- **GitHub Actions CPU CI (`ci`):** Runs on every `push` and `pull_request` on `ubuntu-latest` with zero LLM/GPU/network downloads: `uv run ruff check src tests scripts`, `uv run ruff format --check src tests scripts`, `uv run pytest --cov=src/anki_german --cov-report=json --cov-fail-under=85`, `scripts/check_coverage_gate.py` (`>= 90.0%` line coverage on each of `wiktionary.py`, `vocab.py`, `compounds.py`, `order.py`, `store.py`, `verify.py`), live `deck/` invariant validation (`tests/test_deck_invariants.py`), committed **Golden Set** integrity & zero-LLM Layer 1 baseline checks (`tests/test_golden_sets.py`), exact `docs/ROOT_ORDER.md` parity (`tests/test_root_order_doc.py`, `REQ-DOC-06`), and repository/license/doc hygiene (`tests/test_hygiene.py`, including zero GPL/AGPL across `uv.lock` with `locate==1.1.1` wheel-`LICENSE` MIT verification and **ADR-0001**..**ADR-0003** status/link/glossary-drift checks).
+- **Local Hardware PR Gate (`cli.py::verify_pr_cmd`, `verify_pr.py::classify_pr_changes`, `verify_pr.py::select_stratified_eval_smoke_items`, `REQ-CODE-08`):** `anki-german verify-pr <PR#>` guards `deck/`, `evals/`, `src/`, `tests/`, and `scripts/` for a clean checkout at PR `head_sha` (`verify_pr.py::CHECKOUT_CLEAN_PATHS`), classifies PR diffs into **Tier 0** (offline-only for non-audio/non-pipeline PRs, including **Golden Set**-only `evals/golden/*.yaml` PRs), **Tier 1** (Qwen3 synthesis + local MLX ASR on changed cards), or **Tier 2** (requiring `--allow-code-changes`: 20-card audio/ASR smoke for `audio.py`/`asr.py`/`assets/voices/*`, and 12-card stratified **Golden Set** eval smoke for LLM prompt/generator modules `enrich.py`/`regenerate.py`/`eval_engine.py`/`eval_judge.py`/`evals/prompts/*`, plus 10-card enrichment smoke when `enrich.py` changes), posts a sticky PR findings comment, and sets the commit-pinned `local-hardware-verify` status check required by `main` branch protection.
 
 ---
 
@@ -357,6 +371,19 @@ uv run anki-german package-apkg --cards-dir deck/cards --order deck/order.yaml \
 uv run anki-german verify-release data/german-5000-roots-first.apkg \
   --cards-dir deck/cards --order deck/order.yaml --wiktionary-db data/wiktionary_v2.db
 
+# Local-AI Evaluation Framework (ADR-0003; see docs/agents/eval-workflow.md)
+uv run anki-german eval status
+uv run anki-german eval run --golden-set evals/golden/memory_hooks_v1.yaml --source card-source
+uv run anki-german eval run --golden-set evals/golden/memory_hooks_v1.yaml --model gemma-4-31b-it --temperature 0.2
+uv run anki-german eval judge <run_id> --judge-model <cross-model-id>
+uv run anki-german eval rate <run_id>
+uv run anki-german eval rate <run_id> --import <human_ratings.json>
+uv run anki-german eval calibrate <run_id>
+uv run anki-german eval compare <candidate_run_id> --slices --html --diff-only
+uv run anki-german eval compare --reveal <ab_votes.json>
+uv run anki-german eval promote <candidate_run_id> --require-judge --notes "Prompt win"
+
 # PR verification gate (Tier 0/1/2 + sticky PR comment + commit-pinned local-hardware-verify)
 uv run --extra qwen3 anki-german verify-pr <PR_NUMBER>
+uv run anki-german verify-pr <PR_NUMBER> --allow-code-changes
 ```

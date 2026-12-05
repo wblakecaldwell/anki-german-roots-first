@@ -100,6 +100,8 @@ from anki_german.store import (
 )
 from anki_german.verify import verify_release
 from anki_german.verify_pr import (
+    DEFAULT_EVAL_GOLDEN_SET,
+    DEFAULT_EVAL_SMOKE_COUNT,
     DEFAULT_REPO,
     CheckoutMismatchError,
     UntrustedCodeChangesError,
@@ -1304,10 +1306,27 @@ def regenerate_cmd(
 @click.option("--llm-base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--llm-model", default="gemma-4-31b-it")
 @click.option(
+    "--golden-set",
+    "golden_set_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_GOLDEN_SET,
+    help="Path to Golden Set YAML used for Tier 2 LLM prompt/generator eval smoke.",
+)
+@click.option(
+    "--eval-smoke-count",
+    type=int,
+    default=DEFAULT_EVAL_SMOKE_COUNT,
+    help="Stratified Golden Set cards to run for Tier 2 eval smoke (default: 12).",
+)
+@click.option(
     "--allow-code-changes",
     is_flag=True,
     default=False,
-    help="Explicitly allow executing Tier 2 pipeline code edits (audio.py, asr.py, enrich.py, assets/voices/*).",
+    help=(
+        "Explicitly allow executing Tier 2 pipeline code edits "
+        "(audio.py, asr.py, enrich.py, regenerate.py, eval_engine.py, eval_judge.py, "
+        "assets/voices/*, evals/prompts/*)."
+    ),
 )
 @click.option(
     "--dry-run",
@@ -1337,6 +1356,8 @@ def verify_pr_cmd(
     tempo: float,
     llm_base_url: str,
     llm_model: str,
+    golden_set_path: Path,
+    eval_smoke_count: int,
     allow_code_changes: bool,
     dry_run: bool,
     require_sign_off: bool,
@@ -1358,6 +1379,8 @@ def verify_pr_cmd(
             tempo=tempo,
             llm_base_url=llm_base_url,
             llm_model=llm_model,
+            golden_set_path=golden_set_path,
+            eval_smoke_count=eval_smoke_count,
             allow_code_changes=allow_code_changes,
             dry_run=dry_run,
             require_sign_off=require_sign_off,
@@ -1369,7 +1392,7 @@ def verify_pr_cmd(
     except CheckoutMismatchError as exc:
         out_console.print(f"[red]{exc}[/red]")
         raise SystemExit(1) from None
-    except RuntimeError as exc:
+    except (RuntimeError, EvalError) as exc:
         out_console.print(f"[red]verify-pr error: {exc}[/red]")
         raise SystemExit(1) from None
 
