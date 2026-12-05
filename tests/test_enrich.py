@@ -12,10 +12,12 @@ import pytest
 
 import anki_german.enrich as enrich_mod
 from anki_german.enrich import (
+    _RESPONSE_SCHEMA,
     SYSTEM_PROMPT,
     ContentResult,
     _clean_etym_text,
     _deterministic_disambig_hint,
+    _verify_mnemonic,
     find_synonym_clusters,
     generate_disambig_hints,
     generate_item_content,
@@ -140,6 +142,24 @@ class TestSystemPromptContract:
         assert re.search(r"\bmarkdown\b", SYSTEM_PROMPT, re.IGNORECASE)
         assert re.search(r"Excluded Root", SYSTEM_PROMPT, re.IGNORECASE)
         assert "**" in SYSTEM_PROMPT
+
+    def test_requests_six_core_lexicography_keys_without_mnemonic(self) -> None:
+        expected_keys = {
+            "definition",
+            "example_de",
+            "example_en",
+            "word_sub_hint",
+            "story",
+            "story_source",
+        }
+        assert "6 string keys" in SYSTEM_PROMPT
+        assert "7 string keys" not in SYSTEM_PROMPT
+        assert '"mnemonic"' not in SYSTEM_PROMPT
+        schema = _RESPONSE_SCHEMA["json_schema"]["schema"]
+        assert set(schema["properties"].keys()) == expected_keys
+        assert set(schema["required"]) == expected_keys
+        assert "mnemonic" not in schema["properties"]
+        assert "mnemonic" not in schema["required"]
 
 
 class TestStripControlChars:
@@ -345,6 +365,42 @@ class TestVerifyClassroomSafe:
     ) -> None:
         ok, reason = verify_classroom_safe(definition, example_de, example_en)
         assert ok, f"Should allow neutral card {example_en!r}, got {reason}"
+
+    def test_checks_optional_hook_vivid_and_hook_gender_lanes(self) -> None:
+        ok_clean, _ = verify_classroom_safe(
+            "house",
+            "Das **Haus** ist groß.",
+            "The house is big.",
+            story="Shared Germanic root.",
+            mnemonic="Sounds like house.",
+            hook_vivid="Picture a giant house floating on a lake.",
+            hook_gender="A neutral glass dome over das Haus.",
+        )
+        assert ok_clean
+
+        ok_vivid_bad, reason_vivid = verify_classroom_safe(
+            "house",
+            "Das **Haus** ist groß.",
+            "The house is big.",
+            hook_vivid="Total bullshit floating on a lake.",
+        )
+        assert not ok_vivid_bad
+        assert reason_vivid.startswith("pg_")
+
+        ok_gender_bad, reason_gender = verify_classroom_safe(
+            "house",
+            "Das **Haus** ist groß.",
+            "The house is big.",
+            hook_gender="Imagine Olaf Scholz guarding das Haus.",
+        )
+        assert not ok_gender_bad
+        assert reason_gender.startswith("pg_politics")
+
+        # Legacy _verify_mnemonic remains exported and functional
+        assert _verify_mnemonic("") == (True, "ok")
+        assert _verify_mnemonic("Picture a red barn.") == (True, "ok")
+        assert not _verify_mnemonic("A **bold** hook.")[0]
+        assert not _verify_mnemonic("My favourite colour.")[0]
 
 
 # ---------------------------------------------------------------------------
@@ -1124,7 +1180,7 @@ class TestGenerateItemContentAndCardConversion:
             glosses=["to be glad"],
             etymology_text="From froh (glad, happy).",
         )
-        # Attempt 0: missing reflexive pronoun + UK spelling
+        # Attempt 0: missing reflexive pronoun + UK spelling (6-key schema)
         bad_reply_0 = json.dumps(
             {
                 "definition": "to rejoice",
@@ -1132,7 +1188,6 @@ class TestGenerateItemContentAndCardConversion:
                 "example_en": "Our neighbour is happy.",
                 "word_sub_hint": "",
                 "story": "",
-                "mnemonic": "",
                 "story_source": "",
             }
         )
@@ -1144,7 +1199,6 @@ class TestGenerateItemContentAndCardConversion:
                 "example_en": "That is total bullshit!",
                 "word_sub_hint": "",
                 "story": "",
-                "mnemonic": "",
                 "story_source": "",
             }
         )
@@ -1156,7 +1210,6 @@ class TestGenerateItemContentAndCardConversion:
                 "example_en": "I am very happy.",
                 "word_sub_hint": "auf + Akk",
                 "story": "Related to froh (glad), expressing joy or gladness.",
-                "mnemonic": "",
                 "story_source": "From froh (glad, happy)",
             }
         )
@@ -1164,6 +1217,7 @@ class TestGenerateItemContentAndCardConversion:
         res = generate_item_content(item, runner, None)
 
         assert res.status == "ok"
+        assert res.mnemonic == ""
         assert res.example_de == "Ich **freue** mich sehr."
         assert "\x7f" not in res.example_de
         # Attempt 0 feedback must mention mir/dir alongside mich/dich/sich/uns/euch
@@ -1177,6 +1231,47 @@ class TestGenerateItemContentAndCardConversion:
         assert card.example.de == "Ich **freue** mich sehr."
         assert card.story is not None
         assert card.story.wiktionary_quote == "From froh (glad, happy)"
+        assert card.mnemonic is None
+        assert card.hook_vivid is None
+        assert card.hook_gender is None
+
+    def test_generate_item_content_decouples_memory_hooks_and_requests_six_keys(
+        self,
+    ) -> None:
+        item = _make_item(
+            lemma="Haus",
+            pos="noun",
+            disambiguator="n",
+            morph={"gender": "n", "article": "das", "plural": "Häuser"},
+            glosses=["house"],
+            etymology_text="From Old High German hus.",
+        )
+        # Attempt 0: broken JSON triggers retry feedback naming 6 required string keys
+        # Attempt 1: stray "mnemonic" field in reply MUST be ignored so hooks stay empty
+        stray_hook_reply = json.dumps(
+            {
+                "definition": "house, home",
+                "example_de": "Das **Haus** ist groß.",
+                "example_en": "The house is big.",
+                "word_sub_hint": "",
+                "story": "",
+                "mnemonic": "Think of a house!",
+                "story_source": "",
+            }
+        )
+        runner = _FakeRunner(["{not valid json", stray_hook_reply])
+        res = generate_item_content(item, runner, None)
+
+        assert res.status == "ok"
+        assert res.mnemonic == ""
+        retry_msg = runner.calls[1]["messages"][-1]["content"]
+        assert "all 6 required string keys" in retry_msg
+        assert "all 7" not in retry_msg
+
+        card = planned_item_to_card(item, res)
+        assert card.mnemonic is None
+        assert card.hook_vivid is None
+        assert card.hook_gender is None
 
     def test_excluded_root_card_never_silently_succeeds_with_quote_fail(self) -> None:
         item = _make_item(

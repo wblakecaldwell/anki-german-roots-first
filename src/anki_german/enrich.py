@@ -45,9 +45,9 @@ SYSTEM_PROMPT = """You are an expert German-for-English-learners lexicographer a
 GLOBAL RULES:
 - US ENGLISH ONLY: Use standard US English spelling and idioms everywhere (e.g. color, flavor, defense, neighbor, gray, cozy, apartment, elevator, gasoline, pants, truck, vacation, soccer, faucet, trash can, cell phone, college-prep high school for Gymnasium). Never use British spellings or idioms (colour, flavour, defence, lorry, petrol, motorway, trousers, rubbish, mobile phone, flat, lift, grammar school, full stop).
 - STRICT Classroom-Safe (PG): Never include profanity, slurs, hate speech, sexual vulgarity, graphic violence, self-harm/suicide, or real living politicians / partisan political parties in any field. For neutral historical, news, or clinical headwords, use dry, academic/clinical framing.
-- PLAIN TEXT vs MARKDOWN: Use Markdown **...** bolding ONLY in example_de. Never use Markdown (*, **, _, `, #) or raw HTML tags in definition, example_en, story, mnemonic, word_sub_hint, or story_source.
+- PLAIN TEXT vs MARKDOWN: Use Markdown **...** bolding ONLY in example_de. Never use Markdown (*, **, _, `, #) or raw HTML tags in definition, example_en, story, word_sub_hint, or story_source.
 
-Given a German headword, its part of speech, morphology, IPA, Wiktionary glosses, CEFR sentence length limit, word parts (if any), and Wiktionary etymology context, return a JSON object with exactly these 7 string keys:
+Given a German headword, its part of speech, morphology, IPA, Wiktionary glosses, CEFR sentence length limit, word parts (if any), and Wiktionary etymology context, return a JSON object with exactly these 6 string keys:
 
 1. "definition": A concise, everyday US English learner definition (2-6 words, e.g. "house, building" or "to open (a door, container)" or "to translate").
    - Grounded strictly in the provided Wiktionary glosses and matching the exact POS, gender, and separability shown.
@@ -73,11 +73,7 @@ Given a German headword, its part of speech, morphology, IPA, Wiktionary glosses
    - NO TEXTBOOK JARGON: Never write Proto-Indo-European/Proto-Germanic/PIE *reconstructions, Old/Middle High German, Middle Low German, Old English, Old Saxon, Old Norse, Gothic, Frisian, or gratuitous Dutch cognates (mention Dutch only when Wiktionary explicitly states the word was borrowed as a loanword from Dutch).
    - STRICT HONESTY RULE: NEVER claim an English word is a "cognate" unless that exact English word is explicitly named in the provided Wiktionary text. Never invent fake etymologies. If Wiktionary etymology is "(none available)", you MUST return "". Also return "" if Wiktionary only has ancient reconstructions with no meaning shift, no English cognate, and no clear modern German word family (unless the word has an Excluded Root).
 
-6. "mnemonic": A high-signal 1-sentence plain-text memory hook (zero Markdown), OR "" when unnecessary.
-   - Return "" if the word is an obvious English cognate OR a transparent compound whose parts make the meaning obvious.
-   - Use everyday modern US English anchors (sound-alike from IPA, vivid bridge for opaque compounds). Never state false spelling claims or restate the definition.
-
-7. "story_source": One single, CONTIGUOUS, verbatim substring (at least 8 characters, never truncated at an unclosed parenthesis) copied word-for-word from the provided Wiktionary etymology text (NO "..." ellipses, NO edits). If "story" is "" or Wiktionary etymology is "(none available)", return "".
+6. "story_source": One single, CONTIGUOUS, verbatim substring (at least 8 characters, never truncated at an unclosed parenthesis) copied word-for-word from the provided Wiktionary etymology text (NO "..." ellipses, NO edits). If "story" is "" or Wiktionary etymology is "(none available)", return "".
 
 Return ONLY valid JSON matching the schema."""
 
@@ -431,10 +427,16 @@ def verify_classroom_safe(
     *,
     story: str = "",
     mnemonic: str = "",
+    hook_vivid: str = "",
+    hook_gender: str = "",
 ) -> tuple[bool, str]:
     """Enforce strict Classroom-Safe (PG) rules (REQ-CARD-05) while preserving neutral F03b vocabulary."""
     de_plain = _BOLD_MD_SPAN_RE.sub(r"\1", _HTML_TAG_RE.sub("", example_de or ""))
-    en_bundle = " || ".join(p for p in (definition, example_en, story, mnemonic) if p)
+    en_bundle = " || ".join(
+        p
+        for p in (definition, example_en, story, mnemonic, hook_vivid, hook_gender)
+        if p
+    )
 
     m_en = _PG_CLEAR_EN_RE.search(en_bundle)
     if m_en:
@@ -464,7 +466,6 @@ _RESPONSE_SCHEMA: dict[str, Any] = {
                 "example_en": {"type": "string"},
                 "word_sub_hint": {"type": "string"},
                 "story": {"type": "string"},
-                "mnemonic": {"type": "string"},
                 "story_source": {"type": "string"},
             },
             "required": [
@@ -473,7 +474,6 @@ _RESPONSE_SCHEMA: dict[str, Any] = {
                 "example_en",
                 "word_sub_hint",
                 "story",
-                "mnemonic",
                 "story_source",
             ],
             "additionalProperties": False,
@@ -1816,7 +1816,6 @@ def generate_item_content(
         "example_en": "",
         "word_sub_hint": "",
         "story": "",
-        "mnemonic": "",
         "story_source": "",
     }
     ex_ok, ex_reason = False, "not_run"
@@ -1841,7 +1840,6 @@ def generate_item_content(
                     str(data.get("word_sub_hint", ""))
                 ),
                 "story": strip_control_chars(str(data.get("story", ""))),
-                "mnemonic": strip_control_chars(str(data.get("mnemonic", ""))),
                 "story_source": strip_control_chars(str(data.get("story_source", ""))),
             }
         except (json.JSONDecodeError, ValueError, TypeError, KeyError) as exc:
@@ -1850,7 +1848,7 @@ def generate_item_content(
                 messages.append(
                     {
                         "role": "user",
-                        "content": f"Your reply was not valid JSON ({type(exc).__name__}). Return ONLY valid JSON with all 7 required string keys.",
+                        "content": f"Your reply was not valid JSON ({type(exc).__name__}). Return ONLY valid JSON with all 6 required string keys.",
                     }
                 )
                 continue
@@ -1885,9 +1883,7 @@ def generate_item_content(
             parsed["example_de"],
             parsed["example_en"],
             story=parsed["story"],
-            mnemonic=parsed["mnemonic"],
         )
-        mn_ok, mn_reason = _verify_mnemonic(parsed["mnemonic"])
 
         ex_ok = ex_de_ok and ex_en_ok and pg_ok
         if not ex_de_ok:
@@ -1910,14 +1906,13 @@ def generate_item_content(
         q_ok = st_ok and qt_ok
         q_reason = st_reason if not st_ok else qt_reason
 
-        core_ok = def_ok and ex_ok and mn_ok
+        core_ok = def_ok and ex_ok
         if core_ok and best_valid_core is None:
             best_valid_core = {
                 "definition": parsed["definition"],
                 "example_de": parsed["example_de"],
                 "example_en": parsed["example_en"],
                 "word_sub_hint": parsed["word_sub_hint"],
-                "mnemonic": parsed["mnemonic"],
             }
 
         if core_ok and q_ok:
@@ -1929,7 +1924,7 @@ def generate_item_content(
                 example_en=parsed["example_en"],
                 word_sub_hint=_clean_word_sub_hint(parsed["word_sub_hint"]),
                 story=parsed["story"],
-                mnemonic=parsed["mnemonic"],
+                mnemonic="",
                 story_source=parsed["story_source"],
                 quote_verified=True,
                 quote_reason=q_reason,
@@ -1974,10 +1969,6 @@ def generate_item_content(
             if not pg_ok:
                 issues.append(
                     f"Classroom-Safe (PG) violation ({pg_reason}). Remove profanity, vulgarity, graphic violence, self-harm, or partisan politics."
-                )
-            if not mn_ok:
-                issues.append(
-                    f"mnemonic failed QA ({mn_reason}). Use plain US English with zero Markdown."
                 )
             if not q_ok:
                 if not st_ok:
@@ -2027,7 +2018,7 @@ def generate_item_content(
             example_en=best_valid_core["example_en"],
             word_sub_hint=_clean_word_sub_hint(best_valid_core["word_sub_hint"]),
             story="",
-            mnemonic=best_valid_core["mnemonic"],
+            mnemonic="",
             story_source="",
             quote_verified=False,
             quote_reason=q_reason,
@@ -2045,7 +2036,7 @@ def generate_item_content(
         example_en=last_parsed["example_en"],
         word_sub_hint=_clean_word_sub_hint(last_parsed["word_sub_hint"]),
         story=last_parsed["story"] if q_ok else "",
-        mnemonic=last_parsed["mnemonic"],
+        mnemonic="",
         story_source=last_parsed["story_source"] if q_ok else "",
         quote_verified=q_ok,
         quote_reason=q_reason,

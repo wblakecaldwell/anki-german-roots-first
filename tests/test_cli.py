@@ -644,6 +644,7 @@ def _seed_regenerate_card(tmp_path: Path) -> tuple[Path, Path, str]:
             wiktionary_quote="necessary to avert the distress",
         ),
         mnemonic="Stay agile (wendig) in a time of need (Not).",
+        hook_vivid="Picture turning away a storm of distress in one agile leap.",
     )
     save_cards({key: card}, cards_dir, write_all_shards=False)
 
@@ -864,6 +865,13 @@ def test_cli_regenerate_whole_card_pick_reject_then_more_and_approve(
     assert updated.example.en == "Water is essential for everyone."
     assert updated.story is not None
     assert "Pairs Not" in updated.story.text
+    # Existing Memory Hooks MUST survive full-candidate replacement untouched
+    assert updated.mnemonic == "Stay agile (wendig) in a time of need (Not)."
+    assert (
+        updated.hook_vivid
+        == "Picture turning away a storm of distress in one agile leap."
+    )
+    assert f"anki-german generate-mnemonics --keys {key}" in res.output
     # Batch 2 calls must have increased temperature vs Batch 1
     assert fake_cls.calls[3]["temperature"] > fake_cls.calls[0]["temperature"]
 
@@ -882,7 +890,6 @@ def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
             "example_en": "A lot of experience is necessary.",
             "word_sub_hint": "",
             "story": "CAND1 STORY: Built from Not (need) and wendig (turning away) to avert distress.",
-            "mnemonic": "CAND1 HOOK",
             "story_source": "necessary to avert the distress",
         },
         {
@@ -891,7 +898,6 @@ def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
             "example_en": "Good planning is essential.",
             "word_sub_hint": "",
             "story": "CAND2 STORY: Combines Not (distress) and wendig (turning away) to avert trouble.",
-            "mnemonic": "CAND2 HOOK",
             "story_source": "necessary to avert the distress",
         },
         {
@@ -900,15 +906,14 @@ def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
             "example_en": "An answer is necessary now.",
             "word_sub_hint": "",
             "story": "CAND3 STORY: From Not (need) and wendig (turning away) to avert urgent distress.",
-            "mnemonic": "CAND3 HOOK",
             "story_source": "necessary to avert the distress",
         },
     ]
 
     monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
     runner = CliRunner()
-    # Cherry-pick: definition=1, example(de+en)=0 (keeps current -> audio unchanged!),
-    # story(text+quote)=2, mnemonic=3, disambig_hint=0 -> approve 'y'
+    # Cherry-pick (4 groups, no mnemonic prompt): definition=1, example(de+en)=0
+    # (keeps current -> audio unchanged!), story(text+quote)=2, disambig_hint=0 -> approve 'y'
     res = runner.invoke(
         main,
         [
@@ -921,10 +926,12 @@ def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
             "--width",
             "120",
         ],
-        input="c\n1\n0\n2\n3\n0\ny\n",
+        input="c\n1\n0\n2\n0\ny\n",
     )
     assert res.exit_code == 0, res.output
     assert "German text unchanged" in res.output
+    assert "  mnemonic [" not in res.output
+    assert f"anki-german generate-mnemonics --keys {key}" in res.output
 
     updated = load_cards(cards_dir)[key]
     assert updated.definition == "necessary, required"
@@ -935,8 +942,172 @@ def test_cli_regenerate_coupled_cherry_pick_keeps_example_and_story_atomic(
     assert updated.story is not None
     assert updated.story.text.startswith("CAND2 STORY")
     assert updated.story.wiktionary_quote == "necessary to avert the distress"
-    assert updated.mnemonic == "CAND3 HOOK"
+    # Memory Hooks preserved untouched from original card
+    assert updated.mnemonic == "Stay agile (wendig) in a time of need (Not)."
+    assert (
+        updated.hook_vivid
+        == "Picture turning away a storm of distress in one agile leap."
+    )
     assert updated.disambig_hint == "formal · not: nötig"
+
+
+def test_cli_regenerate_preserves_all_three_memory_hook_lanes_for_noun(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import anki_german.cli as cli_mod
+    from anki_german.regenerate import (
+        RegenCandidate,
+        apply_candidate_to_card,
+        compose_cherry_pick,
+    )
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "deck" / "cards"
+    order_path = tmp_path / "deck" / "order.yaml"
+    key = "Treppe|noun|f"
+
+    orig = Card(
+        canonical_key=key,
+        lemma="Treppe",
+        pos="noun",
+        ipa="ˈtʁɛpə",
+        morphology={"gender": "f", "article": "die", "plural": "Treppen"},
+        definition="stairs, staircase",
+        example=CardExample(
+            de="Ich gehe die **Treppe** hoch.",
+            en="I am walking up the stairs.",
+        ),
+        mnemonic="Trip up the steps — Treppe sounds like step and trip.",
+        hook_vivid="A troupe of tap dancers races up a spiral staircase.",
+        hook_gender="Imagine die Treppe ending in -e like most feminine nouns.",
+    )
+    save_cards({key: orig}, cards_dir, write_all_shards=False)
+    save_order(
+        DeckOrder(
+            schema_version=ORDER_SCHEMA_VERSION,
+            policy=OrderPolicy(),
+            summary=OrderSummary(
+                total_count=1, core_count=1, pulled_forward_count=0, added_root_count=0
+            ),
+            sign_off=OrderSignOff(),
+            scheduling_overrides=SchedulingOverrides(),
+            order=[OrderEntry(key=key, origin="core", freq_rank=1200)],
+        ),
+        order_path,
+    )
+
+    # Direct unit seam: apply_candidate_to_card and compose_cherry_pick preserve all 3 hooks
+    cand_with_stale_hook = RegenCandidate(
+        label="1: CANDIDATE [1]",
+        definition="stairway, flight of stairs",
+        example=CardExample(
+            de="Die **Treppe** ist sehr steil.",
+            en="The staircase is very steep.",
+        ),
+        story=None,
+        mnemonic="SHOULD NEVER OVERWRITE",
+        disambig_hint=None,
+        qa_badges=(),
+    )
+    direct = apply_candidate_to_card(orig, cand_with_stale_hook)
+    assert direct.mnemonic == orig.mnemonic
+    assert direct.hook_vivid == orig.hook_vivid
+    assert direct.hook_gender == orig.hook_gender
+
+    cur_cand = RegenCandidate(
+        label="0: CURRENT",
+        definition=orig.definition,
+        example=orig.example,
+        story=orig.story,
+        mnemonic=orig.mnemonic,
+        disambig_hint=orig.disambig_hint,
+        qa_badges=(),
+    )
+    merged, origins = compose_cherry_pick(
+        [cur_cand, cand_with_stale_hook],
+        def_src=1,
+        example_src=0,
+        story_src=0,
+        hint_src=0,
+    )
+    assert "mnemonic" not in origins
+    assert merged.mnemonic == orig.mnemonic
+
+    # Full CLI round-trip: pick candidate #1 and approve
+    batch = [
+        {
+            "definition": "stairway, steps",
+            "example_de": "Die **Treppe** führt in den Garten.",
+            "example_en": "The stairs lead into the garden.",
+            "word_sub_hint": "",
+            "story": "",
+            "story_source": "",
+        },
+        {
+            "definition": "staircase, steps",
+            "example_de": "Wir laufen die **Treppe** hinunter.",
+            "example_en": "We walk down the stairs.",
+            "word_sub_hint": "",
+            "story": "",
+            "story_source": "",
+        },
+        {
+            "definition": "flight of stairs",
+            "example_de": "Die **Treppe** ist frisch geputzt.",
+            "example_en": "The staircase is freshly cleaned.",
+            "word_sub_hint": "",
+            "story": "",
+            "story_source": "",
+        },
+    ]
+    monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
+    res = CliRunner().invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "120",
+        ],
+        input="1\ny\n",
+    )
+    assert res.exit_code == 0, res.output
+    assert f"anki-german generate-mnemonics --keys {key}" in res.output
+
+    saved = load_cards(cards_dir)[key]
+    assert saved.definition == "stairway, steps"
+    assert saved.example.de == "Die **Treppe** führt in den Garten."
+    assert saved.mnemonic == orig.mnemonic
+    assert saved.hook_vivid == orig.hook_vivid
+    assert saved.hook_gender == orig.hook_gender
+
+    # Cherry-pick round-trip on the same noun card preserves all 3 hooks too
+    monkeypatch.setattr(cli_mod, "LLMRunner", _make_fake_regen_runner([batch]))
+    res2 = CliRunner().invoke(
+        main,
+        [
+            "regenerate",
+            key,
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "120",
+        ],
+        input="c\n2\n0\n0\n0\ny\n",
+    )
+    assert res2.exit_code == 0, res2.output
+    saved2 = load_cards(cards_dir)[key]
+    assert saved2.definition == "staircase, steps"
+    assert saved2.example.de == "Die **Treppe** führt in den Garten."
+    assert saved2.mnemonic == orig.mnemonic
+    assert saved2.hook_vivid == orig.hook_vivid
+    assert saved2.hook_gender == orig.hook_gender
 
 
 def test_cli_regenerate_missing_key_exits_nonzero(tmp_path: Path) -> None:
