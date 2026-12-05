@@ -716,6 +716,18 @@ def test_check_cross_lane_overlap_flags_clones_and_allows_distinct_scenes() -> N
     )
     assert dist_score < 0.50 and dist_flag is False
 
+    # Excluding English definition words avoids false overlap when two distinct
+    # hooks both mention the card's target meaning (e.g., Stift = pencil, pen, pin).
+    stift_grounded = "A Stift feels like a stiff metal pencil or pen."
+    stift_vivid = "A giant giraffe balances a neon pencil and a sparkling pin across a circus wire."
+    def_score, def_flag = check_cross_lane_overlap(
+        stift_grounded,
+        stift_vivid,
+        lemma="Stift",
+        definition="pencil, pen, pin",
+    )
+    assert def_score < 0.50 and def_flag is False
+
 
 def test_validate_hook_candidate_enforces_all_per_lane_layer1_qa_gates() -> None:
     assert validate_lane_hook is validate_hook_candidate

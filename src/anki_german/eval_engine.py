@@ -1525,6 +1525,7 @@ def _check_all_lanes(
             vivid_out,
             grounded_out,
             lemma=resolved.card.lemma,
+            definition=resolved.card.definition,
         )
 
     return {

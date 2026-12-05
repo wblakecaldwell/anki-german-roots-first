@@ -837,9 +837,15 @@ def check_cross_lane_overlap(
     hook_b: str,
     *,
     lemma: str,
+    definition: str = "",
     threshold: float = 0.50,
 ) -> tuple[float, bool]:
-    """Compute symmetric content-token overlap between two lanes and flag overlap >= threshold."""
+    """Compute symmetric content-token overlap between two lanes and flag overlap >= threshold.
+
+    Excludes tokens from the card's German lemma and (when provided) English
+    definition so two genuinely distinct hooks that both mention the target
+    meaning are not falsely penalized.
+    """
     a_clean = (hook_a or "").strip()
     b_clean = (hook_b or "").strip()
     if not a_clean or not b_clean:
@@ -851,6 +857,8 @@ def check_cross_lane_overlap(
         return 1.0, True
 
     exclude = {tok for tok in _PROSE_TOKEN_RE.findall((lemma or "").lower())}
+    if definition:
+        exclude.update(_PROSE_TOKEN_RE.findall(definition.lower()))
     tokens_a = _content_tokens(a_clean, exclude=exclude)
     tokens_b = _content_tokens(b_clean, exclude=exclude)
     if not tokens_a or not tokens_b:
@@ -989,6 +997,7 @@ def validate_hook_candidate(
             raw,
             peer_hook,
             lemma=card.lemma,
+            definition=card.definition,
             threshold=cross_lane_threshold,
         )
         if overlap_flagged:
@@ -1289,6 +1298,19 @@ _SHARED_HOOK_PROMPT_RULES = (
 )
 
 
+_MEANING_SKIP_GUIDANCE = (
+    "SKIP DECISION FIRST:\n"
+    "- Before writing a hook, decide if the learner genuinely needs a meaning cue.\n"
+    "- Return skip=true (with empty strings for all other fields) for obvious English "
+    "cognates (e.g., Haus=house, Buch=book, Winter=winter) AND for self-explanatory "
+    "transparent compounds whose Parts already make the English meaning obvious "
+    "(e.g., Schlaf+Zimmer=sleep+room->bedroom, Haus+Tür=house+door->front door).\n"
+    "- Do NOT skip false friends (e.g., Gift=poison, Gymnasium=high school), non-cognates, "
+    "or opaque compounds whose parts do NOT literally explain the meaning "
+    "(e.g., Vorschlag=proposal, Umstand=circumstance, Unterricht=lesson)."
+)
+
+
 def build_lane_system_prompt(lane: str) -> str:
     """Build the dedicated system prompt for one canonical Memory Hook lane."""
     cfg = _require_canonical_lane(lane)
@@ -1298,13 +1320,16 @@ def build_lane_system_prompt(lane: str) -> str:
         return (
             "You are an expert German-for-English-learners memory writer creating a "
             "Grounded Hook (practical, realistic everyday memory bridge).\n\n"
+            f"{_MEANING_SKIP_GUIDANCE}\n\n"
             f"{_SHARED_HOOK_PROMPT_RULES}\n\n"
             "GROUNDED HOOK RULES:\n"
             "- Build a crisp, realistic sound-alike, conceptual bridge, false-friend contrast, "
             "or compound bridge linking the German form/sound directly to its English meaning.\n"
             "- Never merely restate the card's definition or paraphrase its existing etymology story.\n"
-            f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
-            f"1-{bounds.max_sentences} crisp sentences.\n\n"
+            "- Put a short concrete peg (1-5 words) in 'anchor' and write the complete, standalone "
+            "learner-facing Memory Hook sentence(s) in 'hook'.\n"
+            f"- LENGTH of 'hook': {bounds.min_chars}-{bounds.max_chars} chars, "
+            f"<= {bounds.max_words} words, 1-{bounds.max_sentences} crisp sentences.\n\n"
             "Return ONLY a strict JSON object with exact keys:\n"
             '  {"skip": boolean, "anchor": string, "anchor_type": '
             '"sound_alike"|"conceptual_bridge"|"contrast"|"compound_bridge"|"none", "hook": string}\n'
@@ -1315,15 +1340,20 @@ def build_lane_system_prompt(lane: str) -> str:
         return (
             "You are an expert German-for-English-learners memory writer creating a "
             "Vivid Scene (concrete, interactive, bizarre, sensory mental movie).\n\n"
+            f"{_MEANING_SKIP_GUIDANCE}\n\n"
             f"{_SHARED_HOOK_PROMPT_RULES}\n\n"
             "VIVID SCENE RULES:\n"
             "- Craft an unforgettable, kinetic, visually exaggerated scene linking the German "
-            "sound/form to the English meaning through an active 'scene_action'.\n"
-            "- If an existing Grounded Hook is provided, pick a completely different concrete "
-            "anchor and action so the Vivid Scene is genuinely distinct (never a paraphrase).\n"
+            "sound/form to the English meaning.\n"
+            "- If an existing Grounded Hook is provided, choose a COMPLETELY DIFFERENT concrete "
+            "sound-alike/image anchor and fresh imagery (never reuse the Grounded Hook's peg or paraphrase it).\n"
             "- Never merely restate the card's definition or paraphrase its existing etymology story.\n"
-            f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
-            f"1-{bounds.max_sentences} crisp sentences.\n\n"
+            "- FIELD ROLES: 'anchor' is a short concrete peg (2-5 words); 'scene_action' is a "
+            "short kinetic verb phrase (2-6 words, NOT the full story); 'hook' MUST be the "
+            "complete, standalone 1-2 sentence learner-facing Vivid Scene weaving the German word, "
+            "anchor, action, and English meaning together (never a 2-word stub).\n"
+            f"- LENGTH of 'hook': {bounds.min_chars}-{bounds.max_chars} chars, "
+            f"<= {bounds.max_words} words, 1-{bounds.max_sentences} crisp sentences.\n\n"
             "Return ONLY a strict JSON object with exact keys:\n"
             '  {"skip": boolean, "anchor": string, "scene_action": string, "hook": string}\n'
             'When skipping, set "skip": true, "anchor": "", "scene_action": "", "hook": "".'
@@ -1340,8 +1370,10 @@ def build_lane_system_prompt(lane: str) -> str:
         "- Include the exact target article (der, die, or das) in 'hook' and match it in 'article'.\n"
         "- Do NOT mention any conflicting article unless this noun is a multi-gender homograph "
         "and you are explicitly contrasting it with its homograph partner.\n"
-        f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
-        f"strictly {bounds.max_sentences} crisp sentence.\n\n"
+        "- Put a short concrete peg (1-5 words, not a bare article) in 'anchor' and write the "
+        "complete, standalone learner-facing sentence in 'hook'.\n"
+        f"- LENGTH of 'hook': {bounds.min_chars}-{bounds.max_chars} chars, "
+        f"<= {bounds.max_words} words, strictly {bounds.max_sentences} crisp sentence.\n\n"
         "Return ONLY a strict JSON object with exact keys:\n"
         '  {"skip": boolean, "article": "der"|"die"|"das"|"", "anchor": string, "hook": string}\n'
         'When skipping, set "skip": true, "article": "", "anchor": "", "hook": "".'
@@ -1582,7 +1614,7 @@ def generate_lane_hook(
     triage: TriageDecision | None = None,
     runner: LLMChatRunner | None = None,
     temperature: float | None = None,
-    max_tokens: int = 320,
+    max_tokens: int = 450,
     max_attempts: int = 3,
     existing_grounded: str = "",
     existing_vivid: str = "",
@@ -1821,14 +1853,26 @@ def generate_lane_hook(
             )
 
         if attempt < eff_max_attempts - 1:
+            hints: list[str] = []
+            if any(f.startswith("cross_lane_overlap:") for f in all_failures):
+                hints.append(
+                    "Choose a completely different concrete anchor and fresh imagery "
+                    "that shares minimal vocabulary with the existing peer hook."
+                )
+            if any(f.startswith("length_too_short:") for f in all_failures):
+                hints.append(
+                    "Write the complete standalone 1-2 sentence hook inside the 'hook' "
+                    "field (not only in 'scene_action' or 'anchor')."
+                )
             bullet_list = "\n- ".join(all_failures)
+            extra = ("\nGuidance: " + " ".join(hints)) if hints else ""
             messages.append({"role": "assistant", "content": raw_response[:600]})
             messages.append(
                 {
                     "role": "user",
                     "content": (
                         "Fix ALL Layer 1 QA issues below and return ONLY valid JSON "
-                        f"matching the {lane} schema:\n- {bullet_list}"
+                        f"matching the {lane} schema:\n- {bullet_list}{extra}"
                     ),
                 }
             )
