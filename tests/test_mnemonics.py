@@ -1445,3 +1445,1518 @@ def test_generate_lane_hook_gender_article_mismatch_and_fail_closed_fallback() -
     assert fail_res.attempts == 3
     assert fail_res.retries == 2
     assert "anchor_copies_lemma" in fail_res.qa_failures
+
+
+def _seed_calibrated_judge(
+    eval_dir: Path,
+    judge_model: str,
+    lanes: tuple[str, ...] = CANONICAL_HOOK_LANES,
+    *,
+    passed: bool = True,
+) -> Path:
+    from anki_german.eval_judge import (
+        CALIBRATION_SCHEMA_VERSION,
+        CalibrationMetrics,
+        CalibrationRecord,
+        _upsert_calibration_registry,
+        compute_judge_prompt_sha256_for_lanes,
+        compute_lane_judge_prompt_sha256s,
+    )
+
+    lane_shas = compute_lane_judge_prompt_sha256s("memory_hooks", lanes)
+    prompt_sha = compute_judge_prompt_sha256_for_lanes("memory_hooks", lanes)
+    metrics = CalibrationMetrics(
+        sample_size=30,
+        tp=18 if passed else 8,
+        tn=10 if passed else 7,
+        fp=1 if passed else 8,
+        fn=1 if passed else 7,
+        percent_agreement=0.9333 if passed else 0.50,
+        cohens_kappa=0.85 if passed else 0.10,
+        spearman_rho=0.88 if passed else 0.20,
+        spearman_accuracy=0.85 if passed else 0.20,
+        spearman_memorability=0.84 if passed else 0.20,
+        spearman_added_value=0.82 if passed else 0.20,
+        verdict_gate_passed=passed,
+        rank_gate_passed=passed,
+        passed=passed,
+        failure_reasons=() if passed else ("percent_agreement<0.80",),
+    )
+    rec = CalibrationRecord(
+        schema_version=CALIBRATION_SCHEMA_VERSION,
+        calibration_id=f"cal_{judge_model.replace('/', '_')}",
+        run_id="run_cal_fixture",
+        task="memory_hooks",
+        judge_id="judge_cal_fixture",
+        judge_model=judge_model,
+        judge_prompt_version="memory_hooks_judge_v2_lanes",
+        judge_prompt_sha256=prompt_sha,
+        rater="fixture",
+        ratings_path="ratings.json",
+        timestamp="2026-12-05T00:00:00Z",
+        metrics=metrics,
+        lanes=tuple(lanes),
+        lane_prompt_sha256=lane_shas,
+    )
+    return _upsert_calibration_registry([rec], eval_dir=eval_dir)
+
+
+def _judge_json(
+    *,
+    accuracy: int = 5,
+    memorability: int = 4,
+    added_value: int = 4,
+    verdict: str = "keep",
+    rationale: str = "Clear and accurate cue.",
+) -> str:
+    import json
+
+    return json.dumps(
+        {
+            "accuracy": accuracy,
+            "memorability": memorability,
+            "added_value": added_value,
+            "verdict": verdict,
+            "rationale": rationale,
+        }
+    )
+
+
+def test_judge_hook_candidate_thresholds_and_calibration_guardrails(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import SelfJudgeBlockedError, UncalibratedJudgeError
+    from anki_german.mnemonics import (
+        JudgeKeepThresholds,
+        judge_hook_candidate,
+    )
+
+    eval_dir = tmp_path / "eval"
+    card = _make_card(
+        "Gift|noun|n", "Gift", "noun", gender="n", definition="poison", story=None
+    )
+    candidate = "A wrapped Gift box hides deadly poison, never a harmless present."
+
+    defaults = JudgeKeepThresholds()
+    assert defaults.min_accuracy == 4
+    assert defaults.min_memorability == 3
+    assert defaults.min_added_value == 3
+    assert defaults.min_composite == pytest.approx(3.67)
+    assert defaults.require_verdict_keep is True
+
+    # Uncalibrated judge is blocked by default
+    with pytest.raises(UncalibratedJudgeError):
+        judge_hook_candidate(
+            card,
+            "grounded",
+            candidate,
+            judge_models=("qwen-judge",),
+            judge_runners={"qwen-judge": _FakeLaneLLMRunner([_judge_json()])},
+            generator_model="gemma-4-31b-it",
+            eval_dir=eval_dir,
+        )
+
+    # Seed passing calibration for qwen-judge
+    _seed_calibrated_judge(eval_dir, "qwen-judge")
+
+    # Self-judge is blocked even when allow_uncalibrated=True unless allow_self_judge=True
+    with pytest.raises(SelfJudgeBlockedError):
+        judge_hook_candidate(
+            card,
+            "grounded",
+            candidate,
+            judge_models=("gemma-4-31b-it",),
+            judge_runners={"gemma-4-31b-it": _FakeLaneLLMRunner([_judge_json()])},
+            generator_model="gemma-4-31b-it",
+            allow_uncalibrated=True,
+            eval_dir=eval_dir,
+        )
+
+    # Calibrated cold judge passes strong hook at temperature=0.1
+    strong_runner = _FakeLaneLLMRunner(
+        [_judge_json(accuracy=5, memorability=4, added_value=3, verdict="keep")]
+    )
+    res_keep = judge_hook_candidate(
+        card,
+        "grounded",
+        candidate,
+        judge_models=("qwen-judge",),
+        judge_runners={"qwen-judge": strong_runner},
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_keep.keep is True
+    assert res_keep.verdict == "keep"
+    assert res_keep.mean_accuracy == 5.0
+    assert res_keep.mean_memorability == 4.0
+    assert res_keep.mean_added_value == 3.0
+    assert res_keep.mean_composite == 4.0
+    assert strong_runner.calls[0]["temperature"] == pytest.approx(0.1)
+    assert "GROUNDED HOOK" in strong_runner.calls[0]["messages"][0]["content"]  # type: ignore[index]
+
+    # Fails accuracy threshold (3 < 4) even if composite >= 3.67
+    low_acc = judge_hook_candidate(
+        card,
+        "grounded",
+        candidate,
+        judge_models=("qwen-judge",),
+        judge_runners={
+            "qwen-judge": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=3, memorability=5, added_value=5, verdict="keep")]
+            )
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert low_acc.keep is False
+    assert any("accuracy" in r for r in low_acc.reasons)
+
+    # Fails composite threshold (4, 3, 3 -> 3.3333 < 3.67)
+    low_comp = judge_hook_candidate(
+        card,
+        "grounded",
+        candidate,
+        judge_models=("qwen-judge",),
+        judge_runners={
+            "qwen-judge": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=3, added_value=3, verdict="keep")]
+            )
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert low_comp.keep is False
+    assert any("composite" in r for r in low_comp.reasons)
+
+    # Fails verdict=="drop" even with high scores
+    drop_verdict = judge_hook_candidate(
+        card,
+        "grounded",
+        candidate,
+        judge_models=("qwen-judge",),
+        judge_runners={
+            "qwen-judge": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=5, memorability=4, added_value=4, verdict="drop")]
+            )
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert drop_verdict.keep is False
+    assert drop_verdict.verdict == "drop"
+    assert any("verdict" in r for r in drop_verdict.reasons)
+
+
+def test_judge_hook_candidate_panel_aggregation_and_fail_closed(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import UncalibratedJudgeError
+    from anki_german.mnemonics import JudgeKeepThresholds, judge_hook_candidate
+
+    eval_dir = tmp_path / "eval"
+    for model in ("judge-a", "judge-b", "judge-c"):
+        _seed_calibrated_judge(eval_dir, model)
+
+    card = _make_card(
+        "Ende|noun|n", "Ende", "noun", gender="n", definition="end", story=None
+    )
+    candidate = "A neutral curtain drops at das Ende."
+
+    # 2-judge panel: both keep, means pass -> keep
+    res_2_keep = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("judge-a", "judge-b"),
+        judge_runners={
+            "judge-a": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=5, memorability=4, added_value=4, verdict="keep")]
+            ),
+            "judge-b": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=3, added_value=4, verdict="keep")]
+            ),
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_2_keep.keep is True
+    assert res_2_keep.verdict == "keep"
+    assert res_2_keep.panel_size == 2
+    assert res_2_keep.valid_judges == 2
+    assert res_2_keep.keep_votes == 2
+    assert res_2_keep.mean_accuracy == 4.5
+    assert res_2_keep.mean_memorability == 3.5
+    assert res_2_keep.mean_added_value == 4.0
+    assert res_2_keep.mean_composite == 4.0
+
+    # 2-judge panel tie (1 keep, 1 drop) -> fails closed
+    res_2_tie = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("judge-a", "judge-b"),
+        judge_runners={
+            "judge-a": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=5, memorability=5, added_value=5, verdict="keep")]
+            ),
+            "judge-b": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=4, added_value=4, verdict="drop")]
+            ),
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_2_tie.keep is False
+    assert res_2_tie.verdict == "disagreement"
+    assert res_2_tie.keep_votes == 1
+    assert res_2_tie.drop_votes == 1
+
+    # 3-judge panel majority keep (2 keep, 1 drop) with passing mean -> keep
+    res_3_maj = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("judge-a", "judge-b", "judge-c"),
+        judge_runners={
+            "judge-a": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=5, memorability=4, added_value=4, verdict="keep")]
+            ),
+            "judge-b": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=5, memorability=4, added_value=4, verdict="keep")]
+            ),
+            "judge-c": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=3, added_value=3, verdict="drop")]
+            ),
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_3_maj.keep is True
+    assert res_3_maj.verdict == "keep"
+    assert res_3_maj.keep_votes == 2
+    assert res_3_maj.drop_votes == 1
+    assert res_3_maj.mean_accuracy == pytest.approx(4.6667)
+
+    # 3-judge panel majority keep (2 keep, 1 drop) but mean accuracy < 4 -> drop
+    res_3_low_acc = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("judge-a", "judge-b", "judge-c"),
+        judge_runners={
+            "judge-a": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=5, added_value=5, verdict="keep")]
+            ),
+            "judge-b": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=4, memorability=5, added_value=5, verdict="keep")]
+            ),
+            "judge-c": _FakeLaneLLMRunner(
+                [_judge_json(accuracy=3, memorability=4, added_value=4, verdict="drop")]
+            ),
+        },
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_3_low_acc.keep is False
+    assert any("accuracy_below_min" in r for r in res_3_low_acc.reasons)
+
+    # All judges fail JSON parsing -> error, keep=False
+    res_err = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("judge-a",),
+        judge_runners={"judge-a": _FakeLaneLLMRunner(["bad json", "still bad"])},
+        generator_model="gemma-4-31b-it",
+        max_attempts=2,
+        eval_dir=eval_dir,
+    )
+    assert res_err.keep is False
+    assert res_err.verdict == "error"
+    assert "all_judges_failed" in res_err.reasons
+
+    # Empty candidate short-circuits with 0 LLM calls
+    unused_runner = _FakeLaneLLMRunner([_judge_json()])
+    res_empty = judge_hook_candidate(
+        card,
+        "gender",
+        "",
+        judge_models=("judge-a",),
+        judge_runners={"judge-a": unused_runner},
+        generator_model="gemma-4-31b-it",
+        eval_dir=eval_dir,
+    )
+    assert res_empty.keep is False
+    assert res_empty.verdict == "empty"
+    assert len(unused_runner.calls) == 0
+
+    # Self-judge with allow_self_judge=True is still blocked unless allow_uncalibrated=True
+    with pytest.raises(UncalibratedJudgeError):
+        judge_hook_candidate(
+            card,
+            "gender",
+            candidate,
+            judge_models=("gemma-4-31b-it",),
+            judge_runners={"gemma-4-31b-it": _FakeLaneLLMRunner([_judge_json()])},
+            generator_model="gemma-4-31b-it",
+            allow_self_judge=True,
+            allow_uncalibrated=False,
+            eval_dir=eval_dir,
+        )
+
+    res_override = judge_hook_candidate(
+        card,
+        "gender",
+        candidate,
+        judge_models=("gemma-4-31b-it",),
+        judge_runners={"gemma-4-31b-it": _FakeLaneLLMRunner([_judge_json()])},
+        generator_model="gemma-4-31b-it",
+        allow_self_judge=True,
+        allow_uncalibrated=True,
+        thresholds=JudgeKeepThresholds(min_composite=3.5),
+        eval_dir=eval_dir,
+    )
+    assert res_override.keep is True
+
+
+def test_progress_ledger_roundtrip_fingerprints_and_corrupt_tail_recovery(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from anki_german.mnemonics import (
+        DEFAULT_PROGRESS_LEDGER_PATH,
+        JudgeKeepThresholds,
+        ProgressLedgerEntry,
+        append_progress_ledger_entry,
+        compute_judge_fingerprint,
+        compute_lane_prompt_sha256,
+        load_progress_ledger,
+    )
+
+    assert DEFAULT_PROGRESS_LEDGER_PATH == Path("data/mnemonics_progress.jsonl")
+
+    fp_a = compute_judge_fingerprint(
+        lane="grounded",
+        judge_models=("judge-a", "judge-b"),
+        judge_temperature=0.1,
+        thresholds=JudgeKeepThresholds(),
+    )
+    fp_a_reordered = compute_judge_fingerprint(
+        lane="grounded",
+        judge_models=("judge-b", "judge-a"),
+        judge_temperature=0.1,
+        thresholds=JudgeKeepThresholds(),
+    )
+    assert fp_a == fp_a_reordered
+
+    fp_diff_thresh = compute_judge_fingerprint(
+        lane="grounded",
+        judge_models=("judge-a", "judge-b"),
+        judge_temperature=0.1,
+        thresholds=JudgeKeepThresholds(min_composite=4.0),
+    )
+    fp_skip = compute_judge_fingerprint(
+        lane="grounded",
+        judge_models=(),
+        skip_judge=True,
+    )
+    fp_gender = compute_judge_fingerprint(
+        lane="gender",
+        judge_models=("judge-a", "judge-b"),
+        judge_temperature=0.1,
+        thresholds=JudgeKeepThresholds(),
+    )
+    assert len({fp_a, fp_diff_thresh, fp_skip, fp_gender}) == 4
+
+    ledger_path = tmp_path / "ledger" / "mnemonics_progress.jsonl"
+    prompt_sha = compute_lane_prompt_sha256("grounded")
+
+    first = ProgressLedgerEntry(
+        canonical_key="Gift|noun|n",
+        lane="grounded",
+        mode="fill-missing",
+        triage_tier="high_priority",
+        prompt_sha256=prompt_sha,
+        judge_fingerprint=fp_a,
+        decision="judge_pruned",
+        hook="",
+        anchor="wrapped box",
+        judge_scores={"mean_composite": 3.0, "verdict": "drop"},
+        timestamp="2026-12-05T00:00:00Z",
+    )
+    second = ProgressLedgerEntry(
+        canonical_key="Gift|noun|n",
+        lane="grounded",
+        mode="fill-missing",
+        triage_tier="high_priority",
+        prompt_sha256=prompt_sha,
+        judge_fingerprint=fp_a,
+        decision="generated_kept",
+        hook="A wrapped Gift box hides deadly poison, not a friendly present.",
+        anchor="wrapped box",
+        judge_scores={"mean_composite": 4.3333, "verdict": "keep"},
+        timestamp="2026-12-05T00:05:00Z",
+    )
+    append_progress_ledger_entry(ledger_path, first)
+    append_progress_ledger_entry(ledger_path, second)
+
+    # Simulate an unclean crash leaving a truncated JSON line at EOF
+    with ledger_path.open("a", encoding="utf-8") as fh:
+        fh.write('{"canonical_key": "Krieg|noun|m", "lane": "groun')
+
+    loaded = load_progress_ledger(ledger_path)
+    assert ("Gift|noun|n", "grounded") in loaded
+    latest = loaded[("Gift|noun|n", "grounded")]
+    assert latest.decision == "generated_kept"
+    assert latest.hook == second.hook
+    assert latest.anchor == "wrapped box"
+    assert latest.judge_scores == {"mean_composite": 4.3333, "verdict": "keep"}
+
+    # Raw JSONL lines include every required schema key
+    raw_first = json.loads(ledger_path.read_text(encoding="utf-8").splitlines()[0])
+    for req_key in (
+        "canonical_key",
+        "lane",
+        "mode",
+        "triage_tier",
+        "prompt_sha256",
+        "judge_fingerprint",
+        "decision",
+        "hook",
+        "anchor",
+        "judge_scores",
+        "timestamp",
+    ):
+        assert req_key in raw_first
+
+
+class _RoutingFakeLLMRunner:
+    """Deterministic fake LLM runner dispatching replies by callable on messages."""
+
+    def __init__(self, handler: object) -> None:
+        self.handler = handler
+        self.calls: list[dict[str, object]] = []
+
+    def chat_json(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.2,
+        max_tokens: int = 450,
+        response_format: dict[str, object] | None = None,
+    ) -> str:
+        self.calls.append(
+            {
+                "messages": list(messages),
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+                "response_format": response_format,
+            }
+        )
+        return self.handler(messages, temperature)  # type: ignore[operator, no-any-return]
+
+
+def test_generate_mnemonics_fill_missing_locks_atomic_write_and_guardrails(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from anki_german.mnemonics import (
+        generate_mnemonics,
+        render_generation_summary,
+    )
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "cards"
+    eval_dir = tmp_path / "eval"
+    ledger_path = tmp_path / "progress.jsonl"
+    _seed_calibrated_judge(eval_dir, "qwen-judge")
+
+    winter = _make_card(
+        "Winter|noun|m", "Winter", "noun", gender="m", definition="winter", story=None
+    )
+    gift = _make_card(
+        "Gift|noun|n",
+        "Gift",
+        "noun",
+        gender="n",
+        definition="poison",
+        story=None,
+        mnemonic="Existing Gift hook stays untouched in fill-missing.",
+    )
+    krieg = _make_card(
+        "Krieg|noun|m",
+        "Krieg",
+        "noun",
+        gender="m",
+        definition="war",
+        story=None,
+        locked_fields=["hook_vivid"],
+    )
+    ende = _make_card(
+        "Ende|noun|n", "Ende", "noun", gender="n", definition="end", story=None
+    )
+    save_cards(
+        {c.canonical_key: c for c in (winter, gift, krieg, ende)},
+        cards_dir,
+        write_all_shards=True,
+    )
+
+    # --skip-judge is blocked from mutating Card Source without allow_uncalibrated_write
+    with pytest.raises(ValueError, match="allow-uncalibrated-write"):
+        generate_mnemonics(
+            cards_dir,
+            order_path=None,
+            mode="fill-missing",
+            skip_judge=True,
+            dry_run=False,
+            allow_uncalibrated_write=False,
+            progress_ledger=ledger_path,
+        )
+
+    vivid_saw_grounded: list[str] = []
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "Lane: grounded" in user and "lemma: Krieg" in user:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "anchor_type": "sound_alike",
+                    "hook": "Hear the loud creak of iron armor whenever Krieg announces war.",
+                }
+            )
+        if "Lane: vivid" in user and "lemma: Gift" in user:
+            vivid_saw_grounded.append(user)
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "emerald ribbon",
+                    "scene_action": "hissing venomous steam",
+                    "hook": "An emerald-ribboned Gift parcel hisses venomous green poison across the table.",
+                }
+            )
+        if "Lane: gender" in user and "lemma: Ende" in user:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "article": "das",
+                    "anchor": "neutral curtain",
+                    "hook": "A neutral curtain drops at das Ende.",
+                }
+            )
+        if "Lane: gender" in user and "lemma: Krieg" in user:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "article": "der",
+                    "anchor": "iron helmet",
+                    "hook": "Picture der Krieg wearing a dented iron helmet.",
+                }
+            )
+        if "Lane: gender" in user and "lemma: Gift" in user:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "article": "das",
+                    "anchor": "glass vial",
+                    "hook": "Seal das Gift inside a neutral glass vial.",
+                }
+            )
+        return json.dumps(
+            {
+                "skip": True,
+                "anchor": "",
+                "anchor_type": "none",
+                "scene_action": "",
+                "article": "",
+                "hook": "",
+            }
+        )
+
+    def judge_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        # Drop der Krieg gender hook to verify auto-pruning; keep all others
+        if "Output lane: gender" in user and "lemma: Krieg" in user:
+            return _judge_json(
+                accuracy=4, memorability=2, added_value=2, verdict="drop"
+            )
+        return _judge_json(accuracy=5, memorability=4, added_value=4, verdict="keep")
+
+    gen_runner = _RoutingFakeLLMRunner(gen_handler)
+    judge_runner = _RoutingFakeLLMRunner(judge_handler)
+
+    # Pass lanes in vivid,grounded,gender order to verify grounded runs before vivid
+    report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("vivid", "grounded", "gender"),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        generator_runner=gen_runner,
+        judge_runners={"qwen-judge": judge_runner},
+    )
+
+    reloaded = load_cards(cards_dir)
+    # Winter is exact spelling cognate -> skip_obvious on meaning lanes, untouched
+    assert reloaded["Winter|noun|m"].mnemonic is None
+    assert reloaded["Winter|noun|m"].hook_vivid is None
+
+    # Gift existing grounded hook untouched; vivid generated & saw existing grounded hook; gender added
+    assert (
+        reloaded["Gift|noun|n"].mnemonic
+        == "Existing Gift hook stays untouched in fill-missing."
+    )
+    assert reloaded["Gift|noun|n"].hook_vivid is not None
+    assert vivid_saw_grounded and "Existing Gift hook" in vivid_saw_grounded[0]
+    assert (
+        reloaded["Gift|noun|n"].hook_gender
+        == "Seal das Gift inside a neutral glass vial."
+    )
+
+    # Krieg: grounded added; hook_vivid strictly skipped (locked); gender pruned by judge to None
+    assert (
+        reloaded["Krieg|noun|m"].mnemonic
+        == "Hear the loud creak of iron armor whenever Krieg announces war."
+    )
+    assert reloaded["Krieg|noun|m"].hook_vivid is None
+    assert reloaded["Krieg|noun|m"].hook_gender is None
+    # Non-hook fields untouched
+    assert reloaded["Krieg|noun|m"].definition == "war"
+    assert reloaded["Krieg|noun|m"].locked_fields == ["hook_vivid"]
+
+    # Ende: gender added
+    assert reloaded["Ende|noun|n"].hook_gender == "A neutral curtain drops at das Ende."
+
+    assert report.by_lane["vivid"].locked == 1
+    assert report.by_lane["grounded"].already_populated == 1
+    assert report.by_lane["grounded"].kept == 1
+    assert report.by_lane["gender"].kept == 2
+    assert report.by_lane["gender"].pruned == 1
+    assert ledger_path.is_file()
+
+    # Rich summary renders cleanly
+    from rich.console import Console
+
+    console = Console(record=True, width=120)
+    render_generation_summary(console, report)
+    rendered = console.export_text()
+    assert "fill-missing" in rendered
+    assert "grounded" in rendered
+    assert "gender" in rendered
+
+
+def test_generate_mnemonics_refresh_weak_and_audit_all_modes(tmp_path: Path) -> None:
+    import json
+
+    from anki_german.mnemonics import generate_mnemonics
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "cards"
+    eval_dir = tmp_path / "eval"
+    ledger_path = tmp_path / "progress.jsonl"
+    _seed_calibrated_judge(eval_dir, "qwen-judge")
+
+    krieg = _make_card(
+        "Krieg|noun|m",
+        "Krieg",
+        "noun",
+        gender="m",
+        definition="war",
+        story=None,
+        mnemonic="Hear the loud creak of iron armor whenever Krieg announces war.",
+    )
+    gift = _make_card(
+        "Gift|noun|n",
+        "Gift",
+        "noun",
+        gender="n",
+        definition="poison",
+        story=None,
+        mnemonic="A plain reminder linking Gift to danger.",
+    )
+    wahl = _make_card(
+        "Wahl|noun|f",
+        "Wahl",
+        "noun",
+        gender="f",
+        definition="choice, election",
+        story=None,
+        mnemonic="Think of casting a ballot at a wall.",
+    )
+    winter = _make_card(
+        "Winter|noun|m",
+        "Winter",
+        "noun",
+        gender="m",
+        definition="winter",
+        story=None,
+        mnemonic="Winter comes from Old High German winter season.",
+    )
+    schuld = _make_card(
+        "Schuld|noun|f",
+        "Schuld",
+        "noun",
+        gender="f",
+        definition="guilt, blame",
+        story=None,
+    )
+    treppe = _make_card(
+        "Treppe|noun|f",
+        "Treppe",
+        "noun",
+        gender="f",
+        definition="stairs, staircase",
+        story=None,
+        mnemonic="Think of tripping on a staircase.",
+        locked_fields=["mnemonic"],
+    )
+    save_cards(
+        {c.canonical_key: c for c in (krieg, gift, wahl, winter, schuld, treppe)},
+        cards_dir,
+        write_all_shards=True,
+    )
+
+    gen_calls_by_lemma: list[str] = []
+    judge_calls_by_lemma: list[str] = []
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "lemma: Gift" in user:
+            gen_calls_by_lemma.append("Gift")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "wrapped box",
+                    "anchor_type": "contrast",
+                    "hook": "A wrapped Gift box hides deadly poison, never a harmless present.",
+                }
+            )
+        if "lemma: Wahl" in user:
+            gen_calls_by_lemma.append("Wahl")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "ballot wall",
+                    "anchor_type": "sound_alike",
+                    "hook": "At a voting wall you make your Wahl.",
+                }
+            )
+        if "lemma: Schuld" in user:
+            gen_calls_by_lemma.append("Schuld")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "heavy shoulder",
+                    "anchor_type": "sound_alike",
+                    "hook": "Carry heavy guilt on your shoulder to recall Schuld.",
+                }
+            )
+        raise AssertionError(f"Unexpected generator call: {user}")
+
+    def judge_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "lemma: Krieg" in user:
+            judge_calls_by_lemma.append("Krieg")
+            return _judge_json(
+                accuracy=5, memorability=4, added_value=4, verdict="keep"
+            )
+        if "lemma: Gift" in user:
+            judge_calls_by_lemma.append("Gift")
+            if "A plain reminder" in user:
+                return _judge_json(
+                    accuracy=4, memorability=2, added_value=2, verdict="drop"
+                )
+            return _judge_json(
+                accuracy=5, memorability=5, added_value=4, verdict="keep"
+            )
+        if "lemma: Wahl" in user:
+            judge_calls_by_lemma.append("Wahl")
+            # Candidate regenerated after boilerplate QA failure is also dropped -> pruned
+            return _judge_json(
+                accuracy=4, memorability=2, added_value=2, verdict="drop"
+            )
+        if "lemma: Schuld" in user:
+            judge_calls_by_lemma.append("Schuld")
+            return _judge_json(
+                accuracy=5, memorability=4, added_value=4, verdict="keep"
+            )
+        raise AssertionError(f"Unexpected judge call: {user}")
+
+    report_rw = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="refresh-weak",
+        lanes=("grounded",),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+        judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+    )
+
+    reloaded = load_cards(cards_dir)
+    # Krieg strong existing hook kept untouched, zero generator calls
+    assert (
+        reloaded["Krieg|noun|m"].mnemonic
+        == "Hear the loud creak of iron armor whenever Krieg announces war."
+    )
+    assert "Krieg" not in gen_calls_by_lemma
+    assert "Krieg" in judge_calls_by_lemma
+
+    # Gift weak existing hook replaced by regenerated strong hook
+    assert (
+        reloaded["Gift|noun|n"].mnemonic
+        == "A wrapped Gift box hides deadly poison, never a harmless present."
+    )
+    assert "Gift" in gen_calls_by_lemma
+
+    # Wahl legacy "Think of ..." failed QA directly (judge only called on regenerated candidate, not legacy) -> pruned
+    assert reloaded["Wahl|noun|f"].mnemonic is None
+    assert judge_calls_by_lemma.count("Wahl") == 1
+
+    # Winter fabricated etymology on skip_obvious cognate -> pruned with 0 LLM calls
+    assert reloaded["Winter|noun|m"].mnemonic is None
+    assert "Winter" not in gen_calls_by_lemma
+    assert "Winter" not in judge_calls_by_lemma
+
+    # Schuld blank -> ignored in refresh-weak
+    assert reloaded["Schuld|noun|f"].mnemonic is None
+    assert "Schuld" not in gen_calls_by_lemma
+
+    # Treppe locked -> untouched
+    assert reloaded["Treppe|noun|f"].mnemonic == "Think of tripping on a staircase."
+    assert report_rw.by_lane["grounded"].locked == 1
+    assert report_rw.by_lane["grounded"].existing_kept == 1
+    assert report_rw.by_lane["grounded"].kept == 1
+    assert report_rw.by_lane["grounded"].pruned == 2
+
+    # Now run audit-all with resume=True: already-audited slots resume (0 redundant LLM calls),
+    # while blank Schuld gets filled and locked Treppe remains untouched!
+    gen_calls_by_lemma.clear()
+    judge_calls_by_lemma.clear()
+    report_aa = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="audit-all",
+        lanes=("grounded",),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        resume=True,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+        judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+    )
+    reloaded_aa = load_cards(cards_dir)
+    assert (
+        reloaded_aa["Schuld|noun|f"].mnemonic
+        == "Carry heavy guilt on your shoulder to recall Schuld."
+    )
+    assert gen_calls_by_lemma == ["Schuld"]
+    assert judge_calls_by_lemma == ["Schuld"]
+    assert report_aa.by_lane["grounded"].resumed == 4  # Krieg, Gift, Wahl, Winter
+    assert report_aa.by_lane["grounded"].kept == 1
+    assert report_aa.by_lane["grounded"].locked == 1
+    assert reloaded_aa["Treppe|noun|f"].mnemonic == "Think of tripping on a staircase."
+
+
+def test_generate_mnemonics_crash_resume_no_resume_and_fingerprint_invalidation(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from anki_german.mnemonics import JudgeKeepThresholds, generate_mnemonics
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "cards"
+    eval_dir = tmp_path / "eval"
+    ledger_path = tmp_path / "progress.jsonl"
+    _seed_calibrated_judge(eval_dir, "qwen-judge")
+
+    # 3 cards processed alphabetically: Gift (kept), Krieg (pruned -> ""), Wahl (crashes first run)
+    gift = _make_card(
+        "Gift|noun|n", "Gift", "noun", gender="n", definition="poison", story=None
+    )
+    krieg = _make_card(
+        "Krieg|noun|m", "Krieg", "noun", gender="m", definition="war", story=None
+    )
+    wahl = _make_card(
+        "Wahl|noun|f",
+        "Wahl",
+        "noun",
+        gender="f",
+        definition="choice, election",
+        story=None,
+    )
+    save_cards(
+        {c.canonical_key: c for c in (gift, krieg, wahl)},
+        cards_dir,
+        write_all_shards=True,
+    )
+
+    crash_once = {"armed": True}
+    gen_seen: list[str] = []
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "lemma: Gift" in user:
+            gen_seen.append("Gift")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "wrapped box",
+                    "anchor_type": "contrast",
+                    "hook": "A wrapped Gift box hides deadly poison, never a harmless present.",
+                }
+            )
+        if "lemma: Krieg" in user:
+            gen_seen.append("Krieg")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "anchor_type": "sound_alike",
+                    "hook": "Hear the loud creak of iron armor whenever Krieg announces war.",
+                }
+            )
+        if "lemma: Wahl" in user:
+            gen_seen.append("Wahl")
+            if crash_once["armed"]:
+                crash_once["armed"] = False
+                raise RuntimeError("Simulated power loss mid-run")
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "ballot booth",
+                    "anchor_type": "sound_alike",
+                    "hook": "Walk into a booth behind a wall to make your Wahl.",
+                }
+            )
+        raise AssertionError(f"Unexpected call: {user}")
+
+    def judge_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "lemma: Krieg" in user:
+            return _judge_json(
+                accuracy=4, memorability=2, added_value=2, verdict="drop"
+            )
+        return _judge_json(accuracy=5, memorability=4, added_value=4, verdict="keep")
+
+    # Run 1 crashes on Wahl AFTER Gift (kept) and Krieg (pruned "") were persisted
+    with pytest.raises(RuntimeError, match="Simulated power loss"):
+        generate_mnemonics(
+            cards_dir,
+            order_path=None,
+            mode="fill-missing",
+            lanes=("grounded",),
+            model="gemma-4-31b-it",
+            judge_models=("qwen-judge",),
+            eval_dir=eval_dir,
+            progress_ledger=ledger_path,
+            generator_runner=_RoutingFakeLLMRunner(gen_handler),
+            judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+        )
+
+    # Gift's accepted hook is ALREADY atomically persisted to disk despite crash!
+    after_crash = load_cards(cards_dir)
+    assert (
+        after_crash["Gift|noun|n"].mnemonic
+        == "A wrapped Gift box hides deadly poison, never a harmless present."
+    )
+    assert after_crash["Krieg|noun|m"].mnemonic is None
+    assert after_crash["Wahl|noun|f"].mnemonic is None
+
+    # Run 2 restarts with resume=True: skips BOTH Gift (kept) AND Krieg (intentional "" prune)!
+    gen_seen.clear()
+    report_resume = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        resume=True,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+        judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+    )
+    assert gen_seen == ["Wahl"]
+    assert report_resume.by_lane["grounded"].resumed == 2
+    assert report_resume.by_lane["grounded"].kept == 1
+    assert (
+        load_cards(cards_dir)["Wahl|noun|f"].mnemonic
+        == "Walk into a booth behind a wall to make your Wahl."
+    )
+
+    # Run 3 with --no-resume re-evaluates blank Krieg instead of resuming its "" prune
+    gen_seen.clear()
+    report_no_resume = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        resume=False,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+        judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+    )
+    assert gen_seen == ["Krieg"]
+    assert report_no_resume.by_lane["grounded"].resumed == 0
+
+    # Run 4 with changed judge thresholds invalidates judge_fingerprint -> re-evaluates Krieg even with resume=True!
+    gen_seen.clear()
+    report_changed_fp = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        model="gemma-4-31b-it",
+        judge_models=("qwen-judge",),
+        thresholds=JudgeKeepThresholds(min_composite=4.0),
+        eval_dir=eval_dir,
+        progress_ledger=ledger_path,
+        resume=True,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+        judge_runners={"qwen-judge": _RoutingFakeLLMRunner(judge_handler)},
+    )
+    assert gen_seen == ["Krieg"]
+    assert report_changed_fp.by_lane["grounded"].resumed == 0
+
+
+def test_cli_generate_mnemonics_production_flags_panel_guardrails_and_transport_error(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import json
+
+    from anki_german.enrich import TransportAbortError
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "cards"
+    order_path = tmp_path / "order.yaml"
+    eval_dir = tmp_path / "eval"
+    ledger_path = tmp_path / "progress.jsonl"
+
+    krieg = _make_card(
+        "Krieg|noun|m", "Krieg", "noun", gender="m", definition="war", story=None
+    )
+    ende = _make_card(
+        "Ende|noun|n", "Ende", "noun", gender="n", definition="end", story=None
+    )
+    save_cards(
+        {c.canonical_key: c for c in (krieg, ende)},
+        cards_dir,
+        write_all_shards=True,
+    )
+    order = DeckOrder(
+        schema_version=1,
+        policy=OrderPolicy(),
+        summary=OrderSummary(
+            total_count=2,
+            core_count=2,
+            pulled_forward_count=0,
+            added_root_count=0,
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[
+            OrderEntry(key="Krieg|noun|m", origin="core", freq_rank=1, lemma_rank=1),
+            OrderEntry(key="Ende|noun|n", origin="core", freq_rank=2, lemma_rank=2),
+        ],
+    )
+    save_order(order, order_path)
+
+    runner = CliRunner()
+
+    # 1. --dry-run --skip-judge succeeds with zero LLM calls and zero YAML writes
+    res_dry_skip = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--mode",
+            "fill-missing",
+            "--dry-run",
+            "--skip-judge",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--width",
+            "120",
+        ],
+    )
+    assert res_dry_skip.exit_code == 0, res_dry_skip.output
+    assert "0 LLM calls" in res_dry_skip.output
+
+    # 2. --skip-judge without --dry-run or --allow-uncalibrated-write is blocked
+    res_skip_blocked = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--skip-judge",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--progress-ledger",
+            str(ledger_path),
+        ],
+    )
+    assert res_skip_blocked.exit_code == 1
+    assert "allow-uncalibrated-write" in res_skip_blocked.output
+
+    # 3. Uncalibrated --judge-model is blocked with exit code 1
+    res_uncal = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--judge-model",
+            "qwen-judge-a",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--progress-ledger",
+            str(ledger_path),
+        ],
+    )
+    assert res_uncal.exit_code == 1
+    assert "Calibration Gate" in res_uncal.output
+
+    # 4. Self-judge blocked with exit code 1
+    res_self = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--model",
+            "gemma-4-31b-it",
+            "--judge-model",
+            "gemma-4-31b-it",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--progress-ledger",
+            str(ledger_path),
+        ],
+    )
+    assert res_self.exit_code == 1
+
+    # Seed calibration for a 2-judge panel
+    _seed_calibrated_judge(eval_dir, "qwen-judge-a")
+    _seed_calibrated_judge(eval_dir, "qwen-judge-b")
+
+    recorded_temps: list[tuple[str, float]] = []
+
+    class _FakeCLIRunner:
+        def __init__(self, *, base_url: str, model: str, **_kwargs: object) -> None:
+            self.base_url = base_url
+            self.model = model
+
+        def close(self) -> None:
+            return None
+
+        def chat_json(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 450,
+            response_format: dict[str, object] | None = None,
+        ) -> str:
+            recorded_temps.append((self.model, temperature))
+            user = messages[1]["content"]
+            if self.model.startswith("qwen-judge"):
+                return _judge_json(
+                    accuracy=5, memorability=4, added_value=4, verdict="keep"
+                )
+            if "Lane: grounded" in user and "lemma: Krieg" in user:
+                return json.dumps(
+                    {
+                        "skip": False,
+                        "anchor": "creaking iron",
+                        "anchor_type": "sound_alike",
+                        "hook": "Hear the loud creak of iron armor whenever Krieg announces war.",
+                    }
+                )
+            if "Lane: gender" in user and "lemma: Ende" in user:
+                return json.dumps(
+                    {
+                        "skip": False,
+                        "article": "das",
+                        "anchor": "neutral curtain",
+                        "hook": "A neutral curtain drops at das Ende.",
+                    }
+                )
+            return json.dumps(
+                {
+                    "skip": True,
+                    "anchor": "",
+                    "anchor_type": "none",
+                    "scene_action": "",
+                    "article": "",
+                    "hook": "",
+                }
+            )
+
+    monkeypatch.setattr("anki_german.enrich.LLMRunner", _FakeCLIRunner)
+
+    # 5. Repeatable --judge-model panel run with custom temperatures & thresholds
+    res_ok = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--mode",
+            "fill-missing",
+            "--lanes",
+            "grounded,gender",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--model",
+            "gemma-4-31b-it",
+            "--temp-grounded",
+            "0.42",
+            "--temp-gender",
+            "0.28",
+            "--judge-model",
+            "qwen-judge-a",
+            "--judge-model",
+            "qwen-judge-b",
+            "--judge-temperature",
+            "0.1",
+            "--min-accuracy",
+            "4",
+            "--min-memorability",
+            "3",
+            "--min-added-value",
+            "3",
+            "--min-composite",
+            "3.67",
+            "--progress-ledger",
+            str(ledger_path),
+            "--width",
+            "140",
+        ],
+    )
+    assert res_ok.exit_code == 0, res_ok.output
+    assert "qwen-judge-a, qwen-judge-b" in res_ok.output
+    assert "Per-Lane Memory Hooks Outcomes" in res_ok.output
+
+    reloaded = load_cards(cards_dir)
+    assert (
+        reloaded["Krieg|noun|m"].mnemonic
+        == "Hear the loud creak of iron armor whenever Krieg announces war."
+    )
+    assert reloaded["Ende|noun|n"].hook_gender == "A neutral curtain drops at das Ende."
+    assert ("gemma-4-31b-it", 0.42) in recorded_temps
+    assert ("gemma-4-31b-it", 0.28) in recorded_temps
+    assert ("qwen-judge-a", 0.1) in recorded_temps
+    assert ("qwen-judge-b", 0.1) in recorded_temps
+
+    # 6. TransportAbortError exits cleanly with code 2
+    class _FailingTransportRunner(_FakeCLIRunner):
+        def chat_json(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 450,
+            response_format: dict[str, object] | None = None,
+        ) -> str:
+            raise TransportAbortError("LM Studio unreachable")
+
+    monkeypatch.setattr("anki_german.enrich.LLMRunner", _FailingTransportRunner)
+    res_transport = runner.invoke(
+        cli_main,
+        [
+            "generate-mnemonics",
+            "--mode",
+            "fill-missing",
+            "--lanes",
+            "vivid",
+            "--skip-judge",
+            "--allow-uncalibrated-write",
+            "--no-resume",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--progress-ledger",
+            str(ledger_path),
+        ],
+    )
+    assert res_transport.exit_code == 2
+    assert "transport" in res_transport.output.lower()
+
+
+def test_generate_mnemonics_edge_cases_gender_qa_fail_dry_run_and_validation(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from anki_german.mnemonics import (
+        JudgeKeepThresholds,
+        generate_mnemonics,
+        render_generation_summary,
+    )
+    from anki_german.store import load_cards
+
+    cards_dir = tmp_path / "cards"
+    eval_dir = tmp_path / "eval"
+    ledger_path = tmp_path / "edge_progress.jsonl"
+    _seed_calibrated_judge(eval_dir, "qwen-judge")
+
+    # Ende has a bad gender article ("die" instead of "das") -> must fail QA in refresh-weak
+    ende = _make_card(
+        "Ende|noun|n",
+        "Ende",
+        "noun",
+        gender="n",
+        definition="end",
+        story=None,
+        hook_gender="Picture die Ende closing the final chapter.",
+    )
+    # Krieg has weak existing grounded hook -> model fails QA on regen -> pruned to None
+    krieg = _make_card(
+        "Krieg|noun|m",
+        "Krieg",
+        "noun",
+        gender="m",
+        definition="war",
+        story=None,
+        mnemonic="Think of old soldiers marching.",
+    )
+    # Wahl has weak existing grounded hook -> model chooses skip=true -> pruned to None
+    wahl = _make_card(
+        "Wahl|noun|f",
+        "Wahl",
+        "noun",
+        gender="f",
+        definition="choice, election",
+        story=None,
+        mnemonic="Think of a ballot box.",
+    )
+    save_cards(
+        {c.canonical_key: c for c in (ende, krieg, wahl)},
+        cards_dir,
+        write_all_shards=True,
+    )
+    before_bytes = {p.name: p.read_bytes() for p in sorted(cards_dir.glob("*.yaml"))}
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        user = messages[1]["content"]
+        if "Lane: gender" in user and "lemma: Ende" in user:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "article": "das",
+                    "anchor": "neutral curtain",
+                    "hook": "A neutral curtain drops at das Ende.",
+                }
+            )
+        if "Lane: grounded" in user and "lemma: Krieg" in user:
+            # Always fails QA (boilerplate) -> exhausts retries -> qa_failed_pruned
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creak",
+                    "anchor_type": "sound_alike",
+                    "hook": "Think of creaking armor in war.",
+                }
+            )
+        if "Lane: grounded" in user and "lemma: Wahl" in user:
+            return json.dumps(
+                {
+                    "skip": True,
+                    "anchor": "",
+                    "anchor_type": "none",
+                    "hook": "",
+                }
+            )
+        raise AssertionError(f"Unexpected call: {user}")
+
+    # Direct Python API dry_run=True with skip_judge=True writes neither YAML nor ledger
+    dry_report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="refresh-weak",
+        lanes=("grounded", "gender"),
+        dry_run=True,
+        skip_judge=True,
+        max_attempts=1,
+        progress_ledger=ledger_path,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+    )
+    assert dry_report.dry_run is True
+    assert dry_report.updated_keys == ()
+    assert not ledger_path.exists()
+    assert {
+        p.name: p.read_bytes() for p in sorted(cards_dir.glob("*.yaml"))
+    } == before_bytes
+
+    from rich.console import Console
+
+    dry_console = Console(record=True, width=120)
+    render_generation_summary(dry_console, dry_report)
+    dry_text = dry_console.export_text()
+    assert "--dry-run" in dry_text
+    assert "SKIPPED" in dry_text
+
+    # Now execute with skip_judge=True + allow_uncalibrated_write=True -> persists fixes & prunes
+    write_report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="refresh-weak",
+        lanes=("grounded", "gender"),
+        dry_run=False,
+        skip_judge=True,
+        allow_uncalibrated_write=True,
+        max_attempts=1,
+        progress_ledger=ledger_path,
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+    )
+    reloaded = load_cards(cards_dir)
+    assert reloaded["Ende|noun|n"].hook_gender == "A neutral curtain drops at das Ende."
+    assert reloaded["Krieg|noun|m"].mnemonic is None
+    assert reloaded["Wahl|noun|f"].mnemonic is None
+    assert write_report.by_lane["gender"].kept == 1
+    assert write_report.by_lane["grounded"].pruned == 2
+    assert write_report.by_lane["grounded"].skipped_model == 1
+    assert set(write_report.updated_keys) == {
+        "Ende|noun|n",
+        "Krieg|noun|m",
+        "Wahl|noun|f",
+    }
+
+    # Validation checks
+    with pytest.raises(ValueError, match="between 1.0 and 5.0"):
+        JudgeKeepThresholds(min_accuracy=6.0)
+    with pytest.raises(ValueError, match="Unknown mode"):
+        generate_mnemonics(cards_dir, mode="invalid", skip_judge=True, dry_run=True)
+    with pytest.raises(ValueError, match="--max-attempts"):
+        generate_mnemonics(cards_dir, max_attempts=0, skip_judge=True, dry_run=True)
+    with pytest.raises(ValueError, match="--limit"):
+        generate_mnemonics(cards_dir, limit=0, skip_judge=True, dry_run=True)
+    with pytest.raises(ValueError, match="Unknown canonical_key"):
+        generate_mnemonics(
+            cards_dir, keys=["Missing|noun|m"], skip_judge=True, dry_run=True
+        )

@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Protocol
 
 from rich.console import Console
@@ -20,8 +23,13 @@ from anki_german.enrich import (
     verify_us_english,
 )
 from anki_german.store import (
+    DEFAULT_CARDS_DIR,
+    DEFAULT_ORDER_PATH,
     Card,
     _is_field_locked,
+    load_cards,
+    load_order,
+    update_card_hooks_in_store,
     validate_no_raw_html,
     validate_plain_text_no_markdown,
 )
@@ -1079,7 +1087,7 @@ def build_triage_preview(
                     if not has_existing:
                         eligible_count += 1
                 elif mode == "refresh-weak":
-                    if not has_existing or is_boilerplate_opener(existing):
+                    if has_existing:
                         eligible_count += 1
                 else:  # audit-all
                     eligible_count += 1
@@ -1761,4 +1769,1026 @@ def generate_lane_hook(
         raw_response=raw_response,
         error=last_error,
         valid_json=last_valid_json,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Cold Calibrated Cross-Model Judge Gate (ADR-0003 & ADR-0004)
+# ---------------------------------------------------------------------------
+
+DEFAULT_JUDGE_TEMPERATURE = 0.1
+DEFAULT_JUDGE_MAX_TOKENS = 320
+DEFAULT_JUDGE_MAX_ATTEMPTS = 3
+
+
+@dataclass(frozen=True)
+class JudgeKeepThresholds:
+    """Minimum calibrated Cross-Model Judge thresholds required to keep a hook."""
+
+    min_accuracy: float = 4.0
+    min_memorability: float = 3.0
+    min_added_value: float = 3.0
+    min_composite: float = 3.67
+    require_verdict_keep: bool = True
+
+    def __post_init__(self) -> None:
+        for name, val in (
+            ("min_accuracy", self.min_accuracy),
+            ("min_memorability", self.min_memorability),
+            ("min_added_value", self.min_added_value),
+            ("min_composite", self.min_composite),
+        ):
+            if not (1.0 <= float(val) <= 5.0):
+                raise ValueError(f"{name} must be between 1.0 and 5.0 (got {val}).")
+
+
+@dataclass(frozen=True)
+class JudgeGateResult:
+    """Aggregated single-judge or Judge Panel keep/prune decision for one candidate hook."""
+
+    keep: bool
+    verdict: str  # "keep" | "drop" | "disagreement" | "error" | "empty"
+    mean_accuracy: float | None
+    mean_memorability: float | None
+    mean_added_value: float | None
+    mean_composite: float | None
+    panel_size: int
+    valid_judges: int
+    keep_votes: int
+    drop_votes: int
+    per_judge: dict[str, dict[str, Any]] = field(default_factory=dict)
+    reasons: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "keep": self.keep,
+            "verdict": self.verdict,
+            "mean_accuracy": self.mean_accuracy,
+            "mean_memorability": self.mean_memorability,
+            "mean_added_value": self.mean_added_value,
+            "mean_composite": self.mean_composite,
+            "panel_size": self.panel_size,
+            "valid_judges": self.valid_judges,
+            "keep_votes": self.keep_votes,
+            "drop_votes": self.drop_votes,
+            "per_judge": dict(self.per_judge),
+            "reasons": list(self.reasons),
+        }
+
+
+def normalize_judge_models(judge_models: Sequence[str] | str) -> tuple[str, ...]:
+    """Normalize repeatable or comma-separated judge model names preserving order."""
+    raw_items = [judge_models] if isinstance(judge_models, str) else list(judge_models)
+    ordered: list[str] = []
+    seen: set[str] = set()
+    for item in raw_items:
+        for tok in str(item).split(","):
+            cleaned = tok.strip()
+            if not cleaned:
+                continue
+            key = cleaned.lower()
+            if key not in seen:
+                seen.add(key)
+                ordered.append(cleaned)
+    return tuple(ordered)
+
+
+def _validate_judge_guardrails(
+    judge_models: Sequence[str],
+    *,
+    lanes: Sequence[str],
+    generator_model: str | None = None,
+    allow_self_judge: bool = False,
+    allow_uncalibrated: bool = False,
+    eval_dir: Path | None = None,
+    custom_system_prompt: str | None = None,
+) -> tuple[str, ...]:
+    """Enforce self-judge blocking and Calibration Gate for judge_models."""
+    from anki_german.eval_engine import DEFAULT_EVAL_DIR
+    from anki_german.eval_judge import (
+        assert_not_self_judge,
+        require_calibrated_judge_models,
+    )
+
+    models = normalize_judge_models(judge_models)
+    if not models:
+        raise ValueError("At least one judge model is required.")
+
+    eff_eval_dir = eval_dir if eval_dir is not None else DEFAULT_EVAL_DIR
+    if allow_uncalibrated:
+        if generator_model is not None:
+            assert_not_self_judge(
+                models, generator_model, allow_self_judge=allow_self_judge
+            )
+    else:
+        require_calibrated_judge_models(
+            models,
+            task="memory_hooks",
+            lanes=lanes,
+            custom_system_prompt=custom_system_prompt,
+            generator_model=generator_model,
+            allow_self_judge=allow_self_judge,
+            eval_dir=eff_eval_dir,
+        )
+    return models
+
+
+def judge_hook_candidate(
+    card: Card,
+    lane: str,
+    candidate_hook: str,
+    *,
+    judge_models: Sequence[str],
+    judge_runners: Mapping[str, LLMChatRunner]
+    | Callable[[str], LLMChatRunner]
+    | None = None,
+    judge_base_url: str = "http://127.0.0.1:1234/v1",
+    generator_model: str | None = None,
+    thresholds: JudgeKeepThresholds = JudgeKeepThresholds(),
+    temperature: float = DEFAULT_JUDGE_TEMPERATURE,
+    max_tokens: int = DEFAULT_JUDGE_MAX_TOKENS,
+    max_attempts: int = DEFAULT_JUDGE_MAX_ATTEMPTS,
+    eval_dir: Path | None = None,
+    allow_self_judge: bool = False,
+    allow_uncalibrated: bool = False,
+    verify_calibration: bool = True,
+    custom_system_prompt: str | None = None,
+    clock: Callable[[], float] = time.perf_counter,
+) -> JudgeGateResult:
+    """Gate one candidate Memory Hook with a cold calibrated Cross-Model Judge or Judge Panel."""
+    from anki_german.enrich import LLMRunner
+    from anki_german.eval_judge import (
+        _judge_response_schema,
+        _score_one_item_with_judge,
+        build_judge_user_prompt,
+        default_judge_system_prompt,
+    )
+
+    _require_canonical_lane(lane)
+    models = (
+        _validate_judge_guardrails(
+            judge_models,
+            lanes=(lane,),
+            generator_model=generator_model,
+            allow_self_judge=allow_self_judge,
+            allow_uncalibrated=allow_uncalibrated,
+            eval_dir=eval_dir,
+            custom_system_prompt=custom_system_prompt,
+        )
+        if verify_calibration
+        else normalize_judge_models(judge_models)
+    )
+    if not models:
+        raise ValueError("At least one judge model is required.")
+
+    clean_hook = (candidate_hook or "").strip()
+    if not clean_hook:
+        return JudgeGateResult(
+            keep=False,
+            verdict="empty",
+            mean_accuracy=None,
+            mean_memorability=None,
+            mean_added_value=None,
+            mean_composite=None,
+            panel_size=len(models),
+            valid_judges=0,
+            keep_votes=0,
+            drop_votes=0,
+            per_judge={},
+            reasons=("empty_candidate",),
+        )
+
+    system_prompt = (
+        custom_system_prompt
+        if custom_system_prompt is not None
+        else default_judge_system_prompt("memory_hooks", lane=lane)
+    )
+    user_prompt = build_judge_user_prompt(
+        card,
+        task="memory_hooks",
+        lane=lane,
+        candidate_output=clean_hook,
+    )
+    response_schema = _judge_response_schema()
+
+    per_judge_dicts: dict[str, dict[str, Any]] = {}
+    accs: list[float] = []
+    mems: list[float] = []
+    vals: list[float] = []
+    comps: list[float] = []
+    keep_votes = 0
+    drop_votes = 0
+
+    for model in models:
+        owned_runner: LLMRunner | None = None
+        if isinstance(judge_runners, Mapping):
+            runner = judge_runners[model]
+        elif callable(judge_runners):
+            runner = judge_runners(model)
+        else:
+            owned_runner = LLMRunner(base_url=judge_base_url, model=model)
+            runner = owned_runner
+
+        try:
+            score = _score_one_item_with_judge(
+                judge_model=model,
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                runner=runner,
+                temperature=float(temperature),
+                max_tokens=int(max_tokens),
+                max_attempts=max(1, int(max_attempts)),
+                response_schema=response_schema,
+                clock=clock,
+            )
+        finally:
+            if owned_runner is not None:
+                owned_runner.close()
+
+        per_judge_dicts[model] = {
+            "accuracy": score.accuracy,
+            "memorability": score.memorability,
+            "added_value": score.added_value,
+            "composite_score": score.composite_score,
+            "verdict": score.verdict,
+            "rationale": score.rationale,
+            "error": score.error,
+        }
+        if score.valid:
+            assert score.accuracy is not None
+            assert score.memorability is not None
+            assert score.added_value is not None
+            assert score.composite_score is not None
+            accs.append(float(score.accuracy))
+            mems.append(float(score.memorability))
+            vals.append(float(score.added_value))
+            comps.append(float(score.composite_score))
+            if score.verdict == "keep":
+                keep_votes += 1
+            elif score.verdict == "drop":
+                drop_votes += 1
+
+    panel_size = len(models)
+    valid_judges = len(comps)
+    if valid_judges == 0:
+        return JudgeGateResult(
+            keep=False,
+            verdict="error",
+            mean_accuracy=None,
+            mean_memorability=None,
+            mean_added_value=None,
+            mean_composite=None,
+            panel_size=panel_size,
+            valid_judges=0,
+            keep_votes=0,
+            drop_votes=0,
+            per_judge=per_judge_dicts,
+            reasons=("all_judges_failed",),
+        )
+
+    mean_acc = round(sum(accs) / valid_judges, 4)
+    mean_mem = round(sum(mems) / valid_judges, 4)
+    mean_val = round(sum(vals) / valid_judges, 4)
+    mean_comp = round(sum(comps) / valid_judges, 4)
+
+    majority_needed = panel_size / 2.0
+    if keep_votes > majority_needed:
+        panel_verdict = "keep"
+    elif drop_votes > majority_needed:
+        panel_verdict = "drop"
+    else:
+        panel_verdict = "disagreement"
+
+    reasons: list[str] = []
+    if valid_judges < panel_size and panel_verdict != "keep":
+        reasons.append(f"incomplete_panel:{valid_judges}/{panel_size}")
+    if thresholds.require_verdict_keep and panel_verdict != "keep":
+        reasons.append(f"verdict_not_keep:{panel_verdict}")
+    if mean_acc < thresholds.min_accuracy:
+        reasons.append(f"accuracy_below_min:{mean_acc}<{thresholds.min_accuracy}")
+    if mean_mem < thresholds.min_memorability:
+        reasons.append(
+            f"memorability_below_min:{mean_mem}<{thresholds.min_memorability}"
+        )
+    if mean_val < thresholds.min_added_value:
+        reasons.append(f"added_value_below_min:{mean_val}<{thresholds.min_added_value}")
+    if mean_comp < thresholds.min_composite:
+        reasons.append(f"composite_below_min:{mean_comp}<{thresholds.min_composite}")
+
+    return JudgeGateResult(
+        keep=not reasons,
+        verdict=panel_verdict,
+        mean_accuracy=mean_acc,
+        mean_memorability=mean_mem,
+        mean_added_value=mean_val,
+        mean_composite=mean_comp,
+        panel_size=panel_size,
+        valid_judges=valid_judges,
+        keep_votes=keep_votes,
+        drop_votes=drop_votes,
+        per_judge=per_judge_dicts,
+        reasons=tuple(reasons),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Crash-Resumable Progress Ledger & Fingerprinting (ADR-0004)
+# ---------------------------------------------------------------------------
+
+DEFAULT_PROGRESS_LEDGER_PATH = Path("data/mnemonics_progress.jsonl")
+
+
+@dataclass(frozen=True)
+class ProgressLedgerEntry:
+    """One persisted crash-resumable `(canonical_key, lane)` evaluation record."""
+
+    canonical_key: str
+    lane: str
+    mode: str
+    triage_tier: str
+    prompt_sha256: str
+    judge_fingerprint: str
+    decision: str
+    hook: str
+    anchor: str
+    judge_scores: dict[str, Any] | None
+    timestamp: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "canonical_key": self.canonical_key,
+            "lane": self.lane,
+            "mode": self.mode,
+            "triage_tier": self.triage_tier,
+            "prompt_sha256": self.prompt_sha256,
+            "judge_fingerprint": self.judge_fingerprint,
+            "decision": self.decision,
+            "hook": self.hook,
+            "anchor": self.anchor,
+            "judge_scores": dict(self.judge_scores)
+            if isinstance(self.judge_scores, Mapping)
+            else None,
+            "timestamp": self.timestamp,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> ProgressLedgerEntry:
+        raw_scores = data.get("judge_scores")
+        return cls(
+            canonical_key=str(data["canonical_key"]),
+            lane=str(data["lane"]),
+            mode=str(data.get("mode", "")),
+            triage_tier=str(data.get("triage_tier", "")),
+            prompt_sha256=str(data.get("prompt_sha256", "")),
+            judge_fingerprint=str(data.get("judge_fingerprint", "")),
+            decision=str(data.get("decision", "")),
+            hook=str(data.get("hook", "")),
+            anchor=str(data.get("anchor", "")),
+            judge_scores=dict(raw_scores) if isinstance(raw_scores, Mapping) else None,
+            timestamp=str(data.get("timestamp", "")),
+        )
+
+
+def compute_judge_fingerprint(
+    *,
+    lane: str,
+    judge_models: Sequence[str] = (),
+    judge_temperature: float = DEFAULT_JUDGE_TEMPERATURE,
+    thresholds: JudgeKeepThresholds = JudgeKeepThresholds(),
+    skip_judge: bool = False,
+    custom_system_prompt: str | None = None,
+) -> str:
+    """Compute canonical SHA-256 fingerprint for the judge gate configuration on `lane`."""
+    from anki_german.eval_judge import compute_judge_prompt_sha256_for_lanes
+
+    _require_canonical_lane(lane)
+    if skip_judge:
+        payload: dict[str, Any] = {
+            "lane": lane,
+            "skip_judge": True,
+        }
+    else:
+        models = sorted(m.lower() for m in normalize_judge_models(judge_models))
+        judge_prompt_sha = compute_judge_prompt_sha256_for_lanes(
+            "memory_hooks",
+            (lane,),
+            custom_system_prompt=custom_system_prompt,
+        )
+        payload = {
+            "lane": lane,
+            "skip_judge": False,
+            "judge_models": models,
+            "judge_prompt_sha256": judge_prompt_sha,
+            "judge_temperature": round(float(judge_temperature), 6),
+            "thresholds": {
+                "min_accuracy": float(thresholds.min_accuracy),
+                "min_memorability": float(thresholds.min_memorability),
+                "min_added_value": float(thresholds.min_added_value),
+                "min_composite": float(thresholds.min_composite),
+                "require_verdict_keep": bool(thresholds.require_verdict_keep),
+            },
+        }
+    blob = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def load_progress_ledger(
+    path: Path,
+) -> dict[tuple[str, str], ProgressLedgerEntry]:
+    """Load latest `(canonical_key, lane)` records from JSONL, ignoring corrupt/truncated lines."""
+    if not path.is_file():
+        return {}
+    entries: dict[tuple[str, str], ProgressLedgerEntry] = {}
+    with path.open("r", encoding="utf-8") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                data = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(data, Mapping):
+                continue
+            if "canonical_key" not in data or "lane" not in data:
+                continue
+            entry = ProgressLedgerEntry.from_dict(data)
+            entries[(entry.canonical_key, entry.lane)] = entry
+    return entries
+
+
+def append_progress_ledger_entry(
+    path: Path,
+    entry: ProgressLedgerEntry,
+) -> None:
+    """Append and flush one JSONL entry immediately for crash-resumable progress."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(entry.to_dict(), sort_keys=True, ensure_ascii=False) + "\n"
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(line)
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
+# ---------------------------------------------------------------------------
+# Production Orchestrator & Rich Summary (ADR-0004)
+# ---------------------------------------------------------------------------
+
+DEFAULT_GENERATOR_BASE_URL = "http://127.0.0.1:1234/v1"
+DEFAULT_GENERATOR_MODEL = "gemma-4-31b-it"
+
+
+@dataclass
+class LaneRunStats:
+    """Per-lane execution counters for a `generate_mnemonics` run."""
+
+    lane: str
+    total_cards: int = 0
+    skip_obvious: int = 0
+    high_priority: int = 0
+    standard_review: int = 0
+    locked: int = 0
+    already_populated: int = 0
+    resumed: int = 0
+    audited_existing: int = 0
+    existing_kept: int = 0
+    generated: int = 0
+    kept: int = 0
+    pruned: int = 0
+    skipped_model: int = 0
+    populated_before: int = 0
+    populated_after: int = 0
+
+
+@dataclass(frozen=True)
+class MnemonicGenerationReport:
+    """Summary report returned by `generate_mnemonics`."""
+
+    mode: str
+    lanes: tuple[str, ...]
+    dry_run: bool
+    total_deck_cards: int
+    selected_cards: int
+    generator_model: str
+    judge_models: tuple[str, ...]
+    skip_judge: bool
+    progress_ledger: Path | None
+    by_lane: dict[str, LaneRunStats]
+    updated_keys: tuple[str, ...]
+    any_hook_before: int
+    any_hook_after: int
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _card_has_any_hook(card: Card) -> bool:
+    return bool(
+        (card.mnemonic or "").strip()
+        or (card.hook_vivid or "").strip()
+        or (card.hook_gender or "").strip()
+    )
+
+
+def _with_updated_hook(card: Card, yaml_field: str, value: str | None) -> Card:
+    cleaned = value.strip() if isinstance(value, str) else ""
+    normalized: str | None = cleaned if cleaned else None
+    return Card(
+        canonical_key=card.canonical_key,
+        lemma=card.lemma,
+        pos=card.pos,
+        ipa=card.ipa,
+        morphology=dict(card.morphology),
+        word_sub_hint=card.word_sub_hint,
+        parts=list(card.parts),
+        definition=card.definition,
+        disambig_hint=card.disambig_hint,
+        example=card.example,
+        story=card.story,
+        mnemonic=normalized if yaml_field == "mnemonic" else card.mnemonic,
+        hook_vivid=normalized if yaml_field == "hook_vivid" else card.hook_vivid,
+        hook_gender=normalized if yaml_field == "hook_gender" else card.hook_gender,
+        tts_override=dict(card.tts_override) if card.tts_override is not None else None,
+        make_prod=card.make_prod,
+        locked_fields=list(card.locked_fields),
+    )
+
+
+def _select_cards_for_run(
+    context: DeckTriageContext,
+    *,
+    keys: Sequence[str] | None,
+    limit: int | None,
+) -> list[Card]:
+    if limit is not None and limit <= 0:
+        raise ValueError(f"--limit must be a positive integer (got {limit}).")
+    if keys:
+        requested: list[str] = []
+        seen_keys: set[str] = set()
+        for raw_key in keys:
+            clean_key = raw_key.strip()
+            if clean_key and clean_key not in seen_keys:
+                seen_keys.add(clean_key)
+                requested.append(clean_key)
+        missing = [k for k in requested if k not in context.cards_by_key]
+        if missing:
+            raise ValueError(f"Unknown canonical_key(s): {', '.join(missing)}")
+        selected = [context.cards_by_key[k] for k in requested]
+    else:
+        ordered_keys = sorted(
+            context.cards_by_key.keys(),
+            key=lambda k: (context.order_positions.get(k, 10**9), k),
+        )
+        selected = [context.cards_by_key[k] for k in ordered_keys]
+
+    if limit is not None:
+        selected = selected[:limit]
+    return selected
+
+
+def _execution_lane_order(parsed_lanes: Sequence[str]) -> tuple[str, ...]:
+    """Ensure `grounded` runs before `vivid` when both are requested so `vivid` sees live grounded text."""
+    lanes_list = list(parsed_lanes)
+    if "grounded" in lanes_list and "vivid" in lanes_list:
+        g_idx = lanes_list.index("grounded")
+        v_idx = lanes_list.index("vivid")
+        if g_idx > v_idx:
+            lanes_list.pop(g_idx)
+            lanes_list.insert(v_idx, "grounded")
+    return tuple(lanes_list)
+
+
+def generate_mnemonics(
+    cards_dir: Path = DEFAULT_CARDS_DIR,
+    *,
+    order_path: Path | None = DEFAULT_ORDER_PATH,
+    mode: str = "fill-missing",
+    lanes: str | Sequence[str] | None = None,
+    keys: Sequence[str] | None = None,
+    limit: int | None = None,
+    dry_run: bool = False,
+    base_url: str = DEFAULT_GENERATOR_BASE_URL,
+    model: str = DEFAULT_GENERATOR_MODEL,
+    lane_temperatures: Mapping[str, float] | None = None,
+    max_attempts: int = 3,
+    judge_models: Sequence[str] = (),
+    judge_base_url: str | None = None,
+    judge_temperature: float = DEFAULT_JUDGE_TEMPERATURE,
+    thresholds: JudgeKeepThresholds = JudgeKeepThresholds(),
+    eval_dir: Path | None = None,
+    allow_self_judge: bool = False,
+    skip_judge: bool = False,
+    allow_uncalibrated_write: bool = False,
+    progress_ledger: Path | None = DEFAULT_PROGRESS_LEDGER_PATH,
+    resume: bool = True,
+    generator_runner: LLMChatRunner | None = None,
+    judge_runners: Mapping[str, LLMChatRunner]
+    | Callable[[str], LLMChatRunner]
+    | None = None,
+    clock: Callable[[], float] = time.perf_counter,
+) -> MnemonicGenerationReport:
+    """Run the production Memory Hooks pipeline with calibrated judge pruning and crash-resumable ledger."""
+    from anki_german.enrich import LLMRunner
+
+    norm_mode = mode.strip().lower()
+    if norm_mode not in VALID_GENERATION_MODES:
+        raise ValueError(
+            f"Unknown mode {mode!r} (valid: {', '.join(VALID_GENERATION_MODES)})."
+        )
+    if max_attempts <= 0:
+        raise ValueError(f"--max-attempts must be positive (got {max_attempts}).")
+
+    parsed_lanes = parse_hook_lanes(lanes)
+    exec_lanes = _execution_lane_order(parsed_lanes)
+    eff_temps: dict[str, float] = {
+        lane: (
+            float(lane_temperatures[lane])
+            if lane_temperatures is not None and lane in lane_temperatures
+            else HOOK_LANES[lane].default_temperature
+        )
+        for lane in parsed_lanes
+    }
+
+    if skip_judge:
+        if not dry_run and not allow_uncalibrated_write:
+            raise ValueError(
+                "--skip-judge is blocked from mutating Card Source unless "
+                "--allow-uncalibrated-write is explicitly passed (or run with --dry-run)."
+            )
+        norm_judge_models: tuple[str, ...] = ()
+    else:
+        norm_judge_models = normalize_judge_models(judge_models)
+        if not norm_judge_models:
+            raise ValueError(
+                "At least one calibrated --judge-model is required for non-dry-run generation "
+                "(or pass --dry-run to preview triage, or --skip-judge --allow-uncalibrated-write to override)."
+            )
+        _validate_judge_guardrails(
+            norm_judge_models,
+            lanes=parsed_lanes,
+            generator_model=model,
+            allow_self_judge=allow_self_judge,
+            allow_uncalibrated=allow_uncalibrated_write,
+            eval_dir=eval_dir,
+        )
+
+    cards = load_cards(cards_dir)
+    order_positions = (
+        load_order(order_path).position_map()
+        if order_path is not None and order_path.is_file()
+        else {}
+    )
+    context = build_deck_triage_context(cards, order_positions=order_positions)
+    selected_cards = _select_cards_for_run(context, keys=keys, limit=limit)
+
+    lane_prompt_shas = {lane: compute_lane_prompt_sha256(lane) for lane in parsed_lanes}
+    lane_judge_fps = {
+        lane: compute_judge_fingerprint(
+            lane=lane,
+            judge_models=norm_judge_models,
+            judge_temperature=judge_temperature,
+            thresholds=thresholds,
+            skip_judge=skip_judge,
+        )
+        for lane in parsed_lanes
+    }
+
+    ledger_entries = (
+        load_progress_ledger(progress_ledger)
+        if (resume and progress_ledger is not None)
+        else {}
+    )
+
+    stats_by_lane: dict[str, LaneRunStats] = {
+        lane: LaneRunStats(lane=lane, total_cards=len(selected_cards))
+        for lane in parsed_lanes
+    }
+    any_hook_before = sum(1 for c in selected_cards if _card_has_any_hook(c))
+    for card in selected_cards:
+        for lane in parsed_lanes:
+            cfg = HOOK_LANES[lane]
+            if (getattr(card, cfg.yaml_field) or "").strip():
+                stats_by_lane[lane].populated_before += 1
+
+    owned_gen_runner: LLMRunner | None = None
+    owned_judge_runners: dict[str, LLMRunner] = {}
+    eff_judge_base_url = judge_base_url or base_url
+
+    def _get_gen_runner() -> LLMChatRunner:
+        nonlocal owned_gen_runner
+        if generator_runner is not None:
+            return generator_runner
+        if owned_gen_runner is None:
+            owned_gen_runner = LLMRunner(base_url=base_url, model=model)
+        return owned_gen_runner
+
+    def _get_judge_runner(j_model: str) -> LLMChatRunner:
+        if isinstance(judge_runners, Mapping):
+            return judge_runners[j_model]
+        if callable(judge_runners):
+            return judge_runners(j_model)
+        if j_model not in owned_judge_runners:
+            owned_judge_runners[j_model] = LLMRunner(
+                base_url=eff_judge_base_url, model=j_model
+            )
+        return owned_judge_runners[j_model]
+
+    updated_keys_set: set[str] = set()
+    final_cards: list[Card] = []
+
+    try:
+        for orig_card in selected_cards:
+            current_card = orig_card
+            is_homograph = current_card.lemma in context.multi_gender_noun_lemmas
+
+            for lane in exec_lanes:
+                cfg = HOOK_LANES[lane]
+                st = stats_by_lane[lane]
+                locked_set = frozenset(current_card.locked_fields)
+
+                if _is_field_locked(cfg.yaml_field, locked_set):
+                    st.locked += 1
+                    continue
+
+                decision = triage_card_for_lane(current_card, lane, context)
+                if decision.tier == "skip_obvious":
+                    st.skip_obvious += 1
+                elif decision.tier == "high_priority":
+                    st.high_priority += 1
+                else:
+                    st.standard_review += 1
+
+                existing = (getattr(current_card, cfg.yaml_field) or "").strip()
+                has_existing = bool(existing)
+
+                prior = ledger_entries.get((current_card.canonical_key, lane))
+                ledger_matched = (
+                    resume
+                    and prior is not None
+                    and prior.prompt_sha256 == lane_prompt_shas[lane]
+                    and prior.judge_fingerprint == lane_judge_fps[lane]
+                    and prior.hook == existing
+                )
+
+                if ledger_matched:
+                    st.resumed += 1
+                    continue
+
+                if norm_mode == "fill-missing" and has_existing:
+                    st.already_populated += 1
+                    continue
+
+                if norm_mode == "refresh-weak" and not has_existing:
+                    continue
+
+                peer_grounded = (
+                    (current_card.mnemonic or "").strip() if lane == "vivid" else ""
+                )
+
+                final_hook = existing
+                final_anchor = ""
+                ledger_decision = ""
+                judge_scores_dict: dict[str, Any] | None = None
+
+                def _judge_text(
+                    text: str,
+                    *,
+                    _card: Card = current_card,
+                    _lane: str = lane,
+                ) -> JudgeGateResult:
+                    return judge_hook_candidate(
+                        _card,
+                        _lane,
+                        text,
+                        judge_models=norm_judge_models,
+                        judge_runners=_get_judge_runner,
+                        generator_model=model,
+                        thresholds=thresholds,
+                        temperature=judge_temperature,
+                        max_attempts=max_attempts,
+                        eval_dir=eval_dir,
+                        allow_self_judge=allow_self_judge,
+                        allow_uncalibrated=allow_uncalibrated_write,
+                        verify_calibration=False,
+                        clock=clock,
+                    )
+
+                need_generation = False
+
+                if has_existing:
+                    # refresh-weak or audit-all auditing existing non-empty hook
+                    st.audited_existing += 1
+                    existing_qa = validate_hook_candidate(
+                        existing,
+                        card=current_card,
+                        lane=lane,
+                        require_anchor=False,
+                        enforce_boilerplate_guard=True,
+                        is_multi_gender_homograph=is_homograph,
+                        peer_hook=peer_grounded,
+                    )
+                    if not existing_qa.passed:
+                        need_generation = True
+                    elif skip_judge:
+                        st.existing_kept += 1
+                        ledger_decision = "existing_kept"
+                        final_hook = existing
+                    else:
+                        existing_judge = _judge_text(existing)
+                        judge_scores_dict = existing_judge.to_dict()
+                        if existing_judge.keep:
+                            st.existing_kept += 1
+                            ledger_decision = "existing_kept"
+                            final_hook = existing
+                        else:
+                            need_generation = True
+                else:
+                    # fill-missing or audit-all filling blank slot
+                    if decision.tier == "skip_obvious":
+                        ledger_decision = "skip_obvious"
+                        final_hook = ""
+                    else:
+                        need_generation = True
+
+                if need_generation:
+                    if decision.tier == "skip_obvious":
+                        # Weak existing hook on an obvious-skip slot -> prune to ""
+                        final_hook = ""
+                        final_anchor = ""
+                        ledger_decision = (
+                            "judge_pruned"
+                            if judge_scores_dict is not None
+                            else "qa_failed_pruned"
+                        )
+                        st.pruned += 1
+                    else:
+                        st.generated += 1
+                        gen_res = generate_lane_hook(
+                            current_card,
+                            lane,
+                            context=context,
+                            triage=decision,
+                            runner=_get_gen_runner(),
+                            temperature=eff_temps[lane],
+                            max_attempts=max_attempts,
+                            existing_grounded=peer_grounded,
+                            clock=clock,
+                        )
+                        if gen_res.skipped or not gen_res.hook:
+                            final_hook = ""
+                            final_anchor = ""
+                            if gen_res.passed_qa:
+                                ledger_decision = "generated_skipped"
+                                st.skipped_model += 1
+                                if has_existing:
+                                    st.pruned += 1
+                            else:
+                                ledger_decision = "qa_failed_pruned"
+                                st.pruned += 1
+                        elif skip_judge:
+                            final_hook = gen_res.hook
+                            final_anchor = gen_res.anchor
+                            ledger_decision = "generated_kept"
+                            judge_scores_dict = None
+                            st.kept += 1
+                        else:
+                            cand_judge = _judge_text(gen_res.hook)
+                            judge_scores_dict = cand_judge.to_dict()
+                            if cand_judge.keep:
+                                final_hook = gen_res.hook
+                                final_anchor = gen_res.anchor
+                                ledger_decision = "generated_kept"
+                                st.kept += 1
+                            else:
+                                final_hook = ""
+                                final_anchor = gen_res.anchor
+                                ledger_decision = "judge_pruned"
+                                st.pruned += 1
+
+                if final_hook != existing:
+                    update_card_hooks_in_store(
+                        cards_dir,
+                        {
+                            current_card.canonical_key: {
+                                cfg.yaml_field: final_hook or None
+                            }
+                        },
+                        dry_run=dry_run,
+                    )
+                    current_card = _with_updated_hook(
+                        current_card, cfg.yaml_field, final_hook or None
+                    )
+                    if not dry_run:
+                        updated_keys_set.add(current_card.canonical_key)
+
+                if not dry_run and progress_ledger is not None and ledger_decision:
+                    entry = ProgressLedgerEntry(
+                        canonical_key=current_card.canonical_key,
+                        lane=lane,
+                        mode=norm_mode,
+                        triage_tier=decision.tier,
+                        prompt_sha256=lane_prompt_shas[lane],
+                        judge_fingerprint=lane_judge_fps[lane],
+                        decision=ledger_decision,
+                        hook=final_hook,
+                        anchor=final_anchor,
+                        judge_scores=judge_scores_dict,
+                        timestamp=_utc_now_iso(),
+                    )
+                    append_progress_ledger_entry(progress_ledger, entry)
+                    ledger_entries[(current_card.canonical_key, lane)] = entry
+
+            final_cards.append(current_card)
+    finally:
+        if owned_gen_runner is not None:
+            owned_gen_runner.close()
+        for r in owned_judge_runners.values():
+            r.close()
+
+    any_hook_after = sum(1 for c in final_cards if _card_has_any_hook(c))
+    for card in final_cards:
+        for lane in parsed_lanes:
+            cfg = HOOK_LANES[lane]
+            if (getattr(card, cfg.yaml_field) or "").strip():
+                stats_by_lane[lane].populated_after += 1
+
+    return MnemonicGenerationReport(
+        mode=norm_mode,
+        lanes=parsed_lanes,
+        dry_run=dry_run,
+        total_deck_cards=len(context.cards_by_key),
+        selected_cards=len(selected_cards),
+        generator_model=model,
+        judge_models=norm_judge_models,
+        skip_judge=skip_judge,
+        progress_ledger=progress_ledger,
+        by_lane=stats_by_lane,
+        updated_keys=tuple(sorted(updated_keys_set)),
+        any_hook_before=any_hook_before,
+        any_hook_after=any_hook_after,
+    )
+
+
+def render_generation_summary(
+    console: Console, report: MnemonicGenerationReport
+) -> None:
+    """Render a Rich per-lane production summary table for `generate-mnemonics`."""
+    judge_desc = (
+        "SKIPPED (--skip-judge)"
+        if report.skip_judge
+        else ", ".join(report.judge_models)
+    )
+    dry_suffix = (
+        " [yellow](--dry-run: 0 YAML writes)[/yellow]" if report.dry_run else ""
+    )
+    console.print(
+        f"[bold]Memory Hooks Generation Summary[/bold]{dry_suffix} — "
+        f"mode=[cyan]{report.mode}[/cyan], "
+        f"selected=[bold]{report.selected_cards:,}[/bold]/{report.total_deck_cards:,} cards, "
+        f"generator=[bold]{report.generator_model}[/bold], "
+        f"judge=[bold]{judge_desc}[/bold]"
+    )
+
+    table = Table(title="Per-Lane Memory Hooks Outcomes")
+    table.add_column("Lane", style="bold cyan", no_wrap=True)
+    table.add_column("Skip Obv", justify="right")
+    table.add_column("High Pri", justify="right", style="yellow")
+    table.add_column("Std Rev", justify="right")
+    table.add_column("Resumed", justify="right", style="dim")
+    table.add_column("Locked", justify="right", style="magenta")
+    table.add_column("Gen", justify="right")
+    table.add_column("Kept", justify="right", style="green")
+    table.add_column("Exist Kept", justify="right", style="cyan")
+    table.add_column("Pruned", justify="right", style="red")
+    table.add_column("Coverage", justify="right", style="bold")
+
+    for lane in report.lanes:
+        st = report.by_lane[lane]
+        cfg = HOOK_LANES[lane]
+        total = max(st.total_cards, 1)
+        cov_pct = 100.0 * st.populated_after / total
+        table.add_row(
+            f"{lane} ({cfg.badge})",
+            f"{st.skip_obvious:,}",
+            f"{st.high_priority:,}",
+            f"{st.standard_review:,}",
+            f"{st.resumed:,}",
+            f"{st.locked:,}",
+            f"{st.generated:,}",
+            f"{st.kept:,}",
+            f"{st.existing_kept:,}",
+            f"{st.pruned:,}",
+            f"{st.populated_before:,}->{st.populated_after:,} ({cov_pct:.1f}%)",
+        )
+
+    console.print(table)
+    sel = max(report.selected_cards, 1)
+    console.print(
+        f"Any-hook coverage (selected): "
+        f"[bold]{report.any_hook_before:,} -> {report.any_hook_after:,}[/bold] "
+        f"({100.0 * report.any_hook_after / sel:.1f}%), "
+        f"updated cards: [bold]{len(report.updated_keys):,}[/bold]"
     )
