@@ -72,6 +72,13 @@ from anki_german.eval_judge import (
     render_judge_run_summary,
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
+from anki_german.mnemonics import (
+    CANONICAL_HOOK_LANES,
+    VALID_GENERATION_MODES,
+    build_triage_preview,
+    parse_hook_lanes,
+    render_triage_preview,
+)
 from anki_german.order import (
     PlanBundle,
     build_clean_plan,
@@ -89,6 +96,7 @@ from anki_german.store import (
     Card,
     FrozenOrderError,
     RefreshGrammarReport,
+    StoreError,
     add_missing_cards,
     load_cards,
     load_order,
@@ -2230,6 +2238,109 @@ def eval_status_cmd(
         limit=limit,
     )
     render_eval_status(out_console, status)
+
+
+@main.command("generate-mnemonics")
+@click.option(
+    "--mode",
+    type=click.Choice(VALID_GENERATION_MODES, case_sensitive=False),
+    default="fill-missing",
+    show_default=True,
+    help="Generation/audit mode for Memory Hooks.",
+)
+@click.option(
+    "--lanes",
+    default=",".join(CANONICAL_HOOK_LANES),
+    show_default=True,
+    help="Comma-separated Memory Hook lanes to inspect or generate (grounded,vivid,gender).",
+)
+@click.option(
+    "--keys",
+    default=None,
+    help="Optional comma-separated canonical_key filter for targeted previews or rewrites.",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    show_default=True,
+    help="Canonical Card Source shard directory.",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    show_default=True,
+    help="Deck Order manifest used for queue-position prioritization.",
+)
+@click.option(
+    "--limit",
+    type=int,
+    default=None,
+    help="Optional maximum number of cards to inspect in Deck Order.",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    help="Preview per-lane deterministic triage with zero LLM calls and zero YAML writes.",
+)
+@click.option(
+    "--width",
+    type=int,
+    default=None,
+    help="Optional Rich console width override.",
+)
+def generate_mnemonics_cmd(
+    mode: str,
+    lanes: str,
+    keys: str | None,
+    cards_dir: Path,
+    order_path: Path,
+    limit: int | None,
+    dry_run: bool,
+    width: int | None,
+) -> None:
+    """Preview per-lane Memory Hook triage (--dry-run) or run dedicated local-AI hook generation."""
+    out_console = Console(width=width) if width is not None else console
+
+    try:
+        parsed_lanes = parse_hook_lanes(lanes)
+    except ValueError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    if not dry_run:
+        out_console.print(
+            "[yellow]Non-dry-run Memory Hook generation is not enabled yet "
+            "(tracked in issue #42). Re-run with --dry-run to preview per-lane "
+            "deterministic triage with zero LLM calls and zero YAML writes.[/yellow]"
+        )
+        raise SystemExit(1)
+
+    parsed_keys = (
+        [k.strip() for k in keys.split(",") if k.strip()] if keys is not None else None
+    )
+
+    try:
+        cards = load_cards(cards_dir)
+        order_positions = (
+            load_order(order_path).position_map() if order_path.is_file() else {}
+        )
+        report = build_triage_preview(
+            cards,
+            order_positions=order_positions,
+            lanes=parsed_lanes,
+            keys=parsed_keys,
+            limit=limit,
+            mode=mode.lower(),
+        )
+    except (ValueError, StoreError, FileNotFoundError) as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    render_triage_preview(out_console, report)
 
 
 if __name__ == "__main__":
