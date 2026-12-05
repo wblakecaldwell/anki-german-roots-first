@@ -727,6 +727,45 @@ def refresh_grammar_in_store(
     return report
 
 
+_UNSET: Any = object()
+
+
+def copy_card_with_hooks(
+    card: Card,
+    *,
+    mnemonic: str | None | Any = _UNSET,
+    hook_vivid: str | None | Any = _UNSET,
+    hook_gender: str | None | Any = _UNSET,
+) -> Card:
+    """Return a deep-copied `Card` with updated, whitespace-normalized Memory Hook fields."""
+
+    def _norm(val: Any, current: str | None) -> str | None:
+        if val is _UNSET:
+            return current
+        cleaned = val.strip() if isinstance(val, str) else ""
+        return cleaned if cleaned else None
+
+    return Card(
+        canonical_key=card.canonical_key,
+        lemma=card.lemma,
+        pos=card.pos,
+        ipa=card.ipa,
+        morphology=copy.deepcopy(card.morphology),
+        word_sub_hint=card.word_sub_hint,
+        parts=list(card.parts),
+        definition=card.definition,
+        disambig_hint=card.disambig_hint,
+        example=card.example,
+        story=card.story,
+        mnemonic=_norm(mnemonic, card.mnemonic),
+        hook_vivid=_norm(hook_vivid, card.hook_vivid),
+        hook_gender=_norm(hook_gender, card.hook_gender),
+        tts_override=copy.deepcopy(card.tts_override),
+        make_prod=card.make_prod,
+        locked_fields=list(card.locked_fields),
+    )
+
+
 @dataclass
 class HookUpdateReport:
     """Result summary for `update_card_hooks_in_store`."""
@@ -786,24 +825,11 @@ def update_card_hooks_in_store(
                     updated_fields.append(fname)
 
             if updated_fields:
-                updated_card = Card(
-                    canonical_key=card.canonical_key,
-                    lemma=card.lemma,
-                    pos=card.pos,
-                    ipa=card.ipa,
-                    morphology=copy.deepcopy(card.morphology),
-                    word_sub_hint=card.word_sub_hint,
-                    parts=list(card.parts),
-                    definition=card.definition,
-                    disambig_hint=card.disambig_hint,
-                    example=card.example,
-                    story=card.story,
+                updated_card = copy_card_with_hooks(
+                    card,
                     mnemonic=new_vals["mnemonic"],
                     hook_vivid=new_vals["hook_vivid"],
                     hook_gender=new_vals["hook_gender"],
-                    tts_override=copy.deepcopy(card.tts_override),
-                    make_prod=card.make_prod,
-                    locked_fields=list(card.locked_fields),
                 )
                 card_errs = validate_card(updated_card)
                 if card_errs:

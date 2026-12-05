@@ -278,14 +278,12 @@ def compose_cherry_pick(
     example_src: int,
     story_src: int,
     hint_src: int,
-    mnemonic_src: int | None = None,
     qa_badges: tuple[tuple[str, str], ...] = (),
 ) -> tuple[RegenCandidate, dict[str, int]]:
     """Compose a candidate keeping coupled field groups atomic (`example.de+en`, `story.text+quote`).
 
     Memory Hooks are preserved untouched from the current card (`sources[0]`).
     """
-    del mnemonic_src  # Memory Hooks are owned by `generate-mnemonics` (ADR-0004).
     origins = {
         "definition": def_src,
         "example (de + en)": example_src,

@@ -30,6 +30,7 @@ from anki_german.export_apkg import (
 from anki_german.mnemonics import (
     check_gender_article_consistency,
     check_no_fabricated_etymology,
+    find_multi_gender_noun_lemmas,
 )
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
@@ -1593,15 +1594,7 @@ def verify_release(
             else None
         )
         try:
-            genders_by_lemma: dict[str, set[str]] = {}
-            for c in cards.values():
-                if c.pos == "noun":
-                    g = str((c.morphology or {}).get("gender") or "").strip()
-                    if g in {"m", "f", "n"}:
-                        genders_by_lemma.setdefault(c.lemma, set()).add(g)
-            multi_gender_lemmas = frozenset(
-                lem for lem, gs in genders_by_lemma.items() if len(gs) >= 2
-            )
+            multi_gender_lemmas = find_multi_gender_noun_lemmas(cards)
 
             content_errors: list[str] = []
             for pos, entry in enumerate(manifest.order, start=1):

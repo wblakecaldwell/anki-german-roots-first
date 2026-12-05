@@ -2960,3 +2960,395 @@ def test_generate_mnemonics_edge_cases_gender_qa_fail_dry_run_and_validation(
         generate_mnemonics(
             cards_dir, keys=["Missing|noun|m"], skip_judge=True, dry_run=True
         )
+
+
+def test_generate_mnemonics_preserves_string_tts_override_and_copy_card_with_hooks(
+    tmp_path: Path,
+) -> None:
+    """Regression: string Card.tts_override must not crash hook updates in store or mnemonics."""
+    import json
+
+    from anki_german.mnemonics import generate_mnemonics
+    from anki_german.store import copy_card_with_hooks, load_cards, save_cards
+
+    cards_dir = tmp_path / "cards"
+    card = _make_card(
+        "Gift|noun|n",
+        "Gift",
+        "noun",
+        gender="n",
+        definition="poison, toxin",
+        story=None,
+    )
+    card.tts_override = "das Gift."
+    save_cards({card.canonical_key: card}, cards_dir, write_all_shards=True)
+
+    # Direct seam: copy_card_with_hooks preserves string and dict tts_override cleanly
+    copied = copy_card_with_hooks(card, mnemonic="  A green vial of poison.  ")
+    assert copied.mnemonic == "A green vial of poison."
+    assert copied.tts_override == "das Gift."
+    assert copied.hook_vivid is None
+
+    dict_card = _make_card(
+        "Wahl|noun|f",
+        "Wahl",
+        "noun",
+        gender="f",
+        definition="choice, election",
+        story=None,
+    )
+    dict_card.tts_override = {"word": "die Wahl.", "sent": "Die Wahl ist heute."}
+    copied_dict = copy_card_with_hooks(
+        dict_card, hook_gender="A ballot box for die Wahl."
+    )
+    assert copied_dict.hook_gender == "A ballot box for die Wahl."
+    assert copied_dict.tts_override == {
+        "word": "die Wahl.",
+        "sent": "Die Wahl ist heute.",
+    }
+    assert copied_dict.tts_override is not dict_card.tts_override
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        return json.dumps(
+            {
+                "skip": False,
+                "anchor": "wrapped box",
+                "anchor_type": "contrast",
+                "hook": "A wrapped Gift box hides deadly poison, never a harmless present.",
+            }
+        )
+
+    report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        dry_run=False,
+        skip_judge=True,
+        allow_uncalibrated_write=True,
+        progress_ledger=tmp_path / "ledger.jsonl",
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+    )
+    assert report.updated_keys == ("Gift|noun|n",)
+    reloaded = load_cards(cards_dir)["Gift|noun|n"]
+    assert reloaded.mnemonic == (
+        "A wrapped Gift box hides deadly poison, never a harmless present."
+    )
+    assert reloaded.tts_override == "das Gift."
+
+
+def test_grounded_lane_enforces_cross_lane_overlap_against_existing_vivid(
+    tmp_path: Path,
+) -> None:
+    """Regression: regenerating grounded on a card with existing hook_vivid must prompt and enforce overlap < 0.50."""
+    import json
+
+    from anki_german.mnemonics import generate_lane_hook, generate_mnemonics
+    from anki_german.store import load_cards, save_cards
+
+    cards_dir = tmp_path / "cards"
+    existing_vivid = (
+        "A pirate opens a shiny birthday Gift box and green poison gas blasts out."
+    )
+    card = _make_card(
+        "Gift|noun|n",
+        "Gift",
+        "noun",
+        gender="n",
+        definition="poison, toxin",
+        story=None,
+        hook_vivid=existing_vivid,
+    )
+    save_cards({card.canonical_key: card}, cards_dir, write_all_shards=True)
+
+    # 1. Direct generate_lane_hook seam: overlapping grounded fails QA when existing_vivid is provided
+    overlap_runner = _RoutingFakeLLMRunner(
+        lambda messages, temp: json.dumps(
+            {
+                "skip": False,
+                "anchor": "birthday pirate",
+                "anchor_type": "contrast",
+                "hook": "A pirate opens a shiny birthday Gift box while green poison gas blasts out.",
+            }
+        )
+    )
+    direct_res = generate_lane_hook(
+        card,
+        "grounded",
+        runner=overlap_runner,
+        existing_vivid=existing_vivid,
+        max_attempts=1,
+    )
+    assert direct_res.passed_qa is False
+    assert direct_res.cross_lane_overlap >= 0.50
+    assert any(f.startswith("cross_lane_overlap:") for f in direct_res.qa_failures)
+
+    # 2. Full generate_mnemonics seam with lanes=("grounded",):
+    #    - First prompt includes Existing Vivid Scene context
+    #    - Attempt 1 overlaps >= 0.50 -> rejected & retried with cross_lane_overlap feedback
+    #    - Attempt 2 uses a distinct anchor & hook -> accepted and persisted
+    seen_messages: list[list[dict[str, str]]] = []
+
+    def gen_handler(messages: list[dict[str, str]], temp: float) -> str:
+        seen_messages.append([dict(m) for m in messages])
+        if len(seen_messages) == 1:
+            return json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "birthday pirate",
+                    "anchor_type": "contrast",
+                    "hook": "A pirate opens a shiny birthday Gift box while green poison gas blasts out.",
+                }
+            )
+        return json.dumps(
+            {
+                "skip": False,
+                "anchor": "label warning",
+                "anchor_type": "contrast",
+                "hook": "False friend warning: German Gift means deadly toxin on a medicine bottle, never a present.",
+            }
+        )
+
+    report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        dry_run=False,
+        skip_judge=True,
+        allow_uncalibrated_write=True,
+        max_attempts=3,
+        progress_ledger=tmp_path / "ledger.jsonl",
+        generator_runner=_RoutingFakeLLMRunner(gen_handler),
+    )
+
+    assert len(seen_messages) == 2
+    assert "Existing Vivid Scene" in seen_messages[0][1]["content"]
+    assert existing_vivid in seen_messages[0][1]["content"]
+    assert "cross_lane_overlap:" in seen_messages[1][-1]["content"]
+    assert report.updated_keys == ("Gift|noun|n",)
+    reloaded = load_cards(cards_dir)["Gift|noun|n"]
+    assert reloaded.mnemonic == (
+        "False friend warning: German Gift means deadly toxin on a medicine bottle, never a present."
+    )
+    assert reloaded.hook_vivid == existing_vivid
+
+
+def test_check_hook_anchor_rejects_bare_article_in_gender_lane() -> None:
+    """Gender lane anchor must be a concrete cue, never a bare article ('der'/'die'/'das')."""
+    from anki_german.mnemonics import check_hook_anchor
+
+    card = _make_card(
+        "Messer|noun|n",
+        "Messer",
+        "noun",
+        gender="n",
+        definition="knife",
+        story=None,
+    )
+    hook = "A neutral kitchen block holds das Messer cleanly."
+
+    for bare in ("der", "die", "das", "  DAS  ", "Die."):
+        ok, reason = check_hook_anchor(bare, hook, card, "gender")
+        assert ok is False, f"Bare article {bare!r} must fail in gender lane"
+        assert reason == "anchor_bare_article"
+
+    ok_good, reason_good = check_hook_anchor("kitchen block", hook, card, "gender")
+    assert ok_good is True
+    assert reason_good == "ok"
+
+
+def test_hook_validation_result_exposes_structured_flags_used_by_eval_engine() -> None:
+    """HookValidationResult exposes explicit boolean flags consumed by eval_engine without string parsing."""
+    import json
+
+    from anki_german.eval_engine import (
+        GoldenSetItem,
+        LaneSpec,
+        ResolvedEvalItem,
+        _check_from_lane_generation_result,
+    )
+    from anki_german.mnemonics import generate_lane_hook, validate_hook_candidate
+
+    card = _make_card(
+        "Messer|noun|n",
+        "Messer",
+        "noun",
+        gender="n",
+        definition="knife",
+        story=None,
+    )
+
+    # Clean candidate has all structured flags True and boilerplate_opener False
+    clean = validate_hook_candidate(
+        "A neutral steel block holds das Messer safely on the counter.",
+        card=card,
+        lane="gender",
+        anchor="steel block",
+    )
+    assert clean.passed is True
+    assert clean.plain_text_ok is True
+    assert clean.us_english_ok is True
+    assert clean.classroom_safe_ok is True
+    assert clean.length_ok is True
+    assert clean.no_fabricated_etymology_ok is True
+    assert clean.gender_article_ok is True
+    assert clean.boilerplate_opener is False
+    assert clean.anchor_ok is True
+    assert clean.cross_lane_overlap_ok is True
+
+    # Failing multiple flags sets each boolean accurately
+    bad = validate_hook_candidate(
+        "Think of **colour** from Old High German for der Messer!",
+        card=card,
+        lane="gender",
+        anchor="das",
+    )
+    assert bad.passed is False
+    assert bad.plain_text_ok is False
+    assert bad.us_english_ok is False
+    assert bad.no_fabricated_etymology_ok is False
+    assert bad.gender_article_ok is False
+    assert bad.boilerplate_opener is True
+    assert bad.anchor_ok is False
+
+    # Cross-lane overlap flag
+    overlap_res = validate_hook_candidate(
+        "A silver pirate knife slices fresh apples on a wooden deck.",
+        card=card,
+        lane="vivid",
+        anchor="pirate knife",
+        peer_hook="A silver pirate knife slices fresh apples on a wooden table.",
+    )
+    assert overlap_res.passed is False
+    assert overlap_res.cross_lane_overlap_ok is False
+    assert overlap_res.cross_lane_overlap >= 0.50
+
+    # End-to-end eval_engine bridge reads structured flags on failed LaneGenerationResult
+    failing_runner = _RoutingFakeLLMRunner(
+        lambda messages, temp: json.dumps(
+            {
+                "skip": False,
+                "anchor": "silver colour",
+                "article": "der",
+                "hook": "A favourite colour blade rests next to der Messer.",
+            }
+        )
+    )
+    gen_res = generate_lane_hook(card, "gender", runner=failing_runner, max_attempts=1)
+    assert gen_res.passed_qa is False
+    assert gen_res.qa_result is not None
+    assert gen_res.qa_result.us_english_ok is False
+    assert gen_res.qa_result.gender_article_ok is False
+
+    resolved = ResolvedEvalItem(
+        golden=GoldenSetItem(
+            canonical_key=card.canonical_key,
+            stratum="unpredictable_gender",
+            expect="must_generate",
+            notes="test",
+        ),
+        card=card,
+        position=1,
+        freq_rank=100,
+        origin="core",
+        etymology_context="",
+        wiktionary_glosses=(),
+    )
+    chk = _check_from_lane_generation_result(resolved, LaneSpec(name="gender"), gen_res)
+    assert chk.hard_qa_pass is False
+    assert chk.us_english_ok is False
+    assert chk.gender_article_ok is False
+    assert chk.no_html_or_markdown is True
+
+
+def test_shared_helpers_and_judge_gate_config(tmp_path: Path) -> None:
+    """Shared find_multi_gender_noun_lemmas, execution_lane_order, and JudgeGateConfig work cleanly."""
+    import json
+
+    from anki_german.mnemonics import (
+        JudgeGateConfig,
+        JudgeKeepThresholds,
+        execution_lane_order,
+        find_multi_gender_noun_lemmas,
+        generate_mnemonics,
+        judge_hook_candidate,
+    )
+    from anki_german.store import load_cards, save_cards
+
+    see_m = _make_card("See|noun|m", "See", "noun", gender="m", definition="lake")
+    see_f = _make_card("See|noun|f", "See", "noun", gender="f", definition="sea")
+    tisch = _make_card("Tisch|noun|m", "Tisch", "noun", gender="m", definition="table")
+    assert find_multi_gender_noun_lemmas([see_m, see_f, tisch]) == frozenset({"See"})
+    assert find_multi_gender_noun_lemmas(
+        {c.canonical_key: c for c in (see_m, see_f, tisch)}
+    ) == frozenset({"See"})
+
+    assert execution_lane_order(("vivid", "gender", "grounded")) == (
+        "grounded",
+        "vivid",
+        "gender",
+    )
+    assert execution_lane_order(("gender", "vivid")) == ("gender", "vivid")
+
+    eval_dir = tmp_path / "eval"
+    _seed_calibrated_judge(eval_dir, "qwen-judge", lanes=("grounded",))
+    cfg = JudgeGateConfig(
+        models=("qwen-judge",),
+        thresholds=JudgeKeepThresholds(min_accuracy=4.0, min_composite=3.67),
+        eval_dir=eval_dir,
+    )
+    res = judge_hook_candidate(
+        tisch,
+        "grounded",
+        "A dish sits on a wooden Tisch.",
+        judge_config=cfg,
+        judge_runners={
+            "qwen-judge": _RoutingFakeLLMRunner(
+                lambda m, t: _judge_json(
+                    accuracy=5, memorability=4, added_value=4, verdict="keep"
+                )
+            )
+        },
+        generator_model="gemma-4-31b-it",
+    )
+    assert res.keep is True
+    assert res.verdict == "keep"
+
+    cards_dir = tmp_path / "cards"
+    gift = _make_card(
+        "Gift|noun|n",
+        "Gift",
+        "noun",
+        gender="n",
+        definition="poison, toxin",
+        story=None,
+    )
+    save_cards({gift.canonical_key: gift}, cards_dir, write_all_shards=True)
+    report = generate_mnemonics(
+        cards_dir,
+        order_path=None,
+        mode="fill-missing",
+        lanes=("grounded",),
+        judge_config=cfg,
+        progress_ledger=tmp_path / "ledger.jsonl",
+        generator_runner=_RoutingFakeLLMRunner(
+            lambda m, t: json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "wrapped box",
+                    "anchor_type": "contrast",
+                    "hook": "A wrapped Gift box hides deadly poison, never a harmless present.",
+                }
+            )
+        ),
+        judge_runners={
+            "qwen-judge": _RoutingFakeLLMRunner(
+                lambda m, t: _judge_json(
+                    accuracy=5, memorability=5, added_value=4, verdict="keep"
+                )
+            )
+        },
+    )
+    assert report.updated_keys == ("Gift|noun|n",)
+    assert load_cards(cards_dir)["Gift|noun|n"].mnemonic is not None

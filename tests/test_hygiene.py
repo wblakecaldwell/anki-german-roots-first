@@ -580,6 +580,7 @@ def test_requirements_spec_v1_amendments() -> None:
         "Tier 1",
         "Tier 2",
         "--allow-code-changes",
+        "mnemonics.py",
         "sticky",
     ):
         assert tok in code08, f"REQ-CODE-08 missing {tok!r}"

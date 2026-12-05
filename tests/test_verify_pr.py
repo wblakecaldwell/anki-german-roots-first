@@ -1475,24 +1475,28 @@ def _write_mini_golden_set(tmp_path: Path) -> Path:
             "canonical_key": "umgehen|verb|sep",
             "stratum": "no_story_root",
             "expect": "must_generate",
+            "lane_expects": {"gender": "must_skip"},
             "notes": "Generate target 1",
         },
         {
             "canonical_key": "umgehen|verb|insep",
             "stratum": "no_story_root",
             "expect": "must_generate",
+            "lane_expects": {"gender": "must_skip"},
             "notes": "Generate target 2",
         },
         {
             "canonical_key": "Wort02|noun|n",
             "stratum": "false_friend",
             "expect": "must_generate",
+            "lane_expects": {"gender": "optional"},
             "notes": "False friend 1",
         },
         {
             "canonical_key": "Wort03|noun|n",
             "stratum": "false_friend",
             "expect": "must_generate",
+            "lane_expects": {"gender": "optional"},
             "notes": "False friend 2",
         },
         {
@@ -1697,10 +1701,9 @@ def test_default_eval_verifier_runs_layer1_checks_offline_with_fake_llm(
         :3
     ]
 
-    class FakeLLM:
-        def __init__(self, responses: list[str]) -> None:
-            self._responses = list(responses)
+    seen_calls: list[tuple[str, str, float]] = []
 
+    class CanonicalThreeLaneFakeLLM:
         def chat_json(
             self,
             messages,
@@ -1709,29 +1712,99 @@ def test_default_eval_verifier_runs_layer1_checks_offline_with_fake_llm(
             max_tokens: int = 450,
             response_format=None,
         ) -> str:
-            return self._responses.pop(0)
+            usr = messages[1]["content"]
+            schema_name = (
+                response_format["json_schema"]["name"]
+                if isinstance(response_format, dict)
+                and "json_schema" in response_format
+                else ""
+            )
+            seen_calls.append((schema_name, usr, temperature))
 
-    # First two are must_skip (0: clean skip -> PASS, 1: spurious output -> FAIL must_skip_fp);
-    # Third is must_generate (valid plain-text hook -> PASS)
-    fake_runner = FakeLLM(
-        [
-            json.dumps({"mnemonic": ""}),
-            json.dumps(
-                {"mnemonic": "Unneeded memory cue for a negative control word."}
-            ),
-            json.dumps(
-                {
-                    "mnemonic": "Picture stepping around a barrier to handle a tough task smoothly."
-                }
-            ),
-        ]
-    )
+            # Card 0: Farbe|noun|f (must_skip) -> clean skip on all invoked lanes
+            if "lemma: Farbe)" in usr:
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {"skip": True, "anchor": "", "anchor_type": "none", "hook": ""}
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {"skip": True, "anchor": "", "scene_action": "", "hook": ""}
+                    )
+                return json.dumps(
+                    {"skip": True, "anchor": "", "article": "", "hook": ""}
+                )
+
+            # Card 1: Wort01|noun|n (must_skip) -> spurious grounded hook triggers must_skip_fp
+            if "lemma: Wort01)" in usr:
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "label tag",
+                            "anchor_type": "conceptual_bridge",
+                            "hook": "A bold label tag spells out Wort01 on the front cover.",
+                        }
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {"skip": True, "anchor": "", "scene_action": "", "hook": ""}
+                    )
+                return json.dumps(
+                    {"skip": True, "anchor": "", "article": "", "hook": ""}
+                )
+
+            # Card 2: umgehen|verb|sep (must_generate on grounded+vivid; gender skipped by triage!)
+            if "lemma: umgehen)" in usr:
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "workshop tools",
+                            "anchor_type": "conceptual_bridge",
+                            "hook": "Separable umgehen means handling workshop tools with steady control.",
+                        }
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "juggling chef",
+                            "scene_action": "juggles",
+                            "hook": "A calm chef juggles hot pans while smoothly dealing with dinner rush.",
+                        }
+                    )
+                raise AssertionError(
+                    "Deterministic triage must skip gender lane on verb umgehen"
+                )
+
+            raise AssertionError(f"Unexpected prompt: {usr}")
+
     verifier = _default_eval_verifier(
         task="memory_hooks",
-        llm_runner=fake_runner,
+        llm_runner=CanonicalThreeLaneFakeLLM(),
     )
     rows = verifier(resolved)
     assert len(rows) == 3
+
+    # Verify mnemonics.py per-lane schemas & temperatures were exercised
+    schema_names = {s for s, _, _ in seen_calls}
+    assert schema_names == {
+        "memory_hook_grounded",
+        "memory_hook_vivid",
+        "memory_hook_gender",
+    }
+    # Deterministic triage skipped gender on verb umgehen (not_noun) while running gender on nouns
+    gender_prompts = [usr for s, usr, _ in seen_calls if s == "memory_hook_gender"]
+    assert all("lemma: umgehen)" not in p for p in gender_prompts)
+    assert any("lemma: Farbe)" in p for p in gender_prompts)
+    assert any("lemma: Wort01)" in p for p in gender_prompts)
+    # Per-lane canonical temperatures (grounded=0.35, vivid=0.70, gender=0.35)
+    temps_by_schema = {s: t for s, _, t in seen_calls}
+    assert temps_by_schema["memory_hook_grounded"] == 0.35
+    assert temps_by_schema["memory_hook_vivid"] == 0.70
+    assert temps_by_schema["memory_hook_gender"] == 0.35
+
     assert rows[0].passed is True
     assert rows[0].generated is False
     assert rows[1].passed is False
@@ -1739,6 +1812,23 @@ def test_default_eval_verifier_runs_layer1_checks_offline_with_fake_llm(
     assert "must_skip_fp" in rows[1].details
     assert rows[2].passed is True
     assert rows[2].generated is True
+
+    # Explicit non-canonical lane still falls back to execute_local_llm_eval
+    legacy_calls: list[str] = []
+
+    class LegacyFakeLLM:
+        def chat_json(self, messages, **kwargs) -> str:
+            legacy_calls.append(messages[1]["content"])
+            return json.dumps({"mnemonic": ""})
+
+    legacy_rows = _default_eval_verifier(
+        task="memory_hooks",
+        lanes=("mnemonic",),
+        llm_runner=LegacyFakeLLM(),
+    )(resolved[:1])
+    assert len(legacy_calls) == 1
+    assert len(legacy_rows) == 1
+    assert legacy_rows[0].passed is True
 
 
 def test_verify_pr_cli_exposes_golden_set_and_eval_smoke_count_options() -> None:
@@ -1809,6 +1899,19 @@ def test_default_eval_verifier_fails_when_must_generate_cards_return_empty(
             max_tokens: int = 450,
             response_format=None,
         ) -> str:
+            usr = messages[1]["content"]
+            if "Lane: grounded" in usr:
+                return json.dumps(
+                    {"skip": True, "anchor": "", "anchor_type": "none", "hook": ""}
+                )
+            if "Lane: vivid" in usr:
+                return json.dumps(
+                    {"skip": True, "anchor": "", "scene_action": "", "hook": ""}
+                )
+            if "Lane: gender" in usr:
+                return json.dumps(
+                    {"skip": True, "anchor": "", "article": "", "hook": ""}
+                )
             return json.dumps({"mnemonic": ""})
 
     verifier = _default_eval_verifier(

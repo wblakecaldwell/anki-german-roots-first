@@ -638,6 +638,20 @@ def compute_lane_judge_prompt_sha256s(
     return per_lane
 
 
+def _bundle_lane_prompt_sha256(per_lane: Mapping[str, str]) -> str:
+    """Compute an order-independent bundle SHA-256 over a non-empty per-lane SHA-256 map."""
+    if len(per_lane) == 1:
+        return next(iter(per_lane.values()))
+    payload = {
+        "user_template_version": _JUDGE_USER_TEMPLATE_VERSION,
+        "lane_prompt_sha256": {ln: per_lane[ln] for ln in sorted(per_lane)},
+    }
+    blob = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
 def compute_judge_prompt_sha256_for_lanes(
     task: str,
     lanes: Sequence[str] | None = None,
@@ -665,17 +679,7 @@ def compute_judge_prompt_sha256_for_lanes(
     per_lane = compute_lane_judge_prompt_sha256s(
         task, norm_lanes, custom_system_prompt=custom_system_prompt
     )
-    if len(per_lane) == 1:
-        return next(iter(per_lane.values()))
-
-    payload = {
-        "user_template_version": _JUDGE_USER_TEMPLATE_VERSION,
-        "lane_prompt_sha256": {ln: per_lane[ln] for ln in sorted(per_lane)},
-    }
-    blob = json.dumps(
-        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
-    )
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    return _bundle_lane_prompt_sha256(per_lane)
 
 
 def _format_card_morphology_and_parts(card: Card) -> tuple[str, str]:
@@ -1567,6 +1571,18 @@ def _resolve_target_lanes_and_cards(
     return target_lanes, cards
 
 
+@dataclass(frozen=True)
+class _JudgePromptRequest:
+    """One rendered (card, lane) prompt awaiting Cross-Model Judge scoring."""
+
+    canonical_key: str
+    lane: str
+    stratum: str
+    candidate_output: str
+    system_prompt: str
+    user_prompt: str
+
+
 def judge_eval_run(
     run_ref: str | Path,
     *,
@@ -1646,7 +1662,7 @@ def judge_eval_run(
             f"Refusing to overwrite existing immutable judge artifact: {artifact_path}"
         )
 
-    candidates: list[tuple[str, str, str, str, str, str]] = []
+    candidates: list[_JudgePromptRequest] = []
     skipped_empty = 0
     for rec in eval_run.records:
         card = cards[rec.canonical_key]
@@ -1662,19 +1678,19 @@ def judge_eval_run(
                 candidate_output=chk.output,
             )
             candidates.append(
-                (
-                    rec.canonical_key,
-                    lane,
-                    rec.stratum,
-                    chk.output,
-                    sys_prompt_by_lane[lane],
-                    usr_prompt,
+                _JudgePromptRequest(
+                    canonical_key=rec.canonical_key,
+                    lane=lane,
+                    stratum=rec.stratum,
+                    candidate_output=chk.output,
+                    system_prompt=sys_prompt_by_lane[lane],
+                    user_prompt=usr_prompt,
                 )
             )
 
     rendered_pairs = [
-        (f"{ckey}::{lane}", sys_p, usr_p)
-        for ckey, lane, _, _, sys_p, usr_p in candidates
+        (f"{req.canonical_key}::{req.lane}", req.system_prompt, req.user_prompt)
+        for req in candidates
     ]
     rendered_sha = compute_prompt_sha256(rendered_pairs)
     response_schema = _judge_response_schema()
@@ -1693,11 +1709,11 @@ def judge_eval_run(
         per_item_scores: list[dict[str, SingleJudgeScore]] = [{} for _ in candidates]
         for model in models:
             runner = active_runners[model]
-            for idx, (_, _, _, _, sys_prompt, usr_prompt) in enumerate(candidates):
+            for idx, req in enumerate(candidates):
                 per_item_scores[idx][model] = _score_one_item_with_judge(
                     judge_model=model,
-                    system_prompt=sys_prompt,
-                    user_prompt=usr_prompt,
+                    system_prompt=req.system_prompt,
+                    user_prompt=req.user_prompt,
                     runner=runner,
                     temperature=float(judge_temperature),
                     max_tokens=max_tokens,
@@ -1711,13 +1727,13 @@ def judge_eval_run(
 
     item_records = tuple(
         _aggregate_judge_item(
-            canonical_key=ckey,
-            lane=lane,
-            stratum=stratum,
-            candidate_output=out_text,
+            canonical_key=req.canonical_key,
+            lane=req.lane,
+            stratum=req.stratum,
+            candidate_output=req.candidate_output,
             per_judge=per_item_scores[idx],
         )
-        for idx, (ckey, lane, stratum, out_text, _, _) in enumerate(candidates)
+        for idx, req in enumerate(candidates)
     )
     summary = _compute_judge_summary(
         item_records, lanes=target_lanes, judge_models=models
@@ -2976,18 +2992,35 @@ def _resolve_model_calibration(
         None,
     )
     if exact is not None:
-        if not exact.metrics.passed:
-            return "failed", exact
+        exact_covers_lanes = True
         if lane_prompt_sha256:
-            for lane, expected_sha in lane_prompt_sha256.items():
-                newest = _best_lane_calibration_match(model_records, lane, expected_sha)
-                if (
-                    newest is not None
-                    and newest.timestamp > exact.timestamp
-                    and not newest.metrics.passed
-                ):
-                    return "failed", newest
-        return "passed", exact
+            if exact.lane_prompt_sha256:
+                exact_covers_lanes = all(
+                    exact.lane_prompt_sha256.get(lane, "").strip().lower()
+                    == expected_sha.strip().lower()
+                    for lane, expected_sha in lane_prompt_sha256.items()
+                )
+            elif any(
+                _canonical_hook_lane(exact.task, lane) is not None
+                for lane in lane_prompt_sha256
+            ):
+                exact_covers_lanes = False
+
+        if exact_covers_lanes:
+            if not exact.metrics.passed:
+                return "failed", exact
+            if lane_prompt_sha256:
+                for lane, expected_sha in lane_prompt_sha256.items():
+                    newest = _best_lane_calibration_match(
+                        model_records, lane, expected_sha
+                    )
+                    if (
+                        newest is not None
+                        and newest.timestamp > exact.timestamp
+                        and not newest.metrics.passed
+                    ):
+                        return "failed", newest
+            return "passed", exact
 
     if not lane_prompt_sha256:
         return "uncalibrated", None
@@ -3336,11 +3369,21 @@ def calibrate_judge_run(
             rated_lane_shas = {judge_res.lanes[0]: judge_res.judge_prompt_sha256}
         else:
             rated_lane_shas = {}
+
+        uses_lane_aware_prompts = any(
+            _canonical_hook_lane(manifest.task, ln) is not None
+            for ln in judge_res.lanes
+        )
+        rec_prompt_sha = (
+            _bundle_lane_prompt_sha256(rated_lane_shas)
+            if (uses_lane_aware_prompts and rated_lane_shas)
+            else judge_res.judge_prompt_sha256
+        )
         base_cal_id = _generate_calibration_id(
             timestamp=ts,
             judge_id=judge_res.judge_id,
             judge_model=model,
-            prompt_sha256=judge_res.judge_prompt_sha256,
+            prompt_sha256=rec_prompt_sha,
         )
         cal_id, cal_artifact = _allocate_unique_calibration_path(
             run_dir / "calibrations", base_cal_id
@@ -3353,7 +3396,7 @@ def calibrate_judge_run(
             judge_id=judge_res.judge_id,
             judge_model=model,
             judge_prompt_version=judge_res.judge_prompt_version,
-            judge_prompt_sha256=judge_res.judge_prompt_sha256,
+            judge_prompt_sha256=rec_prompt_sha,
             rater=human_dataset.rater,
             ratings_path=target_ratings_path.as_posix(),
             timestamp=ts,
@@ -3366,12 +3409,18 @@ def calibrate_judge_run(
         cal_records.append(rec)
 
     _upsert_calibration_registry(cal_records, eval_dir=eval_dir)
+    unique_prompt_shas = {r.judge_prompt_sha256 for r in cal_records}
+    run_prompt_sha = (
+        next(iter(unique_prompt_shas))
+        if len(unique_prompt_shas) == 1
+        else judge_res.judge_prompt_sha256
+    )
     return CalibrationRunResult(
         run_id=manifest.run_id,
         task=manifest.task,
         judge_id=judge_res.judge_id,
         judge_prompt_version=judge_res.judge_prompt_version,
-        judge_prompt_sha256=judge_res.judge_prompt_sha256,
+        judge_prompt_sha256=run_prompt_sha,
         records=tuple(cal_records),
         all_passed=all(r.metrics.passed for r in cal_records),
     )

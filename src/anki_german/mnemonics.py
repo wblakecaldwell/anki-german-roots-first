@@ -9,7 +9,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Protocol
@@ -27,6 +27,7 @@ from anki_german.store import (
     DEFAULT_ORDER_PATH,
     Card,
     _is_field_locked,
+    copy_card_with_hooks,
     load_cards,
     load_order,
     update_card_hooks_in_store,
@@ -272,6 +273,21 @@ def _singular_noun_gender(card: Card) -> str | None:
     return gender if gender in _SINGULAR_GENDER_TO_ARTICLE else None
 
 
+def find_multi_gender_noun_lemmas(
+    cards: Mapping[str, Card] | Iterable[Card],
+) -> frozenset[str]:
+    """Return noun lemmas that occur with >= 2 distinct singular genders (m/f/n) in `cards`."""
+    iterable = cards.values() if isinstance(cards, Mapping) else cards
+    genders_by_lemma: dict[str, set[str]] = {}
+    for card in iterable:
+        gender = _singular_noun_gender(card)
+        if gender is not None:
+            genders_by_lemma.setdefault(card.lemma, set()).add(gender)
+    return frozenset(
+        lemma for lemma, genders in genders_by_lemma.items() if len(genders) >= 2
+    )
+
+
 def build_deck_triage_context(
     cards: Mapping[str, Card] | Iterable[Card],
     *,
@@ -283,18 +299,12 @@ def build_deck_triage_context(
     else:
         cards_by_key = {card.canonical_key: card for card in cards}
 
-    genders_by_lemma: dict[str, set[str]] = {}
+    multi_gender = find_multi_gender_noun_lemmas(cards_by_key)
     cards_by_lemma: dict[str, list[Card]] = {}
     for card in cards_by_key.values():
-        gender = _singular_noun_gender(card)
-        if gender is None:
-            continue
-        genders_by_lemma.setdefault(card.lemma, set()).add(gender)
-        cards_by_lemma.setdefault(card.lemma, []).append(card)
+        if card.lemma in multi_gender and _singular_noun_gender(card) is not None:
+            cards_by_lemma.setdefault(card.lemma, []).append(card)
 
-    multi_gender = frozenset(
-        lemma for lemma, genders in genders_by_lemma.items() if len(genders) >= 2
-    )
     homograph_partners: dict[str, tuple[Card, ...]] = {
         lemma: tuple(sorted(cards_by_lemma[lemma], key=lambda c: c.canonical_key))
         for lemma in sorted(multi_gender)
@@ -781,8 +791,7 @@ def check_hook_anchor(
     card: Card,
     lane: str,
 ) -> tuple[bool, str]:
-    """Verify non-empty concrete anchor for non-empty hooks, rejecting verbatim lemma/definition copies."""
-    del lane  # Reserved for lane-specific anchor rules if needed later.
+    """Verify non-empty concrete anchor for non-empty hooks, rejecting verbatim copies and bare articles."""
     if not (hook or "").strip():
         return True, "ok"
 
@@ -796,6 +805,9 @@ def check_hook_anchor(
     norm_anchor = _normalize_prose(raw_anchor)
     if len(norm_anchor) < 2 or norm_anchor in _TRIVIAL_ANCHOR_PLACEHOLDERS:
         return False, "trivial_anchor"
+
+    if lane == "gender" and norm_anchor in _SINGULAR_GENDER_TO_ARTICLE.values():
+        return False, "anchor_bare_article"
 
     lemma_norms = {_normalize_prose(card.lemma), _normalize_prose(card.display_word)}
     lemma_norms.discard("")
@@ -861,6 +873,14 @@ class HookValidationResult:
     anchor: str = ""
     boilerplate_opener: bool = False
     cross_lane_overlap: float = 0.0
+    plain_text_ok: bool = True
+    us_english_ok: bool = True
+    classroom_safe_ok: bool = True
+    length_ok: bool = True
+    no_fabricated_etymology_ok: bool = True
+    gender_article_ok: bool = True
+    anchor_ok: bool = True
+    cross_lane_overlap_ok: bool = True
 
 
 def validate_hook_candidate(
@@ -899,11 +919,15 @@ def validate_hook_candidate(
 
     failures: list[str] = []
 
+    plain_text_ok = True
     if _HARD_CONTROL_CHAR_RE.search(unstripped):
+        plain_text_ok = False
         failures.append("invalid_control_chars")
     if validate_no_raw_html(raw):
+        plain_text_ok = False
         failures.append("raw_html")
     if validate_plain_text_no_markdown(raw) or _EXTRA_MARKDOWN_RE.search(raw):
+        plain_text_ok = False
         failures.append("markdown")
 
     us_ok, us_reason = verify_us_english(raw, field="example_en")
@@ -920,18 +944,24 @@ def validate_hook_candidate(
     n_chars = len(raw)
     n_words = len(raw.split())
     n_sents = count_sentences(raw)
+    length_ok = True
     if n_chars < bounds.min_chars:
+        length_ok = False
         failures.append(f"length_too_short:{n_chars}<{bounds.min_chars}")
     if n_chars > bounds.max_chars:
+        length_ok = False
         failures.append(f"length_too_long_chars:{n_chars}>{bounds.max_chars}")
     if n_words > bounds.max_words:
+        length_ok = False
         failures.append(f"length_too_long_words:{n_words}>{bounds.max_words}")
     if n_sents > bounds.max_sentences:
+        length_ok = False
         failures.append(f"too_many_sentences:{n_sents}>{bounds.max_sentences}")
 
+    anchor_ok = True
     if require_anchor:
-        anc_ok, anc_reason = check_hook_anchor(clean_anchor, raw, card, lane)
-        if not anc_ok:
+        anchor_ok, anc_reason = check_hook_anchor(clean_anchor, raw, card, lane)
+        if not anchor_ok:
             failures.append(anc_reason)
 
     etym_ok, etym_reason = check_no_fabricated_etymology(raw)
@@ -942,16 +972,18 @@ def validate_hook_candidate(
     if boilerplate and enforce_boilerplate_guard:
         failures.append("boilerplate_opener")
 
+    gender_art_ok = True
     if lane == "gender":
-        art_ok, art_reason = check_gender_article_consistency(
+        gender_art_ok, art_reason = check_gender_article_consistency(
             raw,
             card,
             is_multi_gender_homograph=is_multi_gender_homograph,
         )
-        if not art_ok:
+        if not gender_art_ok:
             failures.append(art_reason)
 
     overlap = 0.0
+    overlap_ok = True
     if peer_hook and lane in {"grounded", "vivid"}:
         overlap, overlap_flagged = check_cross_lane_overlap(
             raw,
@@ -960,6 +992,7 @@ def validate_hook_candidate(
             threshold=cross_lane_threshold,
         )
         if overlap_flagged:
+            overlap_ok = False
             failures.append(
                 f"cross_lane_overlap:{overlap:.2f}>={cross_lane_threshold:.2f}"
             )
@@ -972,6 +1005,14 @@ def validate_hook_candidate(
         anchor=clean_anchor,
         boilerplate_opener=boilerplate,
         cross_lane_overlap=overlap,
+        plain_text_ok=plain_text_ok,
+        us_english_ok=us_ok,
+        classroom_safe_ok=pg_ok,
+        length_ok=length_ok,
+        no_fabricated_etymology_ok=etym_ok,
+        gender_article_ok=gender_art_ok,
+        anchor_ok=anchor_ok,
+        cross_lane_overlap_ok=overlap_ok,
     )
 
 
@@ -1014,6 +1055,38 @@ class TriagePreviewReport:
     decisions: tuple[TriageDecision, ...]
 
 
+def _select_cards_for_run(
+    context: DeckTriageContext,
+    *,
+    keys: Sequence[str] | None,
+    limit: int | None,
+) -> list[Card]:
+    if limit is not None and limit <= 0:
+        raise ValueError(f"--limit must be a positive integer (got {limit}).")
+    if keys:
+        requested: list[str] = []
+        seen_keys: set[str] = set()
+        for raw_key in keys:
+            clean_key = raw_key.strip()
+            if clean_key and clean_key not in seen_keys:
+                seen_keys.add(clean_key)
+                requested.append(clean_key)
+        missing = [k for k in requested if k not in context.cards_by_key]
+        if missing:
+            raise ValueError(f"Unknown canonical_key(s): {', '.join(missing)}")
+        selected = [context.cards_by_key[k] for k in requested]
+    else:
+        ordered_keys = sorted(
+            context.cards_by_key.keys(),
+            key=lambda k: (context.order_positions.get(k, 10**9), k),
+        )
+        selected = [context.cards_by_key[k] for k in ordered_keys]
+
+    if limit is not None:
+        selected = selected[:limit]
+    return selected
+
+
 def build_triage_preview(
     cards: Mapping[str, Card] | Iterable[Card],
     *,
@@ -1028,33 +1101,10 @@ def build_triage_preview(
         raise ValueError(
             f"Unknown mode {mode!r} (valid: {', '.join(VALID_GENERATION_MODES)})."
         )
-    if limit is not None and limit <= 0:
-        raise ValueError(f"--limit must be a positive integer (got {limit}).")
 
     parsed_lanes = parse_hook_lanes(lanes)
     context = build_deck_triage_context(cards, order_positions=order_positions)
-
-    if keys:
-        requested: list[str] = []
-        seen_keys: set[str] = set()
-        for raw_key in keys:
-            clean_key = raw_key.strip()
-            if clean_key and clean_key not in seen_keys:
-                seen_keys.add(clean_key)
-                requested.append(clean_key)
-        missing = [k for k in requested if k not in context.cards_by_key]
-        if missing:
-            raise ValueError(f"Unknown canonical_key(s): {', '.join(missing)}")
-        selected_cards = [context.cards_by_key[k] for k in requested]
-    else:
-        ordered_keys = sorted(
-            context.cards_by_key.keys(),
-            key=lambda k: (context.order_positions.get(k, 10**9), k),
-        )
-        selected_cards = [context.cards_by_key[k] for k in ordered_keys]
-
-    if limit is not None:
-        selected_cards = selected_cards[:limit]
+    selected_cards = _select_cards_for_run(context, keys=keys, limit=limit)
 
     all_decisions: list[TriageDecision] = []
     by_lane: dict[str, LaneTriageSummary] = {}
@@ -1348,6 +1398,7 @@ def build_lane_user_prompt(
     triage: TriageDecision,
     *,
     existing_grounded: str = "",
+    existing_vivid: str = "",
     is_multi_gender_homograph: bool = False,
     homograph_partners: Sequence[Card] = (),
     position: int | None = None,
@@ -1397,6 +1448,11 @@ def build_lane_user_prompt(
         lines.append(
             "Existing Grounded Hook (pick a completely different concrete anchor and scene; "
             f"do not paraphrase): {existing_grounded.strip()}"
+        )
+    if lane == "grounded" and existing_vivid.strip():
+        lines.append(
+            "Existing Vivid Scene (pick a completely different concrete anchor and phrasing; "
+            f"do not paraphrase): {existing_vivid.strip()}"
         )
     if is_multi_gender_homograph:
         other_partners = [
@@ -1464,6 +1520,7 @@ class LaneGenerationResult:
     scene_action: str = ""
     article: str = ""
     valid_json: bool = True
+    qa_result: HookValidationResult | None = None
 
 
 def _parse_lane_payload(
@@ -1528,6 +1585,7 @@ def generate_lane_hook(
     max_tokens: int = 320,
     max_attempts: int = 3,
     existing_grounded: str = "",
+    existing_vivid: str = "",
     etymology_context: str = "",
     cross_lane_threshold: float = 0.50,
     clock: Callable[[], float] = time.perf_counter,
@@ -1578,6 +1636,7 @@ def generate_lane_hook(
         lane,
         decision,
         existing_grounded=existing_grounded,
+        existing_vivid=existing_vivid,
         is_multi_gender_homograph=is_homograph,
         homograph_partners=partners,
         position=position,
@@ -1597,6 +1656,7 @@ def generate_lane_hook(
     last_boilerplate = False
     last_error: str | None = None
     last_valid_json = True
+    last_qa_result: HookValidationResult | None = None
 
     expected_gender = _singular_noun_gender(card) if lane == "gender" else None
     expected_article = (
@@ -1621,6 +1681,7 @@ def generate_lane_hook(
             last_failures = (parse_err or "invalid_json",)
             last_overlap = 0.0
             last_boilerplate = False
+            last_qa_result = None
             if attempt < eff_max_attempts - 1:
                 messages.append({"role": "assistant", "content": raw_response[:600]})
                 messages.append(
@@ -1651,6 +1712,7 @@ def generate_lane_hook(
             last_failures = tuple(failures)
             last_overlap = 0.0
             last_boilerplate = is_boilerplate_opener(hook_clean)
+            last_qa_result = None
             if attempt < eff_max_attempts - 1:
                 messages.append({"role": "assistant", "content": raw_response[:600]})
                 messages.append(
@@ -1688,15 +1750,24 @@ def generate_lane_hook(
             )
 
         schema_failures: list[str] = []
+        schema_article_mismatch = False
         if lane == "grounded" and anchor_type == "none":
             schema_failures.append("anchor_type_none_for_non_empty_hook")
         elif lane == "vivid" and not scene_action:
             schema_failures.append("missing_scene_action")
         elif lane == "gender" and expected_article and article_val != expected_article:
+            schema_article_mismatch = True
             schema_failures.append(
                 f"schema_article_mismatch:{article_val or 'empty'}!={expected_article}"
             )
 
+        peer_hook = (
+            existing_grounded
+            if lane == "vivid"
+            else existing_vivid
+            if lane == "grounded"
+            else ""
+        )
         qa = validate_hook_candidate(
             hook_raw,
             card=card,
@@ -1705,13 +1776,24 @@ def generate_lane_hook(
             require_anchor=True,
             enforce_boilerplate_guard=True,
             is_multi_gender_homograph=is_homograph,
-            peer_hook=(existing_grounded if lane == "vivid" else ""),
+            peer_hook=peer_hook,
             cross_lane_threshold=cross_lane_threshold,
         )
         all_failures = tuple(schema_failures) + qa.failures
+        effective_qa = (
+            replace(
+                qa,
+                passed=not all_failures,
+                failures=all_failures,
+                gender_article_ok=qa.gender_article_ok and not schema_article_mismatch,
+            )
+            if schema_failures
+            else qa
+        )
         last_failures = all_failures
         last_overlap = qa.cross_lane_overlap
         last_boilerplate = qa.boilerplate_opener
+        last_qa_result = effective_qa
 
         if not all_failures:
             elapsed = max(0.0, clock() - t0)
@@ -1735,6 +1817,7 @@ def generate_lane_hook(
                 scene_action=scene_action,
                 article=article_val,
                 valid_json=True,
+                qa_result=effective_qa,
             )
 
         if attempt < eff_max_attempts - 1:
@@ -1769,6 +1852,7 @@ def generate_lane_hook(
         raw_response=raw_response,
         error=last_error,
         valid_json=last_valid_json,
+        qa_result=last_qa_result,
     )
 
 
@@ -1800,6 +1884,25 @@ class JudgeKeepThresholds:
         ):
             if not (1.0 <= float(val) <= 5.0):
                 raise ValueError(f"{name} must be between 1.0 and 5.0 (got {val}).")
+
+
+@dataclass(frozen=True)
+class JudgeGateConfig:
+    """Grouped settings for the calibrated Cross-Model Judge / Judge Panel gate."""
+
+    models: tuple[str, ...] = ()
+    base_url: str | None = None
+    temperature: float = DEFAULT_JUDGE_TEMPERATURE
+    max_tokens: int = DEFAULT_JUDGE_MAX_TOKENS
+    max_attempts: int = DEFAULT_JUDGE_MAX_ATTEMPTS
+    thresholds: JudgeKeepThresholds = JudgeKeepThresholds()
+    eval_dir: Path | None = None
+    allow_self_judge: bool = False
+    allow_uncalibrated: bool = False
+    custom_system_prompt: str | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "models", normalize_judge_models(self.models))
 
 
 @dataclass(frozen=True)
@@ -1898,7 +2001,8 @@ def judge_hook_candidate(
     lane: str,
     candidate_hook: str,
     *,
-    judge_models: Sequence[str],
+    judge_models: Sequence[str] = (),
+    judge_config: JudgeGateConfig | None = None,
     judge_runners: Mapping[str, LLMChatRunner]
     | Callable[[str], LLMChatRunner]
     | None = None,
@@ -1925,18 +2029,47 @@ def judge_hook_candidate(
     )
 
     _require_canonical_lane(lane)
-    models = (
-        _validate_judge_guardrails(
-            judge_models,
-            lanes=(lane,),
-            generator_model=generator_model,
+    eff_cfg = (
+        judge_config
+        if judge_config is not None
+        else JudgeGateConfig(
+            models=normalize_judge_models(judge_models),
+            base_url=judge_base_url,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            max_attempts=max_attempts,
+            thresholds=thresholds,
+            eval_dir=eval_dir,
             allow_self_judge=allow_self_judge,
             allow_uncalibrated=allow_uncalibrated,
-            eval_dir=eval_dir,
             custom_system_prompt=custom_system_prompt,
         )
+    )
+    raw_models = (
+        normalize_judge_models(judge_models) if judge_models else eff_cfg.models
+    )
+    eff_base_url = eff_cfg.base_url or judge_base_url
+    eff_thresholds = eff_cfg.thresholds
+    eff_temp = eff_cfg.temperature
+    eff_max_tokens = eff_cfg.max_tokens
+    eff_max_attempts = eff_cfg.max_attempts
+    eff_eval_dir = eff_cfg.eval_dir
+    eff_allow_self_judge = eff_cfg.allow_self_judge
+    eff_allow_uncalibrated = eff_cfg.allow_uncalibrated
+    eff_custom_sys = eff_cfg.custom_system_prompt
+
+    models = (
+        _validate_judge_guardrails(
+            raw_models,
+            lanes=(lane,),
+            generator_model=generator_model,
+            allow_self_judge=eff_allow_self_judge,
+            allow_uncalibrated=eff_allow_uncalibrated,
+            eval_dir=eff_eval_dir,
+            custom_system_prompt=eff_custom_sys,
+        )
         if verify_calibration
-        else normalize_judge_models(judge_models)
+        else raw_models
     )
     if not models:
         raise ValueError("At least one judge model is required.")
@@ -1959,8 +2092,8 @@ def judge_hook_candidate(
         )
 
     system_prompt = (
-        custom_system_prompt
-        if custom_system_prompt is not None
+        eff_custom_sys
+        if eff_custom_sys is not None
         else default_judge_system_prompt("memory_hooks", lane=lane)
     )
     user_prompt = build_judge_user_prompt(
@@ -1986,7 +2119,7 @@ def judge_hook_candidate(
         elif callable(judge_runners):
             runner = judge_runners(model)
         else:
-            owned_runner = LLMRunner(base_url=judge_base_url, model=model)
+            owned_runner = LLMRunner(base_url=eff_base_url, model=model)
             runner = owned_runner
 
         try:
@@ -1995,9 +2128,9 @@ def judge_hook_candidate(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 runner=runner,
-                temperature=float(temperature),
-                max_tokens=int(max_tokens),
-                max_attempts=max(1, int(max_attempts)),
+                temperature=float(eff_temp),
+                max_tokens=int(eff_max_tokens),
+                max_attempts=max(1, int(eff_max_attempts)),
                 response_schema=response_schema,
                 clock=clock,
             )
@@ -2062,18 +2195,22 @@ def judge_hook_candidate(
     reasons: list[str] = []
     if valid_judges < panel_size and panel_verdict != "keep":
         reasons.append(f"incomplete_panel:{valid_judges}/{panel_size}")
-    if thresholds.require_verdict_keep and panel_verdict != "keep":
+    if eff_thresholds.require_verdict_keep and panel_verdict != "keep":
         reasons.append(f"verdict_not_keep:{panel_verdict}")
-    if mean_acc < thresholds.min_accuracy:
-        reasons.append(f"accuracy_below_min:{mean_acc}<{thresholds.min_accuracy}")
-    if mean_mem < thresholds.min_memorability:
+    if mean_acc < eff_thresholds.min_accuracy:
+        reasons.append(f"accuracy_below_min:{mean_acc}<{eff_thresholds.min_accuracy}")
+    if mean_mem < eff_thresholds.min_memorability:
         reasons.append(
-            f"memorability_below_min:{mean_mem}<{thresholds.min_memorability}"
+            f"memorability_below_min:{mean_mem}<{eff_thresholds.min_memorability}"
         )
-    if mean_val < thresholds.min_added_value:
-        reasons.append(f"added_value_below_min:{mean_val}<{thresholds.min_added_value}")
-    if mean_comp < thresholds.min_composite:
-        reasons.append(f"composite_below_min:{mean_comp}<{thresholds.min_composite}")
+    if mean_val < eff_thresholds.min_added_value:
+        reasons.append(
+            f"added_value_below_min:{mean_val}<{eff_thresholds.min_added_value}"
+        )
+    if mean_comp < eff_thresholds.min_composite:
+        reasons.append(
+            f"composite_below_min:{mean_comp}<{eff_thresholds.min_composite}"
+        )
 
     return JudgeGateResult(
         keep=not reasons,
@@ -2293,63 +2430,7 @@ def _card_has_any_hook(card: Card) -> bool:
     )
 
 
-def _with_updated_hook(card: Card, yaml_field: str, value: str | None) -> Card:
-    cleaned = value.strip() if isinstance(value, str) else ""
-    normalized: str | None = cleaned if cleaned else None
-    return Card(
-        canonical_key=card.canonical_key,
-        lemma=card.lemma,
-        pos=card.pos,
-        ipa=card.ipa,
-        morphology=dict(card.morphology),
-        word_sub_hint=card.word_sub_hint,
-        parts=list(card.parts),
-        definition=card.definition,
-        disambig_hint=card.disambig_hint,
-        example=card.example,
-        story=card.story,
-        mnemonic=normalized if yaml_field == "mnemonic" else card.mnemonic,
-        hook_vivid=normalized if yaml_field == "hook_vivid" else card.hook_vivid,
-        hook_gender=normalized if yaml_field == "hook_gender" else card.hook_gender,
-        tts_override=dict(card.tts_override) if card.tts_override is not None else None,
-        make_prod=card.make_prod,
-        locked_fields=list(card.locked_fields),
-    )
-
-
-def _select_cards_for_run(
-    context: DeckTriageContext,
-    *,
-    keys: Sequence[str] | None,
-    limit: int | None,
-) -> list[Card]:
-    if limit is not None and limit <= 0:
-        raise ValueError(f"--limit must be a positive integer (got {limit}).")
-    if keys:
-        requested: list[str] = []
-        seen_keys: set[str] = set()
-        for raw_key in keys:
-            clean_key = raw_key.strip()
-            if clean_key and clean_key not in seen_keys:
-                seen_keys.add(clean_key)
-                requested.append(clean_key)
-        missing = [k for k in requested if k not in context.cards_by_key]
-        if missing:
-            raise ValueError(f"Unknown canonical_key(s): {', '.join(missing)}")
-        selected = [context.cards_by_key[k] for k in requested]
-    else:
-        ordered_keys = sorted(
-            context.cards_by_key.keys(),
-            key=lambda k: (context.order_positions.get(k, 10**9), k),
-        )
-        selected = [context.cards_by_key[k] for k in ordered_keys]
-
-    if limit is not None:
-        selected = selected[:limit]
-    return selected
-
-
-def _execution_lane_order(parsed_lanes: Sequence[str]) -> tuple[str, ...]:
+def execution_lane_order(parsed_lanes: Sequence[str]) -> tuple[str, ...]:
     """Ensure `grounded` runs before `vivid` when both are requested so `vivid` sees live grounded text."""
     lanes_list = list(parsed_lanes)
     if "grounded" in lanes_list and "vivid" in lanes_list:
@@ -2374,6 +2455,7 @@ def generate_mnemonics(
     model: str = DEFAULT_GENERATOR_MODEL,
     lane_temperatures: Mapping[str, float] | None = None,
     max_attempts: int = 3,
+    judge_config: JudgeGateConfig | None = None,
     judge_models: Sequence[str] = (),
     judge_base_url: str | None = None,
     judge_temperature: float = DEFAULT_JUDGE_TEMPERATURE,
@@ -2402,7 +2484,7 @@ def generate_mnemonics(
         raise ValueError(f"--max-attempts must be positive (got {max_attempts}).")
 
     parsed_lanes = parse_hook_lanes(lanes)
-    exec_lanes = _execution_lane_order(parsed_lanes)
+    exec_lanes = execution_lane_order(parsed_lanes)
     eff_temps: dict[str, float] = {
         lane: (
             float(lane_temperatures[lane])
@@ -2412,27 +2494,55 @@ def generate_mnemonics(
         for lane in parsed_lanes
     }
 
+    eff_judge_cfg = (
+        judge_config
+        if judge_config is not None
+        else JudgeGateConfig(
+            models=normalize_judge_models(judge_models),
+            base_url=judge_base_url,
+            temperature=judge_temperature,
+            max_attempts=max_attempts,
+            thresholds=thresholds,
+            eval_dir=eval_dir,
+            allow_self_judge=allow_self_judge,
+            allow_uncalibrated=allow_uncalibrated_write,
+        )
+    )
+    eff_allow_uncalibrated = (
+        eff_judge_cfg.allow_uncalibrated or allow_uncalibrated_write
+    )
+
     if skip_judge:
-        if not dry_run and not allow_uncalibrated_write:
+        if not dry_run and not eff_allow_uncalibrated:
             raise ValueError(
                 "--skip-judge is blocked from mutating Card Source unless "
                 "--allow-uncalibrated-write is explicitly passed (or run with --dry-run)."
             )
         norm_judge_models: tuple[str, ...] = ()
     else:
-        norm_judge_models = normalize_judge_models(judge_models)
+        norm_judge_models = (
+            normalize_judge_models(judge_models)
+            if judge_models
+            else eff_judge_cfg.models
+        )
         if not norm_judge_models:
             raise ValueError(
                 "At least one calibrated --judge-model is required for non-dry-run generation "
                 "(or pass --dry-run to preview triage, or --skip-judge --allow-uncalibrated-write to override)."
             )
+        eff_judge_cfg = replace(
+            eff_judge_cfg,
+            models=norm_judge_models,
+            allow_uncalibrated=eff_allow_uncalibrated,
+        )
         _validate_judge_guardrails(
             norm_judge_models,
             lanes=parsed_lanes,
             generator_model=model,
-            allow_self_judge=allow_self_judge,
-            allow_uncalibrated=allow_uncalibrated_write,
-            eval_dir=eval_dir,
+            allow_self_judge=eff_judge_cfg.allow_self_judge,
+            allow_uncalibrated=eff_judge_cfg.allow_uncalibrated,
+            eval_dir=eff_judge_cfg.eval_dir,
+            custom_system_prompt=eff_judge_cfg.custom_system_prompt,
         )
 
     cards = load_cards(cards_dir)
@@ -2449,8 +2559,8 @@ def generate_mnemonics(
         lane: compute_judge_fingerprint(
             lane=lane,
             judge_models=norm_judge_models,
-            judge_temperature=judge_temperature,
-            thresholds=thresholds,
+            judge_temperature=eff_judge_cfg.temperature,
+            thresholds=eff_judge_cfg.thresholds,
             skip_judge=skip_judge,
         )
         for lane in parsed_lanes
@@ -2475,7 +2585,7 @@ def generate_mnemonics(
 
     owned_gen_runner: LLMRunner | None = None
     owned_judge_runners: dict[str, LLMRunner] = {}
-    eff_judge_base_url = judge_base_url or base_url
+    eff_judge_base_url = eff_judge_cfg.base_url or base_url
 
     def _get_gen_runner() -> LLMChatRunner:
         nonlocal owned_gen_runner
@@ -2544,9 +2654,12 @@ def generate_mnemonics(
                 if norm_mode == "refresh-weak" and not has_existing:
                     continue
 
-                peer_grounded = (
-                    (current_card.mnemonic or "").strip() if lane == "vivid" else ""
-                )
+                if lane == "vivid":
+                    peer_hook = (current_card.mnemonic or "").strip()
+                elif lane == "grounded":
+                    peer_hook = (current_card.hook_vivid or "").strip()
+                else:
+                    peer_hook = ""
 
                 final_hook = existing
                 final_anchor = ""
@@ -2563,15 +2676,9 @@ def generate_mnemonics(
                         _card,
                         _lane,
                         text,
-                        judge_models=norm_judge_models,
+                        judge_config=eff_judge_cfg,
                         judge_runners=_get_judge_runner,
                         generator_model=model,
-                        thresholds=thresholds,
-                        temperature=judge_temperature,
-                        max_attempts=max_attempts,
-                        eval_dir=eval_dir,
-                        allow_self_judge=allow_self_judge,
-                        allow_uncalibrated=allow_uncalibrated_write,
                         verify_calibration=False,
                         clock=clock,
                     )
@@ -2588,7 +2695,7 @@ def generate_mnemonics(
                         require_anchor=False,
                         enforce_boilerplate_guard=True,
                         is_multi_gender_homograph=is_homograph,
-                        peer_hook=peer_grounded,
+                        peer_hook=peer_hook,
                     )
                     if not existing_qa.passed:
                         need_generation = True
@@ -2634,7 +2741,8 @@ def generate_mnemonics(
                             runner=_get_gen_runner(),
                             temperature=eff_temps[lane],
                             max_attempts=max_attempts,
-                            existing_grounded=peer_grounded,
+                            existing_grounded=(peer_hook if lane == "vivid" else ""),
+                            existing_vivid=(peer_hook if lane == "grounded" else ""),
                             clock=clock,
                         )
                         if gen_res.skipped or not gen_res.hook:
@@ -2678,8 +2786,8 @@ def generate_mnemonics(
                         },
                         dry_run=dry_run,
                     )
-                    current_card = _with_updated_hook(
-                        current_card, cfg.yaml_field, final_hook or None
+                    current_card = copy_card_with_hooks(
+                        current_card, **{cfg.yaml_field: final_hook or None}
                     )
                     if not dry_run:
                         updated_keys_set.add(current_card.canonical_key)

@@ -35,6 +35,7 @@ from anki_german.mnemonics import (
     check_gender_article_consistency,
     check_no_fabricated_etymology,
     compute_lanes_prompt_sha256,
+    execution_lane_order,
     generate_lane_hook,
     is_boilerplate_opener,
     triage_card_for_lane,
@@ -1569,36 +1570,13 @@ def _check_from_lane_generation_result(
     failures = tuple(gen_res.qa_failures) or (
         (gen_res.error,) if gen_res.error else ("generation_failed",)
     )
-    no_html_or_md = not any(
-        f in {"raw_html", "markdown", "invalid_control_chars"} for f in failures
-    )
-    us_ok = not any("uk_" in f.lower() or "british" in f.lower() for f in failures)
-    pg_ok = not any(
-        "classroom" in f.lower()
-        or "profanity" in f.lower()
-        or "pg" in f.lower()
-        or "politic" in f.lower()
-        or "slur" in f.lower()
-        or "vulgar" in f.lower()
-        or "graphic" in f.lower()
-        for f in failures
-    )
-    length_ok = not any(
-        f.startswith(("length_too_short:", "length_too_long_", "too_many_sentences:"))
-        for f in failures
-    )
-    no_fab_etym_ok = not any(f.startswith("fabricated_etymology:") for f in failures)
-    gender_art_ok = not any(
-        f.startswith(
-            (
-                "gender_anchor_",
-                "missing_article:",
-                "conflicting_article:",
-                "schema_article_mismatch:",
-            )
-        )
-        for f in failures
-    )
+    qa = getattr(gen_res, "qa_result", None)
+    no_html_or_md = qa.plain_text_ok if qa is not None else True
+    us_ok = qa.us_english_ok if qa is not None else True
+    pg_ok = qa.classroom_safe_ok if qa is not None else True
+    length_ok = qa.length_ok if qa is not None else True
+    no_fab_etym_ok = qa.no_fabricated_etymology_ok if qa is not None else True
+    gender_art_ok = qa.gender_article_ok if qa is not None else True
     return LaneCheckResult(
         lane=spec.name,
         expect=expect,
@@ -1880,13 +1858,7 @@ def execute_canonical_hooks_eval(
         active_runner = owned_runner
 
     spec_by_name = {spec.name: spec for spec in lane_specs}
-    exec_order = [spec.name for spec in lane_specs]
-    if "grounded" in spec_by_name and "vivid" in spec_by_name:
-        g_idx = exec_order.index("grounded")
-        v_idx = exec_order.index("vivid")
-        if v_idx < g_idx:
-            exec_order.remove("grounded")
-            exec_order.insert(v_idx, "grounded")
+    exec_order = execution_lane_order([spec.name for spec in lane_specs])
 
     records: list[CardEvalRecord] = []
     try:
@@ -1903,11 +1875,14 @@ def execute_canonical_hooks_eval(
             for lane_name in exec_order:
                 spec = spec_by_name[lane_name]
                 existing_grounded = ""
+                existing_vivid = ""
                 if lane_name == "vivid":
                     if "grounded" in results_by_lane:
                         existing_grounded = results_by_lane["grounded"].hook
                     else:
                         existing_grounded = (resolved.card.mnemonic or "").strip()
+                elif lane_name == "grounded" and "vivid" not in spec_by_name:
+                    existing_vivid = (resolved.card.hook_vivid or "").strip()
 
                 gen_res = generate_lane_hook(
                     resolved.card,
@@ -1918,6 +1893,7 @@ def execute_canonical_hooks_eval(
                     max_tokens=max_tokens,
                     max_attempts=max(1, max_attempts),
                     existing_grounded=existing_grounded,
+                    existing_vivid=existing_vivid,
                     etymology_context=resolved.etymology_context,
                 )
                 results_by_lane[lane_name] = gen_res

@@ -2085,6 +2085,7 @@ def test_lane_aware_calibration_registry_supports_bundle_subset_and_tamper_evide
 ) -> None:
     from anki_german.eval_judge import (
         check_judge_models_calibration,
+        compute_judge_prompt_sha256_for_lanes,
         require_calibrated_judge_models,
     )
 
@@ -2175,8 +2176,13 @@ def test_lane_aware_calibration_registry_supports_bundle_subset_and_tamper_evide
     assert cal_partial.all_passed is True
     assert cal_partial.records[0].lanes == ("grounded", "vivid")
     assert "gender" not in cal_partial.records[0].lane_prompt_sha256
+    assert cal_partial.records[0].judge_prompt_sha256 == (
+        compute_judge_prompt_sha256_for_lanes("memory_hooks", ("grounded", "vivid"))
+    )
+    assert cal_partial.records[0].judge_prompt_sha256 != panel.judge_prompt_sha256
 
-    # Grounded and vivid are covered by the rated lanes, but unrated gender MUST fail!
+    # Grounded and vivid are covered by the rated lanes, but unrated gender and the full
+    # 3-lane bundle MUST fail Calibration Gate!
     assert (
         check_judge_models_calibration(
             ("qwen3-32b-local",),
@@ -2195,6 +2201,22 @@ def test_lane_aware_calibration_registry_supports_bundle_subset_and_tamper_evide
         ).calibrated
         is False
     )
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            eval_dir=eval_dir,
+        )
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge(panel, eval_dir=eval_dir)
 
     # Now import complete ratings across all 3 lanes and calibrate -> all lanes covered!
     full_ratings = tmp_path / "full_ratings.json"
@@ -2631,5 +2653,88 @@ def test_legacy_artifact_without_lane_shas_and_newer_single_lane_failure_are_tam
             ("qwen3-32b-local",),
             task="memory_hooks",
             lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
+
+
+def test_calibration_bundle_sha_never_satisfies_unrated_canonical_lane(
+    tmp_path: Path,
+) -> None:
+    """Regression: an exact bundle SHA registry entry missing a canonical lane in lane_prompt_sha256 must fail."""
+    from anki_german.eval_judge import (
+        CALIBRATION_SCHEMA_VERSION,
+        CalibrationMetrics,
+        CalibrationRecord,
+        _upsert_calibration_registry,
+        compute_judge_prompt_sha256_for_lanes,
+        compute_lane_judge_prompt_sha256s,
+        require_calibrated_judge_models,
+    )
+
+    eval_dir = tmp_path / "eval"
+    three_lane_sha = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks", ("grounded", "vivid", "gender")
+    )
+    partial_lane_shas = compute_lane_judge_prompt_sha256s(
+        "memory_hooks", ("grounded", "vivid")
+    )
+    stale_bundle_record = CalibrationRecord(
+        schema_version=CALIBRATION_SCHEMA_VERSION,
+        calibration_id="stale-bundle-missing-gender",
+        run_id="r1",
+        task="memory_hooks",
+        judge_id="j1",
+        judge_model="qwen3-32b-local",
+        judge_prompt_version="memory_hooks_judge_v2_lanes",
+        judge_prompt_sha256=three_lane_sha,
+        rater="blake",
+        ratings_path="ratings.json",
+        timestamp="2026-12-05T14:00:00Z",
+        metrics=CalibrationMetrics(
+            sample_size=20,
+            tp=12,
+            tn=7,
+            fp=1,
+            fn=0,
+            percent_agreement=0.95,
+            cohens_kappa=0.85,
+            spearman_rho=0.90,
+            spearman_accuracy=0.88,
+            spearman_memorability=0.86,
+            spearman_added_value=0.87,
+            verdict_gate_passed=True,
+            rank_gate_passed=True,
+            passed=True,
+            failure_reasons=(),
+        ),
+        artifact_path=tmp_path / "stale_cal.json",
+        lanes=("grounded", "vivid"),
+        lane_prompt_sha256=partial_lane_shas,
+    )
+    _upsert_calibration_registry([stale_bundle_record], eval_dir=eval_dir)
+
+    # Rated lanes pass individually/together
+    assert (
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid"),
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+    # Unrated gender and 3-lane bundle MUST both fail despite exact bundle SHA match
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
             eval_dir=eval_dir,
         )
