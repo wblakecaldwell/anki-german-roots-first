@@ -2615,6 +2615,7 @@ class JudgeCalibrationCheck:
     records_by_model: dict[str, CalibrationRecord | None]
     uncalibrated_models: tuple[str, ...]
     failed_models: tuple[str, ...]
+    self_judge_used: bool = False
 
 
 def calibration_registry_key(judge_model: str, judge_prompt_sha256: str) -> str:
@@ -2714,7 +2715,12 @@ def check_judge_artifact_calibration(
         elif not rec.metrics.passed:
             failed.append(model)
 
-    calibrated = bool(judge_result.judge_models) and not uncalibrated and not failed
+    calibrated = (
+        bool(judge_result.judge_models)
+        and not judge_result.self_judge_used
+        and not uncalibrated
+        and not failed
+    )
     return JudgeCalibrationCheck(
         judge_id=judge_result.judge_id,
         judge_models=judge_result.judge_models,
@@ -2724,6 +2730,7 @@ def check_judge_artifact_calibration(
         records_by_model=records_by_model,
         uncalibrated_models=tuple(uncalibrated),
         failed_models=tuple(failed),
+        self_judge_used=judge_result.self_judge_used,
     )
 
 
@@ -2733,6 +2740,13 @@ def require_calibrated_judge(
     eval_dir: Path = DEFAULT_EVAL_DIR,
 ) -> JudgeCalibrationCheck:
     """Enforce the Calibration Gate before allowing a judge artifact to drive automated gates."""
+    if judge_result.self_judge_used:
+        raise UncalibratedJudgeError(
+            f"Judge artifact '{judge_result.judge_id}' was scored with same-model "
+            f"self-judging (--allow-self-judge) against generator '{judge_result.generator_model}' "
+            "and is ineligible for automated gating or baseline promotion (ADR-0003). "
+            "Re-judge with a distinct calibrated Cross-Model Judge or Judge Panel."
+        )
     check = check_judge_artifact_calibration(judge_result, eval_dir=eval_dir)
     if not check.calibrated:
         parts: list[str] = []
@@ -2959,11 +2973,17 @@ def render_judge_run_summary(
     if result.self_judge_used:
         console.print(
             "  [yellow]WARNING: --allow-self-judge override used "
-            f"(judge matched generator {result.generator_model}).[/yellow]"
+            f"(judge matched generator {result.generator_model}); "
+            "ineligible for automated gating or baseline promotion.[/yellow]"
         )
 
     if calibration is not None:
-        if calibration.calibrated:
+        if calibration.self_judge_used:
+            console.print(
+                "  Calibration Gate: [red]SELF-JUDGED / NON-PROMOTABLE "
+                "(re-judge with a distinct Cross-Model Judge or Judge Panel)[/red]"
+            )
+        elif calibration.calibrated:
             console.print("  Calibration Gate: [green]CALIBRATED (Gate PASSED)[/green]")
         else:
             console.print(

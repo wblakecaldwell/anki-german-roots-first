@@ -1550,7 +1550,12 @@ def test_select_stratified_eval_smoke_items_covers_all_strata_deterministically(
     assert len(counts_15) == 6
     assert set(counts_15.values()) == {2, 3}
 
-    assert select_stratified_eval_smoke_items(golden, count=0) == []
+    import pytest
+
+    with pytest.raises(ValueError, match="eval_smoke_count"):
+        select_stratified_eval_smoke_items(golden, count=0)
+    with pytest.raises(ValueError, match="eval_smoke_count"):
+        select_stratified_eval_smoke_items(golden, count=-3)
     assert len(select_stratified_eval_smoke_items(golden, count=200)) == len(
         golden.items
     )
@@ -1780,3 +1785,153 @@ def test_run_verify_pr_golden_set_only_pr_runs_tier0_without_llm(
     assert report.eval_smoke_rows == ()
     assert [s["state"] for s in statuses] == ["pending", "success"]
     assert len(comment_writes) == 1
+
+
+def test_default_eval_verifier_fails_when_must_generate_cards_return_empty(
+    tmp_path: Path,
+) -> None:
+    """Regression: a broken prompt returning '' on every card (0% recall) must FAIL Tier 2 eval smoke."""
+    from anki_german.eval_engine import load_golden_set, resolve_golden_items
+    from anki_german.verify_pr import _default_eval_verifier, run_verify_pr
+
+    cards_dir, order_path = _build_mini_deck_for_verify_pr(tmp_path)
+    mini_golden = _write_mini_golden_set(tmp_path)
+    golden = load_golden_set(mini_golden)
+    resolved = resolve_golden_items(golden, cards_dir=cards_dir, order_path=order_path)
+
+    class AlwaysEmptyLLM:
+        def chat_json(
+            self,
+            messages,
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 450,
+            response_format=None,
+        ) -> str:
+            return json.dumps({"mnemonic": ""})
+
+    verifier = _default_eval_verifier(
+        task="memory_hooks",
+        llm_runner=AlwaysEmptyLLM(),
+    )
+    rows = verifier(resolved)
+    assert len(rows) == len(resolved)
+
+    must_skip_rows = [r for r in rows if r.expect == "must_skip"]
+    must_gen_rows = [r for r in rows if r.expect == "must_generate"]
+    optional_rows = [r for r in rows if r.expect == "optional"]
+    assert must_skip_rows and must_gen_rows and optional_rows
+
+    assert all(r.passed for r in must_skip_rows)
+    assert all(r.passed for r in optional_rows)
+    assert all(not r.passed for r in must_gen_rows)
+    assert all(r.hard_qa_ok for r in must_gen_rows)
+    assert all("missed_must_generate" in r.details for r in must_gen_rows)
+
+    # End-to-end Tier 2 verify-pr must report failure on 0% recall
+    head_sha = "deadbeef1234567890abcdef1234567890abcdef"
+    gh, statuses, comments = _make_fake_gh(
+        pr_number=63,
+        head_sha=head_sha,
+        base_sha="0" * 40,
+        changed_files=["evals/prompts/memory_hooks_v2.txt"],
+    )
+    report = run_verify_pr(
+        63,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        golden_set_path=mini_golden,
+        eval_smoke_count=4,
+        gh_client=gh,
+        git_runner=_make_fake_git(head_sha=head_sha),
+        allow_code_changes=True,
+        pytest_runner=lambda: (True, "420 passed"),
+        eval_verifier=_default_eval_verifier(
+            task="memory_hooks",
+            llm_runner=AlwaysEmptyLLM(),
+        ),
+    )
+    assert report.passed is False
+    assert [s["state"] for s in statuses] == ["pending", "failure"]
+    assert "eval smoke cards failed" in statuses[-1]["description"]
+    assert "missed_must_generate" in comments[0][2]
+
+
+def test_verify_pr_rejects_non_positive_eval_smoke_count_cli_and_api(
+    tmp_path: Path,
+) -> None:
+    """Regression: --eval-smoke-count <= 0 or 0 selected eval rows must raise, never silently pass."""
+    import pytest
+    from click.testing import CliRunner
+
+    from anki_german.cli import main as cli_main
+    from anki_german.verify_pr import run_verify_pr
+
+    cards_dir, order_path = _build_mini_deck_for_verify_pr(tmp_path)
+    mini_golden = _write_mini_golden_set(tmp_path)
+
+    # 1. Click CLI rejects 0 and negative values before running anything
+    runner = CliRunner()
+    for bad_count in ("0", "-5"):
+        res = runner.invoke(
+            cli_main,
+            [
+                "verify-pr",
+                "64",
+                "--cards-dir",
+                str(cards_dir),
+                "--order",
+                str(order_path),
+                "--golden-set",
+                str(mini_golden),
+                "--eval-smoke-count",
+                bad_count,
+            ],
+        )
+        assert res.exit_code == 2, res.output
+        assert "eval-smoke-count" in res.output.lower()
+
+    # 2. Python API rejects eval_smoke_count <= 0
+    head_sha = "feedface1234567890abcdef1234567890abcdef"
+    gh, statuses, comments = _make_fake_gh(
+        pr_number=64,
+        head_sha=head_sha,
+        base_sha="0" * 40,
+        changed_files=["src/anki_german/eval_engine.py"],
+    )
+    for bad_int in (0, -2):
+        with pytest.raises(ValueError, match="eval_smoke_count"):
+            run_verify_pr(
+                64,
+                cards_dir=cards_dir,
+                order_path=order_path,
+                golden_set_path=mini_golden,
+                eval_smoke_count=bad_int,
+                gh_client=gh,
+                git_runner=_make_fake_git(head_sha=head_sha),
+                allow_code_changes=True,
+                pytest_runner=lambda: (True, "420 passed"),
+            )
+    assert statuses == []
+    assert comments == []
+
+    # 3. If run_eval_smoke=True yields 0 rows from eval_verifier, run_verify_pr must raise ValueError
+    gh_empty, _, _ = _make_fake_gh(
+        pr_number=65,
+        head_sha=head_sha,
+        base_sha="0" * 40,
+        changed_files=["src/anki_german/eval_engine.py"],
+    )
+    with pytest.raises(ValueError, match="0"):
+        run_verify_pr(
+            65,
+            cards_dir=cards_dir,
+            order_path=order_path,
+            golden_set_path=mini_golden,
+            eval_smoke_count=4,
+            gh_client=gh_empty,
+            git_runner=_make_fake_git(head_sha=head_sha),
+            allow_code_changes=True,
+            pytest_runner=lambda: (True, "420 passed"),
+            eval_verifier=lambda items: [],
+        )

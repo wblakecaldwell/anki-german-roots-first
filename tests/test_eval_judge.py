@@ -1311,3 +1311,210 @@ def test_code_review_regressions_panel_min_models_immutability_and_status_attrib
     con = Console(record=True, width=120)
     render_eval_status(con, st_other)
     assert "none run yet (uncalibrated)" in con.export_text().lower()
+
+
+def test_self_judge_is_ineligible_even_when_model_was_previously_calibrated(
+    tmp_path: Path,
+) -> None:
+    """Regression: self_judge_used=True must fail calibration checks and eval status even if judge model is in registry."""
+    from rich.console import Console
+
+    from anki_german.eval_engine import (
+        build_eval_status,
+        render_eval_status,
+        run_eval,
+    )
+    from anki_german.eval_judge import render_judge_run_summary
+
+    cards_dir, order_path, eval_dir, gemma_run_dir = _seed_judge_fixture(tmp_path)
+    gs_path = tmp_path / "evals" / "golden" / "memory_hooks_v1.yaml"
+    baselines_dir = tmp_path / "evals" / "baselines"
+
+    class _AccurateJudge:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            prompt = messages[1]["content"]
+            if "lemma: Gift)" in prompt:
+                return json.dumps(
+                    {
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                        "rationale": "Strong false friend hook.",
+                    }
+                )
+            if "lemma: Schild)" in prompt:
+                return json.dumps(
+                    {
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                        "rationale": "Helpful gender contrast.",
+                    }
+                )
+            return json.dumps(
+                {
+                    "accuracy": 3,
+                    "memorability": 2,
+                    "added_value": 1,
+                    "verdict": "drop",
+                    "rationale": "Redundant compound.",
+                }
+            )
+
+    # 1. Calibrate qwen3-32b-local as Cross-Model Judge on gemma-4-31b-it run
+    cross_judge = judge_eval_run(
+        gemma_run_dir,
+        judge_models=("qwen3-32b-local",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_prompt_version="hooks_judge_v1",
+        judge_runners={"qwen3-32b-local": _AccurateJudge()},
+        judge_id="cross-cal-1",
+        timestamp="2026-12-04T15:10:00Z",
+    )
+    ratings_file = tmp_path / "human_ratings.json"
+    ratings_file.write_text(
+        json.dumps(
+            {
+                "run_id": "gen-run-1",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Schild|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 4,
+                        "memorability": 4,
+                        "added_value": 4,
+                        "verdict": "keep",
+                    },
+                    {
+                        "canonical_key": "Krankenhaus|noun|n",
+                        "lane": "mnemonic",
+                        "accuracy": 3,
+                        "memorability": 2,
+                        "added_value": 1,
+                        "verdict": "drop",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(gemma_run_dir, ratings_file, eval_dir=eval_dir)
+    cal = calibrate_judge_run(
+        gemma_run_dir,
+        judge_id="cross-cal-1",
+        eval_dir=eval_dir,
+        timestamp="2026-12-04T15:15:00Z",
+    )
+    assert cal.all_passed is True
+    assert require_calibrated_judge(cross_judge, eval_dir=eval_dir).calibrated is True
+
+    # 2. Generate a new run with qwen3-32b-local and score with --allow-self-judge
+    class _QwenGen:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            prompt = messages[1]["content"]
+            if "lemma: Haus)" in prompt:
+                return json.dumps({"mnemonic": ""})
+            if "lemma: Gift)" in prompt:
+                return json.dumps(
+                    {
+                        "mnemonic": "Never open a mysterious German Gift—it contains poison."
+                    }
+                )
+            if "lemma: Schild)" in prompt:
+                return json.dumps(
+                    {
+                        "mnemonic": "A flat neuter street sign (das Schild) sits on a post."
+                    }
+                )
+            return json.dumps(
+                {"mnemonic": "Picture a sick-house full of doctors helping patients."}
+            )
+
+    self_run = run_eval(
+        golden_set_path=gs_path,
+        lanes=("mnemonic",),
+        source_mode="local_llm",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="qwen-gen-2",
+        model="qwen3-32b-local",
+        llm_runner=_QwenGen(),
+        git_info=("deadbeef02", False),
+        timestamp="2026-12-04T16:00:00Z",
+    )
+    self_judge = judge_eval_run(
+        self_run.run_dir,
+        judge_models=("qwen3-32b-local",),
+        allow_self_judge=True,
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_prompt_version="hooks_judge_v1",
+        judge_runners={"qwen3-32b-local": _AccurateJudge()},
+        judge_id="self-judge-1",
+        timestamp="2026-12-04T16:05:00Z",
+    )
+    assert self_judge.self_judge_used is True
+
+    # check_judge_artifact_calibration & require_calibrated_judge MUST reject self-judge
+    chk = check_judge_artifact_calibration(self_judge, eval_dir=eval_dir)
+    assert chk.calibrated is False
+    assert chk.self_judge_used is True
+
+    with pytest.raises(UncalibratedJudgeError, match="(?i)self-judg"):
+        require_calibrated_judge(self_judge, eval_dir=eval_dir)
+
+    con_j = Console(record=True, width=120)
+    render_judge_run_summary(con_j, self_judge, calibration=chk)
+    j_txt = " ".join(con_j.export_text().lower().split())
+    assert "non-promotable" in j_txt
+    assert "gate passed" not in j_txt
+
+    # eval status MUST flag self-judge run as non-promotable and NOT recommend eval promote
+    st = build_eval_status(eval_dir=eval_dir, baselines_dir=baselines_dir)
+    tstat = st.tasks[0]
+    assert tstat.active_judge is not None
+    assert tstat.active_judge.self_judge_used is True
+    assert tstat.active_judge.calibrated is False
+    assert tstat.active_judge_calibrated is False
+    assert "eval promote" not in tstat.recommended_next_step.lower()
+    assert "eval judge" in tstat.recommended_next_step.lower()
+    assert "cross-model judge" in tstat.recommended_next_step.lower()
+
+    con_st = Console(record=True, width=140)
+    render_eval_status(con_st, st)
+    st_txt = " ".join(con_st.export_text().lower().split())
+    assert "non-promotable" in st_txt
+    assert "gate passed" not in st_txt
+
+    # 3. A newer unjudged run after a self-judged run also warns against self-judge
+    run_eval(
+        golden_set_path=gs_path,
+        lanes=("mnemonic",),
+        source_mode="local_llm",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="qwen-gen-3-unjudged",
+        model="qwen3-32b-local",
+        llm_runner=_QwenGen(),
+        git_info=("deadbeef03", False),
+        timestamp="2026-12-04T17:00:00Z",
+    )
+    st_unjudged = build_eval_status(eval_dir=eval_dir, baselines_dir=baselines_dir)
+    nxt_unjudged = st_unjudged.tasks[0].recommended_next_step.lower()
+    assert "allow-self-judge" in nxt_unjudged or "non-promotable" in nxt_unjudged
+    assert "eval judge qwen-gen-3-unjudged" in nxt_unjudged
+    assert "eval promote" not in nxt_unjudged

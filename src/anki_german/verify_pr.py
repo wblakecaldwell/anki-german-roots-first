@@ -12,7 +12,7 @@ import base64
 import json
 import subprocess
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -55,6 +55,7 @@ from anki_german.eval_engine import (
     ResolvedEvalItem,
     build_eval_user_prompt,
     default_system_prompt,
+    execute_local_llm_eval,
     load_golden_set,
     resolve_golden_items,
 )
@@ -467,6 +468,7 @@ class EvalSmokeCheckRow:
     hard_qa_ok: bool
     passed: bool
     details: str = ""
+    missed_must_generate: bool = False
 
 
 @dataclass(frozen=True)
@@ -902,7 +904,9 @@ def select_stratified_eval_smoke_items(
     count: int = DEFAULT_EVAL_SMOKE_COUNT,
 ) -> list[GoldenSetItem]:
     """Deterministically select up to `count` stratified items spanning every Golden Set stratum."""
-    if count <= 0 or not golden_set.items:
+    if count < 1:
+        raise ValueError(f"eval_smoke_count must be >= 1, got {count}")
+    if not golden_set.items:
         return []
     if len(golden_set.items) <= count:
         return list(golden_set.items)
@@ -1157,8 +1161,6 @@ def _default_eval_verifier(
     def _verify(items: Sequence[ResolvedEvalItem]) -> list[EvalSmokeCheckRow]:
         import time
 
-        from anki_german.eval_engine import _execute_local_llm_eval
-
         if not items:
             return []
         lane_specs = tuple(
@@ -1174,7 +1176,7 @@ def _default_eval_verifier(
             )
             for it in items
         ]
-        records = _execute_local_llm_eval(
+        records = execute_local_llm_eval(
             items,
             rendered_pairs,
             lane_specs,
@@ -1198,6 +1200,7 @@ def _default_eval_verifier(
             )
             generated = any(chk.generated for chk in checks)
             must_skip_fp = any(chk.false_positive for chk in checks)
+            missed_must_gen = any(chk.missed_must_generate for chk in checks)
             issues: list[str] = []
             if rec.error:
                 issues.append(rec.error)
@@ -1205,7 +1208,9 @@ def _default_eval_verifier(
                 issues.extend(chk.hard_qa_failures)
                 if chk.false_positive:
                     issues.append("must_skip_fp")
-            passed = hard_qa_ok and not must_skip_fp
+                if chk.missed_must_generate:
+                    issues.append("missed_must_generate")
+            passed = hard_qa_ok and not must_skip_fp and not missed_must_gen
             rows.append(
                 EvalSmokeCheckRow(
                     canonical_key=it.card.canonical_key,
@@ -1215,6 +1220,7 @@ def _default_eval_verifier(
                     hard_qa_ok=hard_qa_ok,
                     passed=passed,
                     details="; ".join(issues) if issues else "ok",
+                    missed_must_generate=missed_must_gen,
                 )
             )
         return rows
@@ -1397,6 +1403,9 @@ def run_verify_pr(
     console: Console | None = None,
 ) -> VerifyPRReport:
     """Execute end-to-end Tier 0/1/2 PR verification, sticky comment upsert, and commit status reporting."""
+    if eval_smoke_count < 1:
+        raise ValueError(f"eval_smoke_count must be >= 1, got {eval_smoke_count}")
+
     gh = gh_client or GitHubClient(repo=repo)
     cmd_runner = git_runner or default_command_runner
     loader = file_loader or _default_file_loader(gh, cmd_runner=cmd_runner)
@@ -1500,15 +1509,11 @@ def run_verify_pr(
             smoke_items = select_stratified_eval_smoke_items(
                 golden_set, count=eval_smoke_count
             )
-            sliced_golden = GoldenSet(
-                schema_version=golden_set.schema_version,
-                task=golden_set.task,
-                name=golden_set.name,
-                description=golden_set.description,
-                path=golden_set.path,
-                sha256=golden_set.sha256,
-                items=tuple(smoke_items),
-            )
+            if not smoke_items:
+                raise ValueError(
+                    f"Tier 2 eval smoke selected 0 items from Golden Set {golden_set_path}"
+                )
+            sliced_golden = replace(golden_set, items=tuple(smoke_items))
             resolved_smoke = resolve_golden_items(
                 sliced_golden,
                 cards_dir=cards_dir,
@@ -1520,6 +1525,10 @@ def run_verify_pr(
                 model=llm_model,
             )
             eval_smoke_rows = list(verify_eval_fn(resolved_smoke))
+            if not eval_smoke_rows:
+                raise ValueError(
+                    f"Tier 2 eval smoke produced 0 check rows for Golden Set {golden_set_path}"
+                )
 
     passed = (
         deck_res.ok

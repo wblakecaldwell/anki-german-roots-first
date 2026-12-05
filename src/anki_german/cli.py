@@ -1314,9 +1314,9 @@ def regenerate_cmd(
 )
 @click.option(
     "--eval-smoke-count",
-    type=int,
+    type=click.IntRange(min=1),
     default=DEFAULT_EVAL_SMOKE_COUNT,
-    help="Stratified Golden Set cards to run for Tier 2 eval smoke (default: 12).",
+    help="Stratified Golden Set cards to run for Tier 2 eval smoke (default: 12; must be >= 1).",
 )
 @click.option(
     "--allow-code-changes",
@@ -1392,7 +1392,7 @@ def verify_pr_cmd(
     except CheckoutMismatchError as exc:
         out_console.print(f"[red]{exc}[/red]")
         raise SystemExit(1) from None
-    except (RuntimeError, EvalError) as exc:
+    except (RuntimeError, EvalError, ValueError) as exc:
         out_console.print(f"[red]verify-pr error: {exc}[/red]")
         raise SystemExit(1) from None
 

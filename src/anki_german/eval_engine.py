@@ -1564,7 +1564,7 @@ def _execute_card_source_eval(
     return records
 
 
-def _execute_local_llm_eval(
+def execute_local_llm_eval(
     resolved_items: Sequence[ResolvedEvalItem],
     rendered_pairs: Sequence[tuple[str, str, str]],
     lane_specs: Sequence[LaneSpec],
@@ -1575,9 +1575,10 @@ def _execute_local_llm_eval(
     temperature: float,
     max_tokens: int,
     max_attempts: int,
-    llm_runner: LLMChatRunner | None,
-    clock: Callable[[], float],
+    llm_runner: LLMChatRunner | None = None,
+    clock: Callable[[], float] = time.perf_counter,
 ) -> list[CardEvalRecord]:
+    """Run local OpenAI-compatible LLM evaluation across resolved items and lanes."""
     response_schema = _build_response_schema(task, lane_specs)
     owned_runner: LLMRunner | None = None
     active_runner: LLMChatRunner
@@ -1609,6 +1610,9 @@ def _execute_local_llm_eval(
         if owned_runner is not None:
             owned_runner.close()
     return records
+
+
+_execute_local_llm_eval = execute_local_llm_eval
 
 
 def run_eval(
@@ -1721,7 +1725,7 @@ def run_eval(
         ]
         prompt_sha = compute_prompt_sha256(rendered_pairs)
         eff_run_id, run_dir = _resolve_run_dir(eff_model, prompt_sha)
-        records = _execute_local_llm_eval(
+        records = execute_local_llm_eval(
             resolved_items,
             rendered_pairs,
             lane_specs,
@@ -2126,6 +2130,16 @@ def _recommend_next_step_for_task(
             "Tighten the prompt or inspect failing outputs, then re-run `anki-german eval run` before judging or promoting."
         )
 
+    if latest_run_judge is not None and latest_run_judge.self_judge_used:
+        models_label = ", ".join(latest_run_judge.judge_models)
+        return (
+            f"Latest run '{latest.manifest.run_id}' was scored with same-model self-judging "
+            f"({models_label} via --allow-self-judge) and is NON-PROMOTABLE for automated gating. "
+            f"Re-judge with a distinct Cross-Model Judge or Judge Panel "
+            f"(`anki-german eval judge {latest.manifest.run_id} --judge-model <cross-model>` "
+            "or `--judge-models <m1>,<m2>`) before promoting."
+        )
+
     if latest_run_judge is not None and not latest_run_judge.calibrated:
         models_label = ", ".join(latest_run_judge.judge_models)
         reason = (
@@ -2145,6 +2159,21 @@ def _recommend_next_step_for_task(
             f"Calibrated Judge Panel for '{latest.manifest.run_id}' flagged "
             f"{latest_run_judge.tie_break_count} disagreement item(s) for human tie-break. "
             "Review the tie-break queue before deciding whether to promote."
+        )
+
+    if (
+        latest_run_judge is None
+        and active_judge is not None
+        and active_judge.self_judge_used
+        and active_judge_run_id is not None
+    ):
+        models_label = ", ".join(active_judge.judge_models)
+        return (
+            f"Latest run '{latest.manifest.run_id}' has not been judged yet, and the most recent "
+            f"judge artifact on '{active_judge_run_id}' ({models_label}) used --allow-self-judge "
+            "(NON-PROMOTABLE). Judge the latest run with a distinct Cross-Model Judge or Judge Panel: "
+            f"`anki-german eval judge {latest.manifest.run_id} --judge-model <cross-model>` "
+            "or `--judge-models <m1>,<m2>`."
         )
 
     if (
@@ -2462,7 +2491,12 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
                 cand_j = tstat.run_judges.get(cm.run_id)
                 cand_j_part = ""
                 if cand_j is not None and cand_j.mean_composite is not None:
-                    cand_j_tag = "CAL" if cand_j.calibrated else "UNCAL"
+                    if cand_j.self_judge_used:
+                        cand_j_tag = "SELF-JUDGE / NON-PROMOTABLE"
+                    elif cand_j.calibrated:
+                        cand_j_tag = "CAL"
+                    else:
+                        cand_j_tag = "UNCAL"
                     cand_j_part = (
                         f" | Judge={cand_j.mean_composite:.2f}/5 ({cand_j_tag})"
                     )
@@ -2483,7 +2517,12 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
                 if tstat.active_judge_run_id
                 else ""
             )
-            if aj.calibrated:
+            if aj.self_judge_used:
+                cal_badge = (
+                    "[red]SELF-JUDGED / NON-PROMOTABLE "
+                    "(cannot satisfy automated gating; re-judge with a distinct Cross-Model Judge or Judge Panel)[/red]"
+                )
+            elif aj.calibrated:
                 cal_badge = "[green]CALIBRATED (Gate PASSED)[/green]"
             elif aj.failed_models:
                 cal_badge = (
@@ -2526,7 +2565,12 @@ def render_eval_status(console: Any, status: EvalStatusSummary) -> None:
                         if rj.mean_composite is not None
                         else "n/a"
                     )
-                    tag = "CAL" if rj.calibrated else "UNCAL"
+                    if rj.self_judge_used:
+                        tag = "SELF/NON-PROMOTABLE"
+                    elif rj.calibrated:
+                        tag = "CAL"
+                    else:
+                        tag = "UNCAL"
                     tb = f" TB:{rj.tie_break_count}" if rj.tie_break_count > 0 else ""
                     judge_cell = f"{comp_s} [{tag}]{tb}"
                 run_id_label = (

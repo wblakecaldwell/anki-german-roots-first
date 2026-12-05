@@ -1229,3 +1229,177 @@ def test_run_eval_strict_json_constant_temperature_and_single_attempt_schema(
     assert [c["temperature"] for c in ctrl_then_clean.calls] == [0.35, 0.35]
     assert r2.records[0].retries == 1
     assert r2.layer1.overall.hard_qa_pass_rate == pytest.approx(1.0)
+
+
+def test_public_execute_local_llm_eval_and_status_self_judge_with_baseline(
+    tmp_path: Path,
+) -> None:
+    """Public execute_local_llm_eval works cleanly and render_eval_status marks self-judged candidates non-promotable."""
+    import json
+
+    from rich.console import Console
+
+    from anki_german.eval_engine import (
+        CommittedBaseline,
+        EvalStatusSummary,
+        RunJudgeStatus,
+        TaskEvalStatus,
+        _recommend_next_step_for_task,
+        build_eval_user_prompt,
+        default_system_prompt,
+        execute_local_llm_eval,
+        load_golden_set,
+        render_eval_status,
+        resolve_golden_items,
+    )
+
+    cards_dir, order_path = _seed_mini_deck(tmp_path)
+    gs_path = tmp_path / "mini.yaml"
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "items": [
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    golden = load_golden_set(gs_path)
+    resolved = resolve_golden_items(golden, cards_dir=cards_dir, order_path=order_path)
+    lanes = (LaneSpec("mnemonic"),)
+    sys_p = default_system_prompt("memory_hooks", lanes)
+    pairs = [
+        (
+            it.card.canonical_key,
+            sys_p,
+            build_eval_user_prompt(it, task="memory_hooks", lanes=lanes),
+        )
+        for it in resolved
+    ]
+    fake_llm = _FakeLLMRunner(
+        {
+            "Gift": [
+                json.dumps(
+                    {
+                        "mnemonic": "Never open a suspicious German Gift—it contains poison."
+                    }
+                )
+            ]
+        }
+    )
+    records = execute_local_llm_eval(
+        resolved,
+        pairs,
+        lanes,
+        task="memory_hooks",
+        model="gemma-4-31b-it",
+        base_url="http://127.0.0.1:1234/v1",
+        temperature=0.2,
+        max_tokens=450,
+        max_attempts=2,
+        llm_runner=fake_llm,
+    )
+    assert len(records) == 1
+    assert records[0].lane_checks["mnemonic"].hard_qa_pass is True
+
+    # Verify Latest Candidate line and next step when a baseline exists and candidate is self-judged
+    eval_dir = tmp_path / "data" / "eval"
+    cand_run = run_eval(
+        golden_set_path=gs_path,
+        lanes=lanes,
+        source_mode="local_llm",
+        llm_runner=_FakeLLMRunner(
+            {
+                "Gift": [
+                    json.dumps(
+                        {
+                            "mnemonic": "Never open a suspicious German Gift—it contains poison."
+                        }
+                    )
+                ]
+            }
+        ),
+        model="qwen3-32b-local",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="cand-self-1",
+        timestamp="2026-12-04T18:00:00Z",
+    )
+    baseline = CommittedBaseline(
+        task="memory_hooks",
+        run_id="base-1",
+        lane="mnemonic",
+        lanes=("mnemonic",),
+        generator_model="gemma-4-31b-it",
+        temperature=0.2,
+        prompt_version="v1",
+        prompt_sha256="a" * 64,
+        golden_set_path=str(gs_path),
+        golden_set_sha256=golden.sha256,
+        promoted_at="2026-12-04T17:00:00Z",
+        run_timestamp="2026-12-04T17:00:00Z",
+        hard_qa_pass_rate=1.0,
+        must_skip_fp_rate=0.0,
+        must_generate_recall=1.0,
+        redundancy_rate=0.0,
+        mean_seconds_per_card=0.5,
+        projected_full_deck_hours=0.7,
+        path=tmp_path / "evals" / "baselines" / "memory_hooks.yaml",
+    )
+    self_rj = RunJudgeStatus(
+        judge_id="self-j1",
+        mode="single",
+        judge_models=("qwen3-32b-local",),
+        judge_prompt_version="v1",
+        judge_prompt_sha256="b" * 64,
+        mean_composite=4.8,
+        keep_rate=1.0,
+        tie_break_count=0,
+        calibrated=False,
+        uncalibrated_models=(),
+        failed_models=(),
+        self_judge_used=True,
+    )
+    rec = _recommend_next_step_for_task(
+        "memory_hooks",
+        baseline,
+        [cand_run],
+        latest_run_judge=self_rj,
+        active_judge=self_rj,
+        active_judge_run_id="cand-self-1",
+    )
+    assert "eval promote" not in rec.lower()
+    assert "non-promotable" in rec.lower()
+    assert "eval judge cand-self-1" in rec.lower()
+
+    summary = EvalStatusSummary(
+        eval_dir=eval_dir,
+        baselines_dir=tmp_path / "evals" / "baselines",
+        tasks=(
+            TaskEvalStatus(
+                task="memory_hooks",
+                baseline=baseline,
+                latest_runs=(cand_run,),
+                recommended_next_step=rec,
+                run_judges={"cand-self-1": self_rj},
+                active_judge=self_rj,
+                active_judge_run_id="cand-self-1",
+                active_judge_calibrated=False,
+            ),
+        ),
+        recommended_next_step=rec,
+    )
+    con = Console(record=True, width=160)
+    render_eval_status(con, summary)
+    rendered = con.export_text().lower()
+    assert "latest candidate:" in rendered
+    assert "self-judge / non-promotable" in rendered
+    assert "self/non-promotable" in rendered
