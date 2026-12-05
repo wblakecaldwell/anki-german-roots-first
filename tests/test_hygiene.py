@@ -663,15 +663,21 @@ def _gfm_heading_anchors(text: str) -> set[str]:
 
 def test_markdown_tables_and_local_links_valid() -> None:
     """All GFM Markdown tables have consistent column counts and all local image/doc links and anchors exist."""
+    adr_rels = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "docs" / "adr").glob("*.md")
+    )
+    assert "docs/adr/0003-local-cross-model-eval-framework.md" in adr_rels
     doc_rels = [
         "README.md",
+        "AGENTS.md",
         "docs/STUDY_GUIDE.md",
         "docs/ROOT_ORDER.md",
         "docs/TECHNICAL.md",
         "docs/REQUIREMENTS.md",
+        "docs/agents/eval-workflow.md",
         "GLOSSARY.md",
-        "docs/adr/0001-yaml-source-of-truth.md",
-        "docs/adr/0002-strict-lead-time-and-a1-floor.md",
+        *adr_rels,
     ]
     link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
     broken_tables: list[str] = []
@@ -874,10 +880,16 @@ def test_developer_docs_zero_glossary_avoid_drift() -> None:
         compiled.append((term, re.compile(rf"\b{esc}{suffix}\b", re.IGNORECASE)))
 
     hits: list[str] = []
+    adr_rels = sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "docs" / "adr").glob("*.md")
+    )
+    assert "docs/adr/0003-local-cross-model-eval-framework.md" in adr_rels
     dev_docs = [
+        "AGENTS.md",
         "docs/TECHNICAL.md",
-        "docs/adr/0001-yaml-source-of-truth.md",
-        "docs/adr/0002-strict-lead-time-and-a1-floor.md",
+        "docs/agents/eval-workflow.md",
+        *adr_rels,
     ]
     for rel in dev_docs:
         fence_lang: str | None = None
@@ -927,20 +939,38 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
     adr2 = (
         REPO_ROOT / "docs" / "adr" / "0002-strict-lead-time-and-a1-floor.md"
     ).read_text(encoding="utf-8")
+    adr3 = (
+        REPO_ROOT / "docs" / "adr" / "0003-local-cross-model-eval-framework.md"
+    ).read_text(encoding="utf-8")
 
-    # Hub links (F10)
+    # Hub links (F10 + ADR-0003 / eval runbook)
     for token in ("docs/REQUIREMENTS.md", "GLOSSARY.md", "docs/adr/"):
         assert token in readme, f"README.md missing hub link {token!r}"
-    for token in ("REQUIREMENTS.md", "GLOSSARY.md", "adr/"):
-        assert token in tech, f"docs/TECHNICAL.md missing hub link {token!r}"
+    for token in (
+        "REQUIREMENTS.md",
+        "GLOSSARY.md",
+        "adr/",
+        "adr/0003-local-cross-model-eval-framework.md",
+        "agents/eval-workflow.md",
+        "eval_engine.py::run_eval",
+        "eval_judge.py::judge_eval_run",
+        "eval_compare.py::promote_eval_run",
+        "verify_pr.py::select_stratified_eval_smoke_items",
+    ):
+        assert token in tech, f"docs/TECHNICAL.md missing reference {token!r}"
 
-    # ADR status headers
-    assert re.search(
-        r"^\*\*Status:\*\*|^Status:", adr1, re.IGNORECASE | re.MULTILINE
-    ), "ADR-0001 missing Status header"
-    assert re.search(
-        r"^\*\*Status:\*\*|^Status:", adr2, re.IGNORECASE | re.MULTILINE
-    ), "ADR-0002 missing Status header"
+    # ADR status headers (every ADR under docs/adr/*.md, with ADR-0003 Implemented)
+    for adr_name, adr_text in (
+        ("ADR-0001", adr1),
+        ("ADR-0002", adr2),
+        ("ADR-0003", adr3),
+    ):
+        assert re.search(
+            r"^\*\*Status:\*\*|^Status:", adr_text, re.IGNORECASE | re.MULTILINE
+        ), f"{adr_name} missing Status header"
+    assert re.search(r"^\*\*Status:\*\*\s*Implemented\b", adr3, re.MULTILINE), (
+        "ADR-0003 must have Status: Implemented"
+    )
 
     # Zero stale pre-v1.0 contradictions in TECHNICAL.md
     assert "47–91" not in tech, "Stale pre-v1.0 47–91 lead-time range in TECHNICAL.md"
@@ -1092,3 +1122,71 @@ def test_root_order_doc_requirements_glossary_and_cross_links() -> None:
     assert "generate-root-order-doc" in tech
     assert "root_order_doc.py::render_root_order_doc" in tech
     assert "cli.py::generate_root_order_doc_cmd" in tech
+
+
+def test_evals_cc_by_sa_licensing_boundary() -> None:
+    """Ticket #33: LICENSE.md and licensing summaries cover evals/ under CC BY-SA 4.0 while keeping src/ MIT."""
+    license_text = (REPO_ROOT / "LICENSE.md").read_text(encoding="utf-8")
+    cc_section, mit_section = license_text.split(
+        "## Build Pipeline Source Code — MIT License", 1
+    )
+
+    assert "evals/" in cc_section
+    assert "evals/golden/*.yaml" in cc_section
+    assert "evals/baselines/*.yaml" in cc_section
+    assert "CC BY-SA 4.0" in cc_section
+    assert "deck/" in cc_section
+
+    assert "src/" in mit_section
+    assert "evals/" not in mit_section
+
+    req_text = (REPO_ROOT / "docs" / "REQUIREMENTS.md").read_text(encoding="utf-8")
+    lic02_lines = [
+        line for line in req_text.splitlines() if line.startswith("| `REQ-LIC-02` |")
+    ]
+    assert len(lic02_lines) == 1
+    assert "`evals/`" in lic02_lines[0]
+    assert "`src/`" in lic02_lines[0]
+
+    tech_text = (REPO_ROOT / "docs" / "TECHNICAL.md").read_text(encoding="utf-8")
+    assert "`evals/`" in tech_text
+
+
+def test_eval_workflow_runbook_and_agents_hub() -> None:
+    """Ticket #36: AGENTS.md links docs/agents/eval-workflow.md covering all 5 eval decision trees."""
+    agents_text = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "docs/agents/eval-workflow.md" in agents_text
+    assert "eval status" in agents_text
+
+    runbook_path = REPO_ROOT / "docs" / "agents" / "eval-workflow.md"
+    assert runbook_path.is_file(), "docs/agents/eval-workflow.md must exist"
+    runbook = runbook_path.read_text(encoding="utf-8")
+
+    for required_token in (
+        "Calibration Gate",
+        "Cross-Model Judge",
+        "Judge Panel",
+        "Golden Set",
+        "Card Source",
+        "eval status",
+        "eval run",
+        "eval judge",
+        "eval rate",
+        "eval calibrate",
+        "eval compare",
+        "--html",
+        "--reveal",
+        "eval promote",
+        "evals/baselines/",
+        "verify-pr",
+        "--allow-code-changes",
+        "evals/golden/",
+        "Tier 0",
+        "Tier 2",
+        "80%",
+        "0.60",
+        "0.70",
+    ):
+        assert required_token in runbook, (
+            f"docs/agents/eval-workflow.md missing {required_token!r}"
+        )

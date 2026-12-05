@@ -8,7 +8,7 @@ A free, open-licensed (**CC BY-SA 4.0**) 5,000-word German Anki deck built from 
 - **How to study this deck:** [Anki Setup & Study Guide](docs/STUDY_GUIDE.md) *(recommended Anki settings and Recognition -> Production pacing)*
 - **Complete root-order reference:** [Root Order Reference](docs/ROOT_ORDER.md) *(full tables of all 257 moved roots, 141 added roots, 3 delayed early compounds, and 146 excluded roots)*
 - **How it's built:** [Technical Implementation](docs/TECHNICAL.md) *(clean-room build architecture, quality checks, and contributor workflow)*
-- **Licenses & credits:** Deck content, docs, and visuals are [CC BY-SA 4.0](LICENSE.md); build scripts are [MIT](LICENSE.md). Full notices in [NOTICE.md](NOTICE.md) and [ATTRIBUTION.md](ATTRIBUTION.md).
+- **Licenses & credits:** Deck content, evaluation datasets, docs, and visuals are [CC BY-SA 4.0](LICENSE.md); build scripts are [MIT](LICENSE.md). Full notices in [NOTICE.md](NOTICE.md) and [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ---
 

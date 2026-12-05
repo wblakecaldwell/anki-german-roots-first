@@ -1,8 +1,8 @@
 # License
 
-## Deck Content, Documentation & Visuals — CC BY-SA 4.0
+## Deck Content, Evaluation Datasets, Documentation & Visuals — CC BY-SA 4.0
 
-The compiled **German 5000: Roots First** Anki deck (`german-5000-roots-first.apkg`), tracked card source and ordering data (`deck/`, including `deck/cards/*.yaml` and `deck/order.yaml`), its lexicon ordering, morphological extracts, Wiktionary-grounded etymology stories, memory hooks, CEFR-graded example sentences, compiled card templates, bundled media, and repository documentation and visuals (`README.md`, `docs/`, including `docs/compound_wall.svg` and `docs/cards/*.png`) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
+The compiled **German 5000: Roots First** Anki deck (`german-5000-roots-first.apkg`), tracked card source and ordering data (`deck/`, including `deck/cards/*.yaml` and `deck/order.yaml`), curated evaluation datasets and baselines (`evals/`, including `evals/golden/*.yaml` and `evals/baselines/*.yaml`), its lexicon ordering, morphological extracts, Wiktionary-grounded etymology stories, memory hooks, CEFR-graded example sentences, compiled card templates, bundled media, and repository documentation and visuals (`README.md`, `docs/`, including `docs/compound_wall.svg` and `docs/cards/*.png`) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
 
 - Human-readable summary: <https://creativecommons.org/licenses/by-sa/4.0/>
 - Full legal code: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
