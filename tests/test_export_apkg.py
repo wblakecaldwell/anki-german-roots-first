@@ -1030,3 +1030,175 @@ def test_noun_display_word_includes_article_and_ipa_never_doubles_delimiters() -
     assert f_arb[4] == "/ˈʔaʁbaɪ̯tɐ/"
     assert f_deu[4] == "[ˈdɔʏ̯tʃɐ]"
     assert f_elt[4] == "/ˈɛltɐn/"
+
+
+def test_anki_v1_1_three_lane_memory_hooks_schema_templates_and_preview(
+    tmp_path: Path,
+) -> None:
+    import genanki
+
+    # 1. Exact 26-field schema: indices 0..23 frozen, HookVivid=24, HookGender=25
+    expected_fields = [
+        "QueueID",
+        "FreqRank",
+        "Word",
+        "WordSub",
+        "IPA",
+        "POS",
+        "ProdPOS",
+        "GenderClass",
+        "Definition",
+        "DisambigHint",
+        "ExampleDE",
+        "ExampleEN",
+        "PrerequisiteFor",
+        "PartsHTML",
+        "StoryNum",
+        "HookNum",
+        "Story",
+        "Mnemonic",
+        "StorySource",
+        "Conjugation",
+        "WordAudio",
+        "SentenceAudio",
+        "MakeProd",
+        "CanonicalKey",
+        "HookVivid",
+        "HookGender",
+    ]
+    assert [f["name"] for f in export_apkg.MODEL_FIELDS] == expected_fields
+
+    schild = Card(
+        canonical_key="Schild|noun|n",
+        lemma="Schild",
+        pos="noun",
+        ipa="ʃɪlt",
+        morphology={"gender": "n", "article": "das", "plural": "Schilder"},
+        definition="sign, signboard",
+        example=CardExample(
+            de="Das **Schild** zeigt den Weg.", en="The sign shows the way."
+        ),
+        mnemonic="A roadside sign & post shields travelers from getting lost.",
+        hook_vivid="A glowing neon highway sign clanks down like a visor & flashes EXIT.",
+        hook_gender="Green metal signpost stamped das Schild (contrast der Schild = shield).",
+    )
+    schild_no_hooks = Card(
+        canonical_key=schild.canonical_key,
+        lemma=schild.lemma,
+        pos=schild.pos,
+        ipa=schild.ipa,
+        morphology=dict(schild.morphology),
+        definition=schild.definition,
+        example=schild.example,
+    )
+
+    # Zero audio hash drift when adding/changing memory hooks
+    assert export_apkg.resolve_card_audio_filename(
+        schild, "word"
+    ) == export_apkg.resolve_card_audio_filename(schild_no_hooks, "word")
+    assert export_apkg.resolve_card_audio_filename(
+        schild, "sent"
+    ) == export_apkg.resolve_card_audio_filename(schild_no_hooks, "sent")
+
+    cards_dir, order_path, audio_dir = _build_fixture_deck(
+        tmp_path,
+        extra_cards={"Schild|noun|n": schild},
+        extra_entries=[OrderEntry(key="Schild|noun|n", origin="core", freq_rank=950)],
+    )
+    out_apkg = tmp_path / "v1_1.apkg"
+    export_apkg.package_clean_apkg(
+        cards_dir, order_path, out_apkg, audio_dir=audio_dir, require_audio=True
+    )
+
+    inspected = _inspect_apkg(out_apkg)
+    model = inspected["model"]
+    css = model["css"]
+    tmpls = model["tmpls"]
+    recog_q, recog_a = tmpls[0]["qfmt"], tmpls[0]["afmt"]
+    prod_q, prod_a = tmpls[1]["qfmt"], tmpls[1]["afmt"]
+
+    # Preserved v1.0 model ID and field ordinals
+    expected_mid = export_apkg._stable_id(
+        f"{export_apkg.DEFAULT_DECK_NAME} Swiss A2 Note"
+    )
+    assert int(model["id"]) == expected_mid
+    assert [
+        f["name"] for f in sorted(model["flds"], key=lambda x: x["ord"])
+    ] == expected_fields
+
+    # Preserved v1.0 note GUID
+    by_key = {n["fields"]["CanonicalKey"]: n for n in inspected["notes"]}
+    schild_note = by_key["Schild|noun|n"]
+    assert schild_note["guid"] == genanki.guid_for(
+        "anki-german-roots-first-v1", export_apkg.DEFAULT_DECK_NAME, "Schild|noun|n"
+    )
+    assert schild_note["fields"]["HookNum"] == "01"
+    assert "&amp;" in schild_note["fields"]["Mnemonic"]
+    assert "&amp;" in schild_note["fields"]["HookVivid"]
+    assert schild_note["fields"]["HookGender"] == (
+        "Green metal signpost stamped das Schild (contrast der Schild = shield)."
+    )
+
+    # Zero JS anywhere, zero hook spoilers on fronts
+    for blob in (css, recog_q, recog_a, prod_q, prod_a):
+        assert "<script" not in blob.lower()
+    for front in (recog_q, prod_q):
+        for tok in (
+            "{{Mnemonic}}",
+            "{{#Mnemonic}}",
+            "{{HookVivid}}",
+            "{{#HookVivid}}",
+            "{{HookGender}}",
+            "{{#HookGender}}",
+        ):
+            assert tok not in front
+
+    # Pure CSS switches + Light/Night styling for all 3 lanes
+    for var_name in (
+        "--show-hook-grounded",
+        "--show-hook-gender",
+        "--show-hook-vivid",
+    ):
+        assert var_name in css
+    assert ".sec-hook-grounded" in css
+    assert ".sec-hook-gender" in css
+    assert ".sec-hook-vivid" in css
+    assert "hook-drawer" in css
+
+    # Recognition AND Production backs both carry {{GenderClass}} on back-wrap so --dot tints GN Gender Anchor
+    assert 'class="back-wrap {{GenderClass}}"' in recog_a
+    assert "{{GenderClass}}" in prod_a
+    for back in (recog_a, prod_a):
+        assert "sec-hook-grounded" in back
+        assert ">HK<" in back
+        assert "sec-hook-gender" in back
+        assert ">GN<" in back
+        assert "Gender Anchor" in back
+        assert "sec-hook-vivid" in back
+        assert "<details" in back
+        assert "<summary" in back
+        assert ">VS<" in back
+        assert "Vivid Scene" in back
+        assert "{{HookVivid}}" in back
+        assert "{{HookGender}}" in back
+
+    # Spot-check HTML preview renders all 3 lanes on backs & keeps Production Front spoiler-free
+    preview_path = export_apkg.render_preview_html(
+        cards_dir,
+        order_path,
+        tmp_path / "preview.html",
+        audio_dir=audio_dir,
+        limit=20,
+    )
+    preview_html = preview_path.read_text(encoding="utf-8")
+    assert "<script" not in preview_html.lower()
+    assert "--show-hook-grounded" in preview_html
+    assert "--show-hook-gender" in preview_html
+    assert "--show-hook-vivid" in preview_html
+    assert 'class="back-wrap gender-das"' in preview_html
+    assert "Green metal signpost stamped das Schild" in preview_html
+    assert '<details class="hook-drawer">' in preview_html
+    assert (
+        "A glowing neon highway sign clanks down like a visor &amp; flashes EXIT."
+        in preview_html
+    )

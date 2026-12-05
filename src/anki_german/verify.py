@@ -23,8 +23,13 @@ from anki_german.enrich import (
     _clean_etym_text,
 )
 from anki_german.export_apkg import (
+    MODEL_FIELDS,
     compute_prerequisite_for_map,
     resolve_card_audio_filename,
+)
+from anki_german.mnemonics import (
+    check_gender_article_consistency,
+    check_no_fabricated_etymology,
 )
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
@@ -870,6 +875,8 @@ def _check_taste_and_us_english(
         ("DisambigHint", html.unescape(fmap.get("DisambigHint", ""))),
         ("Story", html.unescape(fmap.get("Story", ""))),
         ("Mnemonic", html.unescape(fmap.get("Mnemonic", ""))),
+        ("HookVivid", html.unescape(fmap.get("HookVivid", ""))),
+        ("HookGender", html.unescape(fmap.get("HookGender", ""))),
     )
     for fname, val in en_fields:
         if not val.strip():
@@ -917,6 +924,35 @@ def _check_taste_and_us_english(
                 f"{key}: {fname} violates Classroom-Safe (PG) partisan politics standard ({m_pol_de.group(0)!r})"
             )
 
+    return errors
+
+
+def _check_memory_hooks(
+    card: Card,
+    fmap: Mapping[str, str],
+    *,
+    is_multi_gender_homograph: bool = False,
+) -> list[str]:
+    """Verify anti-fabricated-etymology across all 3 hook lanes and Gender Anchor article consistency."""
+    key = card.canonical_key
+    errors: list[str] = []
+    for fname in ("Mnemonic", "HookVivid", "HookGender"):
+        val = html.unescape(fmap.get(fname, ""))
+        if not val.strip():
+            continue
+        ok_etym, reason_etym = check_no_fabricated_etymology(val)
+        if not ok_etym:
+            errors.append(f"{key}: {fname} failed QA ({reason_etym})")
+
+    gender_hook = html.unescape(fmap.get("HookGender", ""))
+    if gender_hook.strip():
+        ok_art, reason_art = check_gender_article_consistency(
+            gender_hook,
+            card,
+            is_multi_gender_homograph=is_multi_gender_homograph,
+        )
+        if not ok_art:
+            errors.append(f"{key}: HookGender failed QA ({reason_art})")
     return errors
 
 
@@ -1128,8 +1164,17 @@ def verify_release(
                     f"Deck {dname!r} description missing required attribution {req_src!r}"
                 )
 
-    # 3b. Template & CSS hygiene (REQ-LIC-05, REQ-CODE-05 Q3, REQ-CARD-15, F17)
+    # 3b. Template, schema & CSS hygiene (REQ-LIC-05, REQ-CODE-05 Q3, REQ-CARD-15, F17, ADR-0004)
+    expected_model_fields = [f["name"] for f in MODEL_FIELDS]
     for m in models.values():
+        actual_fields = [
+            f["name"] for f in sorted(m.get("flds", []), key=lambda x: x.get("ord", 0))
+        ]
+        if actual_fields != expected_model_fields:
+            failures.append(
+                f"Model fields mismatch: expected {len(expected_model_fields)} MODEL_FIELDS "
+                f"{expected_model_fields!r}, found {actual_fields!r}"
+            )
         css = m.get("css", "") or ""
         if "source-line" in css:
             failures.append(
@@ -1141,6 +1186,15 @@ def verify_release(
             )
         if _STALE_REPO_URL_RE.search(css):
             failures.append("Model CSS contains stale repository URL")
+        for css_toggle in (
+            "--show-hook-grounded",
+            "--show-hook-gender",
+            "--show-hook-vivid",
+        ):
+            if css_toggle not in css:
+                failures.append(
+                    f"Model CSS missing required Memory Hook toggle {css_toggle!r}"
+                )
         tmpls = sorted(m.get("tmpls", []), key=lambda t: t.get("ord", 0))
         if len(tmpls) != 2:
             failures.append(
@@ -1159,6 +1213,28 @@ def verify_release(
                         failures.append(
                             f"{label} template {part_name} contains stale repository URL"
                         )
+                    if "<script" in txt.lower():
+                        failures.append(
+                            f"{label} template {part_name} contains forbidden <script> tag (zero-JS invariant)"
+                        )
+                q_txt = t.get("qfmt", "") or ""
+                a_txt = t.get("afmt", "") or ""
+                for hook_tok in (
+                    "{{Mnemonic}}",
+                    "{{#Mnemonic}}",
+                    "{{HookVivid}}",
+                    "{{#HookVivid}}",
+                    "{{HookGender}}",
+                    "{{#HookGender}}",
+                ):
+                    if hook_tok in q_txt:
+                        failures.append(
+                            f"{label} front template leaks Memory Hook spoiler {hook_tok}"
+                        )
+                if "<details" not in a_txt.lower() or "{{HookVivid}}" not in a_txt:
+                    failures.append(
+                        f"{label} back template must render {{HookVivid}} inside a native <details> drawer"
+                    )
             prod_q = prod_tmpl.get("qfmt", "") or ""
             prod_a = prod_tmpl.get("afmt", "") or ""
             for forbidden_tok in (
@@ -1253,6 +1329,11 @@ def verify_release(
     quote_blanked_notes: list[str] = []
     proto_conj_notes: list[str] = []
     bad_conj_html: list[str] = []
+    grounded_hooks = 0
+    vivid_scenes = 0
+    gender_anchors = 0
+    any_hook_notes = 0
+    neither_story_nor_hook_notes = 0
 
     empty_counts: dict[str, int] = {
         "Word": 0,
@@ -1333,7 +1414,31 @@ def verify_release(
             if not ok_c:
                 bad_conj_html.append(f"{ckey}: {reason_c}")
 
+        has_grounded = bool(fmap.get("Mnemonic", "").strip())
+        has_vivid = bool(fmap.get("HookVivid", "").strip())
+        has_gender = bool(fmap.get("HookGender", "").strip())
+        has_story = bool(fmap.get("Story", "").strip())
+        if has_grounded:
+            grounded_hooks += 1
+        if has_vivid:
+            vivid_scenes += 1
+        if has_gender:
+            gender_anchors += 1
+        has_any_hook = has_grounded or has_vivid or has_gender
+        if has_any_hook:
+            any_hook_notes += 1
+        elif not has_story:
+            neither_story_nor_hook_notes += 1
+
     stats["duplicate_sort_fields"] = dup_sort_field
+    stats["grounded_hooks"] = grounded_hooks
+    stats["vivid_scenes"] = vivid_scenes
+    stats["gender_anchors"] = gender_anchors
+    stats["any_hook_notes"] = any_hook_notes
+    stats["any_hook_pct"] = (
+        round(any_hook_notes / len(notes_rows) * 100.0, 2) if notes_rows else 0.0
+    )
+    stats["neither_story_nor_hook_notes"] = neither_story_nor_hook_notes
     stats["duplicate_canonical_keys"] = len(dup_ckeys)
     stats["expected_prod_cards"] = expected_prod_cards
     for fname, cnt in empty_counts.items():
@@ -1488,6 +1593,16 @@ def verify_release(
             else None
         )
         try:
+            genders_by_lemma: dict[str, set[str]] = {}
+            for c in cards.values():
+                if c.pos == "noun":
+                    g = str((c.morphology or {}).get("gender") or "").strip()
+                    if g in {"m", "f", "n"}:
+                        genders_by_lemma.setdefault(c.lemma, set()).add(g)
+            multi_gender_lemmas = frozenset(
+                lem for lem, gs in genders_by_lemma.items() if len(gs) >= 2
+            )
+
             content_errors: list[str] = []
             for pos, entry in enumerate(manifest.order, start=1):
                 card = cards.get(entry.key)
@@ -1537,6 +1652,17 @@ def verify_release(
 
                 # US English & Classroom-Safe PG checks
                 content_errors.extend(_check_taste_and_us_english(card, fmap))
+
+                # Three-lane Memory Hooks QA (anti-fabricated-etymology + Gender Anchor article consistency)
+                content_errors.extend(
+                    _check_memory_hooks(
+                        card,
+                        fmap,
+                        is_multi_gender_homograph=(
+                            card.pos == "noun" and card.lemma in multi_gender_lemmas
+                        ),
+                    )
+                )
 
             stats["content_invariant_errors"] = len(content_errors)
             if content_errors:

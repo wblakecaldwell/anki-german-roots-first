@@ -1338,3 +1338,231 @@ def test_refresh_grammar_edge_cases_and_order_validation_errors(tmp_path: Path) 
     corrupt_order = tmp_path / "corrupt_order.yaml"
     corrupt_order.write_text("schema_version: 99\n", encoding="utf-8")
     assert not validate_deck(cards_dir, corrupt_order).ok
+
+
+def test_three_lane_memory_hook_fields_round_trip_and_grammar_refresh(
+    tmp_path: Path,
+) -> None:
+    from anki_german.store import HOOK_YAML_FIELDS
+
+    assert HOOK_YAML_FIELDS == frozenset({"mnemonic", "hook_vivid", "hook_gender"})
+    assert CARD_SCHEMA_VERSION == 1
+
+    card = Card(
+        canonical_key="Schild|noun|n",
+        lemma="Schild",
+        pos="noun",
+        ipa="ʃɪlt",
+        morphology={"gender": "n", "article": "das", "plural": "Schilder"},
+        definition="sign, signboard",
+        example=CardExample(
+            de="Das **Schild** zeigt den Weg.", en="The sign shows the way."
+        ),
+        mnemonic="A roadside sign shields travelers from getting lost.",
+        hook_vivid="A giant neon street sign clicks shut like a medieval visor over a glowing highway.",
+        hook_gender="Picture a neutral metal signpost stamped with 'das Schild' (contrast der Schild = knight's shield).",
+    )
+
+    d = card.to_dict()
+    assert d["mnemonic"] == card.mnemonic
+    assert d["hook_vivid"] == card.hook_vivid
+    assert d["hook_gender"] == card.hook_gender
+
+    # Save & reload preserves all 3 lanes cleanly
+    cards_dir = tmp_path / "cards"
+    save_cards({"Schild|noun|n": card}, cards_dir)
+    reloaded = load_cards(cards_dir)["Schild|noun|n"]
+    assert reloaded.mnemonic == card.mnemonic
+    assert reloaded.hook_vivid == card.hook_vivid
+    assert reloaded.hook_gender == card.hook_gender
+
+    # Empty/None hook fields are omitted on serialization
+    bare = _sample_noun()
+    bare_dict = bare.to_dict()
+    assert "mnemonic" not in bare_dict
+    assert "hook_vivid" not in bare_dict
+    assert "hook_gender" not in bare_dict
+
+    # Non-string hook values in YAML fail cleanly in from_dict
+    for field_name in ("mnemonic", "hook_vivid", "hook_gender"):
+        bad = bare.to_dict()
+        bad[field_name] = ["not", "a", "string"]
+        with pytest.raises(StoreValidationError, match=field_name):
+            Card.from_dict("Mensch|noun|m", bad)
+
+    # Grammar refresh preserves all three hook fields untouched
+    refreshed, updated, skipped = refresh_card_grammar(
+        card,
+        {
+            "ipa": "ʃɪltː",
+            "mnemonic": "should be ignored",
+            "hook_vivid": "should be ignored",
+            "hook_gender": "should be ignored",
+        },
+    )
+    assert updated == ["ipa"]
+    assert skipped == []
+    assert refreshed.mnemonic == card.mnemonic
+    assert refreshed.hook_vivid == card.hook_vivid
+    assert refreshed.hook_gender == card.hook_gender
+
+
+def test_validate_card_enforces_hook_plain_text_control_chars_and_gender_scope() -> (
+    None
+):
+    # Valid singular noun with all three hook fields passes cleanly
+    valid_noun = _sample_noun("Ende|noun|n", "Ende")
+    valid_noun.morphology = {"gender": "n", "article": "das", "plural": "Enden"}
+    valid_noun.mnemonic = "Close to English end, marking where a path stops."
+    valid_noun.hook_vivid = (
+        "A green finish ribbon snaps across a racetrack shouting END."
+    )
+    valid_noun.hook_gender = "A neutral green finish line bears the label das Ende."
+    assert validate_card(valid_noun) == []
+
+    # Raw HTML rejected in hook_vivid and hook_gender
+    for field_name in ("mnemonic", "hook_vivid", "hook_gender"):
+        bad_html = _sample_noun("Ende|noun|n", "Ende")
+        bad_html.morphology = {"gender": "n", "article": "das"}
+        setattr(bad_html, field_name, "Picture <b>das Ende</b> clearly.")
+        errs = validate_card(bad_html)
+        assert any("raw HTML" in e and field_name in e for e in errs)
+
+    # Stray Markdown rejected in all three hook fields
+    for field_name in ("mnemonic", "hook_vivid", "hook_gender"):
+        bad_md = _sample_noun("Ende|noun|n", "Ende")
+        bad_md.morphology = {"gender": "n", "article": "das"}
+        setattr(bad_md, field_name, "Picture **das Ende** clearly.")
+        errs = validate_card(bad_md)
+        assert any(field_name in e and "Markdown" in e for e in errs)
+
+    # Forbidden control chars & replacement char rejected across all three hook fields
+    for field_name, bad_val in (
+        ("mnemonic", "Line one\nLine two"),
+        ("hook_vivid", "Broken\x07bell sound"),
+        ("hook_gender", "Bad\ufffdchar in das Ende"),
+        ("hook_vivid", "Delete\x7fchar"),
+    ):
+        bad_ctrl = _sample_noun("Ende|noun|n", "Ende")
+        bad_ctrl.morphology = {"gender": "n", "article": "das"}
+        setattr(bad_ctrl, field_name, bad_val)
+        errs = validate_card(bad_ctrl)
+        assert any(field_name in e and "control" in e.lower() for e in errs)
+
+    # Gender Anchor scope: rejected on non-noun
+    verb_with_gender = Card(
+        canonical_key="gehen|verb|insep",
+        lemma="gehen",
+        pos="verb",
+        ipa="ˈɡeːən",
+        definition="to go",
+        example=CardExample(de="Wir **gehen** heim.", en="We go home."),
+        hook_gender="Not allowed on a verb.",
+    )
+    assert any("hook_gender" in e for e in validate_card(verb_with_gender))
+
+    # Gender Anchor scope: rejected on plural-only (pl) noun
+    pl_noun = Card(
+        canonical_key="Eltern|noun|pl",
+        lemma="Eltern",
+        pos="noun",
+        ipa="ˈɛltɐn",
+        morphology={"gender": "pl", "article": "die", "pluralia_tantum": True},
+        definition="parents",
+        example=CardExample(de="Meine **Eltern** kommen.", en="My parents are coming."),
+        hook_gender="Always die Eltern.",
+    )
+    assert any("hook_gender" in e for e in validate_card(pl_noun))
+
+    # Gender Anchor scope: rejected on articleless proper noun
+    proper_noun = Card(
+        canonical_key="Deutschland|noun|n",
+        lemma="Deutschland",
+        pos="noun",
+        ipa="ˈdɔɪ̯tʃlant",
+        morphology={"gender": "n", "article": "das"},
+        definition="Germany",
+        example=CardExample(de="Ich lebe in **Deutschland**.", en="I live in Germany."),
+        hook_gender="Neutral das Deutschland.",
+    )
+    assert any("hook_gender" in e for e in validate_card(proper_noun))
+
+    # Gender Anchor scope: rejected on noun missing singular gender
+    no_gender_noun = Card(
+        canonical_key="Testwort|noun|",
+        lemma="Testwort",
+        pos="noun",
+        ipa="tɛst",
+        morphology={},
+        definition="test word",
+        example=CardExample(de="Ein **Testwort** hilft.", en="A test word helps."),
+        hook_gender="Some gender cue.",
+    )
+    assert any("hook_gender" in e for e in validate_card(no_gender_noun))
+
+
+def test_update_card_hooks_in_store_respects_locked_fields_and_dry_run(
+    tmp_path: Path,
+) -> None:
+    from anki_german.store import HookUpdateReport, update_card_hooks_in_store
+
+    cards_dir = tmp_path / "cards"
+    c1 = _sample_noun("Ende|noun|n", "Ende")
+    c1.morphology = {"gender": "n", "article": "das", "plural": "Enden"}
+    c1.mnemonic = "Old grounded hook."
+    c1.locked_fields = ["mnemonic"]
+
+    c2 = _sample_noun("Butter|noun|f", "Butter")
+    c2.morphology = {"gender": "f", "article": "die"}
+    c2.hook_vivid = "Old vivid scene."
+    save_cards({"Ende|noun|n": c1, "Butter|noun|f": c2}, cards_dir)
+
+    updates = {
+        "Ende|noun|n": {
+            "mnemonic": "Attempted overwrite of locked hook.",
+            "hook_gender": "Picture a red-free neutral green sign reading das Ende.",
+        },
+        "Butter|noun|f": {
+            "hook_vivid": "",  # clear existing hook_vivid
+            "hook_gender": "A crimson ribbon wraps a stick of die Butter.",
+        },
+        "Ghost|noun|m": {"mnemonic": "Missing card."},
+    }
+
+    # Dry run does not mutate YAML on disk
+    dry_report = update_card_hooks_in_store(cards_dir, updates, dry_run=True)
+    assert isinstance(dry_report, HookUpdateReport)
+    assert dry_report.updated_cards["Ende|noun|n"] == ["hook_gender"]
+    assert dry_report.skipped_locked["Ende|noun|n"] == ["mnemonic"]
+    assert dry_report.updated_cards["Butter|noun|f"] == ["hook_vivid", "hook_gender"]
+    assert dry_report.missing_keys == ["Ghost|noun|m"]
+    assert load_cards(cards_dir)["Ende|noun|n"].hook_gender is None
+
+    # Real run writes atomically while preserving locked mnemonic and clearing empty hook_vivid
+    real_report = update_card_hooks_in_store(cards_dir, updates, dry_run=False)
+    assert real_report.updated_cards["Ende|noun|n"] == ["hook_gender"]
+    reloaded = load_cards(cards_dir)
+    assert reloaded["Ende|noun|n"].mnemonic == "Old grounded hook."
+    assert (
+        reloaded["Ende|noun|n"].hook_gender
+        == "Picture a red-free neutral green sign reading das Ende."
+    )
+    assert reloaded["Butter|noun|f"].hook_vivid is None
+    assert (
+        reloaded["Butter|noun|f"].hook_gender
+        == "A crimson ribbon wraps a stick of die Butter."
+    )
+
+    # Non-hook field update is rejected cleanly
+    with pytest.raises(StoreValidationError, match="non-hook"):
+        update_card_hooks_in_store(
+            cards_dir,
+            {"Butter|noun|f": {"definition": "not allowed"}},
+        )
+
+    # Invalid hook prose (e.g. Markdown) fails validation cleanly before writing
+    with pytest.raises(StoreValidationError, match="Markdown"):
+        update_card_hooks_in_store(
+            cards_dir,
+            {"Butter|noun|f": {"hook_vivid": "A **bold** butter stick."}},
+        )

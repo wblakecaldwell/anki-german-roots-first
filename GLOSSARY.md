@@ -80,7 +80,7 @@ _Avoid_: Judge check, agreement test
 
 **Memory Hook**:
 An optional, learner-facing retention cue on the back of a card that helps recall a non-obvious word, opaque compound, or unpredictable noun gender without inventing etymology.
-_Avoid_: Mnemonic, memory trick, hint
+_Avoid_: Memory trick, memory hint, rote cue
 
 **Grounded Hook**:
 A practical **Memory Hook** built from an everyday sound-alike, conceptual bridge, or real-world association, shown by default when present.
