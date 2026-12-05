@@ -1518,3 +1518,1057 @@ def test_self_judge_is_ineligible_even_when_model_was_previously_calibrated(
     assert "allow-self-judge" in nxt_unjudged or "non-promotable" in nxt_unjudged
     assert "eval judge qwen-gen-3-unjudged" in nxt_unjudged
     assert "eval promote" not in nxt_unjudged
+
+
+def test_lane_aware_judge_prompts_tailor_guidance_and_preserve_legacy_default() -> None:
+    from anki_german.eval_judge import (
+        MEMORY_HOOK_JUDGE_LANES,
+        build_judge_user_prompt,
+        compute_judge_prompt_sha256,
+        default_judge_system_prompt,
+    )
+
+    assert MEMORY_HOOK_JUDGE_LANES == ("grounded", "vivid", "gender")
+
+    # Legacy/default prompt without lane context MUST stay byte-identical (known-good v1 SHA-256)
+    legacy_sha = "0f832efba3c156c69ed1fa99b3785c2a1fcb32ec4f1ac6c33382d3cbc74e9f6a"
+    base = default_judge_system_prompt("memory_hooks")
+    assert compute_judge_prompt_sha256(base) == legacy_sha
+    assert default_judge_system_prompt("memory_hooks", lane=None) == base
+    assert default_judge_system_prompt("memory_hooks", lane="mnemonic") == base
+    assert default_judge_system_prompt("memory_hooks", lane="sound_hook") == base
+    # Non-memory_hooks tasks ignore memory-hook lane specializations
+    other_base = default_judge_system_prompt("story_quality")
+    assert default_judge_system_prompt("story_quality", lane="vivid") == other_base
+
+    # Each canonical Memory Hook lane produces distinct tailored system prompt
+    grounded = default_judge_system_prompt("memory_hooks", lane="grounded")
+    vivid = default_judge_system_prompt("memory_hooks", lane="vivid")
+    gender = default_judge_system_prompt("memory_hooks", lane="gender")
+    assert len({base, grounded, vivid, gender}) == 4
+    # Case/whitespace normalization works
+    assert default_judge_system_prompt("memory_hooks", lane="  VIVID ") == vivid
+
+    # Every lane prompt preserves exact 1-5 rubric dimensions, keep/drop verdict, 1-sentence rationale, JSON keys
+    for prompt in (grounded, vivid, gender):
+        assert '"accuracy"' in prompt
+        assert '"memorability"' in prompt
+        assert '"added_value"' in prompt
+        assert '"verdict"' in prompt
+        assert '"rationale"' in prompt
+        assert "1-5" in prompt
+        assert "1 concise plain-text sentence" in prompt
+
+    # Grounded Hook rubric: practical everyday bridge, penalize repetition and fabricated etymology
+    assert "grounded" in grounded.lower()
+    assert "etymology" in grounded.lower()
+    assert "classroom-safe (pg)" in grounded.lower()
+
+    # Vivid Scene rubric: reward concrete interactive bizarre scenes; do NOT penalize absurdity
+    assert "vivid scene" in vivid.lower()
+    assert "bizarre" in vivid.lower()
+    assert "do not penalize" in vivid.lower()
+    assert "classroom-safe (pg)" in vivid.lower()
+
+    # Gender Anchor rubric: focus strictly on exact article (der/die/das); do NOT penalize cognates omitting meaning
+    assert "gender anchor" in gender.lower()
+    assert "der" in gender and "die" in gender and "das" in gender
+    assert "do not penalize" in gender.lower()
+    assert "cognate" in gender.lower()
+
+    # User prompts: lane-aware for canonical lanes, backwards-compatible for legacy lanes and lane=None
+    ende_card = Card(
+        canonical_key="Ende|noun|n",
+        lemma="Ende",
+        pos="noun",
+        ipa="ˈɛndə",
+        morphology={"gender": "n", "article": "das"},
+        definition="end, finish",
+        example=CardExample(de="Das **Ende** ist nah.", en="The end is near."),
+    )
+    legacy_user = build_judge_user_prompt(
+        ende_card,
+        task="memory_hooks",
+        lane="mnemonic",
+        candidate_output="End is close.",
+    )
+    assert "Lane goal:" not in legacy_user
+    assert "Output lane: mnemonic" in legacy_user
+    assert "Candidate output (mnemonic): End is close." in legacy_user
+
+    no_lane_user = build_judge_user_prompt(
+        ende_card,
+        task="memory_hooks",
+        candidate_output="End is close.",
+    )
+    assert "Output lane:" not in no_lane_user
+    assert "Lane goal:" not in no_lane_user
+    assert "Candidate output: End is close." in no_lane_user
+
+    gender_user = build_judge_user_prompt(
+        ende_card,
+        task="memory_hooks",
+        lane="gender",
+        candidate_output="Picture das Ende stamped on a green finish-line ribbon.",
+    )
+    assert "Output lane: gender" in gender_user
+    assert "Lane goal:" in gender_user
+    assert "der/die/das" in gender_user
+    assert "cognate" in gender_user.lower()
+
+    vivid_user = build_judge_user_prompt(
+        ende_card,
+        task="memory_hooks",
+        lane="vivid",
+        candidate_output="A giant glowing stop sign explodes into confetti.",
+    )
+    assert "Lane goal:" in vivid_user
+    assert "vivid scene" in vivid_user.lower()
+    assert "classroom-safe (pg)" in vivid_user.lower()
+
+    grounded_user = build_judge_user_prompt(
+        ende_card,
+        task="memory_hooks",
+        lane="grounded",
+        candidate_output="Link the sound directly to the daily meaning.",
+    )
+    assert "Lane goal:" in grounded_user
+    assert "grounded hook" in grounded_user.lower()
+
+
+def test_lane_aware_prompt_fingerprinting_is_distinct_order_independent_and_backwards_compatible() -> (
+    None
+):
+    from anki_german.eval_judge import (
+        compute_judge_prompt_sha256,
+        compute_judge_prompt_sha256_for_lanes,
+        compute_lane_judge_prompt_sha256s,
+        default_judge_system_prompt,
+    )
+
+    legacy_sha = "0f832efba3c156c69ed1fa99b3785c2a1fcb32ec4f1ac6c33382d3cbc74e9f6a"
+
+    # Legacy callers (no lanes, non-canonical lane, or non-hook task) keep exact v1 SHA-256
+    assert compute_judge_prompt_sha256_for_lanes("memory_hooks") == legacy_sha
+    assert (
+        compute_judge_prompt_sha256_for_lanes("memory_hooks", ("mnemonic",))
+        == legacy_sha
+    )
+    assert (
+        compute_judge_prompt_sha256(
+            default_judge_system_prompt("memory_hooks"), lane="mnemonic"
+        )
+        == legacy_sha
+    )
+    custom_sha = compute_judge_prompt_sha256("Custom judge rubric")
+    assert (
+        compute_judge_prompt_sha256_for_lanes(
+            "memory_hooks", ("mnemonic",), custom_system_prompt="Custom judge rubric"
+        )
+        == custom_sha
+    )
+
+    # Single canonical lanes have distinct 64-char SHA-256 digests that agree across helpers
+    sha_g = compute_judge_prompt_sha256_for_lanes("memory_hooks", ("grounded",))
+    sha_v = compute_judge_prompt_sha256_for_lanes("memory_hooks", ("vivid",))
+    sha_n = compute_judge_prompt_sha256_for_lanes("memory_hooks", ("gender",))
+    assert all(len(s) == 64 for s in (sha_g, sha_v, sha_n))
+    assert len({legacy_sha, sha_g, sha_v, sha_n}) == 4
+
+    per_lane = compute_lane_judge_prompt_sha256s(
+        "memory_hooks", ("grounded", "vivid", "gender")
+    )
+    assert per_lane == {"grounded": sha_g, "vivid": sha_v, "gender": sha_n}
+    assert (
+        compute_judge_prompt_sha256(
+            default_judge_system_prompt("memory_hooks", lane="gender"), lane="gender"
+        )
+        == sha_n
+    )
+
+    # Multi-lane bundle SHA-256 is deterministic, order-independent, and distinct from subsets
+    bundle_a = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks", ("grounded", "vivid", "gender")
+    )
+    bundle_b = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks", ("gender", "vivid", "grounded")
+    )
+    bundle_two = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks", ("grounded", "vivid")
+    )
+    bundle_custom = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks",
+        ("grounded", "vivid", "gender"),
+        custom_system_prompt="Custom rubric override.",
+    )
+    assert bundle_a == bundle_b
+    assert (
+        len({legacy_sha, sha_g, sha_v, sha_n, bundle_a, bundle_two, bundle_custom}) == 7
+    )
+
+
+def _seed_three_lane_judge_fixture(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
+    cards_dir = tmp_path / "deck" / "cards"
+    order_path = tmp_path / "deck" / "order.yaml"
+    gs_path = tmp_path / "evals" / "golden" / "memory_hooks_v1.yaml"
+    eval_dir = tmp_path / "data" / "eval"
+    gs_path.parent.mkdir(parents=True, exist_ok=True)
+
+    cards = {
+        "Ende|noun|n": Card(
+            canonical_key="Ende|noun|n",
+            lemma="Ende",
+            pos="noun",
+            ipa="ˈɛndə",
+            morphology={"gender": "n", "article": "das"},
+            definition="end, finish",
+            example=CardExample(de="Das **Ende** ist nah.", en="The end is near."),
+            hook_gender="Green neuter ribbon at the finish line: das Ende.",
+        ),
+        "Gift|noun|n": Card(
+            canonical_key="Gift|noun|n",
+            lemma="Gift",
+            pos="noun",
+            ipa="ɡɪft",
+            morphology={"gender": "n", "article": "das"},
+            definition="poison, venom",
+            example=CardExample(
+                de="Das **Gift** wirkt schnell.", en="The poison acts quickly."
+            ),
+            mnemonic="Never accept a suspicious German Gift—it means poison.",
+            hook_vivid="A glowing green gift box hisses purple venom when untied.",
+            hook_gender="A neutral glass vial labeled das Gift holds the venom.",
+        ),
+        "Schild|noun|n": Card(
+            canonical_key="Schild|noun|n",
+            lemma="Schild",
+            pos="noun",
+            ipa="ʃɪlt",
+            morphology={"gender": "n", "article": "das"},
+            definition="sign, nameplate",
+            example=CardExample(
+                de="Das **Schild** hängt dort.", en="The sign hangs there."
+            ),
+            mnemonic="A street sign (das Schild) differs from a knight's shield (der Schild).",
+            hook_vivid="A neon street sign swings like a medieval shield outside an inn.",
+            hook_gender="Flat street sign = das Schild, contrasting with masculine der Schild (shield).",
+        ),
+    }
+    save_cards(cards, cards_dir, write_all_shards=False)
+    manifest = DeckOrder(
+        schema_version=ORDER_SCHEMA_VERSION,
+        policy=OrderPolicy(a1_floor=1, min_lead_time=1),
+        summary=OrderSummary(
+            total_count=3, core_count=3, pulled_forward_count=0, added_root_count=0
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[
+            OrderEntry(key="Ende|noun|n", origin="core", freq_rank=250),
+            OrderEntry(key="Gift|noun|n", origin="core", freq_rank=2800),
+            OrderEntry(key="Schild|noun|n", origin="core", freq_rank=2100),
+        ],
+    )
+    save_order(manifest, order_path)
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "name": "memory_hooks_three_lane_test",
+                "description": "Three-lane judge test Golden Set",
+                "items": [
+                    {
+                        "canonical_key": "Ende|noun|n",
+                        "stratum": "unpredictable_gender",
+                        "expect": "optional",
+                        "lane_expects": {
+                            "grounded": "must_skip",
+                            "vivid": "must_skip",
+                            "gender": "must_generate",
+                        },
+                        "notes": "Cognate with neuter -e trap.",
+                    },
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                        "notes": "False friend.",
+                    },
+                    {
+                        "canonical_key": "Schild|noun|n",
+                        "stratum": "unpredictable_gender",
+                        "expect": "must_generate",
+                        "notes": "Multi-gender homograph.",
+                    },
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    class _ThreeLaneGen:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            usr = messages[-1]["content"]
+            if "lemma: Ende)" in usr:
+                return json.dumps(
+                    {
+                        "grounded": "",
+                        "vivid": "",
+                        "gender": "A neutral green finish-line banner reads das Ende.",
+                    }
+                )
+            if "lemma: Gift)" in usr:
+                return json.dumps(
+                    {
+                        "grounded": "Never accept a suspicious German Gift because it means poison.",
+                        "vivid": "A ribboned birthday gift bursts open into a hissing green venom cloud.",
+                        "gender": "Picture das Gift sealed in a neutral glass vial of poison.",
+                    }
+                )
+            if "lemma: Schild)" in usr:
+                return json.dumps(
+                    {
+                        "grounded": "A flat road sign is das Schild, distinct from der Schild (shield).",
+                        "vivid": "A giant glowing street sign clangs against a knight's shield at a crossroads.",
+                        "gender": "Neuter das Schild hangs as a flat sign, unlike masculine der Schild.",
+                    }
+                )
+            raise AssertionError(f"Unexpected generator prompt: {usr}")
+
+    run_res = run_eval(
+        golden_set_path=gs_path,
+        lanes=("grounded", "vivid", "gender"),
+        source_mode="local_llm",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="three-lane-gen-1",
+        model="gemma-4-31b-it",
+        temperature=0.35,
+        prompt_version="three_lane_v1",
+        llm_runner=_ThreeLaneGen(),
+        git_info=("cafebabe01", False),
+        timestamp="2026-12-05T10:00:00Z",
+    )
+    return cards_dir, order_path, eval_dir, run_res.run_dir
+
+
+def test_judge_eval_run_dispatches_per_lane_prompts_and_panel_aggregation(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import (
+        compute_judge_prompt_sha256_for_lanes,
+        compute_lane_judge_prompt_sha256s,
+    )
+
+    cards_dir, _, eval_dir, run_dir = _seed_three_lane_judge_fixture(tmp_path)
+
+    captured_by_model: dict[str, list[tuple[str, str]]] = {
+        "qwen3-32b-local": [],
+        "mistral-24b-local": [],
+    }
+
+    class _LaneInspectingJudge:
+        def __init__(
+            self, name: str, *, disagree_on_vivid_schild: bool = False
+        ) -> None:
+            self.name = name
+            self.disagree_on_vivid_schild = disagree_on_vivid_schild
+
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            sys_p = messages[0]["content"]
+            usr_p = messages[1]["content"]
+            captured_by_model[self.name].append((sys_p, usr_p))
+
+            # Blindness: generator identity never leaked
+            combined = sys_p + "\n" + usr_p
+            assert "gemma-4-31b-it" not in combined
+            assert "three-lane-gen-1" not in combined
+            assert "three_lane_v1" not in combined
+
+            if "Output lane: vivid" in usr_p and "lemma: Schild)" in usr_p:
+                if self.disagree_on_vivid_schild:
+                    return json.dumps(
+                        {
+                            "accuracy": 4,
+                            "memorability": 2,
+                            "added_value": 2,
+                            "verdict": "drop",
+                            "rationale": "Scene feels slightly busy for a short card.",
+                        }
+                    )
+                return json.dumps(
+                    {
+                        "accuracy": 5,
+                        "memorability": 5,
+                        "added_value": 5,
+                        "verdict": "keep",
+                        "rationale": "Memorable surreal crossroads image.",
+                    }
+                )
+            return json.dumps(
+                {
+                    "accuracy": 5,
+                    "memorability": 4,
+                    "added_value": 4,
+                    "verdict": "keep",
+                    "rationale": "Accurate and sticky for this lane.",
+                }
+            )
+
+    # Self-judge blocking remains active on lane-aware panel runs
+    with pytest.raises(SelfJudgeBlockedError, match="allow-self-judge"):
+        judge_eval_run(
+            run_dir,
+            judge_models=("qwen3-32b-local", "gemma-4-31b-it"),
+            cards_dir=cards_dir,
+            eval_dir=eval_dir,
+            judge_runners={
+                "qwen3-32b-local": _LaneInspectingJudge("qwen3-32b-local"),
+                "gemma-4-31b-it": _LaneInspectingJudge("qwen3-32b-local"),
+            },
+        )
+
+    panel = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local", "mistral-24b-local"),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={
+            "qwen3-32b-local": _LaneInspectingJudge("qwen3-32b-local"),
+            "mistral-24b-local": _LaneInspectingJudge(
+                "mistral-24b-local", disagree_on_vivid_schild=True
+            ),
+        },
+        judge_id="three-lane-panel-1",
+        timestamp="2026-12-05T10:10:00Z",
+    )
+
+    # 3 cards x 3 lanes = 9 slots; Ende grounded+vivid are empty -> 7 judged, 2 skipped
+    assert panel.mode == "panel"
+    assert panel.lanes == ("grounded", "vivid", "gender")
+    assert len(panel.items) == 7
+    assert panel.skipped_empty_count == 2
+    assert set(panel.summary.by_lane.keys()) == {"grounded", "vivid", "gender"}
+    assert panel.summary.by_lane["grounded"].item_count == 2
+    assert panel.summary.by_lane["vivid"].item_count == 2
+    assert panel.summary.by_lane["gender"].item_count == 3
+
+    # Each candidate received its lane-tailored system AND user prompt
+    for model_name in ("qwen3-32b-local", "mistral-24b-local"):
+        calls = captured_by_model[model_name]
+        assert len(calls) == 7
+        for sys_p, usr_p in calls:
+            if "Output lane: grounded" in usr_p:
+                assert "GROUNDED HOOK" in sys_p
+                assert "VIVID SCENE" not in sys_p
+                assert "GENDER ANCHOR" not in sys_p
+            elif "Output lane: vivid" in usr_p:
+                assert "VIVID SCENE" in sys_p
+                assert "do not penalize" in sys_p.lower()
+                assert "GENDER ANCHOR" not in sys_p
+            elif "Output lane: gender" in usr_p:
+                assert "GENDER ANCHOR" in sys_p
+                assert "cognate" in sys_p.lower()
+                assert "VIVID SCENE" not in sys_p
+            else:
+                raise AssertionError(f"Unexpected lane in user prompt: {usr_p}")
+
+    # Tamper-evident bundle SHA-256 and per-lane SHA-256 persisted and reloaded cleanly
+    expected_bundle_sha = compute_judge_prompt_sha256_for_lanes(
+        "memory_hooks", ("grounded", "vivid", "gender")
+    )
+    expected_per_lane = compute_lane_judge_prompt_sha256s(
+        "memory_hooks", ("grounded", "vivid", "gender")
+    )
+    assert panel.judge_prompt_sha256 == expected_bundle_sha
+    assert panel.lane_prompt_sha256 == expected_per_lane
+
+    reloaded = load_judge_run(panel.artifact_path)
+    assert reloaded.judge_prompt_sha256 == expected_bundle_sha
+    assert reloaded.lane_prompt_sha256 == expected_per_lane
+
+    # Panel disagreement on Schild::vivid flagged for tie-break
+    schild_vivid = next(
+        it
+        for it in panel.items
+        if it.canonical_key == "Schild|noun|n" and it.lane == "vivid"
+    )
+    assert schild_vivid.panel_verdict == "disagreement"
+    assert schild_vivid.verdict_disagreement is True
+    assert schild_vivid.score_disagreement is True
+    assert schild_vivid.needs_tie_break is True
+    assert len(panel.tie_break_items) == 1
+
+    # Single-lane filter (`--lane gender`) records gender's exact single-lane SHA-256
+    gender_only = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _LaneInspectingJudge("qwen3-32b-local")},
+        judge_id="gender-only-1",
+        timestamp="2026-12-05T10:15:00Z",
+    )
+    assert gender_only.lanes == ("gender",)
+    assert len(gender_only.items) == 3
+    assert gender_only.judge_prompt_sha256 == expected_per_lane["gender"]
+    assert gender_only.lane_prompt_sha256 == {"gender": expected_per_lane["gender"]}
+
+
+def test_lane_aware_calibration_registry_supports_bundle_subset_and_tamper_evidence(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import (
+        check_judge_models_calibration,
+        require_calibrated_judge_models,
+    )
+
+    cards_dir, _, eval_dir, run_dir = _seed_three_lane_judge_fixture(tmp_path)
+
+    # Deterministic scores with non-constant variance across items so Spearman >= 0.70 passes
+    score_table: dict[tuple[str, str], tuple[int, int, int, str]] = {
+        ("Ende|noun|n", "gender"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "grounded"): (5, 5, 4, "keep"),
+        ("Gift|noun|n", "vivid"): (5, 4, 4, "keep"),
+        ("Gift|noun|n", "gender"): (4, 4, 4, "keep"),
+        ("Schild|noun|n", "grounded"): (4, 3, 3, "keep"),
+        ("Schild|noun|n", "vivid"): (3, 2, 2, "drop"),
+        ("Schild|noun|n", "gender"): (3, 2, 1, "drop"),
+    }
+
+    class _TableJudge:
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            usr = messages[1]["content"]
+            for (ckey, lane), (a, m, v, verdict) in score_table.items():
+                lemma = ckey.split("|")[0]
+                if f"lemma: {lemma})" in usr and f"Output lane: {lane}" in usr:
+                    return json.dumps(
+                        {
+                            "accuracy": a,
+                            "memorability": m,
+                            "added_value": v,
+                            "verdict": verdict,
+                            "rationale": "Matches lane rubric criteria.",
+                        }
+                    )
+            raise AssertionError(f"Unexpected prompt: {usr}")
+
+    panel = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local", "mistral-24b-local"),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={
+            "qwen3-32b-local": _TableJudge(),
+            "mistral-24b-local": _TableJudge(),
+        },
+        judge_id="three-lane-cal-panel",
+        timestamp="2026-12-05T11:00:00Z",
+    )
+
+    # Before calibration: panel and individual lanes are uncalibrated
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge(panel, eval_dir=eval_dir)
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            eval_dir=eval_dir,
+        )
+
+    # Rate ONLY grounded + vivid (0 gender ratings) first -> gender must stay uncalibrated!
+    partial_ratings = tmp_path / "partial_ratings.json"
+    partial_ratings.write_text(
+        json.dumps(
+            {
+                "run_id": "three-lane-gen-1",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": ckey,
+                        "lane": lane,
+                        "accuracy": a,
+                        "memorability": m,
+                        "added_value": v,
+                        "verdict": verdict,
+                    }
+                    for (ckey, lane), (a, m, v, verdict) in score_table.items()
+                    if lane != "gender"
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(run_dir, partial_ratings, eval_dir=eval_dir)
+    cal_partial = calibrate_judge_run(
+        run_dir,
+        judge_id="three-lane-cal-panel",
+        eval_dir=eval_dir,
+        timestamp="2026-12-05T11:05:00Z",
+    )
+    assert cal_partial.all_passed is True
+    assert cal_partial.records[0].lanes == ("grounded", "vivid")
+    assert "gender" not in cal_partial.records[0].lane_prompt_sha256
+
+    # Grounded and vivid are covered by the rated lanes, but unrated gender MUST fail!
+    assert (
+        check_judge_models_calibration(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded",),
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+    assert (
+        check_judge_models_calibration(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            eval_dir=eval_dir,
+        ).calibrated
+        is False
+    )
+
+    # Now import complete ratings across all 3 lanes and calibrate -> all lanes covered!
+    full_ratings = tmp_path / "full_ratings.json"
+    full_ratings.write_text(
+        json.dumps(
+            {
+                "run_id": "three-lane-gen-1",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": ckey,
+                        "lane": lane,
+                        "accuracy": a,
+                        "memorability": m,
+                        "added_value": v,
+                        "verdict": verdict,
+                    }
+                    for (ckey, lane), (a, m, v, verdict) in score_table.items()
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(run_dir, full_ratings, eval_dir=eval_dir, overwrite=True)
+    cal_full = calibrate_judge_run(
+        run_dir,
+        judge_id="three-lane-cal-panel",
+        eval_dir=eval_dir,
+        timestamp="2026-12-05T11:10:00Z",
+    )
+    assert cal_full.all_passed is True
+    assert len(cal_full.records) == 2
+    assert cal_full.records[0].lanes == ("gender", "grounded", "vivid")
+
+    # Full panel artifact, single-lane gender artifact, and production model helper all pass!
+    assert require_calibrated_judge(panel, eval_dir=eval_dir).calibrated is True
+
+    gender_run = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _TableJudge()},
+        judge_id="gender-subset-check",
+        timestamp="2026-12-05T11:12:00Z",
+    )
+    assert require_calibrated_judge(gender_run, eval_dir=eval_dir).calibrated is True
+
+    # Order-independent 3-lane and 1-lane lookups via require_calibrated_judge_models pass
+    assert (
+        require_calibrated_judge_models(
+            ("qwen3-32b-local", "mistral-24b-local"),
+            task="memory_hooks",
+            lanes=("gender", "vivid", "grounded"),
+            generator_model="gemma-4-31b-it",
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+    assert (
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            generator_model="gemma-4-31b-it",
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+
+    # Tamper-evidence: custom prompt invalidates calibration
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            custom_system_prompt="Altered gender rubric prompt.",
+            eval_dir=eval_dir,
+        )
+
+    # Legacy generic `mnemonic` lane is NOT satisfied by lane-aware calibration
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("mnemonic",),
+            eval_dir=eval_dir,
+        )
+
+    # Self-judge remains blocked by default AND ineligible even with allow_self_judge=True
+    with pytest.raises(SelfJudgeBlockedError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            generator_model="qwen3-32b-local",
+            eval_dir=eval_dir,
+        )
+    with pytest.raises(UncalibratedJudgeError, match="(?i)self-judg"):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            generator_model="qwen3-32b-local",
+            allow_self_judge=True,
+            eval_dir=eval_dir,
+        )
+
+    # Panel with one calibrated and one uncalibrated model MUST fail
+    with pytest.raises(UncalibratedJudgeError, match="uncalibrated-model-local"):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local", "uncalibrated-model-local"),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            generator_model="gemma-4-31b-it",
+            eval_dir=eval_dir,
+        )
+
+
+def test_separate_single_lane_calibrations_compose_and_failing_lane_blocks_bundle(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import require_calibrated_judge_models
+
+    cards_dir, _, eval_dir, run_dir = _seed_three_lane_judge_fixture(tmp_path)
+
+    # Create a 3-lane run where every lane has >= 2 items with score variance so each single lane can calibrate
+    # Gift & Schild have all 3 lanes; Ende has gender.
+    human_scores = {
+        ("Ende|noun|n", "gender"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "grounded"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "vivid"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "gender"): (4, 4, 4, "keep"),
+        ("Schild|noun|n", "grounded"): (3, 2, 1, "drop"),
+        ("Schild|noun|n", "vivid"): (3, 2, 1, "drop"),
+        ("Schild|noun|n", "gender"): (3, 2, 1, "drop"),
+    }
+    ratings_file = tmp_path / "all_ratings.json"
+    ratings_file.write_text(
+        json.dumps(
+            {
+                "run_id": "three-lane-gen-1",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": ckey,
+                        "lane": lane,
+                        "accuracy": a,
+                        "memorability": m,
+                        "added_value": v,
+                        "verdict": verdict,
+                    }
+                    for (ckey, lane), (a, m, v, verdict) in human_scores.items()
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(run_dir, ratings_file, eval_dir=eval_dir)
+
+    class _ExactJudge:
+        def __init__(self, *, invert_gender: bool = False) -> None:
+            self.invert_gender = invert_gender
+
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            usr = messages[1]["content"]
+            for (ckey, lane), (a, m, v, verdict) in human_scores.items():
+                lemma = ckey.split("|")[0]
+                if f"lemma: {lemma})" in usr and f"Output lane: {lane}" in usr:
+                    if self.invert_gender and lane == "gender":
+                        return json.dumps(
+                            {
+                                "accuracy": 6 - a,
+                                "memorability": 6 - m,
+                                "added_value": 6 - v,
+                                "verdict": "drop" if verdict == "keep" else "keep",
+                                "rationale": "Inverted scores for failure test.",
+                            }
+                        )
+                    return json.dumps(
+                        {
+                            "accuracy": a,
+                            "memorability": m,
+                            "added_value": v,
+                            "verdict": verdict,
+                            "rationale": "Accurate lane evaluation.",
+                        }
+                    )
+            raise AssertionError(f"Unexpected prompt: {usr}")
+
+    # Calibrate grounded and vivid individually -> 2-lane bundle passes, 3-lane bundle still fails
+    for idx, lane in enumerate(("grounded", "vivid"), start=1):
+        judge_eval_run(
+            run_dir,
+            judge_models=("qwen3-32b-local",),
+            lanes=(lane,),
+            cards_dir=cards_dir,
+            eval_dir=eval_dir,
+            judge_runners={"qwen3-32b-local": _ExactJudge()},
+            judge_id=f"single-{lane}",
+            timestamp=f"2026-12-05T12:0{idx}:00Z",
+        )
+        cal = calibrate_judge_run(
+            run_dir,
+            judge_id=f"single-{lane}",
+            eval_dir=eval_dir,
+            timestamp=f"2026-12-05T12:1{idx}:00Z",
+        )
+        assert cal.all_passed is True
+
+    assert (
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid"),
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+    with pytest.raises(UncalibratedJudgeError):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
+
+    # Calibrate gender with FAILING judge -> 3-lane bundle MUST fail with failed_models
+    judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _ExactJudge(invert_gender=True)},
+        judge_id="single-gender-fail",
+        timestamp="2026-12-05T12:20:00Z",
+    )
+    cal_fail = calibrate_judge_run(
+        run_dir,
+        judge_id="single-gender-fail",
+        eval_dir=eval_dir,
+        timestamp="2026-12-05T12:21:00Z",
+    )
+    assert cal_fail.all_passed is False
+    with pytest.raises(UncalibratedJudgeError, match="failed Calibration Gate"):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
+
+    # Re-calibrate gender with PASSING judge -> now all 3 lanes pass!
+    judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _ExactJudge()},
+        judge_id="single-gender-pass",
+        timestamp="2026-12-05T12:30:00Z",
+    )
+    cal_pass = calibrate_judge_run(
+        run_dir,
+        judge_id="single-gender-pass",
+        eval_dir=eval_dir,
+        timestamp="2026-12-05T12:31:00Z",
+    )
+    assert cal_pass.all_passed is True
+    assert (
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        ).calibrated
+        is True
+    )
+
+
+def test_legacy_artifact_without_lane_shas_and_newer_single_lane_failure_are_tamper_evident(
+    tmp_path: Path,
+) -> None:
+    from anki_german.eval_judge import (
+        check_judge_models_calibration,
+        require_calibrated_judge_models,
+    )
+
+    cards_dir, _, eval_dir, run_dir = _seed_three_lane_judge_fixture(tmp_path)
+
+    human_scores = {
+        ("Ende|noun|n", "gender"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "grounded"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "vivid"): (5, 5, 5, "keep"),
+        ("Gift|noun|n", "gender"): (4, 4, 4, "keep"),
+        ("Schild|noun|n", "grounded"): (3, 2, 1, "drop"),
+        ("Schild|noun|n", "vivid"): (3, 2, 1, "drop"),
+        ("Schild|noun|n", "gender"): (3, 2, 1, "drop"),
+    }
+    ratings_file = tmp_path / "r_all.json"
+    ratings_file.write_text(
+        json.dumps(
+            {
+                "run_id": "three-lane-gen-1",
+                "rater": "blake",
+                "ratings": [
+                    {
+                        "canonical_key": ckey,
+                        "lane": lane,
+                        "accuracy": a,
+                        "memorability": m,
+                        "added_value": v,
+                        "verdict": verdict,
+                    }
+                    for (ckey, lane), (a, m, v, verdict) in human_scores.items()
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    import_human_ratings(run_dir, ratings_file, eval_dir=eval_dir)
+
+    class _EdgeJudge:
+        def __init__(self, *, invert_gender: bool = False) -> None:
+            self.invert_gender = invert_gender
+
+        def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
+            usr = messages[1]["content"]
+            for (ckey, lane), (a, m, v, verdict) in human_scores.items():
+                lemma = ckey.split("|")[0]
+                if f"lemma: {lemma})" in usr and f"Output lane: {lane}" in usr:
+                    if self.invert_gender and lane == "gender":
+                        return json.dumps(
+                            {
+                                "accuracy": 6 - a,
+                                "memorability": 6 - m,
+                                "added_value": 6 - v,
+                                "verdict": "drop" if verdict == "keep" else "keep",
+                                "rationale": "Inverted gender score.",
+                            }
+                        )
+                    return json.dumps(
+                        {
+                            "accuracy": a,
+                            "memorability": m,
+                            "added_value": v,
+                            "verdict": verdict,
+                            "rationale": "Exact score.",
+                        }
+                    )
+            raise AssertionError(f"Unexpected prompt: {usr}")
+
+    # 1. Calibrate full 3-lane bundle at t1 -> passes
+    bundle_j = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _EdgeJudge()},
+        judge_id="bundle-pass-t1",
+        timestamp="2026-12-05T13:00:00Z",
+    )
+    assert (
+        calibrate_judge_run(
+            run_dir,
+            judge_id="bundle-pass-t1",
+            eval_dir=eval_dir,
+            timestamp="2026-12-05T13:01:00Z",
+        ).all_passed
+        is True
+    )
+
+    # 2. Legacy v1 artifact with custom prompt SHA and NO lane_prompt_sha256 field
+    #    MUST NOT falsely match the calibrated default lane SHAs!
+    custom_j = judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        judge_system_prompt="Uncalibrated custom rubric.",
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _EdgeJudge()},
+        judge_id="legacy-custom-no-lane-shas",
+        timestamp="2026-12-05T13:02:00Z",
+    )
+    raw_legacy = json.loads(custom_j.artifact_path.read_text(encoding="utf-8"))
+    raw_legacy.pop("lane_prompt_sha256", None)
+    custom_j.artifact_path.write_text(json.dumps(raw_legacy), encoding="utf-8")
+    reloaded_legacy = load_judge_run(custom_j.artifact_path)
+    assert reloaded_legacy.lane_prompt_sha256 == {}
+    assert (
+        check_judge_artifact_calibration(reloaded_legacy, eval_dir=eval_dir).calibrated
+        is False
+    )
+    # Direct custom judge_prompt_sha256 lookup with lanes passed also must NOT falsely pass
+    assert (
+        check_judge_models_calibration(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("gender",),
+            judge_prompt_sha256=reloaded_legacy.judge_prompt_sha256,
+            eval_dir=eval_dir,
+        ).calibrated
+        is False
+    )
+
+    # 3. Newer FAILING single-lane calibration on `gender` at t2 > t1 MUST supersede older bundle pass
+    judge_eval_run(
+        run_dir,
+        judge_models=("qwen3-32b-local",),
+        lanes=("gender",),
+        cards_dir=cards_dir,
+        eval_dir=eval_dir,
+        judge_runners={"qwen3-32b-local": _EdgeJudge(invert_gender=True)},
+        judge_id="gender-fail-t2",
+        timestamp="2026-12-05T13:10:00Z",
+    )
+    assert (
+        calibrate_judge_run(
+            run_dir,
+            judge_id="gender-fail-t2",
+            eval_dir=eval_dir,
+            timestamp="2026-12-05T13:11:00Z",
+        ).all_passed
+        is False
+    )
+    with pytest.raises(UncalibratedJudgeError, match="failed Calibration Gate"):
+        require_calibrated_judge(bundle_j, eval_dir=eval_dir)
+    with pytest.raises(UncalibratedJudgeError, match="failed Calibration Gate"):
+        require_calibrated_judge_models(
+            ("qwen3-32b-local",),
+            task="memory_hooks",
+            lanes=("grounded", "vivid", "gender"),
+            eval_dir=eval_dir,
+        )
