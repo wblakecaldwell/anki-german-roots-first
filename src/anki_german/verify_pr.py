@@ -91,6 +91,7 @@ EVAL_PIPELINE_FILES: frozenset[str] = frozenset(
         "src/anki_german/regenerate.py",
         "src/anki_german/eval_engine.py",
         "src/anki_german/eval_judge.py",
+        "src/anki_german/mnemonics.py",
     }
 )
 EVAL_PROMPTS_PREFIX = "evals/prompts/"

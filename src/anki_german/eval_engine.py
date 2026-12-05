@@ -14,7 +14,7 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any
 
 import yaml
 
@@ -25,6 +25,22 @@ from anki_german.enrich import (
     verify_classroom_safe,
     verify_us_english,
 )
+from anki_german.mnemonics import (
+    HOOK_LANES,
+    DeckTriageContext,
+    build_deck_triage_context,
+    build_lane_system_prompt,
+    build_lane_user_prompt,
+    check_cross_lane_overlap,
+    check_gender_article_consistency,
+    check_no_fabricated_etymology,
+    compute_lanes_prompt_sha256,
+    generate_lane_hook,
+    is_boilerplate_opener,
+    triage_card_for_lane,
+)
+from anki_german.mnemonics import LengthBounds as _LengthBounds
+from anki_german.mnemonics import LLMChatRunner as _LLMChatRunner
 from anki_german.regenerate import card_to_planned_item
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
@@ -59,6 +75,8 @@ FORBIDDEN_GOLDEN_PROSE_FIELDS: frozenset[str] = frozenset(
         "story",
         "story_source",
         "mnemonic",
+        "hook_vivid",
+        "hook_gender",
         "parts",
         "ipa",
         "morphology",
@@ -341,14 +359,14 @@ def validate_golden_set_balance(
     return counts
 
 
-def resolve_golden_items(
+def _resolve_golden_items_with_context(
     golden_set: GoldenSet,
     *,
     cards_dir: Path = DEFAULT_CARDS_DIR,
     order_path: Path | None = DEFAULT_ORDER_PATH,
     wiktionary_db: Path | None = None,
-) -> list[ResolvedEvalItem]:
-    """Resolve Golden Set items directly from Card Source, Deck Order, and optional Wiktionary DB."""
+) -> tuple[list[ResolvedEvalItem], DeckTriageContext]:
+    """Resolve Golden Set items and return the full-deck `DeckTriageContext` in one load."""
     cards = load_cards(cards_dir)
     missing = [
         item.canonical_key
@@ -369,6 +387,8 @@ def resolve_golden_items(
         manifest = load_order(order_path)
         positions = manifest.position_map()
         order_entries = manifest.entry_map()
+
+    triage_ctx = build_deck_triage_context(cards, order_positions=positions)
 
     wiki = WiktionaryIndex(wiktionary_db) if wiktionary_db is not None else None
     try:
@@ -398,10 +418,27 @@ def resolve_golden_items(
                     wiktionary_glosses=glosses,
                 )
             )
-        return resolved
+        return resolved, triage_ctx
     finally:
         if wiki is not None:
             wiki.close()
+
+
+def resolve_golden_items(
+    golden_set: GoldenSet,
+    *,
+    cards_dir: Path = DEFAULT_CARDS_DIR,
+    order_path: Path | None = DEFAULT_ORDER_PATH,
+    wiktionary_db: Path | None = None,
+) -> list[ResolvedEvalItem]:
+    """Resolve Golden Set items directly from Card Source, Deck Order, and optional Wiktionary DB."""
+    resolved, _ = _resolve_golden_items_with_context(
+        golden_set,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        wiktionary_db=wiktionary_db,
+    )
+    return resolved
 
 
 # ---------------------------------------------------------------------------
@@ -466,14 +503,8 @@ _DEFINITION_OVERLAP_THRESHOLD = 0.65
 _STORY_OVERLAP_THRESHOLD = 0.60
 
 
-@dataclass(frozen=True)
-class LengthBounds:
-    """Deterministic length limits for non-empty generated lane outputs."""
-
-    min_chars: int = 12
-    max_chars: int = 240
-    max_words: int = 40
-    max_sentences: int = 2
+LengthBounds = _LengthBounds
+LLMChatRunner = _LLMChatRunner
 
 
 @dataclass(frozen=True)
@@ -482,11 +513,24 @@ class LaneSpec:
 
     name: str
     card_field: str | None = None
-    length_bounds: LengthBounds = field(default_factory=LengthBounds)
+    length_bounds: LengthBounds | None = None
+
+    def __post_init__(self) -> None:
+        if self.length_bounds is None:
+            default_bounds = (
+                HOOK_LANES[self.name].length_bounds
+                if self.name in HOOK_LANES
+                else LengthBounds()
+            )
+            object.__setattr__(self, "length_bounds", default_bounds)
 
     @property
     def resolved_card_field(self) -> str:
-        return self.card_field if self.card_field is not None else self.name
+        if self.card_field is not None:
+            return self.card_field
+        if self.name in HOOK_LANES:
+            return HOOK_LANES[self.name].yaml_field
+        return self.name
 
 
 @dataclass(frozen=True)
@@ -511,6 +555,12 @@ class LaneCheckResult:
     redundant_any: bool
     false_positive: bool
     missed_must_generate: bool
+    no_fabricated_etymology_ok: bool = True
+    gender_article_ok: bool = True
+    boilerplate_opener: bool = False
+    anchor: str = ""
+    cross_lane_overlap: float = 0.0
+    triage_tier: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -532,6 +582,12 @@ class LaneCheckResult:
             "redundant_any": self.redundant_any,
             "false_positive": self.false_positive,
             "missed_must_generate": self.missed_must_generate,
+            "no_fabricated_etymology_ok": self.no_fabricated_etymology_ok,
+            "gender_article_ok": self.gender_article_ok,
+            "boilerplate_opener": self.boilerplate_opener,
+            "anchor": self.anchor,
+            "cross_lane_overlap": self.cross_lane_overlap,
+            "triage_tier": self.triage_tier,
         }
 
     @classmethod
@@ -555,6 +611,14 @@ class LaneCheckResult:
             redundant_any=bool(data["redundant_any"]),
             false_positive=bool(data["false_positive"]),
             missed_must_generate=bool(data["missed_must_generate"]),
+            no_fabricated_etymology_ok=bool(
+                data.get("no_fabricated_etymology_ok", True)
+            ),
+            gender_article_ok=bool(data.get("gender_article_ok", True)),
+            boilerplate_opener=bool(data.get("boilerplate_opener", False)),
+            anchor=str(data.get("anchor", "")),
+            cross_lane_overlap=float(data.get("cross_lane_overlap", 0.0)),
+            triage_tier=str(data.get("triage_tier", "")),
         )
 
 
@@ -628,6 +692,7 @@ class Layer1Metrics:
     projected_full_deck_cards: int
     projected_full_deck_seconds: float
     projected_full_deck_hours: float
+    boilerplate_opener_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -655,6 +720,7 @@ class Layer1Metrics:
             "projected_full_deck_cards": self.projected_full_deck_cards,
             "projected_full_deck_seconds": self.projected_full_deck_seconds,
             "projected_full_deck_hours": self.projected_full_deck_hours,
+            "boilerplate_opener_count": self.boilerplate_opener_count,
         }
 
     @classmethod
@@ -696,6 +762,7 @@ class Layer1Metrics:
             projected_full_deck_cards=int(data["projected_full_deck_cards"]),
             projected_full_deck_seconds=float(data["projected_full_deck_seconds"]),
             projected_full_deck_hours=float(data["projected_full_deck_hours"]),
+            boilerplate_opener_count=int(data.get("boilerplate_opener_count", 0)),
         )
 
 
@@ -788,6 +855,12 @@ def evaluate_lane_output(
     expect: str,
     valid_json: bool = True,
     lane_spec: LaneSpec | None = None,
+    enforce_generation_guards: bool = False,
+    is_multi_gender_homograph: bool = False,
+    anchor: str = "",
+    triage_tier: str = "",
+    cross_lane_overlap: float = 0.0,
+    cross_lane_threshold: float = 0.50,
 ) -> LaneCheckResult:
     """Run all Layer 1 deterministic checks on one (card, lane) output."""
     spec = lane_spec if lane_spec is not None else LaneSpec(name="default")
@@ -827,7 +900,7 @@ def evaluate_lane_output(
         if not pg_ok:
             failures.append(pg_reason)
 
-    bounds = spec.length_bounds
+    bounds = spec.length_bounds if spec.length_bounds is not None else LengthBounds()
     length_ok = True
     if generated:
         n_chars = len(raw)
@@ -846,7 +919,49 @@ def evaluate_lane_output(
             length_ok = False
             failures.append(f"too_many_sentences:{n_sents}>{bounds.max_sentences}")
 
-    hard_qa_pass = valid_json and no_html_or_md and us_ok and pg_ok and length_ok
+    no_fab_etym_ok = True
+    if generated:
+        no_fab_etym_ok, etym_reason = check_no_fabricated_etymology(raw)
+        if not no_fab_etym_ok:
+            failures.append(etym_reason)
+
+    gender_art_ok = True
+    if generated and spec.name == "gender":
+        gender_art_ok, art_reason = check_gender_article_consistency(
+            raw,
+            card,
+            is_multi_gender_homograph=is_multi_gender_homograph,
+        )
+        if not gender_art_ok:
+            failures.append(art_reason)
+
+    boilerplate = is_boilerplate_opener(raw) if generated else False
+    boilerplate_ok = not (boilerplate and enforce_generation_guards)
+    if not boilerplate_ok:
+        failures.append("boilerplate_opener")
+
+    rounded_overlap = round(float(cross_lane_overlap), 4) if generated else 0.0
+    cross_lane_ok = not (
+        generated
+        and enforce_generation_guards
+        and rounded_overlap >= cross_lane_threshold
+    )
+    if not cross_lane_ok:
+        failures.append(
+            f"cross_lane_overlap:{rounded_overlap:.2f}>={cross_lane_threshold:.2f}"
+        )
+
+    hard_qa_pass = (
+        valid_json
+        and no_html_or_md
+        and us_ok
+        and pg_ok
+        and length_ok
+        and no_fab_etym_ok
+        and gender_art_ok
+        and boilerplate_ok
+        and cross_lane_ok
+    )
 
     card_field = spec.resolved_card_field
     if card_field == "definition":
@@ -893,6 +1008,12 @@ def evaluate_lane_output(
         redundant_any=red_def or red_story,
         false_positive=(expect == "must_skip" and generated),
         missed_must_generate=(expect == "must_generate" and not generated),
+        no_fabricated_etymology_ok=no_fab_etym_ok,
+        gender_article_ok=gender_art_ok,
+        boilerplate_opener=boilerplate,
+        anchor=(anchor or "").strip(),
+        cross_lane_overlap=rounded_overlap,
+        triage_tier=(triage_tier or "").strip(),
     )
 
 
@@ -945,7 +1066,38 @@ def _aggregate_metrics(
         "us_english_only": sum(1 for c in checks if not c.us_english_ok),
         "classroom_safe_pg": sum(1 for c in checks if not c.classroom_safe_ok),
         "length_bounds": sum(1 for c in checks if not c.length_bounds_ok),
+        "no_fabricated_etymology": sum(
+            1 for c in checks if not c.no_fabricated_etymology_ok
+        ),
+        "gender_article_consistency": sum(1 for c in checks if not c.gender_article_ok),
+        "boilerplate_opener": sum(
+            1 for c in checks if "boilerplate_opener" in c.hard_qa_failures
+        ),
+        "cross_lane_overlap": sum(
+            1
+            for c in checks
+            if any(f.startswith("cross_lane_overlap:") for f in c.hard_qa_failures)
+        ),
+        "anchor_or_schema": sum(
+            1
+            for c in checks
+            if any(
+                f
+                in {
+                    "missing_anchor",
+                    "trivial_anchor",
+                    "anchor_copies_lemma",
+                    "anchor_copies_definition",
+                    "anchor_type_none_for_non_empty_hook",
+                    "missing_scene_action",
+                    "skip_true_with_non_empty_hook",
+                }
+                or f.startswith("schema_article_mismatch:")
+                for f in c.hard_qa_failures
+            )
+        ),
     }
+    boilerplate_count = sum(1 for c in checks if c.boilerplate_opener)
 
     red_def = sum(1 for c in checks if c.redundant_with_definition)
     red_story = sum(1 for c in checks if c.redundant_with_story)
@@ -989,6 +1141,7 @@ def _aggregate_metrics(
         projected_full_deck_cards=deck_size,
         projected_full_deck_seconds=round(proj_s, 6),
         projected_full_deck_hours=round(proj_h, 6),
+        boilerplate_opener_count=boilerplate_count,
     )
 
 
@@ -1046,19 +1199,6 @@ VALID_SOURCE_MODES: frozenset[str] = frozenset({"local_llm", "card_source"})
 _RUN_ID_SAFE_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
-class LLMChatRunner(Protocol):
-    """Minimal OpenAI-compatible local LLM seam satisfied by `enrich.LLMRunner`."""
-
-    def chat_json(
-        self,
-        messages: list[dict[str, str]],
-        *,
-        temperature: float = 0.2,
-        max_tokens: int = 450,
-        response_format: dict[str, Any] | None = None,
-    ) -> str: ...
-
-
 @dataclass(frozen=True)
 class RunManifest:
     """Frozen provenance manifest written to `data/eval/<task>/<run_id>/manifest.json`."""
@@ -1082,9 +1222,10 @@ class RunManifest:
     timestamp: str
     item_count: int
     deck_size: int
+    lane_temperatures: dict[str, float] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema_version": self.schema_version,
             "run_id": self.run_id,
             "task": self.task,
@@ -1105,11 +1246,22 @@ class RunManifest:
             "item_count": self.item_count,
             "deck_size": self.deck_size,
         }
+        if self.lane_temperatures is not None:
+            payload["lane_temperatures"] = {
+                str(k): float(v) for k, v in self.lane_temperatures.items()
+            }
+        return payload
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> RunManifest:
         lane, lanes = _parse_lanes_field(data)
         temp_raw = data.get("temperature")
+        lane_temps_raw = data.get("lane_temperatures")
+        lane_temps = (
+            {str(k): float(v) for k, v in lane_temps_raw.items()}
+            if isinstance(lane_temps_raw, Mapping)
+            else None
+        )
         return cls(
             schema_version=int(data.get("schema_version", EVAL_RUN_SCHEMA_VERSION)),
             run_id=str(data["run_id"]),
@@ -1130,6 +1282,7 @@ class RunManifest:
             timestamp=str(data["timestamp"]),
             item_count=int(data["item_count"]),
             deck_size=int(data.get("deck_size", FULL_DECK_CARD_COUNT)),
+            lane_temperatures=lane_temps,
         )
 
 
@@ -1358,7 +1511,21 @@ def _check_all_lanes(
     outputs: Mapping[str, str],
     *,
     valid_json: bool,
+    enforce_generation_guards: bool = False,
+    is_multi_gender_homograph: bool = False,
+    triage_tiers: Mapping[str, str] | None = None,
+    anchors: Mapping[str, str] | None = None,
 ) -> dict[str, LaneCheckResult]:
+    grounded_out = outputs.get("grounded", "")
+    vivid_out = outputs.get("vivid", "")
+    gv_overlap = 0.0
+    if grounded_out.strip() and vivid_out.strip():
+        gv_overlap, _ = check_cross_lane_overlap(
+            vivid_out,
+            grounded_out,
+            lemma=resolved.card.lemma,
+        )
+
     return {
         lane.name: evaluate_lane_output(
             outputs.get(lane.name, ""),
@@ -1366,9 +1533,98 @@ def _check_all_lanes(
             expect=resolved.golden.expect_for_lane(lane.name),
             valid_json=valid_json,
             lane_spec=lane,
+            enforce_generation_guards=enforce_generation_guards,
+            is_multi_gender_homograph=is_multi_gender_homograph,
+            anchor=(anchors or {}).get(lane.name, ""),
+            triage_tier=(triage_tiers or {}).get(lane.name, ""),
+            cross_lane_overlap=(gv_overlap if lane.name == "vivid" else 0.0),
         )
         for lane in lanes
     }
+
+
+def _check_from_lane_generation_result(
+    resolved: ResolvedEvalItem,
+    spec: LaneSpec,
+    gen_res: Any,
+    *,
+    is_multi_gender_homograph: bool = False,
+) -> LaneCheckResult:
+    """Convert a `mnemonics.LaneGenerationResult` into a Layer 1 `LaneCheckResult`."""
+    expect = resolved.golden.expect_for_lane(spec.name)
+    if gen_res.passed_qa:
+        return evaluate_lane_output(
+            gen_res.hook,
+            card=resolved.card,
+            expect=expect,
+            valid_json=True,
+            lane_spec=spec,
+            enforce_generation_guards=True,
+            is_multi_gender_homograph=is_multi_gender_homograph,
+            anchor=gen_res.anchor,
+            triage_tier=gen_res.triage.tier,
+            cross_lane_overlap=gen_res.cross_lane_overlap,
+        )
+
+    failures = tuple(gen_res.qa_failures) or (
+        (gen_res.error,) if gen_res.error else ("generation_failed",)
+    )
+    no_html_or_md = not any(
+        f in {"raw_html", "markdown", "invalid_control_chars"} for f in failures
+    )
+    us_ok = not any("uk_" in f.lower() or "british" in f.lower() for f in failures)
+    pg_ok = not any(
+        "classroom" in f.lower()
+        or "profanity" in f.lower()
+        or "pg" in f.lower()
+        or "politic" in f.lower()
+        or "slur" in f.lower()
+        or "vulgar" in f.lower()
+        or "graphic" in f.lower()
+        for f in failures
+    )
+    length_ok = not any(
+        f.startswith(("length_too_short:", "length_too_long_", "too_many_sentences:"))
+        for f in failures
+    )
+    no_fab_etym_ok = not any(f.startswith("fabricated_etymology:") for f in failures)
+    gender_art_ok = not any(
+        f.startswith(
+            (
+                "gender_anchor_",
+                "missing_article:",
+                "conflicting_article:",
+                "schema_article_mismatch:",
+            )
+        )
+        for f in failures
+    )
+    return LaneCheckResult(
+        lane=spec.name,
+        expect=expect,
+        output="",
+        generated=False,
+        valid_json=bool(gen_res.valid_json),
+        no_html_or_markdown=no_html_or_md,
+        us_english_ok=us_ok,
+        classroom_safe_ok=pg_ok,
+        length_bounds_ok=length_ok,
+        hard_qa_pass=False,
+        hard_qa_failures=failures,
+        definition_overlap=0.0,
+        story_overlap=0.0,
+        redundant_with_definition=False,
+        redundant_with_story=False,
+        redundant_any=False,
+        false_positive=False,
+        missed_must_generate=(expect == "must_generate"),
+        no_fabricated_etymology_ok=no_fab_etym_ok,
+        gender_article_ok=gender_art_ok,
+        boilerplate_opener=bool(gen_res.boilerplate_opener),
+        anchor="",
+        cross_lane_overlap=round(float(gen_res.cross_lane_overlap), 4),
+        triage_tier=gen_res.triage.tier,
+    )
 
 
 def _assert_run_dir_absent(run_dir: Path) -> None:
@@ -1390,6 +1646,8 @@ def _evaluate_card_with_llm(
     max_attempts: int,
     response_schema: dict[str, Any],
     clock: Callable[[], float],
+    enforce_generation_guards: bool = False,
+    is_multi_gender_homograph: bool = False,
 ) -> CardEvalRecord:
     messages: list[dict[str, str]] = [
         {"role": "system", "content": system_prompt},
@@ -1436,7 +1694,14 @@ def _evaluate_card_with_llm(
 
         if parsed_outputs is None:
             last_error = parse_err
-            last_checks = _check_all_lanes(resolved, lanes, {}, valid_json=False)
+            last_checks = _check_all_lanes(
+                resolved,
+                lanes,
+                {},
+                valid_json=False,
+                enforce_generation_guards=enforce_generation_guards,
+                is_multi_gender_homograph=is_multi_gender_homograph,
+            )
             if attempt < max_attempts - 1:
                 messages.append({"role": "assistant", "content": raw_response[:600]})
                 lane_keys = ", ".join(f'"{lane.name}"' for lane in lanes)
@@ -1453,7 +1718,14 @@ def _evaluate_card_with_llm(
             break
 
         last_error = None
-        last_checks = _check_all_lanes(resolved, lanes, parsed_outputs, valid_json=True)
+        last_checks = _check_all_lanes(
+            resolved,
+            lanes,
+            parsed_outputs,
+            valid_json=True,
+            enforce_generation_guards=enforce_generation_guards,
+            is_multi_gender_homograph=is_multi_gender_homograph,
+        )
         if all(chk.hard_qa_pass for chk in last_checks.values()):
             break
 
@@ -1541,6 +1813,7 @@ def _execute_card_source_eval(
     lane_specs: Sequence[LaneSpec],
     *,
     clock: Callable[[], float],
+    triage_context: DeckTriageContext | None = None,
 ) -> list[CardEvalRecord]:
     records: list[CardEvalRecord] = []
     for resolved in resolved_items:
@@ -1549,7 +1822,27 @@ def _execute_card_source_eval(
             spec.name: extract_card_field(resolved.card, spec.resolved_card_field)
             for spec in lane_specs
         }
-        lane_checks = _check_all_lanes(resolved, lane_specs, outputs, valid_json=True)
+        is_homograph = (
+            resolved.card.lemma in triage_context.multi_gender_noun_lemmas
+            if triage_context is not None
+            else False
+        )
+        triage_tiers: dict[str, str] = {}
+        if triage_context is not None:
+            for spec in lane_specs:
+                if spec.name in HOOK_LANES:
+                    triage_tiers[spec.name] = triage_card_for_lane(
+                        resolved.card, spec.name, triage_context
+                    ).tier
+        lane_checks = _check_all_lanes(
+            resolved,
+            lane_specs,
+            outputs,
+            valid_json=True,
+            enforce_generation_guards=False,
+            is_multi_gender_homograph=is_homograph,
+            triage_tiers=triage_tiers,
+        )
         elapsed = max(0.0, clock() - t0)
         records.append(
             CardEvalRecord(
@@ -1561,6 +1854,110 @@ def _execute_card_source_eval(
                 lane_checks=lane_checks,
             )
         )
+    return records
+
+
+def execute_canonical_hooks_eval(
+    resolved_items: Sequence[ResolvedEvalItem],
+    lane_specs: Sequence[LaneSpec],
+    *,
+    triage_context: DeckTriageContext,
+    model: str,
+    base_url: str,
+    lane_temperatures: Mapping[str, float],
+    max_tokens: int,
+    max_attempts: int,
+    llm_runner: LLMChatRunner | None = None,
+    clock: Callable[[], float] = time.perf_counter,
+) -> list[CardEvalRecord]:
+    """Run independent per-lane local-AI Memory Hook generation with triage and anchor schemas."""
+    owned_runner: LLMRunner | None = None
+    active_runner: LLMChatRunner
+    if llm_runner is not None:
+        active_runner = llm_runner
+    else:
+        owned_runner = LLMRunner(base_url=base_url, model=model)
+        active_runner = owned_runner
+
+    spec_by_name = {spec.name: spec for spec in lane_specs}
+    exec_order = [spec.name for spec in lane_specs]
+    if "grounded" in spec_by_name and "vivid" in spec_by_name:
+        g_idx = exec_order.index("grounded")
+        v_idx = exec_order.index("vivid")
+        if v_idx < g_idx:
+            exec_order.remove("grounded")
+            exec_order.insert(v_idx, "grounded")
+
+    records: list[CardEvalRecord] = []
+    try:
+        for resolved in resolved_items:
+            t0 = clock()
+            is_homograph = (
+                resolved.card.lemma in triage_context.multi_gender_noun_lemmas
+            )
+            results_by_lane: dict[str, Any] = {}
+            checks_by_lane: dict[str, LaneCheckResult] = {}
+            raw_by_lane: dict[str, str] = {}
+            lane_errors: list[str] = []
+
+            for lane_name in exec_order:
+                spec = spec_by_name[lane_name]
+                existing_grounded = ""
+                if lane_name == "vivid":
+                    if "grounded" in results_by_lane:
+                        existing_grounded = results_by_lane["grounded"].hook
+                    else:
+                        existing_grounded = (resolved.card.mnemonic or "").strip()
+
+                gen_res = generate_lane_hook(
+                    resolved.card,
+                    lane_name,
+                    context=triage_context,
+                    runner=active_runner,
+                    temperature=lane_temperatures[lane_name],
+                    max_tokens=max_tokens,
+                    max_attempts=max(1, max_attempts),
+                    existing_grounded=existing_grounded,
+                    etymology_context=resolved.etymology_context,
+                )
+                results_by_lane[lane_name] = gen_res
+                checks_by_lane[lane_name] = _check_from_lane_generation_result(
+                    resolved,
+                    spec,
+                    gen_res,
+                    is_multi_gender_homograph=is_homograph,
+                )
+                if gen_res.raw_response:
+                    raw_by_lane[lane_name] = gen_res.raw_response
+                if gen_res.error:
+                    lane_errors.append(f"{lane_name}:{gen_res.error}")
+
+            elapsed = max(0.0, clock() - t0)
+            ordered_checks = {
+                spec.name: checks_by_lane[spec.name] for spec in lane_specs
+            }
+            total_attempts = sum(r.attempts for r in results_by_lane.values())
+            total_retries = sum(r.retries for r in results_by_lane.values())
+            raw_blob = (
+                json.dumps(raw_by_lane, ensure_ascii=False)
+                if len(lane_specs) > 1
+                else raw_by_lane.get(lane_specs[0].name, "")
+            )
+            records.append(
+                CardEvalRecord(
+                    canonical_key=resolved.card.canonical_key,
+                    stratum=resolved.golden.stratum,
+                    attempts=total_attempts,
+                    retries=total_retries,
+                    latency_s=elapsed,
+                    lane_checks=ordered_checks,
+                    raw_response=raw_blob,
+                    error="; ".join(lane_errors) if lane_errors else None,
+                )
+            )
+    finally:
+        if owned_runner is not None:
+            owned_runner.close()
     return records
 
 
@@ -1577,9 +1974,11 @@ def execute_local_llm_eval(
     max_attempts: int,
     llm_runner: LLMChatRunner | None = None,
     clock: Callable[[], float] = time.perf_counter,
+    triage_context: DeckTriageContext | None = None,
 ) -> list[CardEvalRecord]:
     """Run local OpenAI-compatible LLM evaluation across resolved items and lanes."""
     response_schema = _build_response_schema(task, lane_specs)
+    enforce_guards = task == "memory_hooks"
     owned_runner: LLMRunner | None = None
     active_runner: LLMChatRunner
     if llm_runner is not None:
@@ -1592,6 +1991,11 @@ def execute_local_llm_eval(
         for resolved, (_, sys_p, usr_p) in zip(
             resolved_items, rendered_pairs, strict=True
         ):
+            is_homograph = (
+                resolved.card.lemma in triage_context.multi_gender_noun_lemmas
+                if triage_context is not None
+                else False
+            )
             records.append(
                 _evaluate_card_with_llm(
                     resolved,
@@ -1604,6 +2008,8 @@ def execute_local_llm_eval(
                     max_attempts=max(1, max_attempts),
                     response_schema=response_schema,
                     clock=clock,
+                    enforce_generation_guards=enforce_guards,
+                    is_multi_gender_homograph=is_homograph,
                 )
             )
     finally:
@@ -1628,7 +2034,8 @@ def run_eval(
     run_id: str | None = None,
     model: str = "gemma-4-31b-it",
     base_url: str = "http://127.0.0.1:1234/v1",
-    temperature: float = 0.2,
+    temperature: float | None = None,
+    lane_temperatures: Mapping[str, float] | None = None,
     max_tokens: int = 450,
     max_attempts: int = 3,
     prompt_version: str | None = None,
@@ -1665,7 +2072,7 @@ def run_eval(
     if not resolved_task:
         raise EvalValidationError(["Task name must be non-empty"])
 
-    resolved_items = resolve_golden_items(
+    resolved_items, triage_ctx = _resolve_golden_items_with_context(
         golden_set,
         cards_dir=cards_dir,
         order_path=order_path,
@@ -1688,6 +2095,14 @@ def run_eval(
         _assert_run_dir_absent(target_dir)
         return resolved_run_id, target_dir
 
+    eff_lane_temps: dict[str, float] | None = None
+    use_canonical_hooks_pipeline = (
+        source_mode == "local_llm"
+        and resolved_task == "memory_hooks"
+        and system_prompt is None
+        and all(spec.name in HOOK_LANES for spec in lane_specs)
+    )
+
     if source_mode == "card_source":
         eff_model = "card_source"
         eff_temp: float | None = None
@@ -1702,10 +2117,75 @@ def run_eval(
         ]
         prompt_sha = compute_prompt_sha256(rendered_pairs)
         eff_run_id, run_dir = _resolve_run_dir(eff_model, prompt_sha)
-        records = _execute_card_source_eval(resolved_items, lane_specs, clock=clock)
+        records = _execute_card_source_eval(
+            resolved_items,
+            lane_specs,
+            clock=clock,
+            triage_context=triage_ctx,
+        )
+    elif use_canonical_hooks_pipeline:
+        eff_model = model.strip() or "gemma-4-31b-it"
+        per_lane_temp_overrides = dict(lane_temperatures or {})
+        eff_lane_temps = {}
+        for spec in lane_specs:
+            if spec.name in per_lane_temp_overrides:
+                eff_lane_temps[spec.name] = float(per_lane_temp_overrides[spec.name])
+            elif temperature is not None:
+                eff_lane_temps[spec.name] = float(temperature)
+            else:
+                eff_lane_temps[spec.name] = HOOK_LANES[spec.name].default_temperature
+        unique_temps = set(eff_lane_temps.values())
+        eff_temp = next(iter(unique_temps)) if len(unique_temps) == 1 else None
+        eff_prompt_version = prompt_version or "memory_hooks_3lane_v1"
+        sys_prompt_sha = compute_lanes_prompt_sha256(lane_names)
+
+        rendered_pairs = []
+        for r in resolved_items:
+            is_homograph = r.card.lemma in triage_ctx.multi_gender_noun_lemmas
+            partners = tuple(
+                p
+                for p in triage_ctx.homograph_partners_by_lemma.get(r.card.lemma, ())
+                if p.canonical_key != r.card.canonical_key
+            )
+            for spec in lane_specs:
+                decision = triage_card_for_lane(r.card, spec.name, triage_ctx)
+                rendered_pairs.append(
+                    (
+                        f"{r.card.canonical_key}::{spec.name}",
+                        build_lane_system_prompt(spec.name),
+                        build_lane_user_prompt(
+                            r.card,
+                            spec.name,
+                            decision,
+                            existing_grounded=(
+                                (r.card.mnemonic or "").strip()
+                                if spec.name == "vivid"
+                                else ""
+                            ),
+                            is_multi_gender_homograph=is_homograph,
+                            homograph_partners=partners,
+                            position=r.position,
+                            etymology_context=r.etymology_context,
+                        ),
+                    )
+                )
+        prompt_sha = compute_prompt_sha256(rendered_pairs)
+        eff_run_id, run_dir = _resolve_run_dir(eff_model, prompt_sha)
+        records = execute_canonical_hooks_eval(
+            resolved_items,
+            lane_specs,
+            triage_context=triage_ctx,
+            model=eff_model,
+            base_url=base_url,
+            lane_temperatures=eff_lane_temps,
+            max_tokens=max_tokens,
+            max_attempts=max_attempts,
+            llm_runner=llm_runner,
+            clock=clock,
+        )
     else:
         eff_model = model.strip() or "gemma-4-31b-it"
-        eff_temp = float(temperature)
+        eff_temp = 0.2 if temperature is None else float(temperature)
         eff_prompt_version = prompt_version or DEFAULT_PROMPT_VERSIONS.get(
             resolved_task, f"{resolved_task}_v1"
         )
@@ -1737,6 +2217,7 @@ def run_eval(
             max_attempts=max_attempts,
             llm_runner=llm_runner,
             clock=clock,
+            triage_context=triage_ctx,
         )
 
     layer1 = compute_layer1_summary(records, lanes=lane_names, deck_size=deck_size)
@@ -1760,6 +2241,7 @@ def run_eval(
         timestamp=ts,
         item_count=len(records),
         deck_size=deck_size,
+        lane_temperatures=eff_lane_temps,
     )
     _write_immutable_run_dir(run_dir, manifest=manifest, records=records, layer1=layer1)
     return EvalRunResult(

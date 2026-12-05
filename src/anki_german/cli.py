@@ -1333,7 +1333,7 @@ def regenerate_cmd(
     help=(
         "Explicitly allow executing Tier 2 pipeline code edits "
         "(audio.py, asr.py, enrich.py, regenerate.py, eval_engine.py, eval_judge.py, "
-        "assets/voices/*, evals/prompts/*)."
+        "mnemonics.py, assets/voices/*, evals/prompts/*)."
     ),
 )
 @click.option(
@@ -1472,7 +1472,30 @@ def eval_group() -> None:
 )
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--model", default="gemma-4-31b-it")
-@click.option("--temperature", type=float, default=0.2)
+@click.option(
+    "--temperature",
+    type=float,
+    default=None,
+    help="Optional global temperature override (defaults to 0.2, or 0.35/0.70/0.35 per canonical Memory Hook lane).",
+)
+@click.option(
+    "--temp-grounded",
+    type=float,
+    default=None,
+    help="Optional temperature override for the grounded lane (default: 0.35).",
+)
+@click.option(
+    "--temp-vivid",
+    type=float,
+    default=None,
+    help="Optional temperature override for the vivid lane (default: 0.70).",
+)
+@click.option(
+    "--temp-gender",
+    type=float,
+    default=None,
+    help="Optional temperature override for the gender lane (default: 0.35).",
+)
 @click.option(
     "--prompt-version",
     default=None,
@@ -1545,7 +1568,10 @@ def eval_run_cmd(
     run_id: str | None,
     base_url: str,
     model: str,
-    temperature: float,
+    temperature: float | None,
+    temp_grounded: float | None,
+    temp_vivid: float | None,
+    temp_gender: float | None,
     prompt_version: str | None,
     prompt_file: Path | None,
     max_attempts: int,
@@ -1571,6 +1597,13 @@ def eval_run_cmd(
         if judge_prompt_file is not None
         else None
     )
+    lane_temps: dict[str, float] = {}
+    if temp_grounded is not None:
+        lane_temps["grounded"] = temp_grounded
+    if temp_vivid is not None:
+        lane_temps["vivid"] = temp_vivid
+    if temp_gender is not None:
+        lane_temps["gender"] = temp_gender
     try:
         parsed_judge_models: tuple[str, ...] | None = None
         if run_judge:
@@ -1596,6 +1629,7 @@ def eval_run_cmd(
             model=model,
             base_url=base_url,
             temperature=temperature,
+            lane_temperatures=lane_temps or None,
             max_attempts=max_attempts,
             prompt_version=prompt_version,
             system_prompt=custom_prompt,

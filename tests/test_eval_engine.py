@@ -889,7 +889,7 @@ def test_run_eval_local_llm_retries_fingerprints_prompt_and_lists_runs(
             "Schild": [
                 json.dumps(
                     {
-                        "sound_hook": "Think of a shiny street sign shouting directions.",
+                        "sound_hook": "Picture a shiny street sign shouting directions.",
                         "gender_hook": "A flat neuter street sign (das Schild) sits on a post.",
                     }
                 )
@@ -948,7 +948,7 @@ def test_run_eval_local_llm_retries_fingerprints_prompt_and_lists_runs(
             "Schild": [
                 json.dumps(
                     {
-                        "sound_hook": "Think of a shiny street sign shouting directions.",
+                        "sound_hook": "Picture a shiny street sign shouting directions.",
                         "gender_hook": "A flat neuter street sign (das Schild) sits on a post.",
                     }
                 )
@@ -1403,3 +1403,434 @@ def test_public_execute_local_llm_eval_and_status_self_judge_with_baseline(
     assert "latest candidate:" in rendered
     assert "self-judge / non-promotable" in rendered
     assert "self/non-promotable" in rendered
+
+
+def test_evaluate_lane_output_shared_layer1_qa_and_legacy_deserialization() -> None:
+    from anki_german.eval_engine import LaneCheckResult
+    from anki_german.mnemonics import HOOK_LANES
+
+    # Canonical LaneSpecs automatically resolve lane LengthBounds and YAML card_field
+    assert LaneSpec("grounded").length_bounds == HOOK_LANES["grounded"].length_bounds
+    assert LaneSpec("grounded").resolved_card_field == "mnemonic"
+    assert LaneSpec("vivid").length_bounds == HOOK_LANES["vivid"].length_bounds
+    assert LaneSpec("vivid").resolved_card_field == "hook_vivid"
+    assert LaneSpec("gender").length_bounds == HOOK_LANES["gender"].length_bounds
+    assert LaneSpec("gender").resolved_card_field == "hook_gender"
+    custom_bounds = LengthBounds(
+        min_chars=5, max_chars=99, max_words=15, max_sentences=1
+    )
+    assert (
+        LaneSpec("grounded", length_bounds=custom_bounds).length_bounds == custom_bounds
+    )
+    assert LaneSpec("sound_hook").resolved_card_field == "sound_hook"
+
+    schild = Card(
+        canonical_key="Schild|noun|n",
+        lemma="Schild",
+        pos="noun",
+        ipa="ʃɪlt",
+        morphology={"gender": "n", "article": "das"},
+        definition="sign, nameplate",
+        example=CardExample(
+            de="Das **Schild** hängt dort.", en="The sign hangs there."
+        ),
+    )
+
+    # 1. Fabricated etymology is hard-rejected
+    fake_etym = evaluate_lane_output(
+        "Schild comes from Old High German for a wooden board.",
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("grounded"),
+    )
+    assert fake_etym.no_fabricated_etymology_ok is False
+    assert fake_etym.hard_qa_pass is False
+    assert any(
+        f.startswith("fabricated_etymology:") for f in fake_etym.hard_qa_failures
+    )
+
+    # 2. Gender article consistency on gender lane + homograph contrast allowance
+    missing_art = evaluate_lane_output(
+        "A flat street sign sits on a shiny metal post.",
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("gender"),
+    )
+    assert missing_art.gender_article_ok is False
+    assert missing_art.hard_qa_pass is False
+
+    conflict_non_homograph = evaluate_lane_output(
+        "Das Schild is a sign, unlike der Schild for a shield.",
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("gender"),
+        is_multi_gender_homograph=False,
+    )
+    assert conflict_non_homograph.gender_article_ok is False
+
+    contrast_homograph = evaluate_lane_output(
+        "Das Schild is a sign, unlike der Schild for a shield.",
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("gender"),
+        is_multi_gender_homograph=True,
+        anchor="metal signpost",
+        triage_tier="high_priority",
+    )
+    assert contrast_homograph.gender_article_ok is True
+    assert contrast_homograph.hard_qa_pass is True
+    assert contrast_homograph.anchor == "metal signpost"
+    assert contrast_homograph.triage_tier == "high_priority"
+
+    # 3. Boilerplate "Think of ..." is non-blocking in card_source mode, hard-fail in generation mode
+    think_text = "Think of a bright neon street sign glowing on a post."
+    cs_chk = evaluate_lane_output(
+        think_text,
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("grounded"),
+        enforce_generation_guards=False,
+    )
+    assert cs_chk.boilerplate_opener is True
+    assert cs_chk.hard_qa_pass is True
+
+    gen_chk = evaluate_lane_output(
+        think_text,
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("grounded"),
+        enforce_generation_guards=True,
+    )
+    assert gen_chk.boilerplate_opener is True
+    assert gen_chk.hard_qa_pass is False
+    assert "boilerplate_opener" in gen_chk.hard_qa_failures
+
+    # 4. Cross-lane overlap >= 0.50 fails in generation mode
+    overlap_chk = evaluate_lane_output(
+        "A neon street sign glowing brightly on a post.",
+        card=schild,
+        expect="must_generate",
+        lane_spec=LaneSpec("vivid"),
+        enforce_generation_guards=True,
+        cross_lane_overlap=0.75,
+    )
+    assert overlap_chk.cross_lane_overlap == 0.75
+    assert overlap_chk.hard_qa_pass is False
+    assert any(
+        f.startswith("cross_lane_overlap:") for f in overlap_chk.hard_qa_failures
+    )
+
+    # 5. Legacy v1 outputs.json LaneCheckResult dict deserializes with safe defaults
+    legacy_payload = {
+        "lane": "mnemonic",
+        "expect": "must_generate",
+        "output": "A bright street sign glows on a post.",
+        "generated": True,
+        "valid_json": True,
+        "no_html_or_markdown": True,
+        "us_english_ok": True,
+        "classroom_safe_ok": True,
+        "length_bounds_ok": True,
+        "hard_qa_pass": True,
+        "hard_qa_failures": [],
+        "definition_overlap": 0.1,
+        "story_overlap": 0.0,
+        "redundant_with_definition": False,
+        "redundant_with_story": False,
+        "redundant_any": False,
+        "false_positive": False,
+        "missed_must_generate": False,
+    }
+    reloaded = LaneCheckResult.from_dict(legacy_payload)
+    assert reloaded.no_fabricated_etymology_ok is True
+    assert reloaded.gender_article_ok is True
+    assert reloaded.boilerplate_opener is False
+    assert reloaded.anchor == ""
+    assert reloaded.cross_lane_overlap == 0.0
+    assert reloaded.triage_tier == ""
+
+
+def test_run_eval_three_lane_local_llm_uses_triage_per_lane_temps_anchors_and_dedup(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    cards_dir = tmp_path / "deck" / "cards"
+    order_path = tmp_path / "deck" / "order.yaml"
+    cards = {
+        "Winter|noun|m": Card(
+            canonical_key="Winter|noun|m",
+            lemma="Winter",
+            pos="noun",
+            ipa="ˈvɪntɐ",
+            morphology={"gender": "m", "article": "der"},
+            definition="winter",
+            example=CardExample(
+                de="Der **Winter** ist kalt.", en="The winter is cold."
+            ),
+        ),
+        "See|noun|m": Card(
+            canonical_key="See|noun|m",
+            lemma="See",
+            pos="noun",
+            ipa="zeː",
+            morphology={"gender": "m", "article": "der"},
+            definition="lake",
+            example=CardExample(de="Der **See** ist tief.", en="The lake is deep."),
+        ),
+        "See|noun|f": Card(
+            canonical_key="See|noun|f",
+            lemma="See",
+            pos="noun",
+            ipa="zeː",
+            morphology={"gender": "f", "article": "die"},
+            definition="sea, ocean",
+            example=CardExample(de="Die **See** ist rau.", en="The sea is rough."),
+        ),
+        "Gift|noun|n": Card(
+            canonical_key="Gift|noun|n",
+            lemma="Gift",
+            pos="noun",
+            ipa="ɡɪft",
+            morphology={"gender": "n", "article": "das"},
+            definition="poison, venom",
+            example=CardExample(
+                de="Das **Gift** wirkt schnell.", en="The poison acts quickly."
+            ),
+        ),
+    }
+    save_cards(cards, cards_dir, write_all_shards=False)
+    manifest = DeckOrder(
+        schema_version=ORDER_SCHEMA_VERSION,
+        policy=OrderPolicy(a1_floor=1, min_lead_time=1),
+        summary=OrderSummary(
+            total_count=4, core_count=4, pulled_forward_count=0, added_root_count=0
+        ),
+        sign_off=OrderSignOff(),
+        scheduling_overrides=SchedulingOverrides(),
+        order=[
+            OrderEntry(key="Winter|noun|m", origin="core", freq_rank=200),
+            OrderEntry(key="See|noun|m", origin="core", freq_rank=600),
+            OrderEntry(key="See|noun|f", origin="core", freq_rank=700),
+            OrderEntry(key="Gift|noun|n", origin="core", freq_rank=1200),
+        ],
+    )
+    save_order(manifest, order_path)
+
+    gs_path = tmp_path / "three_lane_golden.yaml"
+    gs_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": 1,
+                "task": "memory_hooks",
+                "name": "three_lane_mini",
+                "items": [
+                    {
+                        "canonical_key": "Winter|noun|m",
+                        "stratum": "must_skip",
+                        "expect": "must_skip",
+                        "notes": "Exact spelling cognate.",
+                    },
+                    {
+                        "canonical_key": "See|noun|m",
+                        "stratum": "unpredictable_gender",
+                        "expect": "must_generate",
+                        "lane_expects": {
+                            "grounded": "must_generate",
+                            "vivid": "must_generate",
+                            "gender": "must_generate",
+                        },
+                        "notes": "Multi-gender homograph.",
+                    },
+                    {
+                        "canonical_key": "Gift|noun|n",
+                        "stratum": "false_friend",
+                        "expect": "must_generate",
+                        "lane_expects": {
+                            "gender": "optional",
+                        },
+                        "notes": "Classic false friend.",
+                    },
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    class _ThreeLaneFakeRunner:
+        def __init__(self) -> None:
+            self.calls: list[dict[str, object]] = []
+
+        def chat_json(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            temperature: float = 0.2,
+            max_tokens: int = 450,
+            response_format: dict[str, object] | None = None,
+        ) -> str:
+            self.calls.append(
+                {
+                    "messages": [dict(m) for m in messages],
+                    "temperature": temperature,
+                    "response_format": response_format,
+                }
+            )
+            user_prompt = messages[1]["content"]
+            if "lemma: Winter)" in user_prompt:
+                assert "Lane: gender" in user_prompt, (
+                    "Winter grounded/vivid must be skipped by triage with zero LLM calls"
+                )
+                return json.dumps(
+                    {"skip": True, "article": "", "anchor": "", "hook": ""}
+                )
+            if "lemma: See)" in user_prompt:
+                if "Lane: grounded" in user_prompt:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "alpine dock",
+                            "anchor_type": "conceptual_bridge",
+                            "hook": "Stand on an alpine dock to view der See, a calm freshwater lake.",
+                        }
+                    )
+                if "Lane: vivid" in user_prompt:
+                    # Must receive freshly generated grounded hook in user prompt
+                    assert "Stand on an alpine dock" in user_prompt
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "neon submarine",
+                            "scene_action": "splashing ducks",
+                            "hook": "A neon submarine pops out of a mountain lake splashing startled ducks.",
+                        }
+                    )
+                if "Lane: gender" in user_prompt:
+                    assert "die See" in user_prompt
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "der",
+                            "anchor": "bearded skipper",
+                            "hook": "A bearded skipper crosses der See (lake), contrasting with die See (ocean).",
+                        }
+                    )
+            if "lemma: Gift)" in user_prompt:
+                if "Lane: grounded" in user_prompt:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "wrapped flask",
+                            "anchor_type": "contrast",
+                            "hook": "Never accept a wrapped birthday flask labeled Gift—in German it means poison.",
+                        }
+                    )
+                if "Lane: vivid" in user_prompt:
+                    # Always emits boilerplate "Think of ..." -> exhausts retries and fails closed
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "green potion",
+                            "scene_action": "bubbling wildly",
+                            "hook": "Think of a green potion bubbling over a ribbon box.",
+                        }
+                    )
+                if "Lane: gender" in user_prompt:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "das",
+                            "anchor": "glass vial",
+                            "hook": "Seal the toxic glass vial tightly as neuter das Gift.",
+                        }
+                    )
+            raise AssertionError(f"Unexpected prompt: {user_prompt}")
+
+    fake = _ThreeLaneFakeRunner()
+    eval_dir = tmp_path / "data" / "eval"
+
+    # Pass vivid BEFORE grounded to verify grounded still runs before vivid for context
+    res = run_eval(
+        golden_set_path=gs_path,
+        task="memory_hooks",
+        lanes=(LaneSpec("vivid"), LaneSpec("grounded"), LaneSpec("gender")),
+        source_mode="local_llm",
+        llm_runner=fake,
+        model="gemma-4-31b-it",
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="three-lane-run-1",
+        git_info=("abc1234", False),
+        timestamp="2026-12-05T02:00:00Z",
+    )
+
+    reloaded = load_eval_run(res.run_dir)
+    assert reloaded.manifest.lanes == ("vivid", "grounded", "gender")
+    assert reloaded.manifest.temperature is None
+    assert reloaded.manifest.lane_temperatures == {
+        "vivid": 0.70,
+        "grounded": 0.35,
+        "gender": 0.35,
+    }
+
+    by_key = {rec.canonical_key: rec for rec in reloaded.records}
+    # Winter: grounded & vivid skipped via triage (0 LLM calls), gender skipped by model (1 call)
+    winter_rec = by_key["Winter|noun|m"]
+    assert winter_rec.attempts == 1
+    assert winter_rec.lane_checks["grounded"].triage_tier == "skip_obvious"
+    assert winter_rec.lane_checks["vivid"].triage_tier == "skip_obvious"
+    assert winter_rec.lane_checks["gender"].triage_tier == "standard_review"
+    assert winter_rec.lane_checks["grounded"].output == ""
+    assert winter_rec.lane_checks["vivid"].output == ""
+    assert winter_rec.lane_checks["gender"].output == ""
+
+    # See: all 3 lanes pass with anchors and triage_tier recorded
+    see_rec = by_key["See|noun|m"]
+    assert see_rec.attempts == 3
+    assert see_rec.lane_checks["grounded"].anchor == "alpine dock"
+    assert see_rec.lane_checks["vivid"].anchor == "neon submarine"
+    assert see_rec.lane_checks["gender"].anchor == "bearded skipper"
+    assert see_rec.lane_checks["gender"].triage_tier == "high_priority"
+    assert see_rec.lane_checks["gender"].hard_qa_pass is True
+
+    # Gift: vivid failed closed to "" after 3 attempts with boilerplate_opener recorded
+    gift_rec = by_key["Gift|noun|n"]
+    assert gift_rec.lane_checks["grounded"].hard_qa_pass is True
+    assert gift_rec.lane_checks["vivid"].output == ""
+    assert gift_rec.lane_checks["vivid"].generated is False
+    assert gift_rec.lane_checks["vivid"].hard_qa_pass is False
+    assert "boilerplate_opener" in gift_rec.lane_checks["vivid"].hard_qa_failures
+    assert reloaded.layer1.by_lane["vivid"].hard_qa_breakdown["boilerplate_opener"] == 1
+    assert reloaded.layer1.by_lane["grounded"].hard_qa_pass_rate == 1.0
+    assert reloaded.layer1.by_lane["gender"].hard_qa_pass_rate == 1.0
+
+    # Verify per-lane temperatures passed to runner (0.35 for grounded/gender, 0.70 for vivid)
+    temps_by_lane: dict[str, set[float]] = {}
+    for call in fake.calls:
+        usr = call["messages"][1]["content"]  # type: ignore[index]
+        for ln in ("grounded", "vivid", "gender"):
+            if f"Lane: {ln}" in usr:
+                temps_by_lane.setdefault(ln, set()).add(float(call["temperature"]))  # type: ignore[arg-type]
+    assert temps_by_lane == {"grounded": {0.35}, "vivid": {0.70}, "gender": {0.35}}
+
+    # Explicit temperature override applies across canonical lanes
+    fake_override = _ThreeLaneFakeRunner()
+    res_ovr = run_eval(
+        golden_set_path=gs_path,
+        task="memory_hooks",
+        lanes=("grounded", "gender"),
+        source_mode="local_llm",
+        llm_runner=fake_override,
+        model="gemma-4-31b-it",
+        temperature=0.42,
+        cards_dir=cards_dir,
+        order_path=order_path,
+        eval_dir=eval_dir,
+        run_id="three-lane-run-override",
+        git_info=("abc1234", False),
+        timestamp="2026-12-05T02:05:00Z",
+    )
+    assert res_ovr.manifest.temperature == 0.42
+    assert {call["temperature"] for call in fake_override.calls} == {0.42}

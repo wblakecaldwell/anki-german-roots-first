@@ -1753,6 +1753,17 @@ def _seed_three_lane_judge_fixture(tmp_path: Path) -> tuple[Path, Path, Path, Pa
             hook_vivid="A neon street sign swings like a medieval shield outside an inn.",
             hook_gender="Flat street sign = das Schild, contrasting with masculine der Schild (shield).",
         ),
+        "Schild|noun|m": Card(
+            canonical_key="Schild|noun|m",
+            lemma="Schild",
+            pos="noun",
+            ipa="ʃɪlt",
+            morphology={"gender": "m", "article": "der"},
+            definition="shield",
+            example=CardExample(
+                de="Der Ritter hebt den **Schild**.", en="The knight raises the shield."
+            ),
+        ),
     }
     save_cards(cards, cards_dir, write_all_shards=False)
     manifest = DeckOrder(
@@ -1810,31 +1821,81 @@ def _seed_three_lane_judge_fixture(tmp_path: Path) -> tuple[Path, Path, Path, Pa
 
     class _ThreeLaneGen:
         def chat_json(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
-            usr = messages[-1]["content"]
+            usr = messages[1]["content"]
             if "lemma: Ende)" in usr:
-                return json.dumps(
-                    {
-                        "grounded": "",
-                        "vivid": "",
-                        "gender": "A neutral green finish-line banner reads das Ende.",
-                    }
-                )
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {"skip": True, "anchor": "", "anchor_type": "none", "hook": ""}
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {"skip": True, "anchor": "", "scene_action": "", "hook": ""}
+                    )
+                if "Lane: gender" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "das",
+                            "anchor": "finish-line banner",
+                            "hook": "A neutral green finish-line banner reads das Ende.",
+                        }
+                    )
             if "lemma: Gift)" in usr:
-                return json.dumps(
-                    {
-                        "grounded": "Never accept a suspicious German Gift because it means poison.",
-                        "vivid": "A ribboned birthday gift bursts open into a hissing green venom cloud.",
-                        "gender": "Picture das Gift sealed in a neutral glass vial of poison.",
-                    }
-                )
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "suspicious present",
+                            "anchor_type": "contrast",
+                            "hook": "Never accept a suspicious German Gift because it means poison.",
+                        }
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "ribboned box",
+                            "scene_action": "bursting into green venom",
+                            "hook": "A ribboned birthday box bursts open into a hissing green venom cloud.",
+                        }
+                    )
+                if "Lane: gender" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "das",
+                            "anchor": "glass vial",
+                            "hook": "Picture das Gift sealed in a neutral glass vial of poison.",
+                        }
+                    )
             if "lemma: Schild)" in usr:
-                return json.dumps(
-                    {
-                        "grounded": "A flat road sign is das Schild, distinct from der Schild (shield).",
-                        "vivid": "A giant glowing street sign clangs against a knight's shield at a crossroads.",
-                        "gender": "Neuter das Schild hangs as a flat sign, unlike masculine der Schild.",
-                    }
-                )
+                if "Lane: grounded" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "road post",
+                            "anchor_type": "contrast",
+                            "hook": "A flat road sign is das Schild, distinct from der Schild (shield).",
+                        }
+                    )
+                if "Lane: vivid" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "anchor": "glowing billboard",
+                            "scene_action": "clanging at a crossroads",
+                            "hook": "A glowing neon billboard clangs against medieval armor at a misty crossroads.",
+                        }
+                    )
+                if "Lane: gender" in usr:
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "das",
+                            "anchor": "flat metal plaque",
+                            "hook": "Neuter das Schild hangs as a flat sign, unlike masculine der Schild.",
+                        }
+                    )
             raise AssertionError(f"Unexpected generator prompt: {usr}")
 
     run_res = run_eval(

@@ -1057,3 +1057,391 @@ def test_cli_generate_mnemonics_dry_run_previews_without_modifying_yaml(
     # Verify zero YAML modifications
     after_snapshot = {p.name: p.read_bytes() for p in sorted(cards_dir.glob("*.yaml"))}
     assert after_snapshot == before_snapshot
+
+
+def test_per_lane_prompts_schemas_and_sha256_fingerprints() -> None:
+    from anki_german.mnemonics import (
+        build_lane_response_schema,
+        build_lane_system_prompt,
+        build_lane_user_prompt,
+        compute_lane_prompt_sha256,
+        compute_lanes_prompt_sha256,
+    )
+
+    # Distinct system prompts and strict JSON schemas per canonical lane
+    sys_prompts = {
+        lane: build_lane_system_prompt(lane) for lane in CANONICAL_HOOK_LANES
+    }
+    assert len(set(sys_prompts.values())) == 3
+    for text in sys_prompts.values():
+        assert "US ENGLISH" in text.upper()
+        assert "PLAIN TEXT" in text.upper()
+        assert "Think of" in text
+        assert "anchor" in text.lower()
+
+    grounded_schema = build_lane_response_schema("grounded")
+    assert grounded_schema["type"] == "json_schema"
+    g_inner = grounded_schema["json_schema"]["schema"]
+    assert g_inner["additionalProperties"] is False
+    assert set(g_inner["required"]) == {"skip", "anchor", "anchor_type", "hook"}
+    assert set(g_inner["properties"]["anchor_type"]["enum"]) == {
+        "sound_alike",
+        "conceptual_bridge",
+        "contrast",
+        "compound_bridge",
+        "none",
+    }
+
+    vivid_schema = build_lane_response_schema("vivid")
+    v_inner = vivid_schema["json_schema"]["schema"]
+    assert v_inner["additionalProperties"] is False
+    assert set(v_inner["required"]) == {"skip", "anchor", "scene_action", "hook"}
+
+    gender_schema = build_lane_response_schema("gender")
+    gn_inner = gender_schema["json_schema"]["schema"]
+    assert gn_inner["additionalProperties"] is False
+    assert set(gn_inner["required"]) == {"skip", "article", "anchor", "hook"}
+    assert set(gn_inner["properties"]["article"]["enum"]) == {"der", "die", "das", ""}
+
+    with pytest.raises(ValueError, match="Unknown Memory Hook lane"):
+        build_lane_system_prompt("sound_hook")
+    with pytest.raises(ValueError, match="Unknown Memory Hook lane"):
+        build_lane_response_schema("gender_hook")
+
+    # User prompt includes existing_grounded for vivid and homograph partner context for gender
+    see_m = _make_card(
+        "See|noun|m", "See", "noun", gender="m", definition="lake", story=None
+    )
+    see_f = _make_card(
+        "See|noun|f", "See", "noun", gender="f", definition="sea, ocean", story=None
+    )
+    ctx = build_deck_triage_context([see_m, see_f])
+
+    vivid_triage = triage_card_for_lane(see_m, "vivid", ctx)
+    vivid_user = build_lane_user_prompt(
+        see_m,
+        "vivid",
+        vivid_triage,
+        existing_grounded="Picture a calm alpine lake mirroring the sky.",
+        is_multi_gender_homograph=True,
+        homograph_partners=(see_f,),
+        position=42,
+    )
+    assert "Picture a calm alpine lake mirroring the sky." in vivid_user
+    assert "Deck position: 42" in vivid_user
+    assert "die See" in vivid_user and "sea, ocean" in vivid_user
+
+    gender_triage = triage_card_for_lane(see_m, "gender", ctx)
+    gender_user = build_lane_user_prompt(
+        see_m,
+        "gender",
+        gender_triage,
+        is_multi_gender_homograph=True,
+        homograph_partners=(see_f,),
+    )
+    assert "Target definite article: der" in gender_user
+    assert "die See" in gender_user
+
+    # Deterministic, distinct prompt SHA-256 fingerprints
+    shas = {lane: compute_lane_prompt_sha256(lane) for lane in CANONICAL_HOOK_LANES}
+    assert all(len(val) == 64 for val in shas.values())
+    assert len(set(shas.values())) == 3
+    assert compute_lane_prompt_sha256("grounded") == shas["grounded"]
+    bundle_sha = compute_lanes_prompt_sha256(("grounded", "vivid", "gender"))
+    assert len(bundle_sha) == 64
+    assert bundle_sha != compute_lanes_prompt_sha256(("grounded", "gender"))
+
+
+class _FakeLaneLLMRunner:
+    """Deterministic fake LLMChatRunner recording calls and serving scripted replies."""
+
+    def __init__(self, replies: list[str]) -> None:
+        self._replies = list(replies)
+        self.calls: list[dict[str, object]] = []
+
+    def chat_json(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.2,
+        max_tokens: int = 450,
+        response_format: dict[str, object] | None = None,
+    ) -> str:
+        self.calls.append(
+            {
+                "messages": [dict(m) for m in messages],
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+                "response_format": response_format,
+            }
+        )
+        if not self._replies:
+            raise AssertionError("Fake runner ran out of scripted replies")
+        return self._replies.pop(0)
+
+
+def test_generate_lane_hook_skip_obvious_incurs_zero_llm_calls() -> None:
+    from anki_german.mnemonics import generate_lane_hook
+
+    winter = _make_card(
+        "Winter|noun|m", "Winter", "noun", gender="m", definition="winter"
+    )
+    fragen = _make_card(
+        "fragen|verb|insep", "fragen", "verb", definition="to ask", story=None
+    )
+    ctx = build_deck_triage_context([winter, fragen])
+    runner = _FakeLaneLLMRunner([])
+
+    res_g = generate_lane_hook(winter, "grounded", context=ctx, runner=runner)
+    res_v = generate_lane_hook(winter, "vivid", context=ctx, runner=runner)
+    res_gen = generate_lane_hook(fragen, "gender", context=ctx, runner=runner)
+
+    assert runner.calls == []
+    for res in (res_g, res_v, res_gen):
+        assert res.triage.tier == "skip_obvious"
+        assert res.hook == ""
+        assert res.anchor == ""
+        assert res.skipped is True
+        assert res.passed_qa is True
+        assert res.attempts == 0
+        assert res.retries == 0
+
+
+def test_generate_lane_hook_per_lane_temps_schemas_and_vivid_context() -> None:
+    import json
+
+    from anki_german.mnemonics import (
+        build_lane_response_schema,
+        generate_lane_hook,
+    )
+
+    see_m = _make_card(
+        "See|noun|m", "See", "noun", gender="m", definition="lake", story=None
+    )
+    see_f = _make_card(
+        "See|noun|f", "See", "noun", gender="f", definition="sea, ocean", story=None
+    )
+    ctx = build_deck_triage_context([see_m, see_f])
+
+    runner = _FakeLaneLLMRunner(
+        [
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "alpine dock",
+                    "anchor_type": "conceptual_bridge",
+                    "hook": "At an alpine dock, fishermen say der See for a calm freshwater lake.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "giant rubber duck",
+                    "scene_action": "bouncing across a mountain basin",
+                    "hook": "A giant rubber duck bounces across a mountain basin screaming See over the lake.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "article": "der",
+                    "anchor": "bearded skipper",
+                    "hook": "A bearded skipper steers across der See (lake), contrasting with die See (ocean).",
+                }
+            ),
+        ]
+    )
+
+    g_res = generate_lane_hook(see_m, "grounded", context=ctx, runner=runner)
+    v_res = generate_lane_hook(
+        see_m,
+        "vivid",
+        context=ctx,
+        runner=runner,
+        existing_grounded=g_res.hook,
+    )
+    gn_res = generate_lane_hook(see_m, "gender", context=ctx, runner=runner)
+
+    assert g_res.passed_qa is True and g_res.anchor == "alpine dock"
+    assert g_res.anchor_type == "conceptual_bridge"
+    assert v_res.passed_qa is True and v_res.anchor == "giant rubber duck"
+    assert v_res.scene_action == "bouncing across a mountain basin"
+    assert v_res.cross_lane_overlap < 0.50
+    assert gn_res.passed_qa is True and gn_res.article == "der"
+
+    assert [c["temperature"] for c in runner.calls] == [0.35, 0.70, 0.35]
+    assert runner.calls[0]["response_format"] == build_lane_response_schema("grounded")
+    assert runner.calls[1]["response_format"] == build_lane_response_schema("vivid")
+    assert runner.calls[2]["response_format"] == build_lane_response_schema("gender")
+    assert g_res.hook in runner.calls[1]["messages"][1]["content"]  # type: ignore[index]
+
+    # Explicit temperature override is honored
+    override_runner = _FakeLaneLLMRunner(
+        [
+            json.dumps(
+                {
+                    "skip": True,
+                    "anchor": "",
+                    "anchor_type": "none",
+                    "hook": "",
+                }
+            )
+        ]
+    )
+    skip_res = generate_lane_hook(
+        see_m, "grounded", context=ctx, runner=override_runner, temperature=0.55
+    )
+    assert override_runner.calls[0]["temperature"] == 0.55
+    assert skip_res.skipped is True
+    assert skip_res.passed_qa is True
+    assert skip_res.hook == ""
+    assert skip_res.attempts == 1
+
+
+def test_generate_lane_hook_qa_feedback_retries_and_cross_lane_dedup() -> None:
+    import json
+
+    from anki_german.mnemonics import generate_lane_hook
+
+    krieg = _make_card(
+        "Krieg|noun|m", "Krieg", "noun", gender="m", definition="war", story=None
+    )
+    ctx = build_deck_triage_context([krieg])
+
+    # Grounded: attempt 1 boilerplate, attempt 2 fabricated etymology, attempt 3 clean
+    g_runner = _FakeLaneLLMRunner(
+        [
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "anchor_type": "sound_alike",
+                    "hook": "Think of creaking iron armor marching into war.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "anchor_type": "sound_alike",
+                    "hook": "Krieg comes from Old High German for stubborn battle.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "anchor_type": "sound_alike",
+                    "hook": "Hear the loud creak of iron armor whenever Krieg announces war.",
+                }
+            ),
+        ]
+    )
+    g_res = generate_lane_hook(krieg, "grounded", context=ctx, runner=g_runner)
+    assert g_res.passed_qa is True
+    assert g_res.attempts == 3
+    assert g_res.retries == 2
+    assert "boilerplate_opener" in g_runner.calls[1]["messages"][-1]["content"]  # type: ignore[index]
+    assert "fabricated_etymology" in g_runner.calls[2]["messages"][-1]["content"]  # type: ignore[index]
+
+    # Vivid: attempt 1 clones existing_grounded -> retry succeeds with distinct scene
+    v_runner = _FakeLaneLLMRunner(
+        [
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "creaking iron",
+                    "scene_action": "marching loudly",
+                    "hook": "Hear the loud creak of iron armor marching whenever Krieg announces war.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "anchor": "toy trumpet",
+                    "scene_action": "blasting confetti cannons",
+                    "hook": "A squeaky tin trumpet blasts neon confetti over toy soldiers yelling Krieg in mock war.",
+                }
+            ),
+        ]
+    )
+    v_res = generate_lane_hook(
+        krieg,
+        "vivid",
+        context=ctx,
+        runner=v_runner,
+        existing_grounded=g_res.hook,
+    )
+    assert v_res.passed_qa is True
+    assert v_res.attempts == 2
+    assert v_res.retries == 1
+    assert "cross_lane_overlap" in v_runner.calls[1]["messages"][-1]["content"]  # type: ignore[index]
+
+
+def test_generate_lane_hook_gender_article_mismatch_and_fail_closed_fallback() -> None:
+    import json
+
+    from anki_german.mnemonics import generate_lane_hook
+
+    ende = _make_card(
+        "Ende|noun|n", "Ende", "noun", gender="n", definition="end", story=None
+    )
+    ctx = build_deck_triage_context([ende])
+
+    # Gender: attempt 1 wrong schema article -> retry corrects it
+    gn_runner = _FakeLaneLLMRunner(
+        [
+            json.dumps(
+                {
+                    "skip": False,
+                    "article": "die",
+                    "anchor": "curtain drop",
+                    "hook": "The final curtain drops on das Ende.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "article": "das",
+                    "anchor": "curtain drop",
+                    "hook": "A neutral curtain drops cleanly at das Ende.",
+                }
+            ),
+        ]
+    )
+    gn_res = generate_lane_hook(ende, "gender", context=ctx, runner=gn_runner)
+    assert gn_res.passed_qa is True
+    assert gn_res.attempts == 2
+    assert "schema_article_mismatch" in gn_runner.calls[1]["messages"][-1]["content"]  # type: ignore[index]
+
+    # Fail closed to "" after max_attempts=3 exhausted
+    bad_runner = _FakeLaneLLMRunner(
+        [
+            "not valid json {{{",
+            json.dumps(
+                {
+                    "skip": True,
+                    "article": "das",
+                    "anchor": "curtain",
+                    "hook": "Contradictory non-empty hook with skip true.",
+                }
+            ),
+            json.dumps(
+                {
+                    "skip": False,
+                    "article": "das",
+                    "anchor": "Ende",
+                    "hook": "A neutral curtain drops at das Ende.",
+                }
+            ),
+        ]
+    )
+    fail_res = generate_lane_hook(
+        ende, "gender", context=ctx, runner=bad_runner, max_attempts=3
+    )
+    assert fail_res.passed_qa is False
+    assert fail_res.hook == ""
+    assert fail_res.anchor == ""
+    assert fail_res.attempts == 3
+    assert fail_res.retries == 2
+    assert "anchor_copies_lemma" in fail_res.qa_failures

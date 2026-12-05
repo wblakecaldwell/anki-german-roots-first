@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+import time
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from typing import Any, Protocol
 
 from rich.console import Console
 from rich.table import Table
@@ -1167,3 +1171,594 @@ def render_triage_preview(console: Console, report: TriagePreviewReport) -> None
             for reason, count in list(summary.reason_counts.items())[:6]
         )
         console.print(f"[bold]{lane}[/bold] top reasons: {top_reasons}")
+
+
+# ---------------------------------------------------------------------------
+# Per-Lane Local-AI Prompts, Strict JSON Schemas & Fingerprints (ADR-0004)
+# ---------------------------------------------------------------------------
+
+LANE_PROMPT_TEMPLATE_VERSION = "v1"
+
+_GROUNDED_ANCHOR_TYPES: tuple[str, ...] = (
+    "sound_alike",
+    "conceptual_bridge",
+    "contrast",
+    "compound_bridge",
+    "none",
+)
+
+_GENDER_SCHEMA_ARTICLES: tuple[str, ...] = ("der", "die", "das", "")
+
+
+class LLMChatRunner(Protocol):
+    """Minimal OpenAI-compatible local LLM seam satisfied by `enrich.LLMRunner`."""
+
+    def chat_json(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.2,
+        max_tokens: int = 450,
+        response_format: dict[str, Any] | None = None,
+    ) -> str: ...
+
+
+def _require_canonical_lane(lane: str) -> HookLaneConfig:
+    if lane not in HOOK_LANES:
+        raise ValueError(
+            f"Unknown Memory Hook lane {lane!r} "
+            f"(valid: {', '.join(CANONICAL_HOOK_LANES)})."
+        )
+    return HOOK_LANES[lane]
+
+
+_SHARED_HOOK_PROMPT_RULES = (
+    "HARD RULES:\n"
+    "- US ENGLISH ONLY: Use standard US English spelling and idioms.\n"
+    "- STRICT Classroom-Safe (PG): No profanity, slurs, hate speech, sexual vulgarity, "
+    "graphic violence, self-harm, or partisan politics.\n"
+    "- PLAIN TEXT ONLY: Zero HTML tags and zero Markdown formatting (*, **, _, `, #).\n"
+    "- NO FABRICATED ETYMOLOGY: Never claim a word 'comes from', 'derives from', 'stems from', "
+    "'originally meant', is 'cognate with', or cites Old/Middle High German, Proto-Germanic, "
+    "or Latin/Greek/French roots.\n"
+    "- NO FORMULAIC OPENERS: Never start the hook with 'Think of ...' or 'Think about ...'.\n"
+    "- CONCRETE ANCHOR REQUIRED: Whenever 'skip' is false and 'hook' is non-empty, 'anchor' "
+    "MUST be a specific concrete cue word, image, or peg — never empty, never 'none', and "
+    "never a verbatim copy of the German lemma or English definition.\n"
+    "- SKIP WHEN UNNECESSARY: If no genuinely memorable cue adds value (e.g., an obvious "
+    "English cognate or transparent compound), set 'skip' to true and leave 'hook' and "
+    "'anchor' as empty strings (\"\")."
+)
+
+
+def build_lane_system_prompt(lane: str) -> str:
+    """Build the dedicated system prompt for one canonical Memory Hook lane."""
+    cfg = _require_canonical_lane(lane)
+    bounds = cfg.length_bounds
+
+    if lane == "grounded":
+        return (
+            "You are an expert German-for-English-learners memory writer creating a "
+            "Grounded Hook (practical, realistic everyday memory bridge).\n\n"
+            f"{_SHARED_HOOK_PROMPT_RULES}\n\n"
+            "GROUNDED HOOK RULES:\n"
+            "- Build a crisp, realistic sound-alike, conceptual bridge, false-friend contrast, "
+            "or compound bridge linking the German form/sound directly to its English meaning.\n"
+            "- Never merely restate the card's definition or paraphrase its existing etymology story.\n"
+            f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
+            f"1-{bounds.max_sentences} crisp sentences.\n\n"
+            "Return ONLY a strict JSON object with exact keys:\n"
+            '  {"skip": boolean, "anchor": string, "anchor_type": '
+            '"sound_alike"|"conceptual_bridge"|"contrast"|"compound_bridge"|"none", "hook": string}\n'
+            'When skipping, set "skip": true, "anchor": "", "anchor_type": "none", "hook": "".'
+        )
+
+    if lane == "vivid":
+        return (
+            "You are an expert German-for-English-learners memory writer creating a "
+            "Vivid Scene (concrete, interactive, bizarre, sensory mental movie).\n\n"
+            f"{_SHARED_HOOK_PROMPT_RULES}\n\n"
+            "VIVID SCENE RULES:\n"
+            "- Craft an unforgettable, kinetic, visually exaggerated scene linking the German "
+            "sound/form to the English meaning through an active 'scene_action'.\n"
+            "- If an existing Grounded Hook is provided, pick a completely different concrete "
+            "anchor and action so the Vivid Scene is genuinely distinct (never a paraphrase).\n"
+            "- Never merely restate the card's definition or paraphrase its existing etymology story.\n"
+            f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
+            f"1-{bounds.max_sentences} crisp sentences.\n\n"
+            "Return ONLY a strict JSON object with exact keys:\n"
+            '  {"skip": boolean, "anchor": string, "scene_action": string, "hook": string}\n'
+            'When skipping, set "skip": true, "anchor": "", "scene_action": "", "hook": "".'
+        )
+
+    return (
+        "You are an expert German-for-English-learners memory writer creating a "
+        "Gender Anchor (locking in a singular German noun's exact definite article).\n\n"
+        f"{_SHARED_HOOK_PROMPT_RULES}\n\n"
+        "GENDER ANCHOR RULES:\n"
+        "- Focus strictly on anchoring the noun's EXACT definite article (der, die, or das). "
+        "Even when the noun is an English cognate in meaning (e.g., das Ende, die Butter), "
+        "anchor the unexpected gender without wasting words explaining the meaning.\n"
+        "- Include the exact target article (der, die, or das) in 'hook' and match it in 'article'.\n"
+        "- Do NOT mention any conflicting article unless this noun is a multi-gender homograph "
+        "and you are explicitly contrasting it with its homograph partner.\n"
+        f"- LENGTH: {bounds.min_chars}-{bounds.max_chars} chars, <= {bounds.max_words} words, "
+        f"strictly {bounds.max_sentences} crisp sentence.\n\n"
+        "Return ONLY a strict JSON object with exact keys:\n"
+        '  {"skip": boolean, "article": "der"|"die"|"das"|"", "anchor": string, "hook": string}\n'
+        'When skipping, set "skip": true, "article": "", "anchor": "", "hook": "".'
+    )
+
+
+def build_lane_response_schema(lane: str) -> dict[str, Any]:
+    """Build the strict OpenAI-compatible JSON schema enforcing mandatory anchor fields."""
+    _require_canonical_lane(lane)
+
+    if lane == "grounded":
+        props: dict[str, Any] = {
+            "skip": {"type": "boolean"},
+            "anchor": {"type": "string"},
+            "anchor_type": {"type": "string", "enum": list(_GROUNDED_ANCHOR_TYPES)},
+            "hook": {"type": "string"},
+        }
+        required = ["skip", "anchor", "anchor_type", "hook"]
+    elif lane == "vivid":
+        props = {
+            "skip": {"type": "boolean"},
+            "anchor": {"type": "string"},
+            "scene_action": {"type": "string"},
+            "hook": {"type": "string"},
+        }
+        required = ["skip", "anchor", "scene_action", "hook"]
+    else:
+        props = {
+            "skip": {"type": "boolean"},
+            "article": {"type": "string", "enum": list(_GENDER_SCHEMA_ARTICLES)},
+            "anchor": {"type": "string"},
+            "hook": {"type": "string"},
+        }
+        required = ["skip", "article", "anchor", "hook"]
+
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": f"memory_hook_{lane}",
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": props,
+                "required": required,
+                "additionalProperties": False,
+            },
+        },
+    }
+
+
+def build_lane_user_prompt(
+    card: Card,
+    lane: str,
+    triage: TriageDecision,
+    *,
+    existing_grounded: str = "",
+    is_multi_gender_homograph: bool = False,
+    homograph_partners: Sequence[Card] = (),
+    position: int | None = None,
+    etymology_context: str = "",
+) -> str:
+    """Render deterministic per-(card, lane) prompt context for local-AI generation."""
+    cfg = _require_canonical_lane(lane)
+    lines = [
+        f"Lane: {lane} ({cfg.label})",
+        f"Triage priority: {triage.tier} ({triage.reason})",
+        f"Word: {card.display_word} (lemma: {card.lemma})",
+        f"POS: {card.pos}",
+    ]
+    if position is not None:
+        lines.append(f"Deck position: {position}")
+    if card.ipa:
+        lines.append(f"IPA: /{card.ipa}/")
+    if card.morphology:
+        morph_bits = [
+            f"{k}={v}"
+            for k, v in sorted(card.morphology.items())
+            if isinstance(v, (str, bool, int)) and v != ""
+        ]
+        if morph_bits:
+            lines.append(f"Morphology: {', '.join(morph_bits)}")
+    if lane == "gender":
+        gender = _singular_noun_gender(card)
+        if gender is not None:
+            lines.append(
+                f"Target definite article: {_SINGULAR_GENDER_TO_ARTICLE[gender]}"
+            )
+    if card.parts:
+        parts_str = " + ".join(
+            f"{p.text} ({p.gloss})" if p.gloss else p.text for p in card.parts
+        )
+        lines.append(f"Parts: {parts_str}")
+    lines.append(f"Definition: {card.definition}")
+    if card.disambig_hint:
+        lines.append(f"Disambiguation: {card.disambig_hint}")
+    lines.append(f"Example DE: {card.example.de}")
+    lines.append(f"Example EN: {card.example.en}")
+    if card.story is not None and card.story.text:
+        lines.append(f"Existing story (do not repeat): {card.story.text}")
+    if etymology_context.strip():
+        lines.append(f"Wiktionary context: {etymology_context.strip()}")
+    if lane == "vivid" and existing_grounded.strip():
+        lines.append(
+            "Existing Grounded Hook (pick a completely different concrete anchor and scene; "
+            f"do not paraphrase): {existing_grounded.strip()}"
+        )
+    if is_multi_gender_homograph:
+        other_partners = [
+            p for p in homograph_partners if p.canonical_key != card.canonical_key
+        ]
+        if other_partners:
+            partner_bits = "; ".join(
+                f"{p.display_word} = {p.definition}" for p in other_partners
+            )
+            lines.append(
+                f"Multi-gender homograph partner(s) (contrast the article clearly): {partner_bits}"
+            )
+    return "\n".join(lines)
+
+
+def compute_lane_prompt_sha256(lane: str) -> str:
+    """Compute canonical SHA-256 fingerprint for one lane's system prompt and JSON schema."""
+    _require_canonical_lane(lane)
+    payload = {
+        "lane": lane,
+        "template_version": LANE_PROMPT_TEMPLATE_VERSION,
+        "system_prompt": build_lane_system_prompt(lane),
+        "response_schema": build_lane_response_schema(lane),
+    }
+    blob = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def compute_lanes_prompt_sha256(lanes: Sequence[str]) -> str:
+    """Compute canonical SHA-256 fingerprint over an ordered sequence of canonical lanes."""
+    parsed = parse_hook_lanes(lanes)
+    payload = [
+        {"lane": lane, "prompt_sha256": compute_lane_prompt_sha256(lane)}
+        for lane in parsed
+    ]
+    blob = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class LaneGenerationResult:
+    """Outcome of per-lane local-AI generation and shared Layer 1 QA."""
+
+    canonical_key: str
+    lane: str
+    triage: TriageDecision
+    hook: str
+    anchor: str
+    skipped: bool
+    passed_qa: bool
+    attempts: int
+    retries: int
+    temperature: float
+    latency_s: float
+    qa_failures: tuple[str, ...] = ()
+    cross_lane_overlap: float = 0.0
+    boilerplate_opener: bool = False
+    raw_response: str = ""
+    error: str | None = None
+    anchor_type: str = ""
+    scene_action: str = ""
+    article: str = ""
+    valid_json: bool = True
+
+
+def _parse_lane_payload(
+    raw_response: str,
+    *,
+    lane: str,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Strictly parse a per-lane JSON response object and validate required field types."""
+    try:
+        data = json.loads((raw_response or "").strip())
+    except (json.JSONDecodeError, ValueError, TypeError) as exc:
+        return None, f"json_error:{type(exc).__name__}"
+
+    if not isinstance(data, dict):
+        return None, "json_error:not_object"
+
+    required_keys = ["skip", "anchor", "hook"]
+    if lane == "grounded":
+        required_keys.append("anchor_type")
+    elif lane == "vivid":
+        required_keys.append("scene_action")
+    elif lane == "gender":
+        required_keys.append("article")
+
+    missing = [k for k in required_keys if k not in data]
+    if missing:
+        return None, f"missing_keys:{','.join(missing)}"
+
+    if not isinstance(data["skip"], bool):
+        return None, "invalid_type:skip"
+    if not isinstance(data["anchor"], str):
+        return None, "invalid_type:anchor"
+    if not isinstance(data["hook"], str):
+        return None, "invalid_type:hook"
+
+    if lane == "grounded":
+        anchor_type = data["anchor_type"]
+        if (
+            not isinstance(anchor_type, str)
+            or anchor_type not in _GROUNDED_ANCHOR_TYPES
+        ):
+            return None, "invalid_value:anchor_type"
+    elif lane == "vivid":
+        if not isinstance(data["scene_action"], str):
+            return None, "invalid_type:scene_action"
+    elif lane == "gender":
+        article = data["article"]
+        if not isinstance(article, str) or article not in _GENDER_SCHEMA_ARTICLES:
+            return None, "invalid_value:article"
+
+    return data, None
+
+
+def generate_lane_hook(
+    card: Card,
+    lane: str,
+    *,
+    context: DeckTriageContext | None = None,
+    triage: TriageDecision | None = None,
+    runner: LLMChatRunner | None = None,
+    temperature: float | None = None,
+    max_tokens: int = 320,
+    max_attempts: int = 3,
+    existing_grounded: str = "",
+    etymology_context: str = "",
+    cross_lane_threshold: float = 0.50,
+    clock: Callable[[], float] = time.perf_counter,
+) -> LaneGenerationResult:
+    """Generate and Layer-1-validate one (card, lane) Memory Hook with QA-feedback retries."""
+    cfg = _require_canonical_lane(lane)
+    eff_temp = cfg.default_temperature if temperature is None else float(temperature)
+    eff_max_attempts = max(1, int(max_attempts))
+
+    ctx = (
+        context
+        if context is not None
+        else build_deck_triage_context({card.canonical_key: card})
+    )
+    decision = triage if triage is not None else triage_card_for_lane(card, lane, ctx)
+
+    if decision.tier == "skip_obvious":
+        return LaneGenerationResult(
+            canonical_key=card.canonical_key,
+            lane=lane,
+            triage=decision,
+            hook="",
+            anchor="",
+            skipped=True,
+            passed_qa=True,
+            attempts=0,
+            retries=0,
+            temperature=eff_temp,
+            latency_s=0.0,
+        )
+
+    if runner is None:
+        raise ValueError(
+            "An LLMChatRunner instance is required for non-skipped Memory Hook generation."
+        )
+
+    is_homograph = card.lemma in ctx.multi_gender_noun_lemmas
+    partners = tuple(
+        p
+        for p in ctx.homograph_partners_by_lemma.get(card.lemma, ())
+        if p.canonical_key != card.canonical_key
+    )
+    position = ctx.order_positions.get(card.canonical_key)
+
+    system_prompt = build_lane_system_prompt(lane)
+    user_prompt = build_lane_user_prompt(
+        card,
+        lane,
+        decision,
+        existing_grounded=existing_grounded,
+        is_multi_gender_homograph=is_homograph,
+        homograph_partners=partners,
+        position=position,
+        etymology_context=etymology_context,
+    )
+    response_schema = build_lane_response_schema(lane)
+    messages: list[dict[str, str]] = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
+    t0 = clock()
+    attempts_used = 0
+    raw_response = ""
+    last_failures: tuple[str, ...] = ()
+    last_overlap = 0.0
+    last_boilerplate = False
+    last_error: str | None = None
+    last_valid_json = True
+
+    expected_gender = _singular_noun_gender(card) if lane == "gender" else None
+    expected_article = (
+        _SINGULAR_GENDER_TO_ARTICLE[expected_gender]
+        if expected_gender is not None
+        else ""
+    )
+
+    for attempt in range(eff_max_attempts):
+        attempts_used = attempt + 1
+        raw_response = runner.chat_json(
+            messages,
+            temperature=eff_temp,
+            max_tokens=max_tokens,
+            response_format=response_schema,
+        )
+
+        parsed, parse_err = _parse_lane_payload(raw_response, lane=lane)
+        if parsed is None:
+            last_valid_json = False
+            last_error = parse_err
+            last_failures = (parse_err or "invalid_json",)
+            last_overlap = 0.0
+            last_boilerplate = False
+            if attempt < eff_max_attempts - 1:
+                messages.append({"role": "assistant", "content": raw_response[:600]})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            f"Your reply failed strict JSON schema parsing ({parse_err}). "
+                            "Return ONLY a valid JSON object matching the exact lane schema."
+                        ),
+                    }
+                )
+                continue
+            break
+
+        last_valid_json = True
+        last_error = None
+
+        skip_flag = bool(parsed["skip"])
+        anchor_text = parsed["anchor"].strip()
+        hook_raw = parsed["hook"]
+        hook_clean = hook_raw.strip()
+        anchor_type = str(parsed.get("anchor_type", "")).strip()
+        scene_action = str(parsed.get("scene_action", "")).strip()
+        article_val = str(parsed.get("article", "")).strip()
+
+        if skip_flag and hook_clean:
+            failures: list[str] = ["skip_true_with_non_empty_hook"]
+            last_failures = tuple(failures)
+            last_overlap = 0.0
+            last_boilerplate = is_boilerplate_opener(hook_clean)
+            if attempt < eff_max_attempts - 1:
+                messages.append({"role": "assistant", "content": raw_response[:600]})
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "Fix QA issue: skip_true_with_non_empty_hook. "
+                            "If skipping, set 'skip': true and 'hook': ''; "
+                            "otherwise set 'skip': false with a concrete 'anchor' and valid 'hook'."
+                        ),
+                    }
+                )
+                continue
+            break
+
+        if skip_flag or not hook_clean:
+            elapsed = max(0.0, clock() - t0)
+            return LaneGenerationResult(
+                canonical_key=card.canonical_key,
+                lane=lane,
+                triage=decision,
+                hook="",
+                anchor="",
+                skipped=True,
+                passed_qa=True,
+                attempts=attempts_used,
+                retries=max(0, attempts_used - 1),
+                temperature=eff_temp,
+                latency_s=elapsed,
+                raw_response=raw_response,
+                anchor_type=anchor_type,
+                scene_action=scene_action,
+                article=article_val,
+                valid_json=True,
+            )
+
+        schema_failures: list[str] = []
+        if lane == "grounded" and anchor_type == "none":
+            schema_failures.append("anchor_type_none_for_non_empty_hook")
+        elif lane == "vivid" and not scene_action:
+            schema_failures.append("missing_scene_action")
+        elif lane == "gender" and expected_article and article_val != expected_article:
+            schema_failures.append(
+                f"schema_article_mismatch:{article_val or 'empty'}!={expected_article}"
+            )
+
+        qa = validate_hook_candidate(
+            hook_raw,
+            card=card,
+            lane=lane,
+            anchor=anchor_text,
+            require_anchor=True,
+            enforce_boilerplate_guard=True,
+            is_multi_gender_homograph=is_homograph,
+            peer_hook=(existing_grounded if lane == "vivid" else ""),
+            cross_lane_threshold=cross_lane_threshold,
+        )
+        all_failures = tuple(schema_failures) + qa.failures
+        last_failures = all_failures
+        last_overlap = qa.cross_lane_overlap
+        last_boilerplate = qa.boilerplate_opener
+
+        if not all_failures:
+            elapsed = max(0.0, clock() - t0)
+            return LaneGenerationResult(
+                canonical_key=card.canonical_key,
+                lane=lane,
+                triage=decision,
+                hook=qa.hook,
+                anchor=qa.anchor,
+                skipped=False,
+                passed_qa=True,
+                attempts=attempts_used,
+                retries=max(0, attempts_used - 1),
+                temperature=eff_temp,
+                latency_s=elapsed,
+                qa_failures=(),
+                cross_lane_overlap=qa.cross_lane_overlap,
+                boilerplate_opener=qa.boilerplate_opener,
+                raw_response=raw_response,
+                anchor_type=anchor_type,
+                scene_action=scene_action,
+                article=article_val,
+                valid_json=True,
+            )
+
+        if attempt < eff_max_attempts - 1:
+            bullet_list = "\n- ".join(all_failures)
+            messages.append({"role": "assistant", "content": raw_response[:600]})
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        "Fix ALL Layer 1 QA issues below and return ONLY valid JSON "
+                        f"matching the {lane} schema:\n- {bullet_list}"
+                    ),
+                }
+            )
+
+    elapsed = max(0.0, clock() - t0)
+    return LaneGenerationResult(
+        canonical_key=card.canonical_key,
+        lane=lane,
+        triage=decision,
+        hook="",
+        anchor="",
+        skipped=False,
+        passed_qa=False,
+        attempts=attempts_used,
+        retries=max(0, attempts_used - 1),
+        temperature=eff_temp,
+        latency_s=elapsed,
+        qa_failures=last_failures,
+        cross_lane_overlap=last_overlap,
+        boilerplate_opener=last_boilerplate,
+        raw_response=raw_response,
+        error=last_error,
+        valid_json=last_valid_json,
+    )

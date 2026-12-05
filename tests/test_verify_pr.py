@@ -1393,6 +1393,7 @@ def test_llm_prompt_and_generator_modules_classify_as_tier2_eval_smoke() -> None
     for rel in (
         "src/anki_german/eval_engine.py",
         "src/anki_german/eval_judge.py",
+        "src/anki_german/mnemonics.py",
         "src/anki_german/regenerate.py",
         "evals/prompts/memory_hooks_v2.txt",
     ):

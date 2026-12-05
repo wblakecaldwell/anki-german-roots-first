@@ -22,7 +22,9 @@ items:
   - canonical_key: Wasser|noun|n
     stratum: must_skip
     expect: must_skip
-    notes: Obvious English cognate; clear negative control.
+    lane_expects:
+      gender: optional
+    notes: Obvious English cognate; clear negative control for meaning lanes.
 
   - canonical_key: Winter|noun|m
     stratum: must_skip
@@ -80,61 +82,85 @@ items:
   - canonical_key: Krieg|noun|m
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: High-frequency opaque standalone noun with no Card Source story.
 
   - canonical_key: Wahl|noun|f
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: High-frequency opaque standalone noun with no Card Source story.
 
   - canonical_key: Schuld|noun|f
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Non-cognate abstract noun lacking an etymology story in Card Source.
 
   - canonical_key: Treppe|noun|f
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Everyday non-cognate concrete noun with no Card Source story.
 
   - canonical_key: fragen|verb|insep
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Core non-cognate verb with no etymology story in Card Source.
 
   - canonical_key: werfen|verb|insep
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Common non-cognate verb lacking a Card Source etymology story.
 
   - canonical_key: sammeln|verb|insep
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Everyday non-cognate verb with no Card Source etymology story.
 
   - canonical_key: stören|verb|insep
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Non-cognate verb lacking an etymology story in Card Source.
 
   - canonical_key: knapp|adj|
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Opaque non-cognate adjective with no Card Source story.
 
   - canonical_key: leise|adj|
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Non-cognate sensory adjective lacking a Card Source story.
 
   - canonical_key: müde|adj|
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: High-utility non-cognate adjective with no Card Source story.
 
   - canonical_key: klug|adj|
     stratum: no_story_root
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Non-cognate adjective lacking an etymology story in Card Source.
 
   # ---------------------------------------------------------------------------
@@ -143,61 +169,85 @@ items:
   - canonical_key: Gift|noun|n
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Classic English lookalike trap with a sharply divergent German meaning.
 
   - canonical_key: bekommen|verb|insep
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Classic verb false friend frequently misread as English 'become'.
 
   - canonical_key: aktuell|adj|
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: High-frequency false friend commonly misread as English 'actual'.
 
   - canonical_key: eventuell|adj|
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Deceptive lookalike frequently misread as English 'eventually'.
 
   - canonical_key: fast|adv|
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Very high-frequency false friend visually identical to English 'fast'.
 
   - canonical_key: bald|adv|
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: High-frequency false friend visually identical to English 'bald'.
 
   - canonical_key: Chef|noun|m
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Deceptive English lookalike referring to workplace leadership rather than cooking.
 
   - canonical_key: Mist|noun|m
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Visually identical English lookalike with an unrelated everyday German sense.
 
   - canonical_key: Brief|noun|m
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Classic lookalike noun frequently misread as English 'brief'.
 
   - canonical_key: hell|adj|
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Visually identical English lookalike with an unrelated German sense.
 
   - canonical_key: Fabrik|noun|f
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Classic false friend frequently misread as English 'fabric'.
 
   - canonical_key: Gymnasium|noun|n
     stratum: false_friend
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Institutional false friend frequently confused with an English gym.
 
   # ---------------------------------------------------------------------------
@@ -206,61 +256,85 @@ items:
   - canonical_key: Gerät|noun|n
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Excluded Root derivation whose modern meaning drifted far from its historical stem.
 
   - canonical_key: genießen|verb|insep
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Excluded Root verb whose archaic root is not taught as a standalone card.
 
   - canonical_key: verwalten|verb|insep
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Excluded Root verb built on a bound or archaic stem absent from standalone cards.
 
   - canonical_key: verletzen|verb|insep
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Excluded Root verb whose historical stem offers no standalone cue for learners.
 
   - canonical_key: Abschied|noun|m
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Excluded Root compound containing a non-standalone second element.
 
   - canonical_key: günstig|adj|
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Excluded Root derivation with a semantic shift from its historical stem.
 
   - canonical_key: Gesellschaft|noun|f
     stratum: opaque_or_excluded_compound
     expect: optional
+    lane_expects:
+      gender: must_skip
     notes: Excluded Root noun with a clear etymology story; extra hook optional if non-redundant.
 
   - canonical_key: Feuerwehr|noun|f
     stratum: opaque_or_excluded_compound
     expect: optional
+    lane_expects:
+      gender: optional
     notes: Excluded Root compound whose first element and story already give a strong cue.
 
   - canonical_key: Augenblick|noun|m
     stratum: opaque_or_excluded_compound
     expect: optional
+    lane_expects:
+      gender: must_skip
     notes: Figurative two-root compound whose metaphor is memorable once explained.
 
   - canonical_key: Umstand|noun|m
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Semantically opaque compound whose parts do not transparently convey the abstract sense.
 
   - canonical_key: Unterricht|noun|m
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Semantically opaque compound whose literal parts obscure its modern classroom sense.
 
   - canonical_key: Vorschlag|noun|m
     stratum: opaque_or_excluded_compound
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Opaque compound whose literal parts do not obviously predict its modern sense.
 
   # ---------------------------------------------------------------------------
@@ -270,92 +344,100 @@ items:
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: must_generate
+      gender: must_generate
+      grounded: must_generate
+      vivid: must_generate
     notes: Multi-gender homograph where masculine vs. feminine article changes the meaning.
 
   - canonical_key: See|noun|f
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: optional
+      gender: must_generate
+      grounded: optional
+      vivid: optional
     notes: Multi-gender homograph partner whose feminine article distinguishes its sense.
 
   - canonical_key: Gehalt|noun|m
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
+      gender: must_generate
     notes: Multi-gender homograph where masculine vs. neuter separates two common senses.
 
   - canonical_key: Gehalt|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
+      gender: must_generate
     notes: Multi-gender homograph partner requiring a neuter gender anchor.
 
   - canonical_key: Schild|noun|m
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: optional
+      gender: must_generate
+      grounded: optional
+      vivid: optional
     notes: Multi-gender homograph where masculine vs. neuter changes the referent.
 
   - canonical_key: Schild|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: must_generate
+      gender: must_generate
+      grounded: must_generate
+      vivid: must_generate
     notes: Multi-gender homograph partner whose neuter article contrasts with the masculine sense.
 
   - canonical_key: Auge|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
+      gender: must_generate
     notes: Neuter noun ending in -e, breaking the common feminine -e heuristic.
 
   - canonical_key: Käse|noun|m
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: optional
+      gender: must_generate
+      grounded: optional
+      vivid: optional
     notes: Masculine noun ending in -e, breaking a common learner gender heuristic.
 
   - canonical_key: Ende|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: must_skip
+      gender: must_generate
+      grounded: must_skip
+      vivid: must_skip
     notes: Neuter noun ending in -e despite an obvious English cognate meaning.
 
   - canonical_key: Butter|noun|f
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: must_skip
+      gender: must_generate
+      grounded: must_skip
+      vivid: must_skip
     notes: Feminine noun ending in -er despite an obvious English cognate meaning.
 
   - canonical_key: Mond|noun|m
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
-      sound_hook: optional
+      gender: must_generate
+      grounded: optional
+      vivid: optional
     notes: Masculine celestial noun reversing Romance-language gender intuition alongside Sonne.
 
   - canonical_key: Messer|noun|n
     stratum: unpredictable_gender
     expect: must_generate
     lane_expects:
-      gender_hook: must_generate
+      gender: must_generate
     notes: Neuter noun ending in -er, breaking the typical masculine -er pattern.
 
   # ---------------------------------------------------------------------------
@@ -364,59 +446,83 @@ items:
   - canonical_key: Birne|noun|f
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Existing Card Source hook merely restates the card's definition senses.
 
   - canonical_key: bewusst|adj|
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook paraphrases the etymology story nearly verbatim.
 
   - canonical_key: Entschädigung|noun|f
     stratum: weak_hook_regression
     expect: optional
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook repeats the prefix-and-root breakdown from the story.
 
   - canonical_key: erlassen|verb|insep
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook directly restates the card's etymology story.
 
   - canonical_key: Widerspruch|noun|m
     stratum: weak_hook_regression
     expect: optional
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook restates the literal compound gloss already in the story.
 
   - canonical_key: Schicksal|noun|n
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Existing Card Source hook echoes the etymology story with a formulaic opener.
 
   - canonical_key: beobachten|verb|insep
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook repeats the Excluded Root gloss from the story.
 
   - canonical_key: Glück|noun|n
     stratum: weak_hook_regression
     expect: optional
+    lane_expects:
+      gender: optional
     notes: Existing Card Source hook is a flat tautology that adds no memorable cue.
 
   - canonical_key: manch|pron|
     stratum: weak_hook_regression
     expect: optional
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook is a flat tautology that adds no memorable cue.
 
   - canonical_key: bedürfen|verb|insep
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook is a bland literal calque with a repetitive opener.
 
   - canonical_key: hin|adv|
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: must_skip
     notes: Existing Card Source hook is circular and reuses the target word without a vivid anchor.
 
   - canonical_key: Stift|noun|m
     stratum: weak_hook_regression
     expect: must_generate
+    lane_expects:
+      gender: optional
     notes: Existing Card Source hook is a generic, low-imagery filler one-liner.
