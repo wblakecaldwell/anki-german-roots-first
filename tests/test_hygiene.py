@@ -580,6 +580,7 @@ def test_requirements_spec_v1_amendments() -> None:
         "Tier 1",
         "Tier 2",
         "--allow-code-changes",
+        "mnemonics.py",
         "sticky",
     ):
         assert tok in code08, f"REQ-CODE-08 missing {tok!r}"
@@ -668,6 +669,7 @@ def test_markdown_tables_and_local_links_valid() -> None:
         for p in (REPO_ROOT / "docs" / "adr").glob("*.md")
     )
     assert "docs/adr/0003-local-cross-model-eval-framework.md" in adr_rels
+    assert "docs/adr/0004-multi-lane-memory-hooks.md" in adr_rels
     doc_rels = [
         "README.md",
         "AGENTS.md",
@@ -885,6 +887,7 @@ def test_developer_docs_zero_glossary_avoid_drift() -> None:
         for p in (REPO_ROOT / "docs" / "adr").glob("*.md")
     )
     assert "docs/adr/0003-local-cross-model-eval-framework.md" in adr_rels
+    assert "docs/adr/0004-multi-lane-memory-hooks.md" in adr_rels
     dev_docs = [
         "AGENTS.md",
         "docs/TECHNICAL.md",
@@ -942,8 +945,14 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
     adr3 = (
         REPO_ROOT / "docs" / "adr" / "0003-local-cross-model-eval-framework.md"
     ).read_text(encoding="utf-8")
+    adr4 = (REPO_ROOT / "docs" / "adr" / "0004-multi-lane-memory-hooks.md").read_text(
+        encoding="utf-8"
+    )
+    eval_runbook = (REPO_ROOT / "docs" / "agents" / "eval-workflow.md").read_text(
+        encoding="utf-8"
+    )
 
-    # Hub links (F10 + ADR-0003 / eval runbook)
+    # Hub links (F10 + ADR-0003 / ADR-0004 / eval runbook)
     for token in ("docs/REQUIREMENTS.md", "GLOSSARY.md", "docs/adr/"):
         assert token in readme, f"README.md missing hub link {token!r}"
     for token in (
@@ -951,7 +960,11 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
         "GLOSSARY.md",
         "adr/",
         "adr/0003-local-cross-model-eval-framework.md",
+        "adr/0004-multi-lane-memory-hooks.md",
         "agents/eval-workflow.md",
+        "mnemonics.py::generate_mnemonics",
+        "cli.py::generate_mnemonics_cmd",
+        "store.py::update_card_hooks_in_store",
         "eval_engine.py::run_eval",
         "eval_judge.py::judge_eval_run",
         "eval_compare.py::promote_eval_run",
@@ -959,11 +972,12 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
     ):
         assert token in tech, f"docs/TECHNICAL.md missing reference {token!r}"
 
-    # ADR status headers (every ADR under docs/adr/*.md, with ADR-0003 Implemented)
+    # ADR status headers (every ADR under docs/adr/*.md, with ADR-0003 & ADR-0004 Implemented)
     for adr_name, adr_text in (
         ("ADR-0001", adr1),
         ("ADR-0002", adr2),
         ("ADR-0003", adr3),
+        ("ADR-0004", adr4),
     ):
         assert re.search(
             r"^\*\*Status:\*\*|^Status:", adr_text, re.IGNORECASE | re.MULTILINE
@@ -971,6 +985,23 @@ def test_developer_docs_hub_links_adr_status_and_valid_code_citations() -> None:
     assert re.search(r"^\*\*Status:\*\*\s*Implemented\b", adr3, re.MULTILINE), (
         "ADR-0003 must have Status: Implemented"
     )
+    assert re.search(r"^\*\*Status:\*\*\s*Implemented\b", adr4, re.MULTILINE), (
+        "ADR-0004 must have Status: Implemented"
+    )
+
+    # Local-AI eval runbook documents the three-lane Memory Hook eval & generation workflow
+    for token in (
+        "--lane grounded=mnemonic",
+        "--lane vivid=hook_vivid",
+        "--lane gender=hook_gender",
+        "eval judge",
+        "eval calibrate",
+        "generate-mnemonics",
+        "mnemonics.py",
+    ):
+        assert token in eval_runbook, (
+            f"docs/agents/eval-workflow.md missing reference {token!r}"
+        )
 
     # Zero stale pre-v1.0 contradictions in TECHNICAL.md
     assert "47–91" not in tech, "Stale pre-v1.0 47–91 lead-time range in TECHNICAL.md"

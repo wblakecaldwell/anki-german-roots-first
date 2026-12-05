@@ -75,3 +75,21 @@ _Avoid_: Consensus judge, judge committee
 **Calibration Gate**:
 The required agreement check comparing a **Cross-Model Judge** against human ratings that must pass before that judge's scores can gate automated pruning or baseline promotion.
 _Avoid_: Judge check, agreement test
+
+### Memory Hooks
+
+**Memory Hook**:
+An optional, learner-facing retention cue on the back of a card that helps recall a non-obvious word, opaque compound, or unpredictable noun gender without inventing etymology.
+_Avoid_: Memory trick, memory hint, rote cue
+
+**Grounded Hook**:
+A practical **Memory Hook** built from an everyday sound-alike, conceptual bridge, or real-world association, shown by default when present.
+_Avoid_: Practical hook, sound hook, default mnemonic
+
+**Vivid Scene**:
+An opt-in **Memory Hook** using an interactive, bizarre, high-imagery mental scene to maximize recall for learners who want stronger imagery than a **Grounded Hook**.
+_Avoid_: Wacky hook, absurd mnemonic, silly hook
+
+**Gender Anchor**:
+A concise **Memory Hook** exclusively for singular nouns with unpredictable grammatical gender or multi-gender homographs, pairing the noun with its definite article (`der`, `die`, or `das`).
+_Avoid_: Gender hook, article mnemonic, gender hint

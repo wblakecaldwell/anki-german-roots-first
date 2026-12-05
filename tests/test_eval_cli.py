@@ -1217,3 +1217,127 @@ def test_cli_eval_compare_blind_ab_reveal_promote_and_status(
     assert "cand-v2" in rev.output
     assert "100.0%" in rev.output
     assert "Candidate hook is more vivid." in rev.output
+
+
+def test_cli_eval_run_three_lane_canonical_hooks_and_temp_overrides(
+    tmp_path: Path, monkeypatch
+) -> None:
+    cards_dir, order_path, gs_path = _seed_cli_eval_fixture(tmp_path)
+    eval_dir = tmp_path / "data" / "eval"
+    recorded_temps: dict[str, list[float]] = {}
+
+    class _MockThreeLaneRunner:
+        def __init__(self, **kwargs) -> None:
+            self.model = kwargs.get("model", "gemma-4-31b-it")
+
+        def close(self) -> None:
+            pass
+
+        def chat_json(self, messages, **kwargs) -> str:
+            usr = messages[1]["content"]
+            temp = float(kwargs.get("temperature", 0.0))
+            for lane in ("grounded", "vivid", "gender"):
+                if f"Lane: {lane}" in usr:
+                    recorded_temps.setdefault(lane, []).append(temp)
+                    if "lemma: Haus)" in usr:
+                        if lane == "grounded":
+                            return json.dumps(
+                                {
+                                    "skip": True,
+                                    "anchor": "",
+                                    "anchor_type": "none",
+                                    "hook": "",
+                                }
+                            )
+                        if lane == "vivid":
+                            return json.dumps(
+                                {
+                                    "skip": True,
+                                    "anchor": "",
+                                    "scene_action": "",
+                                    "hook": "",
+                                }
+                            )
+                        return json.dumps(
+                            {
+                                "skip": True,
+                                "article": "",
+                                "anchor": "",
+                                "hook": "",
+                            }
+                        )
+                    if lane == "grounded":
+                        return json.dumps(
+                            {
+                                "skip": False,
+                                "anchor": "wrapped vial",
+                                "anchor_type": "contrast",
+                                "hook": "Never accept a wrapped German Gift—it is poison, not a present.",
+                            }
+                        )
+                    if lane == "vivid":
+                        return json.dumps(
+                            {
+                                "skip": False,
+                                "anchor": "neon scorpion",
+                                "scene_action": "leaping out of ribbon",
+                                "hook": "A neon scorpion leaps out of a birthday ribbon hissing Gift for poison.",
+                            }
+                        )
+                    return json.dumps(
+                        {
+                            "skip": False,
+                            "article": "das",
+                            "anchor": "glass flask",
+                            "hook": "Seal the toxic glass flask tightly as neuter das Gift.",
+                        }
+                    )
+            raise AssertionError(f"Unexpected user prompt: {usr}")
+
+    monkeypatch.setattr(eval_mod, "LLMRunner", _MockThreeLaneRunner)
+
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "eval",
+            "run",
+            "--golden-set",
+            str(gs_path),
+            "--source",
+            "local-llm",
+            "--lane",
+            "grounded=mnemonic",
+            "--lane",
+            "vivid=hook_vivid",
+            "--lane",
+            "gender=hook_gender",
+            "--temp-vivid",
+            "0.85",
+            "--cards-dir",
+            str(cards_dir),
+            "--order",
+            str(order_path),
+            "--eval-dir",
+            str(eval_dir),
+            "--run-id",
+            "three-lane-cli-1",
+            "--width",
+            "120",
+        ],
+    )
+    assert res.exit_code == 0, res.output
+    manifest = json.loads(
+        (eval_dir / "memory_hooks" / "three-lane-cli-1" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert manifest["lanes"] == ["grounded", "vivid", "gender"]
+    assert manifest["lane_temperatures"] == {
+        "grounded": 0.35,
+        "vivid": 0.85,
+        "gender": 0.35,
+    }
+    assert set(recorded_temps["grounded"]) == {0.35}
+    assert set(recorded_temps["vivid"]) == {0.85}
+    assert set(recorded_temps["gender"]) == {0.35}

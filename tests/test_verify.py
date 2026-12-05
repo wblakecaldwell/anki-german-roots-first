@@ -1443,3 +1443,131 @@ def test_verify_shares_gender_leak_and_politician_party_regexes_with_enrich() ->
         },
     )
     assert any("Classroom-Safe" in e for e in pol_errs_en), pol_errs_en
+
+
+def test_verify_three_lane_memory_hooks_telemetry_and_homograph_support(
+    tmp_path: Path,
+) -> None:
+    see_m = Card(
+        canonical_key="See|noun|m",
+        lemma="See",
+        pos="noun",
+        ipa="zeː",
+        morphology={"gender": "m", "article": "der", "plural": "Seen"},
+        definition="lake",
+        example=CardExample(
+            de="Der **See** ist sehr tief.", en="The lake is very deep."
+        ),
+        mnemonic="A calm lake you can see across from shore to shore.",
+        hook_vivid="A giant blue eyeball floats on an alpine lake whispering SEE.",
+        hook_gender="Blue alpine lake: der See (contrast die See for the open ocean).",
+    )
+    see_f = Card(
+        canonical_key="See|noun|f",
+        lemma="See",
+        pos="noun",
+        ipa="zeː",
+        morphology={"gender": "f", "article": "die", "plural": "Seen"},
+        definition="sea, ocean",
+        example=CardExample(
+            de="Die **See** ist heute ruhig.", en="The sea is calm today."
+        ),
+        hook_gender="Red lighthouse facing the open ocean: die See (contrast der See = lake).",
+    )
+    apkg, cards_dir, order_path = _package_clean(
+        tmp_path,
+        extra_cards={"See|noun|m": see_m, "See|noun|f": see_f},
+        extra_entries=[
+            OrderEntry(key="See|noun|m", origin="core", freq_rank=920),
+            OrderEntry(key="See|noun|f", origin="core", freq_rank=980),
+        ],
+    )
+    report = verify.verify_release(apkg, cards_dir=cards_dir, order_path=order_path)
+    assert report.passed, f"Expected clean pass, got: {report.failures}"
+
+    # Fixture has entwickeln (mnemonic + story), Mädchen (story), See|m (all 3 hooks), See|f (hook_gender)
+    # Total notes = 11: grounded_hooks=2, vivid_scenes=1, gender_anchors=2, any_hook_notes=3
+    assert report.stats["grounded_hooks"] == 2
+    assert report.stats["vivid_scenes"] == 1
+    assert report.stats["gender_anchors"] == 2
+    assert report.stats["any_hook_notes"] == 3
+    assert report.stats["any_hook_pct"] == round(3 / 11 * 100.0, 2)
+    # Notes with neither story nor any hook: 11 total - (entwickeln, Mädchen, See|m, See|f) = 7
+    assert report.stats["neither_story_nor_hook_notes"] == 7
+
+
+def test_verify_catches_three_lane_schema_template_css_and_content_regressions(
+    tmp_path: Path,
+) -> None:
+    # 1. Schema mismatch + missing CSS switches + script tag + front spoiler + missing <details>
+    apkg, cards_dir, order_path = _package_clean(tmp_path / "schema_tmpl")
+
+    def break_model(con: sqlite3.Connection) -> None:
+        models = json.loads(con.execute("SELECT models FROM col").fetchone()[0])
+        model = next(iter(models.values()))
+        # Drop HookGender from model fields (25 instead of 26)
+        model["flds"] = [f for f in model["flds"] if f["name"] != "HookGender"]
+        # Remove CSS toggle
+        model["css"] = model["css"].replace("--show-hook-vivid", "--removed-var")
+        # Inject front spoiler, <script>, and remove <details> from backs
+        model["tmpls"][0]["qfmt"] += "{{HookGender}}"
+        model["tmpls"][1]["qfmt"] += "{{Mnemonic}}<script>alert(1)</script>"
+        model["tmpls"][0]["afmt"] = model["tmpls"][0]["afmt"].replace(
+            "<details", "<div"
+        )
+        model["tmpls"][1]["afmt"] = model["tmpls"][1]["afmt"].replace(
+            "{{HookVivid}}", ""
+        )
+        con.execute("UPDATE col SET models = ?", (json.dumps(models),))
+
+    _patch_apkg(apkg, mutate_db=break_model)
+    rep = verify.verify_release(apkg, cards_dir=cards_dir, order_path=order_path)
+    assert not rep.passed
+    assert any(
+        "26" in f or "MODEL_FIELDS" in f or "field" in f.lower() for f in rep.failures
+    )
+    assert any("--show-hook-vivid" in f for f in rep.failures)
+    assert any("<script" in f.lower() for f in rep.failures)
+    assert any("HookGender" in f and "front" in f.lower() for f in rep.failures)
+    assert any("Mnemonic" in f and "front" in f.lower() for f in rep.failures)
+    assert any("<details" in f for f in rep.failures)
+    assert any("HookVivid" in f and "back" in f.lower() for f in rep.failures)
+
+    # 2. Content regressions in HookVivid, HookGender, Mnemonic (UK spelling, PG, fabricated etymology, wrong article)
+    apkg2, cards2, order2 = _package_clean(tmp_path / "hook_content")
+
+    def inject_bad_hooks(con: sqlite3.Connection) -> None:
+        _update_note_field(
+            con,
+            "Arbeit|noun|f",
+            "HookVivid",
+            "A bright colour wheel spins on the factory floor.",
+        )
+        _update_note_field(
+            con,
+            "Arbeit|noun|f",
+            "HookGender",
+            "Picture der Arbeit stamped on a hard hat.",
+        )
+        _update_note_field(
+            con,
+            "Arbeiter|noun|m",
+            "Mnemonic",
+            "Arbeiter comes from Old High German arabeit.",
+        )
+        _update_note_field(
+            con,
+            "Mädchen|noun|n",
+            "HookGender",
+            "A bullshit sticker on das Mädchen.",
+        )
+
+    _patch_apkg(apkg2, mutate_db=inject_bad_hooks)
+    rep2 = verify.verify_release(apkg2, cards_dir=cards2, order_path=order2)
+    assert not rep2.passed
+    assert any("HookVivid" in f and "UK spelling" in f for f in rep2.failures)
+    assert any("HookGender" in f and "Arbeit|noun|f" in f for f in rep2.failures)
+    assert any(
+        "fabricated_etymology" in f and "Arbeiter|noun|m" in f for f in rep2.failures
+    )
+    assert any("HookGender" in f and "Classroom-Safe" in f for f in rep2.failures)

@@ -132,7 +132,11 @@ def _stable_id(name: str) -> int:
 
 # Swiss Signal A2 Theme (Light + Night Mode, Gender Dots, Spoiler-Free Production, Clean-Room .gram-* Classes)
 _CARD_CSS = """
+/* Learner visibility toggles: change any value to `none` to hide that Memory Hook lane globally. */
 .card {
+  --show-hook-grounded: block;
+  --show-hook-gender: block;
+  --show-hook-vivid: block;
   --bg: #f7f6f2;
   --fg: #141413;
   --muted: #6b6a66;
@@ -336,12 +340,78 @@ _CARD_CSS = """
   background: var(--surface);
   margin-bottom: 12px;
 }
+.sec-hook-grounded {
+  display: var(--show-hook-grounded);
+}
 .sec-hook .sec-badge {
   background: var(--signal);
   color: #ffffff;
 }
 .sec-hook .sec-title {
   color: var(--signal);
+}
+.sec-hook-gender {
+  display: var(--show-hook-gender);
+  padding: 9px 12px;
+  border-left: 3px solid var(--dot);
+  border-bottom: none;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+.sec-hook-gender .sec-badge {
+  background: var(--dot);
+  color: #ffffff;
+}
+.nightMode .sec-hook-gender .sec-badge,
+.night_mode .sec-hook-gender .sec-badge,
+.card.nightMode .sec-hook-gender .sec-badge,
+.card.night_mode .sec-hook-gender .sec-badge {
+  color: #121212;
+}
+.sec-hook-gender .sec-title {
+  color: var(--dot);
+}
+.sec-hook-vivid {
+  display: var(--show-hook-vivid);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+.hook-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  margin-bottom: 0;
+  user-select: none;
+}
+.hook-drawer summary::-webkit-details-marker {
+  display: none;
+}
+.hook-drawer summary::before {
+  content: "▸";
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform 0.12s ease;
+}
+.hook-drawer[open] summary::before {
+  content: "▾";
+}
+.hook-drawer .drawer-hint {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hook-drawer[open] .drawer-hint {
+  display: none;
+}
+.hook-drawer .sec-body {
+  padding: 0 12px 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
 }
 
 .parts-grid {
@@ -467,11 +537,27 @@ def _build_back_sections(*, include_example_en: bool) -> str:
   {{{{/Story}}}}
 
   {{{{#Mnemonic}}}}
-  <div class="sec sec-hook">
-    <div class="sec-head mono"><span class="sec-badge">{{{{HookNum}}}}</span><span class="sec-title">Memory Hook</span></div>
+  <div class="sec sec-hook sec-hook-grounded">
+    <div class="sec-head mono"><span class="sec-badge">HK</span><span class="sec-title">Memory Hook</span></div>
     <div class="sec-body">{{{{Mnemonic}}}}</div>
   </div>
   {{{{/Mnemonic}}}}
+
+  {{{{#HookGender}}}}
+  <div class="sec sec-hook-gender">
+    <div class="sec-head mono"><span class="sec-badge">GN</span><span class="sec-title">Gender Anchor</span></div>
+    <div class="sec-body">{{{{HookGender}}}}</div>
+  </div>
+  {{{{/HookGender}}}}
+
+  {{{{#HookVivid}}}}
+  <div class="sec sec-hook-vivid">
+    <details class="hook-drawer">
+      <summary class="sec-head mono"><span class="sec-badge">VS</span><span class="sec-title">Vivid Scene</span><span class="drawer-hint">tap to reveal</span></summary>
+      <div class="sec-body">{{{{HookVivid}}}}</div>
+    </details>
+  </div>
+  {{{{/HookVivid}}}}
 
   {{{{#ExampleDE}}}}
   <div class="sec">
@@ -494,7 +580,7 @@ def _build_back_sections(*, include_example_en: bool) -> str:
 def _build_recog_afmt() -> str:
     return (
         "{{FrontSide}}"
-        '<div class="back-wrap">'
+        '<div class="back-wrap {{GenderClass}}">'
         '<div class="meaning-hero">{{Definition}}</div>'
         + _build_back_sections(include_example_en=True)
         + "</div>"
@@ -564,6 +650,8 @@ MODEL_FIELDS = [
     {"name": "SentenceAudio"},
     {"name": "MakeProd"},
     {"name": "CanonicalKey"},
+    {"name": "HookVivid"},
+    {"name": "HookGender"},
 ]
 
 
@@ -964,6 +1052,8 @@ def _build_note_fields(
         sent_audio_tag,  # 21: SentenceAudio
         "1" if card.make_prod else "",  # 22: MakeProd
         html.escape(card.canonical_key),  # 23: CanonicalKey
+        html.escape((card.hook_vivid or "").strip()),  # 24: HookVivid
+        html.escape((card.hook_gender or "").strip()),  # 25: HookGender
     ]
 
 

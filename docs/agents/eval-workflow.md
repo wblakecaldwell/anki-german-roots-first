@@ -1,8 +1,8 @@
 # Local-AI Evaluation Workflow Runbook
 
-Step-by-step operational guide for coding agents driving the 100% local evaluation framework ([ADR-0003](../adr/0003-local-cross-model-eval-framework.md)) on behalf of the maintainer without requiring manual CLI memorization.
+Step-by-step operational guide for coding agents driving the 100% local evaluation framework ([ADR-0003](../adr/0003-local-cross-model-eval-framework.md)) and three-lane **Memory Hook** workflow ([ADR-0004](../adr/0004-multi-lane-memory-hooks.md)) on behalf of the maintainer without requiring manual CLI memorization.
 
-All domain vocabulary follows [GLOSSARY.md](../../GLOSSARY.md): **Card Source**, **Golden Set**, **Cross-Model Judge**, **Judge Panel**, and **Calibration Gate**.
+All domain vocabulary follows [GLOSSARY.md](../../GLOSSARY.md): **Card Source**, **Golden Set**, **Cross-Model Judge**, **Judge Panel**, **Calibration Gate**, **Memory Hook**, **Grounded Hook**, **Vivid Scene**, and **Gender Anchor**.
 
 ## Non-Negotiable Guardrails
 
@@ -42,20 +42,26 @@ Start -> uv run anki-german eval status
 # 0. Inspect current state
 uv run anki-german eval status
 
-# 1. Zero-LLM Layer 1 baseline against committed Card Source
+# 1. Zero-LLM Layer 1 baseline against committed Card Source (three canonical Memory Hook lanes)
 uv run anki-german eval run \
   --golden-set evals/golden/memory_hooks_v1.yaml \
-  --source card-source
+  --source card-source \
+  --lane grounded=mnemonic \
+  --lane vivid=hook_vivid \
+  --lane gender=hook_gender
 
-# 2. Run local candidate model (e.g., gemma-4-31b-it on LM Studio)
+# 2. Run local candidate model across all three lanes (defaults: grounded=0.35, vivid=0.70, gender=0.35)
 uv run anki-german eval run \
   --golden-set evals/golden/memory_hooks_v1.yaml \
   --model gemma-4-31b-it \
-  --temperature 0.2 \
-  --prompt-version memory_hooks_v1
+  --lane grounded=mnemonic \
+  --lane vivid=hook_vivid \
+  --lane gender=hook_gender \
+  --prompt-version memory_hooks_v2
 
-# 3. Score non-empty outputs with a Cross-Model Judge (different model family)
+# 3. Score non-empty outputs with a lane-aware Cross-Model Judge (different model family)
 #    Or pass --judge-models <model_a>,<model_b> for a Judge Panel
+#    (Optionally filter lanes via repeatable `--lane grounded` / `--lane vivid` / `--lane gender`)
 uv run anki-german eval judge <run_id> \
   --judge-model <cross-model-id>
 
@@ -66,6 +72,7 @@ uv run anki-german eval rate <run_id>
 uv run anki-german eval rate <run_id> --import <downloaded_human_ratings.json>
 
 # 5. Enforce Calibration Gate (>= 80% agreement or kappa >= 0.60, AND Spearman >= 0.70; >= 30 items recommended)
+#    Passing registers both the multi-lane bundle and per-lane prompt fingerprints for `generate-mnemonics`
 uv run anki-german eval calibrate <run_id>
 ```
 
@@ -93,12 +100,24 @@ Start -> uv run anki-german eval status
 ### Exact Commands
 
 ```bash
-# Run candidate (pass --prompt-file / --prompt-version / --temperature / --model / repeatable --lane)
+# Run three-lane Memory Hook candidate (override per-lane temps with --temp-grounded / --temp-vivid / --temp-gender)
+uv run anki-german eval run \
+  --golden-set evals/golden/memory_hooks_v1.yaml \
+  --model gemma-4-31b-it \
+  --lane grounded=mnemonic \
+  --lane vivid=hook_vivid \
+  --lane gender=hook_gender \
+  --temp-grounded 0.35 \
+  --temp-vivid 0.70 \
+  --temp-gender 0.35 \
+  --prompt-version memory_hooks_v2
+
+# Or test a custom prompt file (pass --prompt-file / --temperature / repeatable --lane):
 uv run anki-german eval run \
   --golden-set evals/golden/memory_hooks_v1.yaml \
   --model gemma-4-31b-it \
   --temperature 0.15 \
-  --prompt-version memory_hooks_v2 \
+  --prompt-version memory_hooks_custom \
   --prompt-file <path/to/prompt.txt>
 
 # Optional one-step shortcut to run Layer 1 + calibrated Cross-Model Judge immediately:
@@ -177,6 +196,18 @@ uv run anki-german eval promote <candidate_run_id> \
 uv run anki-german eval promote <card_source_run_id> \
   --layer1-only \
   --notes "Initial Card Source Layer 1 baseline"
+
+# Once the Cross-Model Judge passes the Calibration Gate and baseline is promoted,
+# run dedicated Memory Hook generation or targeted rewrites (ADR-0004):
+uv run anki-german generate-mnemonics --mode fill-missing --dry-run --limit 20
+uv run anki-german generate-mnemonics \
+  --mode audit-all \
+  --model gemma-4-31b-it \
+  --judge-model <calibrated-judge>
+uv run anki-german generate-mnemonics \
+  --mode audit-all \
+  --keys "See|noun|m,See|noun|f" \
+  --judge-model <calibrated-judge>
 ```
 
 ---
@@ -196,7 +227,7 @@ Start -> Ensure clean checkout at exact PR head_sha (`gh pr checkout <PR#>`)
   │    │    -> Tier 1 (Qwen3-TTS + local MLX German ASR on changed clips only)
   │    │       Run: `uv run --extra qwen3 anki-german verify-pr <PR#>`
   │    └─ Pipeline code changed?
-  │         ├─ LLM prompt/generator modules (enrich.py, regenerate.py, eval_engine.py, eval_judge.py, evals/prompts/*)
+  │         ├─ LLM prompt/generator modules (enrich.py, regenerate.py, mnemonics.py, eval_engine.py, eval_judge.py, evals/prompts/*)
   │         │    -> Tier 2: requires explicit `--allow-code-changes` after inspecting PR diff;
   │         │       runs 12-card stratified Golden Set eval smoke (+ 10-card enrich smoke if enrich.py changed)
   │         │       Run: `uv run anki-german verify-pr <PR#> --allow-code-changes`

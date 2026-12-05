@@ -189,3 +189,60 @@ def test_memory_hooks_v1_zero_llm_layer1_card_source_baseline(
     assert reloaded.layer1.by_stratum["weak_hook_regression"].redundant_any_count > 0, (
         "Layer 1 baseline should detect redundant existing hooks in weak_hook_regression"
     )
+
+
+def test_memory_hooks_v1_uses_canonical_three_lane_expectations_and_3lane_baseline(
+    tmp_path: Path,
+    memory_hooks_golden: tuple[GoldenSet, list[ResolvedEvalItem]],
+) -> None:
+    """memory_hooks_v1.yaml uses canonical grounded/vivid/gender lane keys and passes 3-lane Card Source baseline."""
+    from anki_german.mnemonics import CANONICAL_HOOK_LANES
+
+    golden, resolved = memory_hooks_golden
+    canonical_set = set(CANONICAL_HOOK_LANES)
+    all_lane_keys: set[str] = set()
+    for item in golden.items:
+        all_lane_keys.update(item.lane_expects.keys())
+        for lane_key in item.lane_expects:
+            assert lane_key in canonical_set, (
+                f"{item.canonical_key} uses non-canonical lane_expects key {lane_key!r}"
+            )
+    assert all_lane_keys == canonical_set
+
+    by_key = {it.card.canonical_key: it for it in resolved}
+    for cognate_trap in ("Ende|noun|n", "Butter|noun|f"):
+        gitem = by_key[cognate_trap].golden
+        assert gitem.expect_for_lane("gender") == "must_generate"
+        assert gitem.expect_for_lane("grounded") == "must_skip"
+        assert gitem.expect_for_lane("vivid") == "must_skip"
+
+    for homograph_core in ("See|noun|m", "Schild|noun|n"):
+        gitem = by_key[homograph_core].golden
+        assert gitem.expect_for_lane("gender") == "must_generate"
+        assert gitem.expect_for_lane("grounded") == "must_generate"
+        assert gitem.expect_for_lane("vivid") == "must_generate"
+
+    # Non-nouns must always expect must_skip on the gender lane
+    for it in resolved:
+        if it.card.pos != "noun":
+            assert it.golden.expect_for_lane("gender") == "must_skip", (
+                f"Non-noun {it.card.canonical_key} must expect must_skip on gender lane"
+            )
+
+    # Zero-LLM 3-lane Card Source baseline passes Hard QA while tracking boilerplate diagnostically
+    res = run_eval(
+        golden_set_path=MEMORY_HOOKS_V1_PATH,
+        lanes=("grounded", "vivid", "gender"),
+        source_mode="card_source",
+        cards_dir=CARDS_DIR,
+        order_path=ORDER_PATH,
+        eval_dir=tmp_path / "eval",
+        run_id="ci-3lane-card-source",
+        git_info=("0" * 40, False),
+        timestamp="2026-12-05T00:00:00Z",
+    )
+    reloaded = load_eval_run(res.run_dir)
+    assert reloaded.manifest.lanes == ("grounded", "vivid", "gender")
+    assert reloaded.layer1.overall.hard_qa_pass_rate == 1.0
+    assert reloaded.layer1.overall.must_skip_fp_rate == 0.0
+    assert reloaded.layer1.by_lane["grounded"].boilerplate_opener_count > 0

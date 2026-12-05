@@ -55,9 +55,16 @@ from anki_german.eval_engine import (
     ResolvedEvalItem,
     build_eval_user_prompt,
     default_system_prompt,
+    execute_canonical_hooks_eval,
     execute_local_llm_eval,
     load_golden_set,
     resolve_golden_items,
+)
+from anki_german.mnemonics import (
+    CANONICAL_HOOK_LANES,
+    HOOK_LANES,
+    DeckTriageContext,
+    build_deck_triage_context,
 )
 from anki_german.store import (
     DEFAULT_CARDS_DIR,
@@ -91,6 +98,7 @@ EVAL_PIPELINE_FILES: frozenset[str] = frozenset(
         "src/anki_german/regenerate.py",
         "src/anki_german/eval_engine.py",
         "src/anki_german/eval_judge.py",
+        "src/anki_german/mnemonics.py",
     }
 )
 EVAL_PROMPTS_PREFIX = "evals/prompts/"
@@ -1150,49 +1158,95 @@ def _default_enrich_verifier(
 def _default_eval_verifier(
     *,
     task: str = "memory_hooks",
-    lanes: Sequence[LaneSpec | str] = ("mnemonic",),
+    lanes: Sequence[LaneSpec | str] | None = None,
     base_url: str = "http://127.0.0.1:1234/v1",
     model: str = "gemma-4-31b-it",
-    temperature: float = 0.2,
+    temperature: float | None = None,
+    lane_temperatures: Mapping[str, float] | None = None,
     max_tokens: int = 450,
     max_attempts: int = 3,
     llm_runner: LLMChatRunner | None = None,
+    triage_context: DeckTriageContext | None = None,
 ) -> Callable[[Sequence[ResolvedEvalItem]], list[EvalSmokeCheckRow]]:
     def _verify(items: Sequence[ResolvedEvalItem]) -> list[EvalSmokeCheckRow]:
         import time
 
         if not items:
             return []
+        eff_lanes: Sequence[LaneSpec | str] = (
+            lanes
+            if lanes is not None
+            else (CANONICAL_HOOK_LANES if task == "memory_hooks" else ("mnemonic",))
+        )
         lane_specs = tuple(
             lane if isinstance(lane, LaneSpec) else LaneSpec(name=str(lane).strip())
-            for lane in lanes
+            for lane in eff_lanes
         )
-        sys_prompt = default_system_prompt(task, lane_specs)
-        rendered_pairs = [
-            (
-                it.card.canonical_key,
-                sys_prompt,
-                build_eval_user_prompt(it, task=task, lanes=lane_specs),
+        use_canonical_hooks = (
+            task == "memory_hooks"
+            and bool(lane_specs)
+            and all(spec.name in HOOK_LANES for spec in lane_specs)
+        )
+        if use_canonical_hooks:
+            eff_ctx = triage_context or build_deck_triage_context(
+                {it.card.canonical_key: it.card for it in items},
+                order_positions={
+                    it.card.canonical_key: it.position
+                    for it in items
+                    if it.position is not None
+                },
             )
-            for it in items
-        ]
-        records = execute_local_llm_eval(
-            items,
-            rendered_pairs,
-            lane_specs,
-            task=task,
-            model=model,
-            base_url=base_url,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            max_attempts=max_attempts,
-            llm_runner=llm_runner,
-            clock=time.perf_counter,
-        )
+            eff_temps = {
+                spec.name: (
+                    float(lane_temperatures[spec.name])
+                    if lane_temperatures is not None and spec.name in lane_temperatures
+                    else float(temperature)
+                    if temperature is not None
+                    else HOOK_LANES[spec.name].default_temperature
+                )
+                for spec in lane_specs
+            }
+            records = execute_canonical_hooks_eval(
+                items,
+                lane_specs,
+                triage_context=eff_ctx,
+                model=model,
+                base_url=base_url,
+                lane_temperatures=eff_temps,
+                max_tokens=max_tokens,
+                max_attempts=max_attempts,
+                llm_runner=llm_runner,
+                clock=time.perf_counter,
+            )
+        else:
+            eff_temp = 0.2 if temperature is None else float(temperature)
+            sys_prompt = default_system_prompt(task, lane_specs)
+            rendered_pairs = [
+                (
+                    it.card.canonical_key,
+                    sys_prompt,
+                    build_eval_user_prompt(it, task=task, lanes=lane_specs),
+                )
+                for it in items
+            ]
+            records = execute_local_llm_eval(
+                items,
+                rendered_pairs,
+                lane_specs,
+                task=task,
+                model=model,
+                base_url=base_url,
+                temperature=eff_temp,
+                max_tokens=max_tokens,
+                max_attempts=max_attempts,
+                llm_runner=llm_runner,
+                clock=time.perf_counter,
+            )
 
         rows: list[EvalSmokeCheckRow] = []
         for it, rec in zip(items, records, strict=True):
             checks = list(rec.lane_checks.values())
+            multi_lane = len(checks) > 1
             hard_qa_ok = (
                 bool(checks)
                 and rec.error is None
@@ -1204,12 +1258,13 @@ def _default_eval_verifier(
             issues: list[str] = []
             if rec.error:
                 issues.append(rec.error)
-            for chk in checks:
-                issues.extend(chk.hard_qa_failures)
+            for lane_name, chk in rec.lane_checks.items():
+                prefix = f"{lane_name}:" if multi_lane else ""
+                issues.extend(f"{prefix}{fail}" for fail in chk.hard_qa_failures)
                 if chk.false_positive:
-                    issues.append("must_skip_fp")
+                    issues.append(f"{prefix}must_skip_fp")
                 if chk.missed_must_generate:
-                    issues.append("missed_must_generate")
+                    issues.append(f"{prefix}missed_must_generate")
             passed = hard_qa_ok and not must_skip_fp and not missed_must_gen
             rows.append(
                 EvalSmokeCheckRow(
@@ -1523,6 +1578,10 @@ def run_verify_pr(
                 task=golden_set.task,
                 base_url=llm_base_url,
                 model=llm_model,
+                triage_context=build_deck_triage_context(
+                    cards,
+                    order_positions=order.position_map(),
+                ),
             )
             eval_smoke_rows = list(verify_eval_fn(resolved_smoke))
             if not eval_smoke_rows:

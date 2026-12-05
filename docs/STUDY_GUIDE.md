@@ -66,8 +66,10 @@ It also reflects how languages are naturally acquired: your reading and listenin
 - **Color dot:** Nouns always show their grammatical gender color: Blue = `der` (masculine), red = `die` (feminine), green = `das` (neuter), purple = plural-only (`die Eltern`). Non-noun moved or added prerequisite roots show a red signal dot, and **all** moved or added prerequisite roots display a red **`● Root for ...`** note right below the top bar explaining which upcoming words use them.
 - **Back sections:**
   - **`01 PARTS`** *(compounds and derivations)*: The building blocks and affixes (with prefixes always shown to the left of their root).
-  - **`01`/`02 STORY & ETYMOLOGY`**: Concise plain-English explanation grounded directly in Wiktionary (no Proto-Germanic textbook jargon).
-  - **`01`/`02`/`03 MEMORY HOOK`** *(red-bordered box, shown only when genuinely helpful)*: A concrete association for non-obvious words or opaque compounds.
+  - **`01`/`02` STORY & ETYMOLOGY**: Concise plain-English explanation grounded directly in Wiktionary (no Proto-Germanic textbook jargon).
+  - **`HK MEMORY HOOK`** *(red-bordered box, expanded when present)*: A practical, everyday association or sound-alike bridge for non-obvious words and opaque compounds.
+  - **`GN GENDER ANCHOR`** *(gender-tinted box colored blue for `der`, red for `die`, or green for `das`, expanded when present)*: A concise gender cue exclusively for singular nouns with unpredictable grammatical gender or multi-gender homographs (such as `der See` vs. `die See`).
+  - **`VS VIVID SCENE`** *(collapsed tap-to-reveal drawer when present)*: An optional high-imagery mental scene tucked inside a native expandable drawer so cards stay uncluttered by default on Desktop, AnkiMobile, and AnkiDroid.
   - **`EX EXAMPLE`**: Level-matched modern German sentence (A1–B2) with the target word bolded and sentence audio.
   - **`GR GRAMMAR`**: 6-form present conjugation table + Präteritum, Perfekt, auxiliary, and separability for verbs, or case tables for core pronouns and articles.
 
@@ -84,3 +86,33 @@ Because useful roots arrive at least 80 cards ahead of their compounds:
 - At **15–20 new Recognition cards/day**, you get **4–5 days** of normal Anki reviews on a root (like `regieren` at `#0203`) before the derived word (`die Regierung` at `#0298`) enters your queue.
 - If you study **fewer** new cards/day (e.g. 10/day), you simply get ~8+ days of consolidation—still plenty of time for the root to feel familiar before the compound appears.
 - Avoid suspending cards marked **`● Root for ...`** unless you already know them cold; those are the building blocks scheduled specifically for upcoming words.
+
+---
+
+## 5. Customizing Memory Hook visibility
+
+All three **Memory Hook** lanes appear strictly on card backs (never on fronts) and use pure CSS controls with zero JavaScript. If you want to hide any lane globally across both Recognition and Production cards:
+
+1. In Anki Desktop, open **Tools -> Manage Note Types**, select **`German 5000: Roots First Swiss A2 Note`**, click **Cards...**, and open the **Styling** tab.
+2. At the very top of the stylesheet, change any of the three switches from `block` to `none`:
+
+```css
+.card {
+  --show-hook-grounded: block; /* HK Memory Hook */
+  --show-hook-gender: block;   /* GN Gender Anchor */
+  --show-hook-vivid: block;    /* VS Vivid Scene drawer */
+}
+```
+
+3. Click **Save** and sync—the preference applies cleanly on Desktop, AnkiMobile, and AnkiDroid in both Light and Night modes.
+
+---
+
+## 6. Upgrading from v1.0 without losing review history
+
+Version 1.1 keeps the exact same note type identity, card IDs, and original field order while appending the new **Vivid Scene** and **Gender Anchor** fields at the end. You can upgrade an existing v1.0 collection in place while keeping every FSRS interval and review record:
+
+1. Download the v1.1 `.apkg` file and import it via **File -> Import...** in Anki 23.10+.
+2. In the import dialog, make sure **Update note types** *(shown as **Merge notetypes** on some Anki versions)* is checked, and keep **Update notes** set to **Always** (or **If newer**).
+3. Complete the import—Anki updates existing notes in place without creating duplicates or resetting your scheduling history.
+4. On your next sync, Anki will prompt for a one-time full sync because two new fields were added to the note type. Choose **Upload to AnkiWeb** from the device where you imported the upgrade, then **Download from AnkiWeb** on your other devices.

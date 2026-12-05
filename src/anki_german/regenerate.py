@@ -264,22 +264,30 @@ def card_to_candidate(
     )
 
 
+def _memory_hooks_preserved_note(canonical_key: str) -> str:
+    return (
+        "Memory hooks preserved "
+        f"(use 'anki-german generate-mnemonics --keys {canonical_key}' to rewrite hooks)."
+    )
+
+
 def compose_cherry_pick(
     sources: Sequence[RegenCandidate],
     *,
     def_src: int,
     example_src: int,
     story_src: int,
-    mnemonic_src: int,
     hint_src: int,
     qa_badges: tuple[tuple[str, str], ...] = (),
 ) -> tuple[RegenCandidate, dict[str, int]]:
-    """Compose a candidate keeping coupled field groups atomic (`example.de+en`, `story.text+quote`)."""
+    """Compose a candidate keeping coupled field groups atomic (`example.de+en`, `story.text+quote`).
+
+    Memory Hooks are preserved untouched from the current card (`sources[0]`).
+    """
     origins = {
         "definition": def_src,
         "example (de + en)": example_src,
         "story (text + wiktionary_quote)": story_src,
-        "mnemonic": mnemonic_src,
         "disambig_hint": hint_src,
     }
     merged = RegenCandidate(
@@ -287,7 +295,7 @@ def compose_cherry_pick(
         definition=sources[def_src].definition,
         example=sources[example_src].example,
         story=sources[story_src].story,
-        mnemonic=sources[mnemonic_src].mnemonic,
+        mnemonic=sources[0].mnemonic,
         disambig_hint=sources[hint_src].disambig_hint,
         qa_badges=qa_badges or sources[example_src].qa_badges,
     )
@@ -295,7 +303,7 @@ def compose_cherry_pick(
 
 
 def apply_candidate_to_card(card: Card, candidate: RegenCandidate) -> Card:
-    """Apply an approved `RegenCandidate` to a `Card`, preserving grammar/parts/locked metadata."""
+    """Apply an approved `RegenCandidate` to a `Card`, preserving grammar/parts/hooks/locked metadata."""
     return Card(
         canonical_key=card.canonical_key,
         lemma=card.lemma,
@@ -322,9 +330,9 @@ def apply_candidate_to_card(card: Card, candidate: RegenCandidate) -> Card:
             if candidate.story is not None
             else None
         ),
-        mnemonic=(
-            strip_control_chars(candidate.mnemonic) if candidate.mnemonic else None
-        ),
+        mnemonic=card.mnemonic,
+        hook_vivid=card.hook_vivid,
+        hook_gender=card.hook_gender,
         tts_override=copy.deepcopy(card.tts_override),
         make_prod=card.make_prod,
         locked_fields=list(card.locked_fields),
@@ -360,9 +368,6 @@ def _card_panel(
         )
     else:
         grid.add_row("Story", Text("—", style="dim"))
-    grid.add_row(
-        "Hook", Text(cand.mnemonic or "—", style="cyan" if cand.mnemonic else "dim")
-    )
     grid.add_row(
         "Hint",
         Text(
@@ -434,7 +439,8 @@ def render_candidate_screen(
         r"[bold magenta]\[c][/bold magenta] Cherry-pick field groups   "
         r"[bold yellow]\[m][/bold yellow] 3 more   "
         r"[bold cyan]\[k][/bold cyan] Keep   "
-        r"[bold red]\[q][/bold red] Quit",
+        r"[bold red]\[q][/bold red] Quit"
+        f"\n[dim]{_memory_hooks_preserved_note(meta.canonical_key)}[/dim]",
         border_style="dim",
         padding=(0, 1),
     )
@@ -472,13 +478,6 @@ def render_approval_preview(
             diff_lines.append(
                 Text(f"  + story.wiktionary_quote: {new_q}", style="green")
             )
-    if (proposed.mnemonic or "") != (current.mnemonic or ""):
-        diff_lines.append(
-            Text(f"  - mnemonic: {current.mnemonic or '(none)'}", style="red")
-        )
-        diff_lines.append(
-            Text(f"  + mnemonic: {proposed.mnemonic or '(none)'}", style="green")
-        )
     if (proposed.disambig_hint or "") != (current.disambig_hint or ""):
         diff_lines.append(
             Text(f"  - disambig_hint: {current.disambig_hint or '(none)'}", style="red")
@@ -520,6 +519,9 @@ def render_approval_preview(
     )
     body_parts.extend(diff_lines)
     body_parts.append(audio_note)
+    body_parts.append(
+        Text(_memory_hooks_preserved_note(meta.canonical_key), style="dim")
+    )
 
     console.print(
         Panel(
@@ -576,7 +578,7 @@ def generate_candidate_batch(
             definition=res.definition,
             example=example,
             story=story_block,
-            mnemonic=res.mnemonic or None,
+            mnemonic=None,
             disambig_hint=card.disambig_hint,
             etym_context=etym_context,
             wiki=wiki,
@@ -588,7 +590,7 @@ def generate_candidate_batch(
                 definition=res.definition,
                 example=example,
                 story=story_block,
-                mnemonic=res.mnemonic or None,
+                mnemonic=card.mnemonic,
                 disambig_hint=card.disambig_hint,
                 qa_badges=badges,
             )
@@ -721,13 +723,16 @@ def run_regenerate_session(
                 definition=picked.definition,
                 example=picked.example,
                 story=picked.story,
-                mnemonic=picked.mnemonic,
+                mnemonic=card.mnemonic,
                 disambig_hint=picked.disambig_hint,
                 qa_badges=picked.qa_badges,
             )
         else:
             console.print(
                 "[bold magenta]Cherry-pick coupled field groups (0=Current, 1=Cand 1, 2=Cand 2, 3=Cand 3):[/bold magenta]"
+            )
+            console.print(
+                f"[dim]{_memory_hooks_preserved_note(meta.canonical_key)}[/dim]"
             )
             def_src = int(ask("  definition", ["0", "1", "2", "3"], "0"))
             ex_src = int(ask("  example (de + en together)", ["0", "1", "2", "3"], "1"))
@@ -738,14 +743,13 @@ def run_regenerate_session(
                     "1",
                 )
             )
-            mn_src = int(ask("  mnemonic", ["0", "1", "2", "3"], "0"))
             hi_src = int(ask("  disambig_hint", ["0", "1", "2", "3"], "0"))
             draft_badges = compute_qa_badges(
                 item,
                 definition=sources[def_src].definition,
                 example=sources[ex_src].example,
                 story=sources[st_src].story,
-                mnemonic=sources[mn_src].mnemonic,
+                mnemonic=card.mnemonic,
                 disambig_hint=sources[hi_src].disambig_hint,
                 etym_context=etym_context,
                 wiki=wiki,
@@ -755,7 +759,6 @@ def run_regenerate_session(
                 def_src=def_src,
                 example_src=ex_src,
                 story_src=st_src,
-                mnemonic_src=mn_src,
                 hint_src=hi_src,
                 qa_badges=draft_badges,
             )

@@ -56,6 +56,7 @@ FORBIDDEN_CARD_ORDER_FIELDS: frozenset[str] = frozenset(
 GRAMMAR_REFRESH_FIELDS: frozenset[str] = frozenset(
     {"ipa", "morphology", "word_sub_hint", "parts"}
 )
+HOOK_YAML_FIELDS: frozenset[str] = frozenset({"mnemonic", "hook_vivid", "hook_gender"})
 
 _GERMAN_FOLD_MAP: dict[str, str] = {
     "Ä": "a",
@@ -203,6 +204,8 @@ class Card:
     disambig_hint: str | None = None
     story: CardStory | None = None
     mnemonic: str | None = None
+    hook_vivid: str | None = None
+    hook_gender: str | None = None
     tts_override: str | dict[str, str] | None = None
     make_prod: bool = True
     locked_fields: list[str] = field(default_factory=list)
@@ -254,6 +257,10 @@ class Card:
             out["story"] = self.story.to_dict()
         if self.mnemonic:
             out["mnemonic"] = self.mnemonic
+        if self.hook_vivid:
+            out["hook_vivid"] = self.hook_vivid
+        if self.hook_gender:
+            out["hook_gender"] = self.hook_gender
         if self.tts_override is not None:
             out["tts_override"] = copy.deepcopy(self.tts_override)
         if self.make_prod is False:
@@ -331,6 +338,15 @@ class Card:
                 [f"{canonical_key}: 'locked_fields' must be a list of strings"]
             )
 
+        hook_values: dict[str, str | None] = {}
+        for hook_field in ("mnemonic", "hook_vivid", "hook_gender"):
+            raw_hook = data.get(hook_field)
+            if raw_hook is not None and not isinstance(raw_hook, str):
+                raise StoreValidationError(
+                    [f"{canonical_key}: '{hook_field}' must be a string"]
+                )
+            hook_values[hook_field] = raw_hook
+
         return cls(
             canonical_key=canonical_key,
             lemma=lemma,
@@ -343,7 +359,9 @@ class Card:
             disambig_hint=data.get("disambig_hint"),
             example=example,
             story=story,
-            mnemonic=data.get("mnemonic"),
+            mnemonic=hook_values["mnemonic"],
+            hook_vivid=hook_values["hook_vivid"],
+            hook_gender=hook_values["hook_gender"],
             tts_override=copy.deepcopy(data.get("tts_override")),
             make_prod=make_prod,
             locked_fields=locked_fields,
@@ -663,6 +681,8 @@ def refresh_card_grammar(
         example=card.example,
         story=card.story,
         mnemonic=card.mnemonic,
+        hook_vivid=card.hook_vivid,
+        hook_gender=card.hook_gender,
         tts_override=copy.deepcopy(card.tts_override),
         make_prod=card.make_prod,
         locked_fields=list(card.locked_fields),
@@ -701,6 +721,124 @@ def refresh_grammar_in_store(
                 shard_dirty = True
             if skipped:
                 report.skipped_locked[key] = skipped
+        if shard_dirty and not dry_run:
+            save_shard(shard_cards, path)
+
+    return report
+
+
+_UNSET: Any = object()
+
+
+def copy_card_with_hooks(
+    card: Card,
+    *,
+    mnemonic: str | None | Any = _UNSET,
+    hook_vivid: str | None | Any = _UNSET,
+    hook_gender: str | None | Any = _UNSET,
+) -> Card:
+    """Return a deep-copied `Card` with updated, whitespace-normalized Memory Hook fields."""
+
+    def _norm(val: Any, current: str | None) -> str | None:
+        if val is _UNSET:
+            return current
+        cleaned = val.strip() if isinstance(val, str) else ""
+        return cleaned if cleaned else None
+
+    return Card(
+        canonical_key=card.canonical_key,
+        lemma=card.lemma,
+        pos=card.pos,
+        ipa=card.ipa,
+        morphology=copy.deepcopy(card.morphology),
+        word_sub_hint=card.word_sub_hint,
+        parts=list(card.parts),
+        definition=card.definition,
+        disambig_hint=card.disambig_hint,
+        example=card.example,
+        story=card.story,
+        mnemonic=_norm(mnemonic, card.mnemonic),
+        hook_vivid=_norm(hook_vivid, card.hook_vivid),
+        hook_gender=_norm(hook_gender, card.hook_gender),
+        tts_override=copy.deepcopy(card.tts_override),
+        make_prod=card.make_prod,
+        locked_fields=list(card.locked_fields),
+    )
+
+
+@dataclass
+class HookUpdateReport:
+    """Result summary for `update_card_hooks_in_store`."""
+
+    updated_cards: dict[str, list[str]] = field(default_factory=dict)
+    skipped_locked: dict[str, list[str]] = field(default_factory=dict)
+    missing_keys: list[str] = field(default_factory=list)
+
+
+def update_card_hooks_in_store(
+    cards_dir: Path,
+    updates_by_key: Mapping[str, Mapping[str, str | None]],
+    *,
+    dry_run: bool = False,
+) -> HookUpdateReport:
+    """Atomically update only `HOOK_YAML_FIELDS` per shard while respecting `locked_fields`."""
+    report = HookUpdateReport()
+    by_letter: dict[str, list[str]] = {}
+    for key in sorted(updates_by_key.keys()):
+        raw_fields = updates_by_key[key]
+        unknown = sorted(set(raw_fields.keys()) - HOOK_YAML_FIELDS)
+        if unknown:
+            raise StoreValidationError(
+                [f"{key}: non-hook field(s) not allowed in hook update: {unknown}"]
+            )
+        letter = shard_letter_for_key(key)
+        by_letter.setdefault(letter, []).append(key)
+
+    for letter, keys in by_letter.items():
+        path = shard_path(cards_dir, letter)
+        shard_cards = load_shard(path) if path.exists() else {}
+        shard_dirty = False
+        for key in keys:
+            card = shard_cards.get(key)
+            if card is None:
+                report.missing_keys.append(key)
+                continue
+            locked_set = frozenset(card.locked_fields)
+            updated_fields: list[str] = []
+            skipped_fields: list[str] = []
+            new_vals = {
+                "mnemonic": card.mnemonic,
+                "hook_vivid": card.hook_vivid,
+                "hook_gender": card.hook_gender,
+            }
+            for fname in ("mnemonic", "hook_vivid", "hook_gender"):
+                if fname not in updates_by_key[key]:
+                    continue
+                if _is_field_locked(fname, locked_set):
+                    skipped_fields.append(fname)
+                    continue
+                raw_val = updates_by_key[key][fname]
+                cleaned = raw_val.strip() if isinstance(raw_val, str) else ""
+                normalized: str | None = cleaned if cleaned else None
+                if normalized != new_vals[fname]:
+                    new_vals[fname] = normalized
+                    updated_fields.append(fname)
+
+            if updated_fields:
+                updated_card = copy_card_with_hooks(
+                    card,
+                    mnemonic=new_vals["mnemonic"],
+                    hook_vivid=new_vals["hook_vivid"],
+                    hook_gender=new_vals["hook_gender"],
+                )
+                card_errs = validate_card(updated_card)
+                if card_errs:
+                    raise StoreValidationError(card_errs)
+                shard_cards[key] = updated_card
+                report.updated_cards[key] = updated_fields
+                shard_dirty = True
+            if skipped_fields:
+                report.skipped_locked[key] = skipped_fields
         if shard_dirty and not dry_run:
             save_shard(shard_cards, path)
 
@@ -1399,6 +1537,8 @@ def validate_card(card: Card) -> list[str]:
         ("example.en", card.example.en),
         ("story.text", card.story.text if card.story is not None else None),
         ("mnemonic", card.mnemonic),
+        ("hook_vivid", card.hook_vivid),
+        ("hook_gender", card.hook_gender),
         ("word_sub_hint", card.word_sub_hint),
         ("disambig_hint", card.disambig_hint),
     ]
@@ -1406,6 +1546,33 @@ def validate_card(card: Card) -> list[str]:
         if val:
             for err in validate_plain_text_no_markdown(val):
                 errors.append(f"{key}: {field_name}: {err}")
+
+    # Forbidden control characters across all three Memory Hook fields
+    for hook_field, hook_val in (
+        ("mnemonic", card.mnemonic),
+        ("hook_vivid", card.hook_vivid),
+        ("hook_gender", card.hook_gender),
+    ):
+        if hook_val and (
+            "\ufffd" in hook_val
+            or any(ord(ch) < 32 or ord(ch) == 127 for ch in hook_val)
+        ):
+            errors.append(
+                f"{key}: {hook_field} contains forbidden control/replacement character"
+            )
+
+    # Gender Anchor scope: singular der/die/das nouns only (no non-nouns, pl, or articleless proper nouns)
+    if (card.hook_gender or "").strip():
+        morph_gender = str((card.morphology or {}).get("gender") or "").strip()
+        if (
+            card.pos != "noun"
+            or card.lemma in _ARTICLELESS_PROPER_NOUNS
+            or morph_gender not in {"m", "f", "n"}
+        ):
+            errors.append(
+                f"{key}: hook_gender is only allowed on singular der/die/das nouns "
+                f"(got pos={card.pos!r}, gender={morph_gender!r})"
+            )
 
     # Parts validation & Excluded Root invariants (REQ-CARD-09, REQ-CARD-12)
     has_excluded = False

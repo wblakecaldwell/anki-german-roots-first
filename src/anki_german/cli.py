@@ -72,6 +72,21 @@ from anki_german.eval_judge import (
     render_judge_run_summary,
 )
 from anki_german.export_apkg import package_clean_apkg, render_preview_html
+from anki_german.mnemonics import (
+    CANONICAL_HOOK_LANES,
+    DEFAULT_GENERATOR_BASE_URL,
+    DEFAULT_GENERATOR_MODEL,
+    DEFAULT_JUDGE_TEMPERATURE,
+    DEFAULT_PROGRESS_LEDGER_PATH,
+    HOOK_LANES,
+    VALID_GENERATION_MODES,
+    JudgeKeepThresholds,
+    build_triage_preview,
+    generate_mnemonics,
+    parse_hook_lanes,
+    render_generation_summary,
+    render_triage_preview,
+)
 from anki_german.order import (
     PlanBundle,
     build_clean_plan,
@@ -89,6 +104,7 @@ from anki_german.store import (
     Card,
     FrozenOrderError,
     RefreshGrammarReport,
+    StoreError,
     add_missing_cards,
     load_cards,
     load_order,
@@ -1325,7 +1341,7 @@ def regenerate_cmd(
     help=(
         "Explicitly allow executing Tier 2 pipeline code edits "
         "(audio.py, asr.py, enrich.py, regenerate.py, eval_engine.py, eval_judge.py, "
-        "assets/voices/*, evals/prompts/*)."
+        "mnemonics.py, assets/voices/*, evals/prompts/*)."
     ),
 )
 @click.option(
@@ -1464,7 +1480,30 @@ def eval_group() -> None:
 )
 @click.option("--base-url", default="http://127.0.0.1:1234/v1")
 @click.option("--model", default="gemma-4-31b-it")
-@click.option("--temperature", type=float, default=0.2)
+@click.option(
+    "--temperature",
+    type=float,
+    default=None,
+    help="Optional global temperature override (defaults to 0.2, or 0.35/0.70/0.35 per canonical Memory Hook lane).",
+)
+@click.option(
+    "--temp-grounded",
+    type=float,
+    default=None,
+    help="Optional temperature override for the grounded lane (default: 0.35).",
+)
+@click.option(
+    "--temp-vivid",
+    type=float,
+    default=None,
+    help="Optional temperature override for the vivid lane (default: 0.70).",
+)
+@click.option(
+    "--temp-gender",
+    type=float,
+    default=None,
+    help="Optional temperature override for the gender lane (default: 0.35).",
+)
 @click.option(
     "--prompt-version",
     default=None,
@@ -1537,7 +1576,10 @@ def eval_run_cmd(
     run_id: str | None,
     base_url: str,
     model: str,
-    temperature: float,
+    temperature: float | None,
+    temp_grounded: float | None,
+    temp_vivid: float | None,
+    temp_gender: float | None,
     prompt_version: str | None,
     prompt_file: Path | None,
     max_attempts: int,
@@ -1563,6 +1605,13 @@ def eval_run_cmd(
         if judge_prompt_file is not None
         else None
     )
+    lane_temps: dict[str, float] = {}
+    if temp_grounded is not None:
+        lane_temps["grounded"] = temp_grounded
+    if temp_vivid is not None:
+        lane_temps["vivid"] = temp_vivid
+    if temp_gender is not None:
+        lane_temps["gender"] = temp_gender
     try:
         parsed_judge_models: tuple[str, ...] | None = None
         if run_judge:
@@ -1588,6 +1637,7 @@ def eval_run_cmd(
             model=model,
             base_url=base_url,
             temperature=temperature,
+            lane_temperatures=lane_temps or None,
             max_attempts=max_attempts,
             prompt_version=prompt_version,
             system_prompt=custom_prompt,
@@ -2230,6 +2280,290 @@ def eval_status_cmd(
         limit=limit,
     )
     render_eval_status(out_console, status)
+
+
+@main.command("generate-mnemonics")
+@click.option(
+    "--mode",
+    type=click.Choice(VALID_GENERATION_MODES, case_sensitive=False),
+    default="fill-missing",
+    show_default=True,
+    help="Generation/audit mode for Memory Hooks.",
+)
+@click.option(
+    "--lanes",
+    default=",".join(CANONICAL_HOOK_LANES),
+    show_default=True,
+    help="Comma-separated Memory Hook lanes to inspect or generate (grounded,vivid,gender).",
+)
+@click.option(
+    "--keys",
+    default=None,
+    help="Optional comma-separated canonical_key filter for targeted previews or rewrites.",
+)
+@click.option(
+    "--cards-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_CARDS_DIR,
+    show_default=True,
+    help="Canonical Card Source shard directory.",
+)
+@click.option(
+    "--order",
+    "order_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_ORDER_PATH,
+    show_default=True,
+    help="Deck Order manifest used for queue-position prioritization.",
+)
+@click.option(
+    "--limit",
+    type=int,
+    default=None,
+    help="Optional maximum number of cards to inspect or process in Deck Order.",
+)
+@click.option(
+    "--dry-run",
+    is_flag=True,
+    default=False,
+    help="Preview per-lane deterministic triage with zero LLM calls and zero YAML writes.",
+)
+@click.option(
+    "--base-url",
+    default=DEFAULT_GENERATOR_BASE_URL,
+    show_default=True,
+    help="Local OpenAI-compatible LLM endpoint for Memory Hook generation.",
+)
+@click.option(
+    "--model",
+    default=DEFAULT_GENERATOR_MODEL,
+    show_default=True,
+    help="Local generator model ID for Memory Hook generation.",
+)
+@click.option(
+    "--temp-grounded",
+    type=float,
+    default=HOOK_LANES["grounded"].default_temperature,
+    show_default=True,
+    help="Sampling temperature for Grounded Hook generation.",
+)
+@click.option(
+    "--temp-vivid",
+    type=float,
+    default=HOOK_LANES["vivid"].default_temperature,
+    show_default=True,
+    help="Sampling temperature for Vivid Scene generation.",
+)
+@click.option(
+    "--temp-gender",
+    type=float,
+    default=HOOK_LANES["gender"].default_temperature,
+    show_default=True,
+    help="Sampling temperature for Gender Anchor generation.",
+)
+@click.option(
+    "--max-attempts",
+    type=int,
+    default=3,
+    show_default=True,
+    help="Maximum attempts (1 initial + retries) per lane generation or judge call.",
+)
+@click.option(
+    "--judge-model",
+    "judge_models",
+    multiple=True,
+    help="Calibrated Cross-Model Judge model ID (repeat flag for a Judge Panel).",
+)
+@click.option(
+    "--judge-base-url",
+    default=None,
+    help="Optional OpenAI-compatible endpoint for the Cross-Model Judge (defaults to --base-url).",
+)
+@click.option(
+    "--judge-temperature",
+    type=float,
+    default=DEFAULT_JUDGE_TEMPERATURE,
+    show_default=True,
+    help="Cold sampling temperature for Cross-Model Judge scoring.",
+)
+@click.option(
+    "--min-accuracy",
+    type=float,
+    default=4.0,
+    show_default=True,
+    help="Minimum judge accuracy mean (1-5) required to keep a hook.",
+)
+@click.option(
+    "--min-memorability",
+    type=float,
+    default=3.0,
+    show_default=True,
+    help="Minimum judge memorability mean (1-5) required to keep a hook.",
+)
+@click.option(
+    "--min-added-value",
+    type=float,
+    default=3.0,
+    show_default=True,
+    help="Minimum judge added_value mean (1-5) required to keep a hook.",
+)
+@click.option(
+    "--min-composite",
+    type=float,
+    default=3.67,
+    show_default=True,
+    help="Minimum judge composite mean (1-5) required to keep a hook.",
+)
+@click.option(
+    "--eval-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=DEFAULT_EVAL_DIR,
+    show_default=True,
+    help="Local eval directory containing the Calibration Gate registry.",
+)
+@click.option(
+    "--allow-self-judge",
+    is_flag=True,
+    default=False,
+    help="Explicitly allow judging with the same model as --model (still requires --allow-uncalibrated-write to mutate Card Source).",
+)
+@click.option(
+    "--skip-judge",
+    is_flag=True,
+    default=False,
+    help="Skip Cross-Model Judge gating (allowed in --dry-run; blocked on Card Source writes without --allow-uncalibrated-write).",
+)
+@click.option(
+    "--allow-uncalibrated-write",
+    is_flag=True,
+    default=False,
+    help="Explicit opt-in override allowing Card Source writes with an uncalibrated judge or --skip-judge.",
+)
+@click.option(
+    "--progress-ledger",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=DEFAULT_PROGRESS_LEDGER_PATH,
+    show_default=True,
+    help="Gitignored JSONL progress ledger for crash-resumable multi-hour runs.",
+)
+@click.option(
+    "--no-resume",
+    is_flag=True,
+    default=False,
+    help="Ignore existing progress ledger entries and re-evaluate selected slots.",
+)
+@click.option(
+    "--width",
+    type=int,
+    default=None,
+    help="Optional Rich console width override.",
+)
+def generate_mnemonics_cmd(
+    mode: str,
+    lanes: str,
+    keys: str | None,
+    cards_dir: Path,
+    order_path: Path,
+    limit: int | None,
+    dry_run: bool,
+    base_url: str,
+    model: str,
+    temp_grounded: float,
+    temp_vivid: float,
+    temp_gender: float,
+    max_attempts: int,
+    judge_models: tuple[str, ...],
+    judge_base_url: str | None,
+    judge_temperature: float,
+    min_accuracy: float,
+    min_memorability: float,
+    min_added_value: float,
+    min_composite: float,
+    eval_dir: Path,
+    allow_self_judge: bool,
+    skip_judge: bool,
+    allow_uncalibrated_write: bool,
+    progress_ledger: Path,
+    no_resume: bool,
+    width: int | None,
+) -> None:
+    """Preview per-lane Memory Hook triage (--dry-run) or run dedicated local-AI hook generation."""
+    out_console = Console(width=width) if width is not None else console
+
+    try:
+        parsed_lanes = parse_hook_lanes(lanes)
+    except ValueError as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+
+    parsed_keys = (
+        [k.strip() for k in keys.split(",") if k.strip()] if keys is not None else None
+    )
+
+    if dry_run:
+        try:
+            cards = load_cards(cards_dir)
+            order_positions = (
+                load_order(order_path).position_map() if order_path.is_file() else {}
+            )
+            preview = build_triage_preview(
+                cards,
+                order_positions=order_positions,
+                lanes=parsed_lanes,
+                keys=parsed_keys,
+                limit=limit,
+                mode=mode.lower(),
+            )
+        except (ValueError, StoreError, FileNotFoundError) as exc:
+            out_console.print(f"[red]{exc}[/red]")
+            raise SystemExit(1) from None
+
+        render_triage_preview(out_console, preview)
+        return
+
+    try:
+        thresholds = JudgeKeepThresholds(
+            min_accuracy=min_accuracy,
+            min_memorability=min_memorability,
+            min_added_value=min_added_value,
+            min_composite=min_composite,
+        )
+        lane_temps = {
+            "grounded": temp_grounded,
+            "vivid": temp_vivid,
+            "gender": temp_gender,
+        }
+        report = generate_mnemonics(
+            cards_dir=cards_dir,
+            order_path=order_path if order_path.is_file() else None,
+            mode=mode.lower(),
+            lanes=parsed_lanes,
+            keys=parsed_keys,
+            limit=limit,
+            dry_run=False,
+            base_url=base_url,
+            model=model,
+            lane_temperatures=lane_temps,
+            max_attempts=max_attempts,
+            judge_models=judge_models,
+            judge_base_url=judge_base_url,
+            judge_temperature=judge_temperature,
+            thresholds=thresholds,
+            eval_dir=eval_dir,
+            allow_self_judge=allow_self_judge,
+            skip_judge=skip_judge,
+            allow_uncalibrated_write=allow_uncalibrated_write,
+            progress_ledger=progress_ledger,
+            resume=not no_resume,
+        )
+    except (ValueError, EvalError, StoreError, FileNotFoundError) as exc:
+        out_console.print(f"[red]{exc}[/red]")
+        raise SystemExit(1) from None
+    except TransportAbortError as exc:
+        out_console.print(f"[red]LLM transport error: {exc}[/red]")
+        raise SystemExit(2) from None
+
+    render_generation_summary(out_console, report)
 
 
 if __name__ == "__main__":

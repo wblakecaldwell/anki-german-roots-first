@@ -11,7 +11,7 @@ import random
 import re
 import time
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -393,8 +393,78 @@ def compute_calibration_metrics(
 DEFAULT_JUDGE_PROMPT_VERSIONS: dict[str, str] = {
     "memory_hooks": "memory_hooks_judge_v1",
 }
+DEFAULT_LANE_AWARE_JUDGE_PROMPT_VERSIONS: dict[str, str] = {
+    "memory_hooks": "memory_hooks_judge_v2_lanes",
+}
+MEMORY_HOOK_JUDGE_LANES: tuple[str, ...] = ("grounded", "vivid", "gender")
+_MEMORY_HOOK_JUDGE_LANE_SET: frozenset[str] = frozenset(MEMORY_HOOK_JUDGE_LANES)
 _SAFE_ARTIFACT_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 _JUDGE_USER_TEMPLATE_VERSION = "blind_card_context_v1"
+
+_MEMORY_HOOK_LANE_SYSTEM_GUIDANCE: dict[str, str] = {
+    "grounded": (
+        "LANE-SPECIFIC RUBRIC — GROUNDED HOOK (lane: grounded):\n"
+        "- Goal: A practical, realistic everyday Memory Hook built from a sound-alike, "
+        "conceptual bridge, contrast, or compound bridge that helps recall a non-obvious German word.\n"
+        "- Reward: Clear, concise, accurate associations that genuinely lift recall beyond the "
+        "card's definition, parts, and existing story.\n"
+        "- Penalize: Repeating the definition, parts, or story verbatim; formulaic filler; "
+        "unnecessary hooks on obvious cognates or transparent compounds; or any fabricated "
+        "etymology or false historical word-origin claims.\n"
+        "- Safety: Must remain Classroom-Safe (PG)."
+    ),
+    "vivid": (
+        "LANE-SPECIFIC RUBRIC — VIVID SCENE (lane: vivid):\n"
+        "- Goal: An opt-in high-imagery Memory Hook using a concrete, interactive, bizarre "
+        "mental scene that maximizes recall and stays distinct from a Grounded Hook.\n"
+        "- Reward: Specific, sensory, absurd, or surreal interactive imagery that locks the "
+        "German word's sound or form onto its true meaning.\n"
+        "- Do NOT penalize: Quirkiness, weirdness, or imaginative/absurd imagery simply for "
+        "being unconventional, as long as it is Classroom-Safe (PG) and accurately links "
+        "sound/form to the word's true meaning.\n"
+        "- Penalize: Generic or flat phrasing indistinguishable from a plain definition/story, "
+        "wrong German meaning or fabricated etymology, non-Classroom-Safe (PG) content, or "
+        "unnecessary scenes on obvious cognates/transparent compounds."
+    ),
+    "gender": (
+        "LANE-SPECIFIC RUBRIC — GENDER ANCHOR (lane: gender):\n"
+        "- Goal: A concise Memory Hook exclusively for singular German nouns with unpredictable "
+        "grammatical gender or multi-gender homographs, anchoring the noun's exact definite "
+        "article (der, die, or das).\n"
+        "- Evaluate strictly on how accurately and memorably the hook locks in the noun's exact "
+        "definite article (der, die, or das).\n"
+        "- Do NOT penalize: An obvious English cognate (such as das Ende or die Butter) for "
+        "omitting a meaning cue — anchoring its unpredictable article (der/die/das) IS the "
+        "added value.\n"
+        "- Penalize: Missing, ambiguous, or incorrect definite articles; conflicting gender "
+        "cues (unless explicitly contrasting a multi-gender homograph partner); fabricated "
+        "etymology; or applying a Gender Anchor to non-nouns or plural-only nouns.\n"
+        "- Safety: Must remain Classroom-Safe (PG)."
+    ),
+}
+
+_MEMORY_HOOK_LANE_USER_GOALS: dict[str, str] = {
+    "grounded": (
+        "Grounded Hook — practical everyday sound-alike, conceptual bridge, contrast, or "
+        "compound bridge; penalize definition/story repetition or fabricated etymology."
+    ),
+    "vivid": (
+        "Vivid Scene — concrete, interactive, bizarre mental scene distinct from a Grounded Hook; "
+        "do not penalize absurdity if accurate and Classroom-Safe (PG)."
+    ),
+    "gender": (
+        "Gender Anchor — anchor the noun's exact definite article (der/die/das); "
+        "do not penalize English cognates for omitting a meaning cue."
+    ),
+}
+
+
+def _canonical_hook_lane(task: str, lane: str | None) -> str | None:
+    """Return normalized lane name when `(task, lane)` has lane-specific Memory Hook guidance."""
+    if task.strip().lower() != "memory_hooks" or lane is None:
+        return None
+    norm = lane.strip().lower()
+    return norm if norm in _MEMORY_HOOK_JUDGE_LANE_SET else None
 
 
 def _default_timestamp() -> str:
@@ -484,9 +554,13 @@ def resolve_eval_run_dir(
     return matches[0]
 
 
-def default_judge_system_prompt(task: str) -> str:
-    """Return the default blind Cross-Model Judge system prompt for `task`."""
-    return (
+def default_judge_system_prompt(task: str, *, lane: str | None = None) -> str:
+    """Return the default blind Cross-Model Judge system prompt for `task` and optional `lane`.
+
+    When `lane` is omitted, or is not a canonical Memory Hook lane (`grounded`, `vivid`, `gender`)
+    for `task == "memory_hooks"`, returns the exact v1 default prompt text.
+    """
+    body = (
         f"You are an impartial, strict Cross-Model Judge evaluating German-for-English-learners "
         f"flashcard content for task '{task}'. You are blind to who or what model generated the candidate.\n\n"
         "SCORE EACH CANDIDATE OUTPUT ON THREE 1-5 INTEGER DIMENSIONS:\n"
@@ -500,21 +574,112 @@ def default_judge_system_prompt(task: str) -> str:
         '- "drop": Redundant, inaccurate, weak, or better left blank.\n\n'
         "RATIONALE:\n"
         "- Provide exactly 1 concise plain-text sentence justifying your scores and verdict.\n\n"
+    )
+    footer = (
         'Return ONLY a valid JSON object with exact keys: "accuracy", "memorability", '
         '"added_value", "verdict", "rationale".'
     )
+    lane_key = _canonical_hook_lane(task, lane)
+    if lane_key is None:
+        return body + footer
+    return f"{body}{_MEMORY_HOOK_LANE_SYSTEM_GUIDANCE[lane_key]}\n\n{footer}"
 
 
-def compute_judge_prompt_sha256(system_prompt: str) -> str:
-    """Compute canonical SHA-256 of the judge prompt template (independent of specific run outputs)."""
-    payload = {
+def compute_judge_prompt_sha256(
+    system_prompt: str,
+    *,
+    task: str = "memory_hooks",
+    lane: str | None = None,
+) -> str:
+    """Compute canonical SHA-256 of the judge prompt template (independent of specific run outputs).
+
+    When `lane` is omitted or not a canonical Memory Hook lane for `task`, hashes only
+    `(user_template_version, system_prompt)` for exact v1 backwards compatibility.
+    When `lane` is a canonical Memory Hook lane, also binds the lane identifier and
+    lane-specific user-prompt goal so edits to either system or user lane rubric text
+    invalidate prior calibrations.
+    """
+    lane_key = _canonical_hook_lane(task, lane)
+    payload: dict[str, Any] = {
         "user_template_version": _JUDGE_USER_TEMPLATE_VERSION,
         "system_prompt": system_prompt,
+    }
+    if lane_key is not None:
+        payload["lane"] = lane_key
+        payload["lane_user_goal"] = _MEMORY_HOOK_LANE_USER_GOALS[lane_key]
+    blob = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def compute_lane_judge_prompt_sha256s(
+    task: str,
+    lanes: Sequence[str],
+    *,
+    custom_system_prompt: str | None = None,
+) -> dict[str, str]:
+    """Compute tamper-evident per-lane judge prompt SHA-256 digests for `lanes`."""
+    per_lane: dict[str, str] = {}
+    for raw_lane in lanes:
+        lane_clean = str(raw_lane).strip()
+        if not lane_clean:
+            continue
+        lane_key = _canonical_hook_lane(task, lane_clean)
+        eff_lane = lane_key if lane_key is not None else lane_clean
+        sys_prompt = (
+            custom_system_prompt
+            if custom_system_prompt is not None
+            else default_judge_system_prompt(task, lane=eff_lane)
+        )
+        per_lane[eff_lane] = compute_judge_prompt_sha256(
+            sys_prompt, task=task, lane=eff_lane
+        )
+    return per_lane
+
+
+def _bundle_lane_prompt_sha256(per_lane: Mapping[str, str]) -> str:
+    """Compute an order-independent bundle SHA-256 over a non-empty per-lane SHA-256 map."""
+    if len(per_lane) == 1:
+        return next(iter(per_lane.values()))
+    payload = {
+        "user_template_version": _JUDGE_USER_TEMPLATE_VERSION,
+        "lane_prompt_sha256": {ln: per_lane[ln] for ln in sorted(per_lane)},
     }
     blob = json.dumps(
         payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     )
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def compute_judge_prompt_sha256_for_lanes(
+    task: str,
+    lanes: Sequence[str] | None = None,
+    *,
+    custom_system_prompt: str | None = None,
+) -> str:
+    """Compute the canonical judge prompt SHA-256 for a single-lane or multi-lane judge run.
+
+    - Legacy / non-lane-aware runs (no lanes, non-canonical lanes, or non-hook tasks)
+      return the exact v1 `compute_judge_prompt_sha256(system_prompt)` digest.
+    - Single canonical hook lane returns that lane's exact per-lane SHA-256.
+    - Multi-lane runs containing at least one canonical hook lane return an
+      order-independent bundle SHA-256 over every lane's prompt SHA-256.
+    """
+    norm_lanes = [str(ln).strip() for ln in (lanes or ()) if str(ln).strip()]
+    has_canonical = any(_canonical_hook_lane(task, ln) is not None for ln in norm_lanes)
+    if not norm_lanes or not has_canonical:
+        sys_prompt = (
+            custom_system_prompt
+            if custom_system_prompt is not None
+            else default_judge_system_prompt(task)
+        )
+        return compute_judge_prompt_sha256(sys_prompt)
+
+    per_lane = compute_lane_judge_prompt_sha256s(
+        task, norm_lanes, custom_system_prompt=custom_system_prompt
+    )
+    return _bundle_lane_prompt_sha256(per_lane)
 
 
 def _format_card_morphology_and_parts(card: Card) -> tuple[str, str]:
@@ -534,19 +699,26 @@ def build_judge_user_prompt(
     card: Card,
     *,
     task: str,
-    lane: str,
+    lane: str | None = None,
     candidate_output: str,
 ) -> str:
     """Render blind per-card judge prompt context strictly from Card Source + candidate output.
 
     Never includes generator model, run ID, generator prompt version, or temperature.
     """
-    lines = [
-        f"Task: {task}",
-        f"Output lane: {lane}",
-        f"Word: {card.display_word} (lemma: {card.lemma})",
-        f"POS: {card.pos}",
-    ]
+    lines = [f"Task: {task}"]
+    lane_clean = lane.strip() if isinstance(lane, str) and lane.strip() else None
+    if lane_clean is not None:
+        lines.append(f"Output lane: {lane_clean}")
+        lane_key = _canonical_hook_lane(task, lane_clean)
+        if lane_key is not None:
+            lines.append(f"Lane goal: {_MEMORY_HOOK_LANE_USER_GOALS[lane_key]}")
+    lines.extend(
+        [
+            f"Word: {card.display_word} (lemma: {card.lemma})",
+            f"POS: {card.pos}",
+        ]
+    )
     if card.ipa:
         lines.append(f"IPA: /{card.ipa}/")
     morph_str, parts_str = _format_card_morphology_and_parts(card)
@@ -559,7 +731,10 @@ def build_judge_user_prompt(
     lines.append(f"Example EN: {card.example.en}")
     if card.story is not None and card.story.text:
         lines.append(f"Existing story: {card.story.text}")
-    lines.append(f"Candidate output ({lane}): {candidate_output}")
+    if lane_clean is not None:
+        lines.append(f"Candidate output ({lane_clean}): {candidate_output}")
+    else:
+        lines.append(f"Candidate output: {candidate_output}")
     return "\n".join(lines)
 
 
@@ -872,6 +1047,7 @@ class JudgeRunResult:
     items: tuple[JudgeItemRecord, ...]
     summary: JudgeSummary
     artifact_path: Path
+    lane_prompt_sha256: dict[str, str] = field(default_factory=dict)
 
     @property
     def tie_break_items(self) -> tuple[JudgeItemRecord, ...]:
@@ -892,6 +1068,7 @@ class JudgeRunResult:
             "judge_temperature": self.judge_temperature,
             "judge_prompt_version": self.judge_prompt_version,
             "judge_prompt_sha256": self.judge_prompt_sha256,
+            "lane_prompt_sha256": dict(self.lane_prompt_sha256),
             "rendered_prompts_sha256": self.rendered_prompts_sha256,
             "timestamp": self.timestamp,
             "skipped_empty_count": self.skipped_empty_count,
@@ -912,6 +1089,12 @@ class JudgeRunResult:
     def from_dict(
         cls, data: Mapping[str, Any], *, artifact_path: Path
     ) -> JudgeRunResult:
+        raw_lane_shas = data.get("lane_prompt_sha256")
+        lane_shas = (
+            {str(k): str(v) for k, v in raw_lane_shas.items()}
+            if isinstance(raw_lane_shas, Mapping)
+            else {}
+        )
         return cls(
             schema_version=int(data.get("schema_version", EVAL_JUDGE_SCHEMA_VERSION)),
             judge_id=str(data["judge_id"]),
@@ -934,6 +1117,7 @@ class JudgeRunResult:
             ),
             summary=JudgeSummary.from_dict(data["summary"]),
             artifact_path=artifact_path,
+            lane_prompt_sha256=lane_shas,
         )
 
 
@@ -1387,6 +1571,18 @@ def _resolve_target_lanes_and_cards(
     return target_lanes, cards
 
 
+@dataclass(frozen=True)
+class _JudgePromptRequest:
+    """One rendered (card, lane) prompt awaiting Cross-Model Judge scoring."""
+
+    canonical_key: str
+    lane: str
+    stratum: str
+    candidate_output: str
+    system_prompt: str
+    user_prompt: str
+
+
 def judge_eval_run(
     run_ref: str | Path,
     *,
@@ -1420,19 +1616,37 @@ def judge_eval_run(
         eval_run, lanes=lanes, cards_dir=cards_dir
     )
 
-    eff_prompt_version = (
-        judge_prompt_version.strip()
-        if judge_prompt_version is not None and judge_prompt_version.strip()
+    has_lane_aware_defaults = judge_system_prompt is None and any(
+        _canonical_hook_lane(manifest.task, ln) is not None for ln in target_lanes
+    )
+    default_prompt_ver = (
+        DEFAULT_LANE_AWARE_JUDGE_PROMPT_VERSIONS.get(
+            manifest.task, f"{manifest.task}_judge_v2_lanes"
+        )
+        if has_lane_aware_defaults
         else DEFAULT_JUDGE_PROMPT_VERSIONS.get(
             manifest.task, f"{manifest.task}_judge_v1"
         )
     )
-    eff_system_prompt = (
-        judge_system_prompt
-        if judge_system_prompt is not None
-        else default_judge_system_prompt(manifest.task)
+    eff_prompt_version = (
+        judge_prompt_version.strip()
+        if judge_prompt_version is not None and judge_prompt_version.strip()
+        else default_prompt_ver
     )
-    judge_prompt_sha = compute_judge_prompt_sha256(eff_system_prompt)
+    sys_prompt_by_lane = {
+        ln: (
+            judge_system_prompt
+            if judge_system_prompt is not None
+            else default_judge_system_prompt(manifest.task, lane=ln)
+        )
+        for ln in target_lanes
+    }
+    lane_prompt_shas = compute_lane_judge_prompt_sha256s(
+        manifest.task, target_lanes, custom_system_prompt=judge_system_prompt
+    )
+    judge_prompt_sha = compute_judge_prompt_sha256_for_lanes(
+        manifest.task, target_lanes, custom_system_prompt=judge_system_prompt
+    )
     ts = timestamp or _default_timestamp()
     eff_judge_id = _validate_artifact_id(
         judge_id
@@ -1448,7 +1662,7 @@ def judge_eval_run(
             f"Refusing to overwrite existing immutable judge artifact: {artifact_path}"
         )
 
-    candidates: list[tuple[str, str, str, str, str]] = []
+    candidates: list[_JudgePromptRequest] = []
     skipped_empty = 0
     for rec in eval_run.records:
         card = cards[rec.canonical_key]
@@ -1464,12 +1678,19 @@ def judge_eval_run(
                 candidate_output=chk.output,
             )
             candidates.append(
-                (rec.canonical_key, lane, rec.stratum, chk.output, usr_prompt)
+                _JudgePromptRequest(
+                    canonical_key=rec.canonical_key,
+                    lane=lane,
+                    stratum=rec.stratum,
+                    candidate_output=chk.output,
+                    system_prompt=sys_prompt_by_lane[lane],
+                    user_prompt=usr_prompt,
+                )
             )
 
     rendered_pairs = [
-        (f"{ckey}::{lane}", eff_system_prompt, usr_p)
-        for ckey, lane, _, _, usr_p in candidates
+        (f"{req.canonical_key}::{req.lane}", req.system_prompt, req.user_prompt)
+        for req in candidates
     ]
     rendered_sha = compute_prompt_sha256(rendered_pairs)
     response_schema = _judge_response_schema()
@@ -1488,11 +1709,11 @@ def judge_eval_run(
         per_item_scores: list[dict[str, SingleJudgeScore]] = [{} for _ in candidates]
         for model in models:
             runner = active_runners[model]
-            for idx, (_, _, _, _, usr_prompt) in enumerate(candidates):
+            for idx, req in enumerate(candidates):
                 per_item_scores[idx][model] = _score_one_item_with_judge(
                     judge_model=model,
-                    system_prompt=eff_system_prompt,
-                    user_prompt=usr_prompt,
+                    system_prompt=req.system_prompt,
+                    user_prompt=req.user_prompt,
                     runner=runner,
                     temperature=float(judge_temperature),
                     max_tokens=max_tokens,
@@ -1506,13 +1727,13 @@ def judge_eval_run(
 
     item_records = tuple(
         _aggregate_judge_item(
-            canonical_key=ckey,
-            lane=lane,
-            stratum=stratum,
-            candidate_output=out_text,
+            canonical_key=req.canonical_key,
+            lane=req.lane,
+            stratum=req.stratum,
+            candidate_output=req.candidate_output,
             per_judge=per_item_scores[idx],
         )
-        for idx, (ckey, lane, stratum, out_text, _) in enumerate(candidates)
+        for idx, req in enumerate(candidates)
     )
     summary = _compute_judge_summary(
         item_records, lanes=target_lanes, judge_models=models
@@ -1537,6 +1758,7 @@ def judge_eval_run(
         items=item_records,
         summary=summary,
         artifact_path=artifact_path,
+        lane_prompt_sha256=lane_prompt_shas,
     )
     _atomic_write_json(artifact_path, result.to_dict(), overwrite=False)
     return result
@@ -2537,6 +2759,8 @@ class CalibrationRecord:
     timestamp: str
     metrics: CalibrationMetrics
     artifact_path: Path | None = None
+    lanes: tuple[str, ...] = ()
+    lane_prompt_sha256: dict[str, str] = field(default_factory=dict)
 
     @property
     def registry_key(self) -> str:
@@ -2552,6 +2776,8 @@ class CalibrationRecord:
             "judge_model": self.judge_model,
             "judge_prompt_version": self.judge_prompt_version,
             "judge_prompt_sha256": self.judge_prompt_sha256,
+            "lanes": list(self.lanes),
+            "lane_prompt_sha256": dict(self.lane_prompt_sha256),
             "rater": self.rater,
             "ratings_path": self.ratings_path,
             "timestamp": self.timestamp,
@@ -2573,6 +2799,12 @@ class CalibrationRecord:
             if artifact_path is not None
             else (Path(raw_path) if isinstance(raw_path, str) and raw_path else None)
         )
+        raw_lane_shas = data.get("lane_prompt_sha256")
+        lane_shas = (
+            {str(k): str(v) for k, v in raw_lane_shas.items()}
+            if isinstance(raw_lane_shas, Mapping)
+            else {}
+        )
         return cls(
             schema_version=int(data.get("schema_version", CALIBRATION_SCHEMA_VERSION)),
             calibration_id=str(data["calibration_id"]),
@@ -2587,6 +2819,8 @@ class CalibrationRecord:
             timestamp=str(data["timestamp"]),
             metrics=CalibrationMetrics.from_dict(data["metrics"]),
             artifact_path=resolved_path,
+            lanes=tuple(str(x) for x in (data.get("lanes") or ())),
+            lane_prompt_sha256=lane_shas,
         )
 
 
@@ -2693,44 +2927,274 @@ def _upsert_calibration_registry(
     return reg_path
 
 
+def _best_lane_calibration_match(
+    model_records: Sequence[CalibrationRecord],
+    lane: str,
+    expected_sha: str,
+) -> CalibrationRecord | None:
+    """Return the most recent calibration record for `lane` matching `expected_sha`."""
+    exp_norm = expected_sha.strip().lower()
+    matches = [
+        rec
+        for rec in model_records
+        if rec.judge_prompt_sha256.strip().lower() == exp_norm
+        or rec.lane_prompt_sha256.get(lane, "").strip().lower() == exp_norm
+    ]
+    if not matches:
+        return None
+    matches.sort(
+        key=lambda r: (
+            r.timestamp,
+            r.judge_prompt_sha256.strip().lower() == exp_norm,
+            r.calibration_id,
+        ),
+        reverse=True,
+    )
+    return matches[0]
+
+
+def _resolve_model_calibration(
+    model: str,
+    judge_prompt_sha256: str,
+    *,
+    lane_prompt_sha256: Mapping[str, str] | None = None,
+    eval_dir: Path = DEFAULT_EVAL_DIR,
+    registry_records: Sequence[CalibrationRecord] | None = None,
+) -> tuple[str, CalibrationRecord | None]:
+    """Resolve calibration status for one `model` as `("passed" | "failed" | "uncalibrated", record)`.
+
+    Checks exact `(judge_model, judge_prompt_sha256)` first. When `lane_prompt_sha256`
+    is provided, also verifies that no constituent lane has a strictly newer failing
+    Calibration Gate record, and when no exact bundle entry exists verifies that every
+    requested lane has a passing Calibration Gate record matching that exact lane prompt
+    SHA-256 (supporting both calibrated 3-lane subsets like `--lanes gender` and
+    composition of separate single-lane calibrations).
+    """
+    all_records = (
+        list(registry_records)
+        if registry_records is not None
+        else load_calibration_registry(eval_dir=eval_dir)
+    )
+    model_norm = model.strip().lower()
+    sha_norm = judge_prompt_sha256.strip().lower()
+    model_records = [
+        rec for rec in all_records if rec.judge_model.strip().lower() == model_norm
+    ]
+    if not model_records:
+        return "uncalibrated", None
+
+    exact = next(
+        (
+            rec
+            for rec in model_records
+            if rec.judge_prompt_sha256.strip().lower() == sha_norm
+        ),
+        None,
+    )
+    if exact is not None:
+        exact_covers_lanes = True
+        if lane_prompt_sha256:
+            if exact.lane_prompt_sha256:
+                exact_covers_lanes = all(
+                    exact.lane_prompt_sha256.get(lane, "").strip().lower()
+                    == expected_sha.strip().lower()
+                    for lane, expected_sha in lane_prompt_sha256.items()
+                )
+            elif any(
+                _canonical_hook_lane(exact.task, lane) is not None
+                for lane in lane_prompt_sha256
+            ):
+                exact_covers_lanes = False
+
+        if exact_covers_lanes:
+            if not exact.metrics.passed:
+                return "failed", exact
+            if lane_prompt_sha256:
+                for lane, expected_sha in lane_prompt_sha256.items():
+                    newest = _best_lane_calibration_match(
+                        model_records, lane, expected_sha
+                    )
+                    if (
+                        newest is not None
+                        and newest.timestamp > exact.timestamp
+                        and not newest.metrics.passed
+                    ):
+                        return "failed", newest
+            return "passed", exact
+
+    if not lane_prompt_sha256:
+        return "uncalibrated", None
+
+    matched_records: list[CalibrationRecord] = []
+    failed_records: list[CalibrationRecord] = []
+    missing_lane = False
+
+    for lane, expected_sha in lane_prompt_sha256.items():
+        best = _best_lane_calibration_match(model_records, lane, expected_sha)
+        if best is None:
+            missing_lane = True
+            continue
+        matched_records.append(best)
+        if not best.metrics.passed:
+            failed_records.append(best)
+
+    if failed_records:
+        return "failed", failed_records[0]
+    if missing_lane or not matched_records:
+        return "uncalibrated", None
+
+    matched_records.sort(key=lambda r: (r.timestamp, r.calibration_id), reverse=True)
+    return "passed", matched_records[0]
+
+
+def check_judge_models_calibration(
+    judge_models: Sequence[str],
+    *,
+    task: str = "memory_hooks",
+    lanes: Sequence[str] | None = None,
+    judge_prompt_sha256: str | None = None,
+    lane_prompt_sha256: Mapping[str, str] | None = None,
+    custom_system_prompt: str | None = None,
+    judge_id: str = "",
+    judge_prompt_version: str = "",
+    self_judge_used: bool = False,
+    eval_dir: Path = DEFAULT_EVAL_DIR,
+) -> JudgeCalibrationCheck:
+    """Check whether every model in `judge_models` passed the Calibration Gate for the target lanes/prompt."""
+    models = tuple(str(m).strip() for m in judge_models if str(m).strip())
+    eff_lane_shas: dict[str, str]
+    if lane_prompt_sha256 is not None:
+        eff_lane_shas = {str(k): str(v) for k, v in lane_prompt_sha256.items()}
+    elif judge_prompt_sha256 is None and lanes:
+        eff_lane_shas = compute_lane_judge_prompt_sha256s(
+            task, lanes, custom_system_prompt=custom_system_prompt
+        )
+    else:
+        eff_lane_shas = {}
+
+    eff_prompt_sha = (
+        judge_prompt_sha256
+        if judge_prompt_sha256 is not None
+        else compute_judge_prompt_sha256_for_lanes(
+            task, lanes, custom_system_prompt=custom_system_prompt
+        )
+    )
+    eff_prompt_version = judge_prompt_version
+    if not eff_prompt_version:
+        has_canonical = custom_system_prompt is None and any(
+            _canonical_hook_lane(task, ln) is not None for ln in (lanes or ())
+        )
+        eff_prompt_version = (
+            DEFAULT_LANE_AWARE_JUDGE_PROMPT_VERSIONS.get(task, f"{task}_judge_v2_lanes")
+            if has_canonical
+            else DEFAULT_JUDGE_PROMPT_VERSIONS.get(task, f"{task}_judge_v1")
+        )
+
+    registry_records = load_calibration_registry(eval_dir=eval_dir)
+    records_by_model: dict[str, CalibrationRecord | None] = {}
+    uncalibrated: list[str] = []
+    failed: list[str] = []
+
+    for model in models:
+        status, rec = _resolve_model_calibration(
+            model,
+            eff_prompt_sha,
+            lane_prompt_sha256=eff_lane_shas,
+            eval_dir=eval_dir,
+            registry_records=registry_records,
+        )
+        records_by_model[model] = rec
+        if status == "uncalibrated":
+            uncalibrated.append(model)
+        elif status == "failed":
+            failed.append(model)
+
+    calibrated = (
+        bool(models) and not self_judge_used and not uncalibrated and not failed
+    )
+    return JudgeCalibrationCheck(
+        judge_id=judge_id,
+        judge_models=models,
+        judge_prompt_version=eff_prompt_version,
+        judge_prompt_sha256=eff_prompt_sha,
+        calibrated=calibrated,
+        records_by_model=records_by_model,
+        uncalibrated_models=tuple(uncalibrated),
+        failed_models=tuple(failed),
+        self_judge_used=self_judge_used,
+    )
+
+
+def require_calibrated_judge_models(
+    judge_models: Sequence[str],
+    *,
+    task: str = "memory_hooks",
+    lanes: Sequence[str] | None = None,
+    judge_prompt_sha256: str | None = None,
+    lane_prompt_sha256: Mapping[str, str] | None = None,
+    custom_system_prompt: str | None = None,
+    generator_model: str | None = None,
+    allow_self_judge: bool = False,
+    eval_dir: Path = DEFAULT_EVAL_DIR,
+) -> JudgeCalibrationCheck:
+    """Enforce self-judge blocking and Calibration Gate for a Cross-Model Judge or Judge Panel."""
+    models = _normalize_judge_models(judge_models)
+    self_judge_used = False
+    if generator_model is not None:
+        self_judge_used = assert_not_self_judge(
+            models, generator_model, allow_self_judge=allow_self_judge
+        )
+        if self_judge_used:
+            raise UncalibratedJudgeError(
+                f"Same-model self-judging (--allow-self-judge) against generator '{generator_model}' "
+                "is ineligible for automated gating or baseline promotion (ADR-0003). "
+                "Use a distinct calibrated Cross-Model Judge or Judge Panel."
+            )
+
+    check = check_judge_models_calibration(
+        models,
+        task=task,
+        lanes=lanes,
+        judge_prompt_sha256=judge_prompt_sha256,
+        lane_prompt_sha256=lane_prompt_sha256,
+        custom_system_prompt=custom_system_prompt,
+        self_judge_used=self_judge_used,
+        eval_dir=eval_dir,
+    )
+    if not check.calibrated:
+        parts: list[str] = []
+        if check.uncalibrated_models:
+            parts.append(
+                f"uncalibrated model(s): {', '.join(check.uncalibrated_models)}"
+            )
+        if check.failed_models:
+            parts.append(f"failed Calibration Gate: {', '.join(check.failed_models)}")
+        detail = "; ".join(parts) or "no judge models recorded"
+        raise UncalibratedJudgeError(
+            f"Calibration Gate not satisfied for judge model(s) {', '.join(models)} "
+            f"(prompt={check.judge_prompt_version}, sha256={check.judge_prompt_sha256[:12]}): "
+            f"{detail}. Rate outputs with `anki-german eval rate` and pass "
+            "`anki-german eval calibrate` before using this judge for automated gating or promotion."
+        )
+    return check
+
+
 def check_judge_artifact_calibration(
     judge_result: JudgeRunResult,
     *,
     eval_dir: Path = DEFAULT_EVAL_DIR,
 ) -> JudgeCalibrationCheck:
     """Check whether every judge model in `judge_result` passed the Calibration Gate for its prompt."""
-    records_by_model: dict[str, CalibrationRecord | None] = {}
-    uncalibrated: list[str] = []
-    failed: list[str] = []
-
-    for model in judge_result.judge_models:
-        rec = get_calibration_record(
-            model,
-            judge_result.judge_prompt_sha256,
-            eval_dir=eval_dir,
-        )
-        records_by_model[model] = rec
-        if rec is None:
-            uncalibrated.append(model)
-        elif not rec.metrics.passed:
-            failed.append(model)
-
-    calibrated = (
-        bool(judge_result.judge_models)
-        and not judge_result.self_judge_used
-        and not uncalibrated
-        and not failed
-    )
-    return JudgeCalibrationCheck(
-        judge_id=judge_result.judge_id,
-        judge_models=judge_result.judge_models,
-        judge_prompt_version=judge_result.judge_prompt_version,
+    return check_judge_models_calibration(
+        judge_result.judge_models,
+        task=judge_result.task,
+        lanes=judge_result.lanes,
         judge_prompt_sha256=judge_result.judge_prompt_sha256,
-        calibrated=calibrated,
-        records_by_model=records_by_model,
-        uncalibrated_models=tuple(uncalibrated),
-        failed_models=tuple(failed),
+        lane_prompt_sha256=judge_result.lane_prompt_sha256,
+        judge_id=judge_result.judge_id,
+        judge_prompt_version=judge_result.judge_prompt_version,
         self_judge_used=judge_result.self_judge_used,
+        eval_dir=eval_dir,
     )
 
 
@@ -2894,11 +3358,32 @@ def calibrate_judge_run(
             )
 
         metrics = compute_calibration_metrics(pairs)
+        rated_lanes = tuple(sorted({p.lane for p in pairs}))
+        if judge_res.lane_prompt_sha256:
+            rated_lane_shas = {
+                ln: judge_res.lane_prompt_sha256[ln]
+                for ln in rated_lanes
+                if ln in judge_res.lane_prompt_sha256
+            }
+        elif len(judge_res.lanes) == 1 and rated_lanes == judge_res.lanes:
+            rated_lane_shas = {judge_res.lanes[0]: judge_res.judge_prompt_sha256}
+        else:
+            rated_lane_shas = {}
+
+        uses_lane_aware_prompts = any(
+            _canonical_hook_lane(manifest.task, ln) is not None
+            for ln in judge_res.lanes
+        )
+        rec_prompt_sha = (
+            _bundle_lane_prompt_sha256(rated_lane_shas)
+            if (uses_lane_aware_prompts and rated_lane_shas)
+            else judge_res.judge_prompt_sha256
+        )
         base_cal_id = _generate_calibration_id(
             timestamp=ts,
             judge_id=judge_res.judge_id,
             judge_model=model,
-            prompt_sha256=judge_res.judge_prompt_sha256,
+            prompt_sha256=rec_prompt_sha,
         )
         cal_id, cal_artifact = _allocate_unique_calibration_path(
             run_dir / "calibrations", base_cal_id
@@ -2911,23 +3396,31 @@ def calibrate_judge_run(
             judge_id=judge_res.judge_id,
             judge_model=model,
             judge_prompt_version=judge_res.judge_prompt_version,
-            judge_prompt_sha256=judge_res.judge_prompt_sha256,
+            judge_prompt_sha256=rec_prompt_sha,
             rater=human_dataset.rater,
             ratings_path=target_ratings_path.as_posix(),
             timestamp=ts,
             metrics=metrics,
             artifact_path=cal_artifact,
+            lanes=rated_lanes,
+            lane_prompt_sha256=rated_lane_shas,
         )
         _atomic_write_json(cal_artifact, rec.to_dict(), overwrite=False)
         cal_records.append(rec)
 
     _upsert_calibration_registry(cal_records, eval_dir=eval_dir)
+    unique_prompt_shas = {r.judge_prompt_sha256 for r in cal_records}
+    run_prompt_sha = (
+        next(iter(unique_prompt_shas))
+        if len(unique_prompt_shas) == 1
+        else judge_res.judge_prompt_sha256
+    )
     return CalibrationRunResult(
         run_id=manifest.run_id,
         task=manifest.task,
         judge_id=judge_res.judge_id,
         judge_prompt_version=judge_res.judge_prompt_version,
-        judge_prompt_sha256=judge_res.judge_prompt_sha256,
+        judge_prompt_sha256=run_prompt_sha,
         records=tuple(cal_records),
         all_passed=all(r.metrics.passed for r in cal_records),
     )

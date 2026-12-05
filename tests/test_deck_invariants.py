@@ -12,6 +12,10 @@ from anki_german.enrich import (
     verify_story,
     verify_us_english,
 )
+from anki_german.mnemonics import (
+    check_gender_article_consistency,
+    check_no_fabricated_etymology,
+)
 from anki_german.store import (
     SHARD_LETTERS,
     Card,
@@ -72,6 +76,16 @@ def test_committed_cards_pass_offline_content_and_taste_gates(
     cards, _ = committed_deck
     failures: list[str] = []
 
+    genders_by_lemma: dict[str, set[str]] = {}
+    for c in cards.values():
+        if c.pos == "noun":
+            g = str((c.morphology or {}).get("gender") or "").strip()
+            if g in {"m", "f", "n"}:
+                genders_by_lemma.setdefault(c.lemma, set()).add(g)
+    multi_gender_lemmas = frozenset(
+        lem for lem, gs in genders_by_lemma.items() if len(gs) >= 2
+    )
+
     for key, card in cards.items():
         # Zero control chars (\x7f, C0, replacement char) across all prose fields
         prose_fields = [
@@ -81,6 +95,8 @@ def test_committed_cards_pass_offline_content_and_taste_gates(
             card.word_sub_hint or "",
             card.disambig_hint or "",
             card.mnemonic or "",
+            card.hook_vivid or "",
+            card.hook_gender or "",
             card.story.text if card.story else "",
             card.story.wiktionary_quote if card.story else "",
         ]
@@ -93,6 +109,8 @@ def test_committed_cards_pass_offline_content_and_taste_gates(
             ("definition", card.definition),
             ("example_en", card.example.en),
             ("mnemonic", card.mnemonic or ""),
+            ("hook_vivid", card.hook_vivid or ""),
+            ("hook_gender", card.hook_gender or ""),
         ):
             ok, reason = verify_us_english(val, field=fname)
             if not ok:
@@ -106,16 +124,39 @@ def test_committed_cards_pass_offline_content_and_taste_gates(
                         f"{key}: part {part.text!r} gloss failed US English ({reason})"
                     )
 
-        # Classroom-Safe (PG) check
+        # Classroom-Safe (PG) check across core prose and all three Memory Hook lanes
+        hooks_bundle = " || ".join(
+            h for h in (card.mnemonic, card.hook_vivid, card.hook_gender) if h
+        )
         pg_ok, pg_reason = verify_classroom_safe(
             card.definition,
             card.example.de,
             card.example.en,
             story=card.story.text if card.story else "",
-            mnemonic=card.mnemonic or "",
+            mnemonic=hooks_bundle,
         )
         if not pg_ok:
             failures.append(f"{key}: Classroom-Safe violation ({pg_reason})")
+
+        # Anti-fabricated-etymology and Gender Anchor article consistency
+        for hname, hval in (
+            ("mnemonic", card.mnemonic or ""),
+            ("hook_vivid", card.hook_vivid or ""),
+            ("hook_gender", card.hook_gender or ""),
+        ):
+            ok_etym, etym_reason = check_no_fabricated_etymology(hval)
+            if not ok_etym:
+                failures.append(f"{key}: {hname} failed QA ({etym_reason})")
+        if card.hook_gender:
+            ok_art, art_reason = check_gender_article_consistency(
+                card.hook_gender,
+                card,
+                is_multi_gender_homograph=(
+                    card.pos == "noun" and card.lemma in multi_gender_lemmas
+                ),
+            )
+            if not ok_art:
+                failures.append(f"{key}: hook_gender failed QA ({art_reason})")
 
         # Story & Excluded Root 3-element check
         excl_roots = [p.text for p in card.parts if p.role == "excluded"]
